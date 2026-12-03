@@ -78,7 +78,7 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
   .brand-name{font-size:20px}
   main{padding:28px 16px 120px}
   .sitefoot{padding-bottom:110px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(22,22,25,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:20px;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(22,22,25,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:20px;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;color:var(--dim);text-decoration:none;font-size:10.5px;font-weight:500;border-radius:14px;transition:.15s}
   .tabbar a.on{color:var(--text);background:rgba(255,255,255,.06)}
   .tabbar svg.i{width:21px;height:21px}
@@ -131,7 +131,7 @@ select.inp option{background:var(--s1)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:500;background:transparent;border:1px solid var(--line2);color:var(--mute);transition:.15s}
 button.pill:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
-.pill.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.pill.on,button.pill.on:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
 .dot.prismatique,.seg-prismatique{background:linear-gradient(135deg,#ff6b6b,#ffd166,#5ee6a0,#5cc8ff,#a78bfa)!important}
 .dot.secrete{background:#e5c07b;box-shadow:0 0 0 2px #000 inset}
@@ -570,6 +570,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .aitem .t small{color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.two>*,.three>*{min-width:0}
 @media (max-width:560px){.two,.three,.drops.two{grid-template-columns:1fr}}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .wgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;text-align:center}
@@ -587,6 +588,66 @@ table.pl tr.ban td{opacity:.5}
 .ibtn:hover{background:var(--s2);color:var(--text)}
 .ibtn svg.i{width:15px;height:15px}
 .ibtn.dg{color:#ff9b9e}
+/* ---------- saisons ---------- */
+.card-tags>span:last-child{display:flex;gap:1.2cqw}
+.season-tag{font-size:2.8cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#0d0d0f;background:var(--sc);padding:.4cqw 1.8cqw;border-radius:9cqw;white-space:nowrap;max-width:46cqw;overflow:hidden;text-overflow:ellipsis}
+.card.seasonal .card-in::before{border-color:color-mix(in srgb,var(--sc) 60%,transparent);border-width:.4cqw}
+.card.seasonal .card-foot span.sn{color:var(--sc);font-weight:600}
+.season-band{--sc:var(--prismatique);position:relative;margin-bottom:48px;padding:28px;border-radius:26px;border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--sc) 14%,transparent),transparent 70%),var(--bg2);overflow:hidden}
+.season-band::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 20%,color-mix(in srgb,var(--sc) 70%,#fff),transparent),radial-gradient(1px 1px at 72% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 46%,color-mix(in srgb,var(--sc) 70%,#fff),transparent),radial-gradient(1px 1px at 34% 8%,#fff,transparent);opacity:.6}
+.season-band .eyebrow{color:var(--sc)}.season-band .eyebrow::before{background:var(--sc)}
+.season-band h2{font-size:clamp(36px,5vw,52px);margin-bottom:6px}
+.season-band .when{color:var(--mute);margin-bottom:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.countdown{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:600;color:#0d0d0f;background:var(--sc)}
+@media (max-width:600px){.season-band{padding:20px 16px;margin-left:-4px;margin-right:-4px}}
+.case.seasonal{border-color:color-mix(in srgb,var(--sc) 30%,transparent)}
+.case.seasonal .case-tag{color:var(--sc)}
+.subhead{font-family:var(--serif);font-size:32px;margin:0 0 18px}
+
+/* ---------- marché ---------- */
+.mk-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.mk-bar .seg{min-width:280px}.mk-bar .seg button{white-space:nowrap}
+.mk-tools{display:flex;gap:10px;align-items:center;margin-bottom:26px;flex-wrap:wrap}
+.mk-tools .filters{margin:0;padding:0;flex:1;min-width:0}
+.mk-tools select.inp{width:auto;padding:8px 12px;font-size:13.5px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 18px}
+@media (max-width:520px){.mgrid{grid-template-columns:repeat(2,1fr);gap:20px 10px}}
+.mk{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 14px 16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);transition:border-color .2s}
+.mk:hover{border-color:var(--line2)}
+.mk .card{--w:min(100%,190px)}
+.mk-info{width:100%;display:flex;flex-direction:column;gap:10px}
+.mk-price{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mk-price b{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:600}
+.mk-price small{color:var(--dim);font-size:12px;text-align:right;line-height:1.3}
+.mk-flag{font-size:11.5px;font-weight:500;color:var(--green)}
+.mk-flag.own{color:var(--mute)}
+.mk .btn{height:38px;font-size:13.5px}
+@media (max-width:520px){.mk{padding:10px 8px 12px;border-radius:16px}.mk-price b{font-size:16px}.mk-price small{display:none}}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px 12px;max-height:56vh;overflow:auto;padding:10px 4px;justify-items:center}
+.pickgrid .card{--w:min(100%,130px);cursor:pointer}
+.sellbox{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start}
+.sellbox .card{--w:170px}
+@media (max-width:560px){.sellbox{grid-template-columns:1fr;justify-items:center}.sellbox .card{--w:150px}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{padding:5px 10px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;color:var(--mute)}
+.quick button:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.net{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.net b{color:var(--text)}
+.warn{margin-top:10px;font-size:13px;color:#ffb37a}
+
+/* ---------- nouveautés ---------- */
+.patch{width:min(540px,100%);padding:0;overflow:hidden}
+.patch-head{padding:30px 28px 22px;background:radial-gradient(80% 120% at 0% 0%,rgba(214,182,122,.16),transparent 70%);border-bottom:1px solid var(--line)}
+.patch-head .eyebrow{margin-bottom:10px}
+.patch-head h3{font-size:38px;margin:0;line-height:1}
+.patch-list{padding:22px 28px;display:flex;flex-direction:column;gap:18px;max-height:52vh;overflow:auto}
+.patch-item{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.patch-item .pi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(214,182,122,.1);color:var(--gold2);border:1px solid rgba(214,182,122,.2)}
+.patch-item b{display:block;font-weight:600;margin-bottom:2px}
+.patch-item p{color:var(--mute);font-size:14px}
+.patch-old{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.patch-old h4{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:12px;color:var(--mute)}
+.patch-foot{padding:18px 28px 24px;display:flex;justify-content:flex-end;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -633,7 +694,10 @@ const I = {
   ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>', users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M16 4a4 4 0 010 8M22 21a7 7 0 00-4-6.3"/>',
   cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="M15 6l-6 6 6 6"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="M15 6l-6 6 6 6"/>',
+  tag:'<path d="M3 12.5V4a1 1 0 011-1h8.5l8.5 8.5-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+  spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  snow:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>'
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const chip = '<span class="chip sm"></span>';
@@ -724,8 +788,11 @@ function crateSVG(color, cls=''){
 /* ---------- cartes ---------- */
 const pips = r => `<span class="pips">${RORDER.map((_, i) => `<i class="${i < RAR[r].t ? '' : 'off'}"></i>`).join('')}</span>`;
 const isDuo = c => !!(c && (c.duo === true || c.prof2 || c.image2));
+const seasonById = id => id ? [...(S.cat.seasons || []), ...((S.ad && S.ad.seasons) || [])].find(s => s.id === id) : null;
+const seasonLive = s => !!s && Date.now() >= new Date(s.starts_at) && Date.now() <= new Date(s.ends_at);
 function artHTML(c, num){
-  const tags = `<div class="card-tags"><span class="cnum">N° ${num}</span>${isDuo(c) ? '<span class="duo-tag">Duo</span>' : ''}</div>`;
+  const se = seasonById(c.season_id);
+  const tags = `<div class="card-tags"><span class="cnum">N° ${num}</span><span>${se ? `<span class="season-tag">${esc(se.name)}</span>` : ''}${isDuo(c) ? '<span class="duo-tag">Duo</span>' : ''}</span></div>`;
   if(isDuo(c)){
     return `<div class="card-art duo">${c.image ? `<img class="a" src="${c.image}" alt="">` : ''}${c.image2 ? `<img class="b" src="${c.image2}" alt="">` : ''}${tags}<span class="duo-x">×</span></div>`;
   }
@@ -741,7 +808,8 @@ function cardHTML(c, o = {}){
     return `<div class="st"><em>${v}</em><i><b style="width:${v}%"></b></i><span>${esc(s.label)}</span></div>`;
   }).join('');
   const profs = [c.prof, isDuo(c) ? c.prof2 : null].filter(Boolean).map(esc).join(' × ');
-  return `<div class="card r-${c.rarity}${o.tilt ? ' tilt' : ''}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id || ''}">
+  const se = seasonById(c.season_id);
+  return `<div class="card r-${c.rarity}${se ? ' seasonal' : ''}${o.tilt ? ' tilt' : ''}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id || ''}"${se ? ` style="--sc:${esc(se.color)}"` : ''}>
     <div class="card-in">
       ${artHTML(c, num)}
       <div class="card-body">
@@ -783,7 +851,8 @@ const cardById = id => S.cat.cards.find(c => c.id === id);
 const sellValue = r => (S.me && S.me.rarity_values && +S.me.rarity_values[r]) || 0;
 function poolOf(cs, cards = S.cat.cards){
   const ids = cs.card_ids && cs.card_ids.length ? new Set(cs.card_ids) : null;
-  return cards.filter(c => c.active && (!ids || ids.has(c.id)));
+  // même règle que casino_pool : un booster saisonnier ne contient que les cartes de sa saison
+  return cards.filter(c => c.active && (ids ? ids.has(c.id) : (c.season_id || null) === (cs.season_id || null)));
 }
 function chances(cs, cards){
   const pool = poolOf(cs, cards);
@@ -850,7 +919,7 @@ function logout(silent){
 }
 
 /* ---------- rendu ---------- */
-const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['collection','cards','Collection'],['missions','target','Missions'],['classement','trophy','Classement']];
+const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['collection','cards','Collection'],['marche','tag','Marché'],['missions','target','Missions'],['classement','trophy','Classement']];
 const hashParts = () => (location.hash.replace(/^#\/?/, '') || 'caisses').split('?')[0].split('/');
 const route = () => hashParts()[0];
 const subRoute = () => hashParts()[1] || '';
@@ -881,12 +950,13 @@ function render(){
         <a class="avatar" href="#profil" title="Mon profil" id="av"></a>
       </header>
       <main id="main"></main>
-      <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
+      <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
       <nav class="tabbar">${NAV.map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}</a>`).join('')}</nav></div>`;
     const snd = $('[data-snd]');
     const drawSnd = () => { snd.innerHTML = S.sound ? ic('vol') : ic('mute'); snd.title = S.sound ? 'Couper le son' : 'Activer le son'; };
     drawSnd(); snd.onclick = () => { S.sound = !S.sound; ls('casino_sound', S.sound ? 'on' : 'off'); drawSnd(); if(S.sound) sfx.coin(); };
     $('#gift').onclick = claimDaily;
+    $('[data-patch]').onclick = () => showPatchNotes(true);
     shownCoins = S.me.coins;
   }
   setCoins(S.me.coins, false);
@@ -895,7 +965,7 @@ function render(){
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
   const main = $('#main');
-  ({caisses: pCases, jeux: pGames, collection: pCollection, missions: pMissions, classement: pBoard, profil: pProfile}[r] || pCases)(main);
+  ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, profil: pProfile}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
 
@@ -943,7 +1013,7 @@ function renderAuth(){
       await Promise.all([loadMe(), loadInv()]);
       sfx.coin();
       if(mode === 'register') toast(`Compte créé : ${fmt(S.me.coins)} jetons offerts`);
-      render();
+      render(); setTimeout(() => showPatchNotes(), 700);
     }catch(err){ toast(err.message, 'err'); btn.disabled = false; }
   };
 }
@@ -969,21 +1039,38 @@ function dailyBanner(){
 const bindDaily = main => { const b = $('[data-daily]', main); if(b) b.onclick = claimDaily; };
 
 /* ---------- caisses ---------- */
+function caseHTML(cs){
+  const ch = chances(cs), se = seasonById(cs.season_id);
+  const best = ch.length ? ch[ch.length - 1] : null;
+  const n = ch.reduce((a, o) => a + o.cards.length, 0);
+  return `<article class="case${se ? ' seasonal' : ''}" style="--cc:${esc(cs.color)}${se ? `;--sc:${esc(se.color)}` : ''}">
+    <div class="case-stage"><span class="case-tag">${ch.length ? (se ? 'Édition limitée · ' : '') + n + ' carte' + (n > 1 ? 's' : '') + ' possible' + (n > 1 ? 's' : '') : 'Bientôt'}</span><span class="case-price num"><span class="chip sm"></span>${fmt(cs.price)}</span>${crateSVG(cs.color)}</div>
+    <h3>${esc(cs.name)}</h3><p>${esc(cs.description || '')}</p>
+    <div class="odds" title="Chances par rareté">${ch.map(o => `<i style="width:${Math.max(o.p*100, 1.5)}%;background:${rbg(o.r)}" title="${RAR[o.r].l} : ${pct(o.p)}"></i>`).join('')}</div>
+    ${best ? `<p class="muted" style="min-height:0;font-size:12.5px;margin-top:-2px">Jusqu'à ${RAR[best.r].l.toLowerCase()} · ${pct(best.p)}</p>` : ''}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap">
+      <button class="btn ghost" data-see="${cs.id}" title="Voir le contenu">${ic('eye')}<span class="sr">Contenu</span></button>
+      <button class="btn brass grow" data-open="${cs.id}" ${!ch.length ? 'disabled' : ''}>${ch.length ? `Ouvrir pour ${fmt(cs.price)}` : 'Pas encore de cartes'}</button></div>
+  </article>`;
+}
+const fmtDay = d => new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
+function timeLeft(d){
+  const ms = new Date(d) - Date.now(), h = Math.floor(ms / 36e5);
+  if(ms <= 0) return 'Terminé';
+  if(h < 1) return 'Dernières minutes';
+  if(h < 48) return `Plus que ${h} h`;
+  return `Plus que ${Math.floor(h / 24)} jours`;
+}
 function pCases(main){
   const cases = S.cat.cases;
+  const seasonal = cases.filter(c => c.season_id && seasonById(c.season_id)), perm = cases.filter(c => !seasonal.includes(c));
+  const groups = [...new Set(seasonal.map(c => c.season_id))].map(id => ({se: seasonById(id), list: seasonal.filter(c => c.season_id === id)}));
   main.innerHTML = `${dailyBanner()}<div class="eyebrow">Boutique</div><h1 class="page-title">Ouvre un <em>booster</em></h1><p class="page-sub">Chaque booster contient une carte de prof. Plus il est cher, plus tu as de chances de tomber sur une carte rare.</p>
-    ${cases.length ? `<div class="cases">${cases.map(cs => {
-      const ch = chances(cs);
-      const best = ch.length ? ch[ch.length - 1] : null;
-      return `<article class="case" style="--cc:${esc(cs.color)}">
-        <div class="case-stage"><span class="case-tag">${ch.length ? ch.reduce((a, o) => a + o.cards.length, 0) + ' cartes possibles' : 'Bientôt'}</span><span class="case-price num"><span class="chip sm"></span>${fmt(cs.price)}</span>${crateSVG(cs.color)}</div>
-        <h3>${esc(cs.name)}</h3><p>${esc(cs.description || '')}</p>
-        <div class="odds" title="Chances par rareté">${ch.map(o => `<i style="width:${Math.max(o.p*100, 1.5)}%;background:${rbg(o.r)}" title="${RAR[o.r].l} : ${pct(o.p)}"></i>`).join('')}</div>
-        ${best ? `<p class="muted" style="min-height:0;font-size:12.5px;margin-top:-2px">Jusqu'à ${RAR[best.r].l.toLowerCase()} · ${pct(best.p)}</p>` : ''}
-        <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap">
-          <button class="btn ghost" data-see="${cs.id}" title="Voir le contenu">${ic('eye')}<span class="sr">Contenu</span></button>
-          <button class="btn brass grow" data-open="${cs.id}" ${!ch.length ? 'disabled' : ''}>${ch.length ? `Ouvrir pour ${fmt(cs.price)}` : 'Pas encore de cartes'}</button></div>
-      </article>`; }).join('')}</div>` : `<div class="empty">${ic('box')}<b>Aucun booster</b>L'admin n'a pas encore mis de booster en vente.</div>`}`;
+    ${groups.map(g => `<section class="season-band" style="--sc:${esc(g.se.color)}"><div class="eyebrow">${ic('snow')}Édition limitée</div><h2>${esc(g.se.name)}</h2>
+      <p class="when"><span class="countdown">${ic('clock')}${timeLeft(g.se.ends_at)}</span>Ces boosters et leurs cartes ne sont disponibles que jusqu'au ${fmtDay(g.se.ends_at)}.</p>
+      <div class="cases">${g.list.map(caseHTML).join('')}</div></section>`).join('')}
+    ${groups.length && perm.length ? '<h2 class="subhead">Boosters permanents</h2>' : ''}
+    ${perm.length ? `<div class="cases">${perm.map(caseHTML).join('')}</div>` : groups.length ? '' : `<div class="empty">${ic('box')}<b>Aucun booster</b>L'admin n'a pas encore mis de booster en vente.</div>`}`;
   bindDaily(main);
   $$('[data-open]', main).forEach(b => b.onclick = () => openCase(cases.find(c => c.id === b.dataset.open)));
   $$('[data-see]', main).forEach(b => b.onclick = () => showContents(cases.find(c => c.id === b.dataset.see)));
@@ -1426,7 +1513,7 @@ function pCollection(main){
   const dupes = all.reduce((a, c) => a + Math.max(0, (S.inv[c.id] || 0) - 1) * sellValue(c.rarity), 0);
   const value = all.reduce((a, c) => a + (S.inv[c.id] || 0) * sellValue(c.rarity), 0);
   const f = S.colFilter;
-  const list = all.filter(c => f === 'all' || (f === 'owned' && S.inv[c.id]) || (f === 'missing' && !S.inv[c.id]) || (f === 'duo' && isDuo(c)) || c.rarity === f)
+  const list = all.filter(c => f === 'all' || (f === 'owned' && S.inv[c.id]) || (f === 'missing' && !S.inv[c.id]) || (f === 'duo' && isDuo(c)) || c.rarity === f || f === 's:' + c.season_id)
     .sort((a, b) => RAR[b.rarity].t - RAR[a.rarity].t || a.num - b.num);
   const present = RORDER.filter(r => all.some(c => c.rarity === r));
   main.innerHTML = `<div class="eyebrow">Ton album</div><h1 class="page-title">Ta <em>collection</em></h1><p class="page-sub">Les cartes marquées d'un point d'interrogation sont celles qu'il te manque.</p>
@@ -1436,7 +1523,7 @@ function pCollection(main){
       <div class="stat"><span>Valeur à la revente</span><b class="num">${fmt(value)} <span class="chip"></span></b></div>
       <div class="stat" style="display:flex;align-items:center"><button class="btn ghost block" id="selldupes" ${dupes ? '' : 'disabled'} style="white-space:normal">Revendre les doublons<br>+${fmt(dupes)} ${chip}</button></div>
     </div>
-    <div class="filters">${[['all','Toutes'],['owned','Possédées'],['missing','Manquantes'],...(all.some(isDuo) ? [['duo','Duo']] : []),...present.map(r => [r, RAR[r].l])].map(([k, l]) =>
+    <div class="filters">${[['all','Toutes'],['owned','Possédées'],['missing','Manquantes'],...(all.some(isDuo) ? [['duo','Duo']] : []),...[...new Set(all.map(c => c.season_id).filter(Boolean))].map(id => seasonById(id)).filter(Boolean).map(se => ['s:' + se.id, se.name]),...present.map(r => [r, RAR[r].l])].map(([k, l]) =>
       `<button class="pill ${f === k ? 'on' : ''}" data-f="${k}">${RAR[k] ? `<span class="dot ${k}" style="background:${RAR[k].c}"></span>` : ''}${l}</button>`).join('')}</div>
     ${!all.length ? `<div class="empty">${ic('cards')}<b>Aucune carte pour l'instant</b>L'admin doit d'abord créer des cartes.</div>`
       : list.length ? `<div class="cgrid">${list.map(c => S.inv[c.id] ? cardHTML(c, {count: S.inv[c.id], tilt: true}) : cardHTML(c, {locked: true})).join('')}</div>`
@@ -1454,13 +1541,15 @@ function cardModal(c){
   const m = modal(`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;--rc:${RAR[c.rarity].c}"><div style="--w:min(320px,76vw)">${cardHTML(c, {tilt: true})}</div>
     <p class="muted">Tu en as ${n}. Revente : ${fmt(v)} jetons l'unité.</p>
     <div class="row" style="justify-content:center">
-      <button class="btn ghost" data-s="one">Revendre 1 · +${fmt(v)} ${chip}</button>
+      <button class="btn ghost" data-s="market">${ic('tag')}Vendre au marché</button>
+      <button class="btn ghost" data-s="one">Revendre à la banque · +${fmt(v)} ${chip}</button>
       ${n > 1 ? `<button class="btn ghost" data-s="dupes">Revendre les doublons · +${fmt(v * (n - 1))} ${chip}</button>` : ''}
       <button class="btn brass" data-s="x">Fermer</button></div></div>`);
   $('.card', m).style.setProperty('--w', 'min(320px,76vw)');
   onClose = gyroTilt($('.card', m));
   $$('[data-s]', m).forEach(b => b.onclick = async () => {
     if(b.dataset.s === 'x') return closeModal();
+    if(b.dataset.s === 'market') return sellDialog(c);
     if(b.dataset.s === 'one' && n === 1 && RAR[c.rarity].t >= 3){
       if(!await ask('Revendre ton seul exemplaire ?', [{type:'info', label:`Tu n'as qu'une « ${esc(c.name)} » (${RAR[c.rarity].l}). Elle disparaîtra de ta collection.`}], 'Revendre', true)) return cardModal(c);
     }
@@ -1469,6 +1558,130 @@ function cardModal(c){
       setCoins(r.coins); sfx.coin(); toast(`Revendu : +${fmt(r.gain)} jetons`); closeModal(); await loadInv(); render();
     }catch(e){ toast(e.message, 'err'); }
   });
+}
+
+/* ---------- marché ---------- */
+const MARKET_FEE = .05; // doit rester égal à la commission de casino_market_buy
+const netOf = p => p - Math.ceil(p * MARKET_FEE);
+function ago(ts){
+  const m = Math.floor((Date.now() - new Date(ts)) / 6e4);
+  if(m < 1) return 'à l\'instant'; if(m < 60) return `il y a ${m} min`;
+  const h = Math.floor(m / 60); if(h < 24) return `il y a ${h} h`;
+  return `il y a ${Math.floor(h / 24)} j`;
+}
+async function pMarket(main){
+  main.innerHTML = `<div class="eyebrow">Entre joueurs</div><h1 class="page-title">Le <em>marché</em></h1><p class="page-sub">Chargement des annonces…</p>`;
+  let L;
+  try{ L = await rpc('casino_market_list', {p_token: S.token}); }catch(e){ return toast(e.message, 'err'); }
+  if(route() !== 'marche') return;
+  if(L.some(x => !cardById(x.card_id))) await loadCatalog().catch(() => {});
+  S.mkTab = S.mkTab || 'buy'; S.mkSort = S.mkSort || 'recent'; S.mkR = S.mkR || 'all';
+  const draw = () => {
+    const mine = L.filter(x => x.mine), others = L.filter(x => !x.mine);
+    const base = S.mkTab === 'mine' ? mine : others;
+    const list = base.filter(x => cardById(x.card_id) && (S.mkR === 'all' || cardById(x.card_id).rarity === S.mkR))
+      .sort((a, b) => S.mkSort === 'asc' ? a.price - b.price : S.mkSort === 'desc' ? b.price - a.price : new Date(b.at) - new Date(a.at));
+    const rs = RORDER.filter(r => base.some(x => cardById(x.card_id) && cardById(x.card_id).rarity === r));
+    main.innerHTML = `<div class="eyebrow">Entre joueurs</div><h1 class="page-title">Le <em>marché</em></h1>
+      <p class="page-sub">Achète les cartes des autres joueurs, ou mets les tiennes en vente au prix que tu veux. Le marché garde ${MARKET_FEE * 100} % de chaque vente.</p>
+      <div class="mk-bar"><div class="seg"><button data-t="buy" class="${S.mkTab === 'buy' ? 'on' : ''}">À vendre · ${others.length}</button><button data-t="mine" class="${S.mkTab === 'mine' ? 'on' : ''}">Mes annonces · ${mine.length}/10</button></div>
+        <div class="grow"></div><button class="btn gold" id="mksell">${ic('plus')}Mettre une carte en vente</button></div>
+      ${base.length ? `<div class="mk-tools"><div class="filters">${[['all', 'Toutes'], ...rs.map(r => [r, RAR[r].l])].map(([k, l]) => `<button class="pill ${S.mkR === k ? 'on' : ''}" data-r="${k}">${RAR[k] ? `<span class="dot ${k}" style="background:${RAR[k].c}"></span>` : ''}${l}</button>`).join('')}</div>
+        <select class="inp" id="mksort"><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>` : ''}
+      ${list.length ? `<div class="mgrid">${list.map(x => {
+        const c = cardById(x.card_id), own = S.inv[c.id] || 0;
+        return `<div class="mk">${cardHTML(c, {tilt: true})}<div class="mk-info">
+          <div class="mk-price"><b class="num"><span class="chip sm"></span>${fmt(x.price)}</b><small>${x.mine ? `tu recevras ${fmt(netOf(x.price))}` : `par ${esc(x.seller)}<br>${ago(x.at)}`}</small></div>
+          ${x.mine ? `<button class="btn ghost block" data-cancel="${x.id}">Retirer de la vente</button>`
+            : `<span class="mk-flag ${own ? 'own' : ''}">${own ? `Tu l'as déjà ×${own}` : 'Nouvelle pour toi'}</span><button class="btn brass block" data-buy="${x.id}" ${S.me.coins < x.price ? 'disabled title="Pas assez de jetons"' : ''}>Acheter</button>`}
+        </div></div>`; }).join('')}</div>`
+      : S.mkTab === 'mine' ? `<div class="empty">${ic('tag')}<b>Aucune annonce</b>Mets une carte en vente : elle quitte ta collection jusqu'à ce qu'elle soit achetée ou que tu la retires.</div>`
+      : `<div class="empty">${ic('tag')}<b>Rien à vendre pour l'instant</b>Personne n'a encore mis de carte en vente. Lance-toi !</div>`}`;
+    const so = $('#mksort', main); if(so){ so.value = S.mkSort; so.onchange = () => { S.mkSort = so.value; draw(); }; }
+    $$('[data-t]', main).forEach(b => b.onclick = () => { S.mkTab = b.dataset.t; S.mkR = 'all'; draw(); });
+    $$('[data-r]', main).forEach(b => b.onclick = () => { S.mkR = b.dataset.r; draw(); });
+    $('#mksell', main).onclick = sellPicker;
+    $$('[data-buy]', main).forEach(b => b.onclick = async () => {
+      const x = L.find(y => y.id === +b.dataset.buy), c = cardById(x.card_id);
+      if(!await ask('Acheter cette carte ?', [{type: 'info', label: `« ${esc(c.name)} » (${RAR[c.rarity].l}) pour ${fmt(x.price)} jetons, vendue par ${esc(x.seller)}.`}], `Acheter pour ${fmt(x.price)}`)) return;
+      try{
+        const r = await rpc('casino_market_buy', {p_token: S.token, p_listing: x.id});
+        setCoins(r.coins); S.inv[c.id] = (S.inv[c.id] || 0) + 1; sfx.win();
+        toast(r.new ? 'Nouvelle carte ajoutée à ta collection' : 'Carte achetée');
+      }catch(e){ toast(e.message, 'err'); }
+      pMarket(main);
+    });
+    $$('[data-cancel]', main).forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try{ await rpc('casino_market_cancel', {p_token: S.token, p_listing: +b.dataset.cancel}); const c = cardById(L.find(y => y.id === +b.dataset.cancel).card_id); S.inv[c.id] = (S.inv[c.id] || 0) + 1; toast('Carte retirée de la vente, elle est revenue dans ta collection'); }
+      catch(e){ toast(e.message, 'err'); }
+      pMarket(main);
+    });
+  };
+  draw();
+}
+function sellPicker(){
+  const owned = S.cat.cards.filter(c => S.inv[c.id]).sort((a, b) => RAR[b.rarity].t - RAR[a.rarity].t || a.num - b.num);
+  const m = modal(`<div class="mbox" style="width:min(760px,100%)"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3 style="margin:0">Quelle carte vendre ?</h3><button class="btn ghost sm" data-x>${ic('x')}Fermer</button></div>
+    <p class="muted" style="margin-bottom:8px">Choisis une carte de ta collection.</p>
+    ${owned.length ? `<div class="pickgrid">${owned.map(c => cardHTML(c, {count: S.inv[c.id]})).join('')}</div>` : `<div class="empty" style="margin-top:12px">${ic('cards')}<b>Ta collection est vide</b>Ouvre un booster pour obtenir des cartes.</div>`}</div>`);
+  $('[data-x]', m).onclick = closeModal;
+  $$('.pickgrid .card', m).forEach(el => el.onclick = () => sellDialog(cardById(el.dataset.id)));
+}
+function sellDialog(c){
+  const n = S.inv[c.id] || 0, v = sellValue(c.rarity), sugg = Math.max(10, Math.round(v * 1.5 / 10) * 10);
+  const m = modal(`<form class="mbox" style="width:min(560px,100%)"><h3>Mettre en vente</h3>
+    <div class="sellbox"><div>${cardHTML(c)}</div><div>
+      <label class="field" style="margin-bottom:0"><span>Ton prix en jetons</span><input class="inp num" name="price" type="number" min="1" max="100000" required value="${sugg}" style="font-size:20px;font-weight:600"></label>
+      <div class="quick">${[[1, 'Prix banque'], [1.5, '×1,5'], [2, '×2'], [5, '×5']].map(([k, l]) => `<button type="button" data-q="${Math.max(1, Math.round(v * k))}">${l} · ${fmt(Math.max(1, Math.round(v * k)))}</button>`).join('')}</div>
+      <div class="net" id="net"></div>
+      ${n === 1 ? `<p class="warn">C'est ton seul exemplaire : il quittera ta collection pendant la vente.</p>` : `<p class="muted" style="font-size:13px;margin-top:10px">Tu en as ${n}. Un exemplaire part en vente, tu peux le retirer quand tu veux.</p>`}
+    </div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:22px"><button type="button" class="btn ghost" data-x>Annuler</button><button class="btn gold">Mettre en vente</button></div></form>`);
+  const f = $('form', m), inp = f.price;
+  const upd = () => { const p = Math.max(0, Math.round(+inp.value || 0)); $('#net', m).innerHTML = `Tu recevras <b>${fmt(netOf(p))} jetons</b> si elle se vend (commission de ${fmt(p - netOf(p))}). La banque te la reprend ${fmt(v)}.`; };
+  inp.oninput = upd; upd();
+  $$('[data-q]', m).forEach(b => b.onclick = () => { inp.value = b.dataset.q; upd(); });
+  $('[data-x]', m).onclick = closeModal;
+  f.onsubmit = async e => {
+    e.preventDefault(); const btn = $('button.gold', f); btn.disabled = true;
+    try{
+      await rpc('casino_market_sell', {p_token: S.token, p_card: c.id, p_price: Math.round(+inp.value)});
+      S.inv[c.id]--; if(!S.inv[c.id]) delete S.inv[c.id];
+      closeModal(); sfx.coin(); toast('Ta carte est en vente sur le marché');
+      S.mkTab = 'mine';
+      if(route() === 'marche' || route() === 'collection') render();
+    }catch(err){ toast(err.message, 'err'); btn.disabled = false; }
+  };
+  inp.focus(); inp.select();
+}
+
+/* ---------- nouveautés (patch notes) ----------
+   Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
+   Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
+const PATCHES = [
+  {v: '3.1', date: '2026-12-03', title: 'Le marché et les saisons', items: [
+    ['tag', 'Le marché', 'Mets tes cartes en vente au prix que tu veux et achète celles des autres joueurs.'],
+    ['snow', 'Boosters saisonniers', 'Des boosters en édition limitée, avec des cartes qu\'on ne trouve que pendant la saison.'],
+    ['spark', 'Les nouveautés', 'Cette fenêtre s\'affiche à chaque mise à jour. Tu la retrouves en bas de page.']
+  ]},
+  {v: '3.0', date: '2026-12-03', title: 'Nouveau look, nouveaux jeux', items: [
+    ['cards', 'Tout a été redessiné', 'Le casino, les cartes et les boosters ont un nouveau style.'],
+    ['dice', 'Blackjack et roulette', 'Deux nouveaux jeux dans la salle de jeux.']
+  ]}
+];
+function showPatchNotes(force){
+  if(!PATCHES.length || route() === 'admin') return;
+  const seen = ls('casino_patch'), idx = PATCHES.findIndex(p => p.v === seen);
+  const list = force ? PATCHES.slice(0, 3) : idx === -1 ? PATCHES.slice(0, 1) : PATCHES.slice(0, idx);
+  if(!list.length || (!force && $('#modal'))) return;
+  ls('casino_patch', PATCHES[0].v);
+  const items = p => p.items.map(([i, t, d]) => `<div class="patch-item"><span class="pi">${ic(i)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('');
+  const [cur, ...old] = list;
+  const m = modal(`<div class="mbox patch"><div class="patch-head"><div class="eyebrow">Mise à jour ${esc(cur.v)} · ${new Date(cur.date).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}</div><h3>${esc(cur.title)}</h3></div>
+    <div class="patch-list">${items(cur)}${old.map(p => `<div class="patch-old"><h4>${esc(p.v)} · ${esc(p.title)}</h4>${items(p)}</div>`).join('')}</div>
+    <div class="patch-foot"><button class="btn brass" data-x>C'est parti</button></div></div>`);
+  $('[data-x]', m).onclick = closeModal;
 }
 
 /* ---------- missions ---------- */
@@ -1539,7 +1752,7 @@ async function pProfile(main){
    ================================================================= */
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
 async function loadAdmin(){ S.ad = await adminRpc('casino_admin_data'); }
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['reglages','cog','Réglages']];
 
 function renderAdminShell(){
   const root = $('#root');
@@ -1573,7 +1786,7 @@ function adminView(){
   const b = $('[data-cl=valid]'); if(b){ b.textContent = ad.claims.length; b.classList.toggle('hidden', !ad.claims.length); }
   main.innerHTML = `<div class="filters admin-tabs" style="margin-bottom:24px">${ATABS.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && ad.claims.length ? ` <span class="badge">${ad.claims.length}</span>` : ''}</button>`).join('')}</div><div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, missions: aMissions, valid: aClaims, joueurs: aPlayers, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, missions: aMissions, valid: aClaims, joueurs: aPlayers, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -1582,7 +1795,7 @@ const ART_W = 480, ART_H = 330;
 let draft = null, src = [null, null], slot = 0;
 const newCrop = () => ({zoom: 1, ox: 0, oy: 0});
 function newDraft(){
-  draft = {id: null, name: '', prof: '', prof2: '', duo: false, rarity: 'commune', quote: '', active: true, image: null, image2: null, crop: [newCrop(), newCrop()],
+  draft = {id: null, season_id: null, name: '', prof: '', prof2: '', duo: false, rarity: 'commune', quote: '', active: true, image: null, image2: null, crop: [newCrop(), newCrop()],
     stats: [{label:'Sévérité', value:50},{label:'Humour', value:50},{label:'Charisme', value:50}]};
   src = [null, null]; slot = 0;
 }
@@ -1630,6 +1843,8 @@ function aCards(av, keep){
       <label class="field"><span>Citation ou description</span><input class="inp" data-k="quote" maxlength="160" value="${esc(d.quote || '')}" placeholder="Rangez vos téléphones."></label>
       <div class="field"><span>Stats (laisse le nom vide pour masquer une stat)</span>
         ${d.stats.map((s, i) => `<div class="strow"><input class="inp" data-st="${i}" data-sk="label" maxlength="18" value="${esc(s.label)}" placeholder="Stat ${i + 1}"><input type="range" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value"><input class="inp num" type="number" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value" style="padding:8px;text-align:center"></div>`).join('')}</div>
+      <label class="field"><span>Saison</span><select class="inp" data-k="season_id"><option value="">Aucune, carte permanente</option>${(ad.seasons || []).map(se => `<option value="${se.id}" ${d.season_id === se.id ? 'selected' : ''}>${esc(se.name)}</option>`).join('')}</select>
+        <small class="muted" style="font-size:12px">${(ad.seasons || []).length ? 'Une carte saisonnière ne tombe que dans les boosters de sa saison.' : 'Crée une saison dans l\'onglet Saisons pour faire des cartes saisonnières.'}</small></label>
       <label class="toggle" style="margin-bottom:18px"><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}>Peut tomber dans les caisses</label>
       <div class="row"><button class="btn brass" id="csave">${d.id ? 'Enregistrer les modifications' : 'Créer la carte'}</button><button class="btn ghost" id="cnew">${ic('plus')}Nouvelle carte</button>${d.id ? `<button class="btn danger" id="cdel">${ic('trash')}Supprimer</button>` : ''}</div>
     </div>
@@ -1637,7 +1852,7 @@ function aCards(av, keep){
   </div>
   <h2 style="font-size:26px;margin-top:40px">Cartes existantes <span class="muted" style="font-weight:500">${ad.cards.length}</span></h2>
   <p class="muted">Clique sur une carte pour la modifier. Les cartes pâles ne tombent plus dans les caisses.</p>
-  <div class="agrid">${ad.cards.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${cardHTML(c, {cls: (c.active ? '' : 'off') + (c.id === d.id ? ' sel' : '')})}<small class="muted">${c.owned} en circulation</small></div>`).join('') || '<p class="muted">Aucune carte pour l\'instant. Crée la première ci-dessus.</p>'}</div>`;
+  <div class="agrid">${ad.cards.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${cardHTML(c, {cls: (c.active ? '' : 'off') + (c.id === d.id ? ' sel' : '')})}<small class="muted">${c.owned} en circulation${seasonById(c.season_id) ? ' · ' + esc(seasonById(c.season_id).name) : ''}</small></div>`).join('') || '<p class="muted">Aucune carte pour l\'instant. Crée la première ci-dessus.</p>'}</div>`;
   const nextNum = ad.cards.reduce((a, c) => Math.max(a, c.num), 0) + 1;
   const preview = () => { $('#prev', av).innerHTML = cardHTML({...d, num: d.num ?? nextNum, prof2: d.duo ? d.prof2 : null, image2: d.duo ? d.image2 : null}, {tilt: true}); bindPan(); };
   const bindPan = () => {
@@ -1675,6 +1890,7 @@ function aCards(av, keep){
     const k = i.dataset.k;
     if(k === 'active') d.active = i.checked;
     else if(k === 'duo'){ d.duo = i.checked; slot = 0; return aCards(av, true); }
+    else if(k === 'season_id') d.season_id = i.value || null;
     else d[k] = i.value;
     preview();
   });
@@ -1694,7 +1910,7 @@ function aCards(av, keep){
     if(!d.image && !await ask('Carte sans image', [{type:'info', label:'Cette carte n\'a pas d\'image. La créer quand même ?'}], 'Créer quand même')) return;
     b.disabled = true;
     try{
-      const id = await adminRpc('casino_admin_save_card', {d: {id: d.id, name: d.name, prof: d.prof, prof2: d.prof2, duo: d.duo, rarity: d.rarity, quote: d.quote, active: d.active, image: d.image, image2: d.duo ? d.image2 : null,
+      const id = await adminRpc('casino_admin_save_card', {d: {id: d.id, season_id: d.season_id || null, name: d.name, prof: d.prof, prof2: d.prof2, duo: d.duo, rarity: d.rarity, quote: d.quote, active: d.active, image: d.image, image2: d.duo ? d.image2 : null,
         stats: d.stats.filter(s => s.label.trim()).map(s => ({label: s.label.trim(), value: s.value}))}});
       toast(d.id ? 'Carte enregistrée' : 'Carte créée');
       await loadAdmin(); editDraft(S.ad.cards.find(c => c.id === id)); aCards(av, true); loadCatalog().catch(() => {});
@@ -1730,18 +1946,20 @@ function aCases(av, edit){
         <label class="row" style="gap:8px;cursor:pointer"><input type="radio" name="pool" value="all" ${!sel.size ? 'checked' : ''}>Toutes les cartes actives</label>
         <label class="row" style="gap:8px;cursor:pointer;margin-top:4px"><input type="radio" name="pool" value="some" ${sel.size ? 'checked' : ''}>Seulement celles-ci :</label>
         <div class="pickcards" id="pick">${ad.cards.filter(x => x.active).map(x => `<label><input type="checkbox" value="${x.id}" ${sel.has(x.id) ? 'checked' : ''}><span class="dot ${x.rarity}" style="background:${RAR[x.rarity].c}"></span>${esc(x.name)}${isDuo(x) ? ' (duo)' : ''}</label>`).join('') || '<span class="muted">Aucune carte active</span>'}</div></div>
-      <div class="two"><label class="field"><span>Ordre d'affichage</span><input class="inp" name="position" type="number" value="${c.position}"></label><div></div></div>
+      <div class="two"><label class="field"><span>Ordre d'affichage</span><input class="inp" name="position" type="number" value="${c.position}"></label>
+        <label class="field"><span>Saison</span><select class="inp" name="season_id"><option value="">Aucune, booster permanent</option>${(ad.seasons || []).map(se => `<option value="${se.id}" ${c.season_id === se.id ? 'selected' : ''}>${esc(se.name)}</option>`).join('')}</select></label></div>
+      <p class="muted" style="font-size:12.5px;margin:-6px 0 16px">Un booster saisonnier n'est en vente que pendant sa saison et ne contient que les cartes de cette saison. Un booster permanent ne contient que les cartes permanentes (sauf si tu choisis les cartes à la main).</p>
       <label class="toggle" style="margin-bottom:18px"><input type="checkbox" name="active" ${c.active ? 'checked' : ''}>Visible dans le casino</label>
       <div class="row"><button class="btn brass">${c.id ? 'Enregistrer' : 'Créer la caisse'}</button>${c.id ? `<button type="button" class="btn ghost" id="canew">${ic('plus')}Nouvelle</button><button type="button" class="btn danger" id="cadel">${ic('trash')}Supprimer</button>` : ''}</div>
     </form>
-    <div><h2 style="font-size:26px;margin-bottom:14px">Caisses</h2><div class="alist">${ad.cases.map(x => `<div class="aitem" style="${x.active ? '' : 'opacity:.5'}"><div style="width:56px">${crateSVG(x.color)}</div><div class="t"><b>${esc(x.name)}</b><small>${fmt(x.price)} jetons, ${x.card_ids && x.card_ids.length ? x.card_ids.length + ' cartes choisies' : 'toutes les cartes'}${x.active ? '' : ', masquée'}</small></div><button class="btn ghost sm" data-e="${x.id}">Modifier</button></div>`).join('') || '<p class="muted">Aucune caisse.</p>'}</div></div>
+    <div><h2 style="font-size:26px;margin-bottom:14px">Caisses</h2><div class="alist">${ad.cases.map(x => `<div class="aitem" style="${x.active ? '' : 'opacity:.5'}"><div style="width:56px">${crateSVG(x.color)}</div><div class="t"><b>${esc(x.name)}</b><small>${fmt(x.price)} jetons, ${x.card_ids && x.card_ids.length ? x.card_ids.length + ' cartes choisies' : seasonById(x.season_id) ? 'cartes de la saison' : 'cartes permanentes'}${seasonById(x.season_id) ? ' · ' + esc(seasonById(x.season_id).name) : ''}${x.active ? '' : ', masquée'}</small></div><button class="btn ghost sm" data-e="${x.id}">Modifier</button></div>`).join('') || '<p class="muted">Aucune caisse.</p>'}</div></div>
   </div>`;
   const f = $('#caf', av);
   const formCase = () => {
     const fd = new FormData(f);
     const w = Object.fromEntries(RORDER.map(r => [r, Math.max(0, +fd.get('w_' + r) || 0)]));
     const ids = fd.get('pool') === 'some' ? $$('#pick input:checked', av).map(i => i.value) : [];
-    return {id: c.id, name: fd.get('name'), description: fd.get('description'), price: +fd.get('price'), icon: '', color: fd.get('color'), position: +fd.get('position') || 0, weights: w, card_ids: ids, active: fd.get('active') === 'on'};
+    return {id: c.id, season_id: fd.get('season_id') || null, name: fd.get('name'), description: fd.get('description'), price: +fd.get('price'), icon: '', color: fd.get('color'), position: +fd.get('position') || 0, weights: w, card_ids: ids, active: fd.get('active') === 'on'};
   };
   const upd = () => {
     const x = formCase(), ch = chances(x, ad.cards);
@@ -1761,6 +1979,45 @@ function aCases(av, edit){
   if($('#cadel', av)) $('#cadel', av).onclick = async () => {
     if(!await ask('Supprimer cette caisse ?', [{type:'info', label:`« ${esc(c.name)} » disparaîtra du casino. Les cartes déjà gagnées restent aux joueurs.`}], 'Supprimer', true)) return;
     try{ await adminRpc('casino_admin_delete_case', {p_id: c.id}); toast('Caisse supprimée'); await loadAdmin(); aCases(av); loadCatalog().catch(() => {}); }catch(err){ toast(err.message, 'err'); }
+  };
+}
+
+/* ---------- saisons (admin) ---------- */
+const localInput = d => d ? new Date(new Date(d).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+function seasonState(se){
+  const now = Date.now();
+  if(now < new Date(se.starts_at)) return ['À venir', ''];
+  if(now > new Date(se.ends_at)) return ['Terminée', ''];
+  return ['En cours', 'on'];
+}
+function aSeasons(av, edit){
+  const ad = S.ad, now = new Date();
+  const se = edit || {id: null, name: '', color: '#7dd3fc', starts_at: now.toISOString(), ends_at: new Date(now.getTime() + 21 * 864e5).toISOString()};
+  av.innerHTML = `<div class="creator eq">
+    <form class="panel" id="sef"><h2 style="font-size:30px;margin-bottom:6px">${se.id ? 'Modifier la saison' : 'Nouvelle saison'}</h2>
+      <p class="muted" style="margin-bottom:18px">Une saison regroupe des cartes et des boosters en édition limitée. Ses boosters ne sont en vente qu'entre les deux dates. Les cartes déjà gagnées restent aux joueurs après la saison.</p>
+      <div class="two"><label class="field"><span>Nom</span><input class="inp" name="name" required maxlength="40" value="${esc(se.name)}" placeholder="Hiver 2026"></label>
+      <label class="field"><span>Couleur</span><input class="inp" name="color" type="color" value="${esc(se.color)}" style="height:46px;padding:4px"></label></div>
+      <div class="two"><label class="field"><span>Début</span><input class="inp" name="starts_at" type="datetime-local" required value="${localInput(se.starts_at)}"></label>
+      <label class="field"><span>Fin</span><input class="inp" name="ends_at" type="datetime-local" required value="${localInput(se.ends_at)}"></label></div>
+      <div class="row" style="margin-top:6px"><button class="btn brass">${se.id ? 'Enregistrer' : 'Créer la saison'}</button>${se.id ? `<button type="button" class="btn ghost" id="senew">${ic('plus')}Nouvelle</button><button type="button" class="btn danger" id="sedel">${ic('trash')}Supprimer</button>` : ''}</div>
+      <p class="muted" style="font-size:13px;margin-top:18px">Ensuite : crée les cartes de la saison dans le créateur de cartes (champ « Saison »), puis un booster avec la même saison dans l'onglet Caisses.</p>
+    </form>
+    <div><h2 style="font-size:30px;margin-bottom:14px">Saisons</h2><div class="alist">${(ad.seasons || []).map(x => { const [l, on] = seasonState(x); return `<div class="aitem"><span class="dot" style="background:${esc(x.color)};width:12px;height:12px"></span><div class="t"><b>${esc(x.name)} <span class="pill ${on}" style="padding:1px 8px;font-size:11.5px;margin-left:4px">${l}</span></b><small>Du ${fmtDay(x.starts_at)} au ${fmtDay(x.ends_at)} · ${x.cards} carte(s), ${x.cases} booster(s)</small></div><button class="btn ghost sm" data-e="${x.id}">Modifier</button></div>`; }).join('') || '<p class="muted">Aucune saison pour l\'instant.</p>'}</div></div>
+  </div>`;
+  const f = $('#sef', av);
+  f.onsubmit = async e => {
+    e.preventDefault(); const fd = Object.fromEntries(new FormData(f));
+    try{
+      const id = await adminRpc('casino_admin_save_season', {d: {id: se.id, name: fd.name, color: fd.color, starts_at: new Date(fd.starts_at).toISOString(), ends_at: new Date(fd.ends_at).toISOString()}});
+      toast('Saison enregistrée'); await loadAdmin(); aSeasons(av, S.ad.seasons.find(x => x.id === id)); loadCatalog().catch(() => {});
+    }catch(err){ toast(err.message, 'err'); }
+  };
+  $$('[data-e]', av).forEach(b => b.onclick = () => aSeasons(av, ad.seasons.find(x => x.id === b.dataset.e)));
+  if($('#senew', av)) $('#senew', av).onclick = () => aSeasons(av);
+  if($('#sedel', av)) $('#sedel', av).onclick = async () => {
+    if(!await ask('Supprimer cette saison ?', [{type: 'info', label: `« ${esc(se.name)} » sera supprimée. Ses ${se.cards} carte(s) deviendront des cartes permanentes et ses ${se.cases} booster(s) des boosters permanents. Pour arrêter la saison sans rien changer, avance plutôt sa date de fin.`}], 'Supprimer', true)) return;
+    try{ await adminRpc('casino_admin_delete_season', {p_id: se.id}); toast('Saison supprimée'); await loadAdmin(); aSeasons(av); loadCatalog().catch(() => {}); }catch(err){ toast(err.message, 'err'); }
   };
 }
 
@@ -1880,6 +2137,7 @@ function aSettings(av){
     if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); }catch(e){ S.token = null; ls('casino_token', null); } }
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
+  if(S.me) setTimeout(() => showPatchNotes(), 900);
   setInterval(async () => {
     if(!S.token || document.hidden || S.busy || route() === 'admin') return;
     try{ await loadMe(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
