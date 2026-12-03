@@ -1751,42 +1751,54 @@ async function pProfile(main){
    ADMIN
    ================================================================= */
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
-async function loadAdmin(){ S.ad = await adminRpc('casino_admin_data'); }
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['reglages','cog','Réglages']];
+async function loadAdmin(){ S.ad = await adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'); }
+const isAdmin = () => S.who && S.who.role === 'admin';
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reglages','cog','Réglages']];
+// un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
+const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => t[0] !== 'equipe' || S.who.owner);
+function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
 
 function renderAdminShell(){
   const root = $('#root');
+  if(S.admin && !S.who){
+    root.innerHTML = '<p class="muted" style="padding:40px">Chargement…</p>';
+    adminRpc('casino_admin_who').then(w => { if(!w) throw new Error('Code incorrect'); S.who = w; renderAdminShell(); })
+      .catch(e => { toast(e.message, 'err'); adminOut(); renderAdminShell(); });
+    return;
+  }
+  if(S.who && !tabs().some(t => t[0] === S.atab)) S.atab = 'cartes';
   root.innerHTML = `<div class="shell" data-kind="admin">
     <aside class="side">${brand('administration')}
-      <nav class="nav">${S.admin ? ATABS.map(([k,i,l]) => `<a href="#admin" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
-      <div class="foot">${S.admin ? `<button id="alo">${ic('out')}Quitter l'admin</button>` : ''}<a href="#caisses">${ic('left')}Retour au casino</a></div></aside>
+      <nav class="nav">${S.admin ? tabs().map(([k,i,l]) => `<a href="#admin" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
+      <div class="foot">${S.who ? `<small class="muted" style="padding:0 12px 6px;display:block">Connecté : ${esc(S.who.name)}${isAdmin() ? '' : ' (créateur)'}</small>` : ''}${S.admin ? `<button id="alo">${ic('out')}Quitter l'admin</button>` : ''}<a href="#caisses">${ic('left')}Retour au casino</a></div></aside>
     <div class="content"><div class="topbar">${brand('admin')}<div class="grow"></div><a class="btn ghost sm" href="#caisses">${ic('left')}Casino</a></div>
       <main id="main"></main></div></div>`;
   const main = $('#main');
-  if($('#alo')) $('#alo').onclick = () => { S.admin = null; S.ad = null; ss('casino_admin', null); render(); };
+  if($('#alo')) $('#alo').onclick = () => { adminOut(); render(); };
   $$('.nav [data-t]').forEach(a => a.onclick = e => { e.preventDefault(); S.atab = a.dataset.t; adminView(); });
   if(!S.admin){
-    main.innerHTML = `<div style="max-width:420px;margin:8vh auto 0" class="panel"><h1 class="page-title" style="font-size:34px">Espace admin</h1><p class="page-sub" style="margin-bottom:20px">Entre le code admin pour gérer les cartes, les caisses et les joueurs.</p>
-      <form id="adf"><input class="inp" name="c" type="password" required autocomplete="off" placeholder="Code admin"><button class="btn brass block" style="margin-top:12px">Ouvrir l'admin</button></form></div>`;
+    main.innerHTML = `<div style="max-width:420px;margin:8vh auto 0" class="panel"><h1 class="page-title" style="font-size:34px">Espace admin</h1><p class="page-sub" style="margin-bottom:20px">Entre ton code admin ou ton code de créateur de cartes.</p>
+      <form id="adf"><input class="inp" name="c" type="password" required autocomplete="off" placeholder="Code admin ou créateur"><button class="btn brass block" style="margin-top:12px">Entrer</button></form></div>`;
     $('#adf').onsubmit = async e => {
       e.preventDefault(); const c = e.target.c.value.trim();
-      try{ if(!await rpc('casino_admin_check', {p: c})) throw new Error('Code admin incorrect'); S.admin = c; ss('casino_admin', c); renderAdminShell(); }
+      try{ const w = await rpc('casino_admin_who', {p: c}); if(!w) throw new Error('Code incorrect'); S.admin = c; S.who = w; ss('casino_admin', c); renderAdminShell(); }
       catch(err){ toast(err.message, 'err'); }
     };
     return;
   }
   main.innerHTML = '<p class="muted">Chargement…</p>';
-  loadAdmin().then(adminView).catch(e => { toast(e.message, 'err'); if(/admin/.test(e.message)){ S.admin = null; ss('casino_admin', null); renderAdminShell(); } });
+  loadAdmin().then(adminView).catch(e => { toast(e.message, 'err'); if(/code/i.test(e.message)){ adminOut(); renderAdminShell(); } });
 }
 async function refreshAdmin(){ await loadAdmin(); adminView(); loadCatalog().catch(() => {}); }
 
 function adminView(){
   const main = $('#main'), t = S.atab, ad = S.ad;
   $$('.nav [data-t]').forEach(a => a.classList.toggle('on', a.dataset.t === t));
-  const b = $('[data-cl=valid]'); if(b){ b.textContent = ad.claims.length; b.classList.toggle('hidden', !ad.claims.length); }
-  main.innerHTML = `<div class="filters admin-tabs" style="margin-bottom:24px">${ATABS.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && ad.claims.length ? ` <span class="badge">${ad.claims.length}</span>` : ''}</button>`).join('')}</div><div id="av"></div>`;
+  const nc = (ad.claims || []).length, b = $('[data-cl=valid]'); if(b){ b.textContent = nc; b.classList.toggle('hidden', !nc); }
+  const tl = tabs();
+  main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, missions: aMissions, valid: aClaims, joueurs: aPlayers, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -1828,7 +1840,7 @@ function aCards(av, keep){
   const dropBox = i => { const u = d[i ? 'image2' : 'image']; return `<div class="drop ${d.duo && slot === i ? 'act' : ''}" data-drop="${i}">${u ? `<img src="${u}" alt="">` : ic('img')}<b>${d.duo ? (i ? 'Image du prof 2' : 'Image du prof 1') : (u ? 'Changer l\'image' : 'Ajouter le mème')}</b><span class="muted" style="font-size:12px">Clique, glisse ou colle (Ctrl+V)</span></div>`; };
   av.innerHTML = `<div class="creator">
     <div class="panel">
-      <h2 style="font-size:26px;margin-bottom:4px">${d.id ? 'Modifier la carte' : 'Nouvelle carte'}</h2><p class="muted" style="margin-bottom:18px">L'aperçu se met à jour pendant que tu tapes.</p>
+      <h2 style="font-size:26px;margin-bottom:4px">${d.id ? 'Modifier la carte' : 'Nouvelle carte'}</h2><p class="muted" style="margin-bottom:18px">L'aperçu se met à jour pendant que tu tapes.${isAdmin() ? '' : ' Tu peux modifier et supprimer uniquement les cartes que tu as créées.'}</p>
       <label class="toggle" style="margin-bottom:16px"><input type="checkbox" data-k="duo" ${d.duo ? 'checked' : ''}>Carte duo (deux profs sur la même carte)</label>
       <div class="drops ${d.duo ? 'two' : ''}">${dropBox(0)}${d.duo ? dropBox(1) : ''}</div>
       ${src[slot] ? `<div class="three" style="margin-top:14px">
@@ -1844,16 +1856,16 @@ function aCards(av, keep){
       <div class="field"><span>Stats (laisse le nom vide pour masquer une stat)</span>
         ${d.stats.map((s, i) => `<div class="strow"><input class="inp" data-st="${i}" data-sk="label" maxlength="18" value="${esc(s.label)}" placeholder="Stat ${i + 1}"><input type="range" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value"><input class="inp num" type="number" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value" style="padding:8px;text-align:center"></div>`).join('')}</div>
       <label class="field"><span>Saison</span><select class="inp" data-k="season_id"><option value="">Aucune, carte permanente</option>${(ad.seasons || []).map(se => `<option value="${se.id}" ${d.season_id === se.id ? 'selected' : ''}>${esc(se.name)}</option>`).join('')}</select>
-        <small class="muted" style="font-size:12px">${(ad.seasons || []).length ? 'Une carte saisonnière ne tombe que dans les boosters de sa saison.' : 'Crée une saison dans l\'onglet Saisons pour faire des cartes saisonnières.'}</small></label>
+        <small class="muted" style="font-size:12px">${(ad.seasons || []).length ? 'Une carte saisonnière ne tombe que dans les boosters de sa saison.' : isAdmin() ? 'Crée une saison dans l\'onglet Saisons pour faire des cartes saisonnières.' : 'Aucune saison pour l\'instant.'}</small></label>
       <label class="toggle" style="margin-bottom:18px"><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}>Peut tomber dans les caisses</label>
       <div class="row"><button class="btn brass" id="csave">${d.id ? 'Enregistrer les modifications' : 'Créer la carte'}</button><button class="btn ghost" id="cnew">${ic('plus')}Nouvelle carte</button>${d.id ? `<button class="btn danger" id="cdel">${ic('trash')}Supprimer</button>` : ''}</div>
     </div>
     <div class="cr-prev"><div id="prev"></div><span class="muted" style="font-size:13px">Aperçu · passe la souris dessus</span></div>
   </div>
-  <h2 style="font-size:26px;margin-top:40px">Cartes existantes <span class="muted" style="font-weight:500">${ad.cards.length}</span></h2>
+  <h2 style="font-size:26px;margin-top:40px">${isAdmin() ? 'Cartes existantes' : 'Mes cartes'} <span class="muted" style="font-weight:500">${ad.cards.length}</span></h2>
   <p class="muted">Clique sur une carte pour la modifier. Les cartes pâles ne tombent plus dans les caisses.</p>
-  <div class="agrid">${ad.cards.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${cardHTML(c, {cls: (c.active ? '' : 'off') + (c.id === d.id ? ' sel' : '')})}<small class="muted">${c.owned} en circulation${seasonById(c.season_id) ? ' · ' + esc(seasonById(c.season_id).name) : ''}</small></div>`).join('') || '<p class="muted">Aucune carte pour l\'instant. Crée la première ci-dessus.</p>'}</div>`;
-  const nextNum = ad.cards.reduce((a, c) => Math.max(a, c.num), 0) + 1;
+  <div class="agrid">${ad.cards.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${cardHTML(c, {cls: (c.active ? '' : 'off') + (c.id === d.id ? ' sel' : '')})}<small class="muted">${c.owned} en circulation${seasonById(c.season_id) ? ' · ' + esc(seasonById(c.season_id).name) : ''}${c.creator ? ' · par ' + esc(c.creator) : ''}</small></div>`).join('') || '<p class="muted">Aucune carte pour l\'instant. Crée la première ci-dessus.</p>'}</div>`;
+  const nextNum = ad.next_num || ad.cards.reduce((a, c) => Math.max(a, c.num), 0) + 1;
   const preview = () => { $('#prev', av).innerHTML = cardHTML({...d, num: d.num ?? nextNum, prof2: d.duo ? d.prof2 : null, image2: d.duo ? d.image2 : null}, {tilt: true}); bindPan(); };
   const bindPan = () => {
     const art = $('#prev .card-art', av); if(!art) return;
@@ -1913,7 +1925,7 @@ function aCards(av, keep){
       const id = await adminRpc('casino_admin_save_card', {d: {id: d.id, season_id: d.season_id || null, name: d.name, prof: d.prof, prof2: d.prof2, duo: d.duo, rarity: d.rarity, quote: d.quote, active: d.active, image: d.image, image2: d.duo ? d.image2 : null,
         stats: d.stats.filter(s => s.label.trim()).map(s => ({label: s.label.trim(), value: s.value}))}});
       toast(d.id ? 'Carte enregistrée' : 'Carte créée');
-      await loadAdmin(); editDraft(S.ad.cards.find(c => c.id === id)); aCards(av, true); loadCatalog().catch(() => {});
+      await loadAdmin(); editDraft(S.ad.cards.find(c => c.id === id)); aCards(av, true); if(isAdmin()) loadCatalog().catch(() => {});
     }catch(err){ toast(err.message, 'err'); b.disabled = false; }
   };
   if($('#cdel', av)) $('#cdel', av).onclick = async () => {
@@ -2109,6 +2121,49 @@ function aPlayers(av){
   });
 }
 
+/* ---------- équipe ---------- */
+const ROLES = {admin: 'Admin', createur: 'Créateur de cartes'};
+function showCode(name, code){
+  return ask('Code de ' + name, [{type:'info', label:`Donne ce code à <b>${esc(name)}</b>. Il sert à entrer sur la page admin du site. Note-le maintenant : il ne pourra plus être réaffiché, seulement remplacé.<br><br><code style="font-size:22px;letter-spacing:.06em;color:var(--gold);user-select:all">${esc(code)}</code>`}], 'C\'est noté');
+}
+async function aTeam(av){
+  av.innerHTML = '<p class="muted">Chargement…</p>';
+  let st; try{ st = await adminRpc('casino_admin_staff'); }catch(e){ av.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  av.innerHTML = `<div class="creator eq">
+    <form class="panel" id="stf"><h2 style="font-size:30px;margin-bottom:6px">Ajouter quelqu'un</h2>
+      <p class="muted" style="margin-bottom:18px">Chaque personne reçoit son propre code. Un <b>admin</b> a accès à tout sauf à cet onglet et au code admin principal. Un <b>créateur de cartes</b> n'a accès qu'au créateur de cartes, et ne peut modifier ou supprimer que ses propres cartes.</p>
+      <label class="field"><span>Nom</span><input class="inp" name="name" required maxlength="40" placeholder="Prénom"></label>
+      <label class="field"><span>Rôle</span><select class="inp" name="role"><option value="createur">Créateur de cartes</option><option value="admin">Admin</option></select></label>
+      <button class="btn brass">${ic('plus')}Créer son code</button></form>
+    <div class="panel"><h2 style="font-size:30px;margin-bottom:14px">Équipe <span class="muted" style="font-weight:500">${st.length}</span></h2>
+      ${st.length ? `<div class="tablewrap"><table class="pl"><thead><tr><th>Nom</th><th>Rôle</th><th>Cartes</th><th style="text-align:right">Actions</th></tr></thead><tbody>
+      ${st.map(m => `<tr class="${m.active ? '' : 'ban'}"><td><b>${esc(m.name)}</b>${m.active ? '' : ' <span class="pill" style="padding:2px 8px;font-size:12px">désactivé</span>'}</td><td>${ROLES[m.role]}</td><td class="num">${m.cards}</td>
+        <td style="text-align:right;white-space:nowrap"><button class="ibtn" data-m="role" data-id="${m.id}" title="Changer le rôle">${ic('repeat')}</button> <button class="ibtn" data-m="reset" data-id="${m.id}" title="Nouveau code">${ic('key')}</button> <button class="ibtn" data-m="active" data-id="${m.id}" title="${m.active ? 'Désactiver' : 'Réactiver'}">${m.active ? ic('ban') : ic('undo')}</button> <button class="ibtn dg" data-m="del" data-id="${m.id}" title="Supprimer">${ic('trash')}</button></td></tr>`).join('')}
+      </tbody></table></div>` : `<div class="empty">${ic('shield')}<b>Personne pour l'instant</b>Ajoute un admin ou un créateur de cartes avec le formulaire.</div>`}</div></div>`;
+  $('#stf', av).onsubmit = async e => {
+    e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
+    try{ const r = await adminRpc('casino_admin_save_staff', {d: {name: fd.name, role: fd.role}}); await showCode(fd.name, r.code); aTeam(av); }catch(err){ toast(err.message, 'err'); }
+  };
+  $$('[data-m]', av).forEach(b => b.onclick = async () => {
+    const m = st.find(x => x.id === b.dataset.id), a = b.dataset.m;
+    try{
+      if(a === 'role'){
+        const r = await ask('Rôle de ' + m.name, [{name:'role', label:'Rôle', type:'select', options: [m.role, m.role === 'admin' ? 'createur' : 'admin'].map(v => ({v, l: ROLES[v]}))}], 'Enregistrer');
+        if(!r) return; await adminRpc('casino_admin_save_staff', {d: {id: m.id, role: r.role}});
+      } else if(a === 'reset'){
+        if(!await ask('Nouveau code pour ' + m.name, [{type:'info', label:'Son code actuel ne marchera plus.'}], 'Générer un nouveau code')) return;
+        const r = await adminRpc('casino_admin_save_staff', {d: {id: m.id, reset: true, role: m.role}}); await showCode(m.name, r.code);
+      } else if(a === 'active'){
+        await adminRpc('casino_admin_save_staff', {d: {id: m.id, active: !m.active}});
+      } else if(a === 'del'){
+        if(!await ask(`Supprimer ${m.name} ?`, [{type:'info', label:`Son code ne marchera plus. Les cartes qu'il ou elle a créées (${m.cards}) restent dans le jeu.`}], 'Supprimer', true)) return;
+        await adminRpc('casino_admin_delete_staff', {p_id: m.id});
+      }
+      toast('Modification enregistrée'); aTeam(av);
+    }catch(err){ toast(err.message, 'err'); }
+  });
+}
+
 /* ---------- réglages ---------- */
 function aSettings(av){
   const s = S.ad.settings;
@@ -2117,13 +2172,13 @@ function aSettings(av){
     <label class="field"><span>Jetons offerts à l'inscription</span><input class="inp" type="number" min="0" name="start_coins" value="${s.start_coins}"></label></div>
     <div class="field"><span>Prix de revente des cartes</span><div class="wgrid">${RORDER.map(r => `<label style="color:${RAR[r].c}">${RAR[r].l}<input class="inp" type="number" min="0" name="v_${r}" value="${s.rarity_values[r] ?? 0}"></label>`).join('')}</div></div>
     <div class="two"><label class="field"><span>Nouveau code de classe</span><input class="inp" name="class_code" autocomplete="off" placeholder="Vide pour ne pas changer" style="text-transform:uppercase"></label>
-    <label class="field"><span>Nouveau code admin</span><input class="inp" name="admin_code" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label></div>
+    ${S.who.owner ? `<label class="field"><span>Nouveau code admin principal</span><input class="inp" name="admin_code" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label>` : ''}</div>
     <p class="muted" style="font-size:13px;margin-bottom:16px">Les codes sont chiffrés : on ne peut pas les réafficher, seulement les remplacer.</p>
     <button class="btn brass">Enregistrer les réglages</button></form>`;
   $('#sf', av).onsubmit = async e => {
     e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
     try{
-      await adminRpc('casino_admin_save_settings', {d: {daily_amount: +fd.daily_amount, start_coins: +fd.start_coins, rarity_values: Object.fromEntries(RORDER.map(r => [r, +fd['v_' + r] || 0])), class_code: fd.class_code, admin_code: fd.admin_code}});
+      await adminRpc('casino_admin_save_settings', {d: {daily_amount: +fd.daily_amount, start_coins: +fd.start_coins, rarity_values: Object.fromEntries(RORDER.map(r => [r, +fd['v_' + r] || 0])), class_code: fd.class_code, admin_code: fd.admin_code || ''}});
       if(fd.admin_code){ S.admin = fd.admin_code; ss('casino_admin', fd.admin_code); }
       toast('Réglages enregistrés'); await refreshAdmin();
     }catch(err){ toast(err.message, 'err'); }
