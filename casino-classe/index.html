@@ -1808,7 +1808,7 @@ let draft = null, src = [null, null], slot = 0;
 const newCrop = () => ({zoom: 1, ox: 0, oy: 0});
 function newDraft(){
   draft = {id: null, season_id: null, name: '', prof: '', prof2: '', duo: false, rarity: 'commune', quote: '', active: true, image: null, image2: null, crop: [newCrop(), newCrop()],
-    stats: [{label:'Sévérité', value:50},{label:'Humour', value:50},{label:'Charisme', value:50}]};
+    stats: [{label:'Attaque', value:50},{label:'Défense', value:50},{label:'Endurance', value:50}]};
   src = [null, null]; slot = 0;
 }
 function editDraft(c){
