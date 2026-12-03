@@ -558,6 +558,23 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--text);transition:.2s var(--ease)}
 .toggle input:checked{background:var(--gold);border-color:var(--gold)}
 .toggle input:checked::after{left:19px;background:#1d1407}
+.gab{margin-top:4px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
+.gab-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;margin-bottom:10px}
+.gab-h b{font-weight:600}
+.gab-bar{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-bottom:8px}
+.gab-zone{position:absolute;top:0;bottom:0;border-radius:6px;background:color-mix(in srgb,var(--rc) 35%,transparent)}
+.gab-pin{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:var(--text);transform:translateX(-50%);transition:left .2s}
+.gab-st{font-size:12.5px;margin-bottom:12px;color:var(--mute)}
+.gab-st.ok{color:#7fd6a0}.gab-st.ko{color:#f2a65a}
+.gab-p{display:flex;flex-wrap:wrap;gap:6px}
+.gab-p button{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:500;background:transparent;border:1px solid var(--line2)}
+.gab-p button:hover{border-color:var(--text)}
+.gab-p button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.gab-p button.fix{border-color:#f2a65a;color:#f2a65a}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rgrid label{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;font-weight:600}
+.rgrid label span{grid-column:1/-1}
+.rgrid input{text-align:center;padding:8px 4px}
 .strow{display:grid;grid-template-columns:1fr 1.2fr 64px;gap:8px;align-items:center;margin-bottom:8px}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 14px;justify-items:center;margin-top:16px}
 .agrid .card{--w:min(100%,140px);cursor:pointer}
@@ -1802,17 +1819,62 @@ function adminView(){
   window.scrollTo(0, 0);
 }
 
+/* ---------- gabarits de stats ---------- */
+// total des stats visé par rareté (pour 3 stats) ; modifiable dans Admin → Réglages
+const DEF_RANGES = {commune:[60,110], rare:[100,150], epique:[140,180], legendaire:[170,210], mythique:[200,240], prismatique:[230,265], secrete:[260,300]};
+const SPROFILES = [['equilibre','Équilibré',[1,1,1]], ['s0','Attaquant',[1.6,.7,.7]], ['s1','Défenseur',[.7,1.6,.7]], ['s2','Endurant',[.7,.7,1.6]], ['alea','Aléatoire',null]];
+const statRanges = () => ({...DEF_RANGES, ...((S.ad && (S.ad.stat_ranges || (S.ad.settings && S.ad.settings.stat_ranges))) || {})});
+// fourchette du total pour cette rareté, à l'échelle du nombre de stats affichées
+function gabRange(rarity, n){ const [a, b] = statRanges()[rarity] || [0, 300]; return [Math.round(a * n / 3), Math.min(100 * n, Math.round(b * n / 3))]; }
+const statsOn = st => st.filter(x => x.label.trim());
+// répartit un total dans la fourchette selon un profil (poids par stat), plafond 100, plancher 5
+function rollStats(st, rarity, prof){
+  const on = statsOn(st); if(!on.length) return;
+  const [a, b] = gabRange(rarity, on.length), total = a + Math.round(Math.random() * (b - a));
+  const p = SPROFILES.find(x => x[0] === prof), w = on.map((x, i) => (p && p[2] ? p[2][st.indexOf(x)] ?? 1 : .5 + Math.random()) * (.9 + Math.random() * .2));
+  let v = w.map(x => x / w.reduce((s, y) => s + y, 0) * total);
+  for(let k = 0; k < 4; k++){ // redistribue ce qui dépasse 100
+    const over = v.reduce((s, x) => s + Math.max(0, x - 100), 0); if(over < .5) break;
+    const free = v.filter(x => x < 100).length; v = v.map(x => x >= 100 ? 100 : x + over / free);
+  }
+  v = v.map(x => Math.max(5, Math.min(100, Math.round(x))));
+  on.forEach((x, i) => x.value = v[i]);
+}
+// ramène les stats dans la fourchette en gardant leurs proportions
+function fitStats(st, rarity){
+  const on = statsOn(st); if(!on.length) return;
+  const [a, b] = gabRange(rarity, on.length), t = on.reduce((s, x) => s + x.value, 0) || 1, goal = t < a ? a : t > b ? b : t;
+  let v = on.map(x => x.value * goal / t);
+  for(let k = 0; k < 4; k++){ const over = v.reduce((s, x) => s + Math.max(0, x - 100), 0); if(over < .5) break; const free = v.filter(x => x < 100).length; v = v.map(x => x >= 100 ? 100 : x + over / free); }
+  v = v.map(x => Math.max(1, Math.min(100, Math.round(x))));
+  const diff = goal - v.reduce((s, x) => s + x, 0), i = v.indexOf(Math.max(...v)); v[i] = Math.max(1, Math.min(100, v[i] + diff));
+  on.forEach((x, j) => x.value = v[j]);
+}
+function gabHTML(d){
+  const on = statsOn(d.stats), r = RAR[d.rarity];
+  if(!on.length) return `<div class="gab"><div class="gab-st">Donne un nom à au moins une stat pour utiliser le gabarit.</div></div>`;
+  const [a, b] = gabRange(d.rarity, on.length), t = on.reduce((s, x) => s + x.value, 0), max = 100 * on.length;
+  const ok = t >= a && t <= b, pct = x => Math.max(0, Math.min(100, x / max * 100));
+  return `<div class="gab" style="--rc:${r.c}">
+    <div class="gab-h"><span>Gabarit <b style="color:${r.c}">${r.l}</b> : total entre ${a} et ${b}</span><b class="num">${t} pts</b></div>
+    <div class="gab-bar"><div class="gab-zone" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%"></div><div class="gab-pin" style="left:${pct(t)}%"></div></div>
+    <div class="gab-st ${ok ? 'ok' : 'ko'}">${ok ? 'Les stats correspondent à la rareté.' : t < a ? `Il manque ${a - t} points pour une carte ${r.l.toLowerCase()}.` : `${t - b} points de trop pour une carte ${r.l.toLowerCase()}.`}</div>
+    <div class="gab-p">${SPROFILES.map(([k, l]) => `<button type="button" data-sp="${k}" class="${d.sp === k ? 'on' : ''}" title="Tire des stats ${l === 'Aléatoire' ? 'au hasard' : 'avec un profil ' + l.toLowerCase()} dans le gabarit">${l}</button>`).join('')}${ok ? '' : `<button type="button" data-sp="fit" class="fix">Ajuster au gabarit</button>`}</div>
+  </div>`;
+}
+
 /* ---------- créateur de cartes ---------- */
 const ART_W = 480, ART_H = 330;
 let draft = null, src = [null, null], slot = 0;
 const newCrop = () => ({zoom: 1, ox: 0, oy: 0});
 function newDraft(){
   draft = {id: null, season_id: null, name: '', prof: '', prof2: '', duo: false, rarity: 'commune', quote: '', active: true, image: null, image2: null, crop: [newCrop(), newCrop()],
-    stats: [{label:'Attaque', value:50},{label:'Défense', value:50},{label:'Endurance', value:50}]};
+    stats: [{label:'Attaque', value:50},{label:'Défense', value:50},{label:'Endurance', value:50}], sp: 'equilibre'};
+  rollStats(draft.stats, draft.rarity, draft.sp);
   src = [null, null]; slot = 0;
 }
 function editDraft(c){
-  draft = {...c, prof2: c.prof2 || '', duo: isDuo(c), crop: [newCrop(), newCrop()], stats: [0,1,2].map(i => ({...((c.stats || [])[i] || {label:'', value:50})}))};
+  draft = {...c, sp: null, prof2: c.prof2 || '', duo: isDuo(c), crop: [newCrop(), newCrop()], stats: [0,1,2].map(i => ({...((c.stats || [])[i] || {label:'', value:50})}))};
   src = [null, null]; slot = 0;
   [c.image, c.image2].forEach((u, i) => { if(u){ const im = new Image(); im.onload = () => { if(draft.id === c.id) src[i] = im; }; im.src = u; } });
 }
@@ -1853,8 +1915,8 @@ function aCards(av, keep){
       ${d.duo ? `<label class="field"><span>Prof 2</span><input class="inp" data-k="prof2" maxlength="40" value="${esc(d.prof2 || '')}" placeholder="Mme Martin"></label>` : ''}</div>
       <div class="field"><span>Rareté</span><div class="rpick">${RORDER.map(r => `<button type="button" data-r="${r}" class="${d.rarity === r ? 'on' : ''}" style="--rc:${RAR[r].c}"><span class="dot ${r}" style="background:${RAR[r].c}"></span>${RAR[r].l}</button>`).join('')}</div></div>
       <label class="field"><span>Citation ou description</span><input class="inp" data-k="quote" maxlength="160" value="${esc(d.quote || '')}" placeholder="Rangez vos téléphones."></label>
-      <div class="field"><span>Stats (laisse le nom vide pour masquer une stat)</span>
-        ${d.stats.map((s, i) => `<div class="strow"><input class="inp" data-st="${i}" data-sk="label" maxlength="18" value="${esc(s.label)}" placeholder="Stat ${i + 1}"><input type="range" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value"><input class="inp num" type="number" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value" style="padding:8px;text-align:center"></div>`).join('')}</div>
+      <div class="field"><span>Stats (laisse le nom vide pour masquer une stat). Choisis un profil pour les tirer dans le gabarit de la rareté.</span>
+        ${d.stats.map((s, i) => `<div class="strow"><input class="inp" data-st="${i}" data-sk="label" maxlength="18" value="${esc(s.label)}" placeholder="Stat ${i + 1}"><input type="range" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value"><input class="inp num" type="number" min="0" max="100" value="${s.value}" data-st="${i}" data-sk="value" style="padding:8px;text-align:center"></div>`).join('')}<div id="gab">${gabHTML(d)}</div></div>
       <label class="field"><span>Saison</span><select class="inp" data-k="season_id"><option value="">Aucune, carte permanente</option>${(ad.seasons || []).map(se => `<option value="${se.id}" ${d.season_id === se.id ? 'selected' : ''}>${esc(se.name)}</option>`).join('')}</select>
         <small class="muted" style="font-size:12px">${(ad.seasons || []).length ? 'Une carte saisonnière ne tombe que dans les boosters de sa saison.' : isAdmin() ? 'Crée une saison dans l\'onglet Saisons pour faire des cartes saisonnières.' : 'Aucune saison pour l\'instant.'}</small></label>
       <label class="toggle" style="margin-bottom:18px"><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}>Peut tomber dans les caisses</label>
@@ -1906,19 +1968,32 @@ function aCards(av, keep){
     else d[k] = i.value;
     preview();
   });
+  const syncStats = () => d.stats.forEach((s, i) => $$(`[data-st="${i}"][data-sk=value]`, av).forEach(x => x.value = s.value));
+  const bindGab = () => { $$('[data-sp]', av).forEach(b => b.onclick = () => {
+    if(b.dataset.sp === 'fit'){ fitStats(d.stats, d.rarity); d.sp = null; } else { d.sp = b.dataset.sp; rollStats(d.stats, d.rarity, d.sp); }
+    syncStats(); updGab(); preview();
+  }); };
+  const updGab = () => { $('#gab', av).innerHTML = gabHTML(d); bindGab(); };
+  bindGab();
   $$('[data-st]', av).forEach(i => i.oninput = () => {
     const s = d.stats[+i.dataset.st];
-    if(i.dataset.sk === 'value'){ s.value = Math.max(0, Math.min(100, +i.value || 0)); $$(`[data-st="${i.dataset.st}"][data-sk=value]`, av).forEach(x => { if(x !== i) x.value = s.value; }); }
+    if(i.dataset.sk === 'value'){ s.value = Math.max(0, Math.min(100, +i.value || 0)); $$(`[data-st="${i.dataset.st}"][data-sk=value]`, av).forEach(x => { if(x !== i) x.value = s.value; }); d.sp = null; }
     else s.label = i.value;
-    preview();
+    updGab(); preview();
   });
-  $$('.rpick button', av).forEach(b => b.onclick = () => { d.rarity = b.dataset.r; $$('.rpick button', av).forEach(x => x.classList.toggle('on', x === b)); preview(); });
+  $$('.rpick button', av).forEach(b => b.onclick = () => {
+    d.rarity = b.dataset.r; $$('.rpick button', av).forEach(x => x.classList.toggle('on', x === b));
+    if(d.sp){ rollStats(d.stats, d.rarity, d.sp); syncStats(); } // stats tirées par un profil : on retire pour la nouvelle rareté
+    updGab(); preview();
+  });
   $('#cnew', av).onclick = () => { newDraft(); aCards(av, true); };
   $$('.agrid .card', av).forEach(el => el.onclick = () => { editDraft(ad.cards.find(c => c.id === el.dataset.id)); aCards(av, true); window.scrollTo({top: 0, behavior: 'smooth'}); });
   $('#csave', av).onclick = async e => {
     const b = e.currentTarget;
     if(!d.name.trim()) return toast('Donne un nom à la carte.', 'err');
     if(d.duo && (!d.prof2.trim() && !d.image2)) return toast('Ajoute le deuxième prof ou sa photo pour une carte duo.', 'err');
+    const on = statsOn(d.stats), [ga, gb] = gabRange(d.rarity, on.length), tt = on.reduce((s, x) => s + x.value, 0);
+    if(on.length && (tt < ga || tt > gb) && !await ask('Stats hors gabarit', [{type:'info', label:`Le total des stats (${tt}) n'est pas dans le gabarit ${esc(RAR[d.rarity].l.toLowerCase())} (${ga} à ${gb}). Enregistrer quand même ?`}], 'Enregistrer quand même')) return;
     if(!d.image && !await ask('Carte sans image', [{type:'info', label:'Cette carte n\'a pas d\'image. La créer quand même ?'}], 'Créer quand même')) return;
     b.disabled = true;
     try{
@@ -2171,6 +2246,7 @@ function aSettings(av){
     <div class="two"><label class="field"><span>Bonus quotidien en jetons</span><input class="inp" type="number" min="0" name="daily_amount" value="${s.daily_amount}"></label>
     <label class="field"><span>Jetons offerts à l'inscription</span><input class="inp" type="number" min="0" name="start_coins" value="${s.start_coins}"></label></div>
     <div class="field"><span>Prix de revente des cartes</span><div class="wgrid">${RORDER.map(r => `<label style="color:${RAR[r].c}">${RAR[r].l}<input class="inp" type="number" min="0" name="v_${r}" value="${s.rarity_values[r] ?? 0}"></label>`).join('')}</div></div>
+    <div class="field"><span>Gabarits de stats : total minimum et maximum des 3 stats, par rareté</span><div class="rgrid">${RORDER.map(r => { const g = statRanges()[r]; return `<label style="color:${RAR[r].c}"><span>${RAR[r].l}</span><input class="inp" type="number" min="0" max="300" name="g0_${r}" value="${g[0]}" title="Minimum"><input class="inp" type="number" min="0" max="300" name="g1_${r}" value="${g[1]}" title="Maximum"></label>`; }).join('')}</div></div>
     <div class="two"><label class="field"><span>Nouveau code de classe</span><input class="inp" name="class_code" autocomplete="off" placeholder="Vide pour ne pas changer" style="text-transform:uppercase"></label>
     ${S.who.owner ? `<label class="field"><span>Nouveau code admin principal</span><input class="inp" name="admin_code" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></label>` : ''}</div>
     <p class="muted" style="font-size:13px;margin-bottom:16px">Les codes sont chiffrés : on ne peut pas les réafficher, seulement les remplacer.</p>
@@ -2178,7 +2254,7 @@ function aSettings(av){
   $('#sf', av).onsubmit = async e => {
     e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
     try{
-      await adminRpc('casino_admin_save_settings', {d: {daily_amount: +fd.daily_amount, start_coins: +fd.start_coins, rarity_values: Object.fromEntries(RORDER.map(r => [r, +fd['v_' + r] || 0])), class_code: fd.class_code, admin_code: fd.admin_code || ''}});
+      await adminRpc('casino_admin_save_settings', {d: {daily_amount: +fd.daily_amount, start_coins: +fd.start_coins, rarity_values: Object.fromEntries(RORDER.map(r => [r, +fd['v_' + r] || 0])), stat_ranges: Object.fromEntries(RORDER.map(r => { const a = Math.max(0, Math.min(300, +fd['g0_' + r] || 0)), b = Math.max(0, Math.min(300, +fd['g1_' + r] || 0)); return [r, [Math.min(a, b), Math.max(a, b)]]; })), class_code: fd.class_code, admin_code: fd.admin_code || ''}});
       if(fd.admin_code){ S.admin = fd.admin_code; ss('casino_admin', fd.admin_code); }
       toast('Réglages enregistrés'); await refreshAdmin();
     }catch(err){ toast(err.message, 'err'); }
