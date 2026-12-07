@@ -683,18 +683,53 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
   transition-property:opacity,color,background-color,border-color,box-shadow!important;transition-duration:160ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 
 
-/* ---------- animations spéciales de révélation ---------- */
-.fxl{--fc:#d6b67a;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;opacity:0;transition:opacity var(--d-scene) var(--ease)}
-.fxl.on{opacity:1}
-.fxl canvas{position:absolute;inset:0;width:100%;height:100%}
-.fx-calm{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--fc) 28%,transparent),transparent 60%)}
-.fx-aurore .band{position:absolute;left:-30%;width:160%;height:40%;opacity:.42;will-change:transform}
-.fx-ondes .ring{position:absolute;left:50%;top:44%;width:44vmin;height:44vmin;margin:-22vmin 0 0 -22vmin;border-radius:50%;border:2px solid var(--fc);box-shadow:0 0 30px color-mix(in srgb,var(--fc) 60%,transparent);opacity:0}
-.fx-glitch .scan{position:absolute;inset:-20% 0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 6px)}
-.fx-glitch .bar{position:absolute;left:0;right:0;height:6%;opacity:0}
-.fx-foudre svg{position:absolute;inset:0;width:100%;height:100%}
-.fx-foudre path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--fc)) drop-shadow(0 0 16px var(--fc));opacity:0}
-.fx-foudre .sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--fc) 55%,#fff),transparent 70%);opacity:0}
+/* ---------- effets spéciaux sur les cartes (légendaire et plus, ou saison) ----------
+   Calques dans la carte, animés uniquement en transform et opacity. */
+.cfxl{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;pointer-events:none;z-index:2}
+.cfxl::before,.cfxl::after{content:"";position:absolute;inset:0}
+@keyframes cfall{to{transform:translateY(50%)}}
+@keyframes crise{to{transform:translateY(-50%)}}
+@keyframes cdrift{to{transform:translate(50%,50%)}}
+@keyframes cspin{to{transform:rotate(1turn)}}
+@keyframes cslide{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+@keyframes cring{from{transform:scale(.1);opacity:.95}to{transform:scale(1.5);opacity:0}}
+@keyframes cbolt{0%,100%{opacity:0}1%{opacity:1}3%{opacity:0}5%{opacity:.8}8%{opacity:0}}
+@keyframes cglitch{0%,100%{opacity:0;transform:translateY(0)}30%{opacity:.9;transform:translateY(-30%)}32%{opacity:0}61%{opacity:.8;transform:translateY(25%)}63%{opacity:0}}
+@keyframes cjit{0%,100%{transform:none}30%{transform:translateX(-2cqw)}31%{transform:translateX(2.5cqw) skewX(-4deg)}32%{transform:none}61%{transform:translateX(1.5cqw)}62%{transform:none}}
+/* neige : deux couches de flocons qui tombent */
+.cfx-neige .cfxl::before,.cfx-neige .cfxl::after{inset:-100% 0 0 0;will-change:transform}
+.cfx-neige .cfxl::before{background:radial-gradient(circle at 20% 30%,#fff 0 .9cqw,transparent 1.2cqw),radial-gradient(circle at 70% 60%,rgba(235,246,255,.9) 0 .65cqw,transparent .9cqw),radial-gradient(circle at 45% 88%,#fff 0 .75cqw,transparent 1cqw);background-size:50cqw 35cqw;animation:cfall 8s linear infinite}
+.cfx-neige .cfxl::after{background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.75) 0 .45cqw,transparent .65cqw),radial-gradient(circle at 80% 20%,rgba(255,255,255,.6) 0 .4cqw,transparent .6cqw);background-size:34cqw 28cqw;animation:cfall 13s linear infinite}
+/* braises : étincelles qui montent */
+.cfx-braises .cfxl{background:linear-gradient(0deg,rgba(255,90,30,.22),transparent 45%)}
+.cfx-braises .cfxl::before,.cfx-braises .cfxl::after{inset:0 0 -100% 0;will-change:transform}
+.cfx-braises .cfxl::before{background:radial-gradient(circle at 25% 40%,#ffb347 0 .7cqw,transparent 1.1cqw),radial-gradient(circle at 75% 75%,#ff6a3d 0 .55cqw,transparent .9cqw);background-size:40cqw 35cqw;animation:crise 5s linear infinite}
+.cfx-braises .cfxl::after{background:radial-gradient(circle at 55% 20%,#ffd27a 0 .45cqw,transparent .75cqw),radial-gradient(circle at 10% 70%,#ff8a3d 0 .5cqw,transparent .8cqw);background-size:30cqw 28cqw;animation:crise 7.5s linear infinite}
+/* pétales : dérive en diagonale */
+.cfx-petales .cfxl{background:radial-gradient(80% 50% at 50% 0%,rgba(255,170,205,.14),transparent)}
+.cfx-petales .cfxl::before{inset:-100% 0 0 -100%;will-change:transform;background:radial-gradient(2.6cqw 1.5cqw at 12% 18%,#ffb7d5 40%,transparent),radial-gradient(2.2cqw 1.3cqw at 58% 40%,#ffc8e1 40%,transparent),radial-gradient(2.5cqw 1.4cqw at 33% 78%,#ffaacd 40%,transparent),radial-gradient(2cqw 1.2cqw at 84% 66%,#ffd2e6 40%,transparent),radial-gradient(2.3cqw 1.3cqw at 72% 10%,#ffb7d5 40%,transparent),radial-gradient(1.9cqw 1.1cqw at 5% 55%,#ffc8e1 40%,transparent);background-size:50cqw 35cqw;animation:cdrift 10s linear infinite}
+/* pluie d'or : traits dorés qui tombent vite */
+.cfx-pluie_or .cfxl::before,.cfx-pluie_or .cfxl::after{inset:-100% 0 0 0;will-change:transform}
+.cfx-pluie_or .cfxl::before{background:radial-gradient(.45cqw 2.6cqw at 20% 30%,#f7dc8f,transparent),radial-gradient(.4cqw 2.2cqw at 70% 65%,#e8c164,transparent);background-size:26cqw 35cqw;animation:cfall 1.8s linear infinite}
+.cfx-pluie_or .cfxl::after{background:radial-gradient(1cqw 1cqw at 45% 50%,#fff3c4,transparent),radial-gradient(.35cqw 1.8cqw at 85% 15%,#f7dc8f,transparent);background-size:38cqw 28cqw;animation:cfall 2.7s linear infinite}
+/* galaxie : champ d'étoiles qui tourne lentement */
+.cfx-galaxie .cfxl{background:radial-gradient(70% 50% at 50% 40%,rgba(120,90,255,.18),transparent 70%)}
+.cfx-galaxie .cfxl::before,.cfx-galaxie .cfxl::after{inset:-45%;will-change:transform;border-radius:50%}
+.cfx-galaxie .cfxl::before{background:radial-gradient(circle at 20% 30%,#fff 0 .4cqw,transparent .6cqw),radial-gradient(circle at 70% 60%,#c9d6ff 0 .3cqw,transparent .5cqw),radial-gradient(circle at 40% 85%,#ffe7b0 0 .35cqw,transparent .55cqw);background-size:18cqw 18cqw;animation:cspin 50s linear infinite}
+.cfx-galaxie .cfxl::after{background:radial-gradient(circle at 60% 20%,rgba(230,190,255,.9) 0 .5cqw,transparent .8cqw),radial-gradient(circle at 15% 65%,#fff 0 .3cqw,transparent .5cqw);background-size:27cqw 27cqw;animation:cspin 80s linear infinite reverse}
+/* aurore : voile coloré qui ondule en haut de la carte */
+.cfx-aurore .cfxl::before{inset:-10% -60% 40%;will-change:transform;background:linear-gradient(100deg,transparent 15%,rgba(94,230,160,.38) 32%,rgba(92,200,255,.32) 50%,rgba(167,139,250,.38) 68%,transparent 85%);-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent);animation:cslide 6s ease-in-out infinite alternate}
+/* glitch : bandes colorées et image qui saute */
+.cfx-glitch .cfxl::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 .5cqw,transparent .5cqw 1.4cqw)}
+.cfx-glitch .cfxl::before{background:linear-gradient(transparent 0 38%,rgba(255,61,110,.5) 38% 41%,transparent 41% 66%,rgba(92,200,255,.5) 66% 68%,transparent 68%);animation:cglitch 3.4s steps(1) infinite}
+.cfx-glitch .card-art img{animation:cjit 3.4s steps(1) infinite}
+/* onde de choc : anneaux qui partent du centre */
+.cfx-ondes .cfxl::before,.cfx-ondes .cfxl::after{inset:auto;left:50%;top:38%;width:110cqw;height:110cqw;margin:-55cqw 0 0 -55cqw;border-radius:50%;border:.7cqw solid color-mix(in srgb,var(--rc) 80%,#fff);box-shadow:0 0 4cqw color-mix(in srgb,var(--rc) 60%,transparent),inset 0 0 4cqw color-mix(in srgb,var(--rc) 40%,transparent);opacity:0;will-change:transform,opacity;animation:cring 2.8s cubic-bezier(.2,.8,.2,1) infinite}
+.cfx-ondes .cfxl::after{animation-delay:1.4s}
+/* foudre : éclair et lueur, deux flashs toutes les 4,5 s */
+.cfx-foudre .cfxl{background:radial-gradient(90% 45% at 50% 0%,rgba(140,190,255,.2),transparent 70%)}
+.cfx-foudre .cfxl::before{inset:0 20% 45%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%20100%27%3E%3Cpath%20d%3D%27M25%200%20L13%2040%20L23%2042%20L9%20100%20L31%2034%20L20%2032%20L30%200Z%27%20fill%3D%27white%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 1.5cqw #bfe3ff);opacity:0;animation:cbolt 4.5s linear infinite}
+.cfx-foudre .cfxl::after{background:radial-gradient(ellipse at 50% 0%,rgba(200,230,255,.55),transparent 65%);opacity:0;animation:cbolt 4.5s linear infinite}
 .fxbox .fxrow{margin:10px 0 6px;flex-wrap:wrap;gap:8px}
 /* ---------- badges et cadres de profil ---------- */
 .pfr{--fc:#d6b67a;--sz:34px;position:relative;display:inline-grid;place-items:center;border-radius:50%;padding:max(3px,calc(var(--sz)*.085));flex:none;isolation:isolate;overflow:hidden;vertical-align:middle}
@@ -991,8 +1026,8 @@ function cardHTML(c, o = {}){
     return `<div class="st"><em>${v}</em><i><b style="width:${v}%"></b></i><span>${esc(s.label)}</span></div>`;
   }).join('');
   const profs = [c.prof, isDuo(c) ? c.prof2 : null].filter(Boolean).map(esc).join(' × ');
-  const se = seasonById(c.season_id);
-  return `<div class="card r-${c.rarity}${se ? ' seasonal' : ''}${o.tilt ? ' tilt' : ''}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id || ''}"${se ? ` style="--sc:${esc(se.color)}"` : ''}>
+  const se = seasonById(c.season_id), fk = fxFor(c);
+  return `<div class="card r-${c.rarity}${se ? ' seasonal' : ''}${fk ? ` cfx cfx-${fk}` : ''}${o.tilt ? ' tilt' : ''}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id || ''}"${se ? ` style="--sc:${esc(se.color)}"` : ''}>
     <div class="card-in">
       ${artHTML(c, num)}
       <div class="card-body">
@@ -1002,7 +1037,7 @@ function cardHTML(c, o = {}){
       </div>
       <div class="card-stats">${stats}</div>
       <div class="card-foot"><b>${R.l}</b>${pips(c.rarity)}</div>
-    </div><div class="fx"></div><div class="glare"></div>
+    </div>${fk ? '<div class="cfxl"></div>' : ''}<div class="fx"></div><div class="glare"></div>
     ${o.count > 1 ? `<span class="cnt">×${o.count}</span>` : ''}${o.isNew ? '<span class="newb">Nouvelle</span>' : ''}
   </div>`;
 }
@@ -1055,7 +1090,7 @@ const pct = p => { const v = p * 100; return (v >= 10 ? Math.round(v) : v >= 1 ?
    Purement visuel : le résultat est déjà connu quand elles se jouent. */
 const FXL = {foudre: 'Foudre', neige: 'Tempête de neige', braises: 'Braises', galaxie: 'Galaxie', petales: 'Pétales de cerisier', pluie_or: 'Pluie d\'or', aurore: 'Aurore boréale', glitch: 'Glitch', ondes: 'Onde de choc'};
 const TOPR = ['legendaire', 'mythique', 'prismatique', 'secrete'];
-const fxFor = c => (TOPR.includes(c.rarity) && c.fx) || ((seasonById(c.season_id) || {}).fx) || null;
+const fxFor = c => (c.locked ? null : (TOPR.includes(c.rarity) && c.fx) || ((seasonById(c.season_id) || {}).fx) || null);
 const soundSrc = c => { const se = seasonById(c.season_id); return TOPR.includes(c.rarity) && c.has_sound ? ['card', c.id] : se && se.has_sound ? ['season', se.id] : null; };
 const sndCache = new Map();
 function fetchSound(src){
@@ -1068,93 +1103,19 @@ function playSound(url, force){
   if(!url || (!S.sound && !force)) return null;
   const a = new Audio(url); a.volume = .85; a.play().catch(() => {}); return a;
 }
-// joue l'animation `key` dans `host` (la scène plein écran) ; renvoie une fonction d'arrêt
-function playFX(host, key, o = {}){
-  const tier = o.tier || 4, k = Math.min(1.6, .45 + tier * .17), dur = o.duration || 7000;
-  const L = document.createElement('div'); L.className = `fxl fx-${key}`; L.style.setProperty('--fc', o.color || '#d6b67a');
-  const ref = $('.rays', host); ref ? ref.after(L) : host.prepend(L);
-  requestAnimationFrame(() => L.classList.add('on'));
-  const anims = [], timers = []; let raf = 0, alive = true;
-  const stop = () => { if(!alive) return; alive = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); anims.forEach(a => { try{ a.cancel(); }catch(e){} }); L.classList.remove('on'); setTimeout(() => L.remove(), 650); };
-  if(M.reduced()){ L.classList.add('fx-calm'); return stop; }   // version calme : un halo fixe qui apparaît en fondu
-  const W = () => host.clientWidth, H = () => host.clientHeight;
-  const loop = (init, step, n) => {
-    const cv = document.createElement('canvas'), g = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5);
-    L.appendChild(cv); cv.width = W() * dpr; cv.height = H() * dpr; g.scale(dpr, dpr);
-    const P = Array.from({length: Math.round(n * k)}, (_, i) => init({}, true, i));
-    const t0 = performance.now();
-    const tick = now => {
-      if(!alive) return;
-      const t = now - t0, fade = Math.max(0, Math.min(1, (dur - t) / 900));
-      g.clearRect(0, 0, W(), H()); g.globalAlpha = fade;
-      P.forEach((p, i) => step(g, p, t, i) === false && init(p, false, i));
-      if(t < dur) raf = requestAnimationFrame(tick); else stop();
-    };
-    raf = requestAnimationFrame(tick);
-  };
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const cx = () => W() / 2, cy = () => H() * .44;
-  if(key === 'neige') loop((p, first) => Object.assign(p, {x: rnd(0, W()), y: first ? rnd(-H(), H()) : -10, r: rnd(1, 3.4), v: rnd(.6, 2.2), ph: rnd(0, 6.3)}),
-    (g, p, t) => { p.y += p.v; p.x += Math.sin(t / 700 + p.ph) * .6 + .4; g.fillStyle = 'rgba(235,246,255,.9)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.3); g.fill(); return p.y < H() + 10; }, 180);
-  else if(key === 'braises') loop((p, first) => Object.assign(p, {x: rnd(0, W()), y: first ? rnd(0, H()) : H() + 10, r: rnd(1, 3), v: rnd(.8, 2.6), ph: rnd(0, 6.3), c: Math.random() < .5 ? '255,140,40' : '255,70,40'}),
-    (g, p, t) => { p.y -= p.v; p.x += Math.sin(t / 400 + p.ph) * .8; const a = .5 + .5 * Math.sin(t / 120 + p.ph); g.fillStyle = `rgba(${p.c},${a})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.3); g.fill(); return p.y > -10; }, 130);
-  else if(key === 'petales') loop((p, first) => Object.assign(p, {x: first ? rnd(-W() * .2, W()) : rnd(-W() * .3, W() * .6), y: first ? rnd(-H(), H()) : -20, s: rnd(5, 10), vx: rnd(.6, 1.6), vy: rnd(.7, 1.8), a: rnd(0, 6.3), va: rnd(-.04, .04)}),
-    (g, p, t) => { p.x += p.vx + Math.sin(t / 900 + p.a) * .5; p.y += p.vy; p.a += p.va; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, Math.abs(Math.cos(t / 500 + p.a)) * .6 + .3);
-      g.fillStyle = 'rgba(255,183,213,.9)'; g.beginPath(); g.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.3); g.fill(); g.restore(); return p.y < H() + 20 && p.x < W() + 20; }, 90);
-  else if(key === 'pluie_or') loop((p, first) => Object.assign(p, {x: rnd(0, W()), y: first ? rnd(-H() * 1.2, 0) : -20, r: rnd(6, 11), v: rnd(2, 4), sp: rnd(.004, .012), ph: rnd(0, 6.3)}),
-    (g, p, t) => { p.v += .05; p.y += p.v; const sq = Math.abs(Math.cos(t * p.sp + p.ph)); g.save(); g.translate(p.x, p.y);
-      g.fillStyle = sq > .5 ? '#f3d58a' : '#b8913f'; g.beginPath(); g.ellipse(0, 0, p.r * Math.max(.15, sq), p.r, 0, 0, 6.3); g.fill(); g.restore(); return p.y < H() + 20; }, 70);
-  else if(key === 'galaxie') loop((p, first, i) => Object.assign(p, {a: rnd(0, 6.3), d: rnd(.18, .75), r: rnd(.6, 2.2), w: rnd(.0004, .0012) * (Math.random() < .5 ? 1 : 1.4), c: ['255,255,255', '180,200,255', '230,190,255', '255,231,176'][i % 4]}),
-    (g, p, t) => { const m = Math.min(W(), H()), e = Math.min(1, t / 1400), dd = p.d * m * (1.6 - .6 * e), a = p.a + t * p.w;
-      g.fillStyle = `rgba(${p.c},${.4 + .6 * Math.abs(Math.sin(t / 300 + p.a))})`; g.beginPath(); g.arc(cx() + Math.cos(a) * dd, cy() + Math.sin(a) * dd * .55, p.r, 0, 6.3); g.fill(); }, 260);
-  else if(key === 'aurore'){
-    ['#5ee6a0', '#5cc8ff', '#a78bfa'].forEach((c, i) => {
-      const b = document.createElement('div'); b.className = 'band'; b.style.cssText = `top:${4 + i * 14}%;background:radial-gradient(50% 50% at 50% 50%,${c},transparent)`; L.appendChild(b);
-      anims.push(b.animate([{transform: 'translateX(-12%) skewY(-6deg)'}, {transform: 'translateX(12%) skewY(5deg)'}], {duration: 4200 + i * 900, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out'}));
-    });
-    timers.push(setTimeout(stop, dur));
-  }
-  else if(key === 'ondes'){
-    for(let i = 0; i < 4; i++){ const r = document.createElement('div'); r.className = 'ring'; L.appendChild(r);
-      anims.push(r.animate([{transform: 'scale(.2)', opacity: .9}, {transform: 'scale(3.2)', opacity: 0}], {duration: 1800, delay: i * 450, iterations: 3, easing: 'cubic-bezier(.2,.8,.2,1)'})); }
-    timers.push(setTimeout(stop, 1800 + 3 * 450 + 2 * 1800));
-  }
-  else if(key === 'glitch'){
-    L.insertAdjacentHTML('beforeend', '<div class="scan"></div>' + ['#ff3d6e', '#5cc8ff', '#5ee6a0'].map(c => `<div class="bar" style="background:${c}"></div>`).join(''));
-    anims.push($('.scan', L).animate([{transform: 'translateY(0)'}, {transform: 'translateY(12%)'}], {duration: 900, iterations: Infinity}));
-    $$('.bar', L).forEach((b, i) => anims.push(b.animate([{opacity: 0, transform: 'translateY(10vh)'}, {opacity: .35, transform: `translateY(${30 + i * 20}vh)`, offset: .1}, {opacity: 0, transform: `translateY(${40 + i * 20}vh)`, offset: .2}, {opacity: 0, transform: 'translateY(90vh)'}], {duration: 1700 + i * 300, iterations: 4})));
-    if(o.card){ const j = []; for(let i = 0; i < 10; i++) j.push({transform: `translate(${rnd(-7, 7)}px,${rnd(-3, 3)}px) skewX(${rnd(-6, 6)}deg)`}); j.push({transform: 'none'});
-      anims.push(o.card.animate(j, {duration: 700, iterations: 3, delay: 200, easing: 'steps(10)'})); }
-    timers.push(setTimeout(stop, dur));
-  }
-  else if(key === 'foudre'){
-    L.insertAdjacentHTML('beforeend', `<div class="sky"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg>`);
-    const svg = $('svg', L), sky = $('.sky', L);
-    const bolt = () => { let x = rnd(15, 85), y = 0, d = `M${x} 0`; while(y < 46){ y += rnd(4, 9); x += rnd(-6, 6); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; } return d; };
-    // 3 éclairs espacés d'au moins 450 ms : jamais plus de 3 flashs par seconde
-    [300, 900, 1500].forEach(t => timers.push(setTimeout(() => {
-      if(!alive) return;
-      svg.innerHTML = `<path d="${bolt()}" vector-effect="non-scaling-stroke"/>`;
-      anims.push($('path', svg).animate([{opacity: 1}, {opacity: .2}, {opacity: 1}, {opacity: 0}], {duration: 420}));
-      if(M.canFlash()) anims.push(sky.animate([{opacity: .85}, {opacity: 0}], {duration: 380}));
-      sfx.boom();
-    }, t)));
-    timers.push(setTimeout(stop, 2600));
-  }
-  return stop;
-}
 async function previewReveal(c, key, sndP){
   const R = RAR[c.rarity] || RAR.legendaire;
-  const st = modal(`<div class="rays"></div><div class="flipper open"><div class="inner"><div class="face front">${cardHTML(c, {tilt: true})}</div></div></div>
-    <div class="rinfo on"><span class="rr ${c.rarity}">${esc(key ? FXL[key] : 'Animation par défaut')}</span><h3>${esc(c.name || 'Aperçu')}</h3><p class="muted">Aperçu de la révélation · rien n'est donné à personne</p></div>
-    <div class="ractions on"><button class="btn ghost" data-again>Rejouer</button><button class="btn brass" data-x>Fermer l'aperçu</button></div>`, {cls: 'stage on', locked: true});
+  const st = modal(`<div class="rays"></div><div class="flipper open"><div class="inner"><div class="face front">${cardHTML({...c, fx: key}, {tilt: true})}</div></div></div>
+    <div class="rinfo on"><span class="rr ${c.rarity}">${esc(key ? FXL[key] : 'Sans effet spécial')}</span><h3>${esc(c.name || 'Aperçu')}</h3><p class="muted">Aperçu de la carte · rien n'est donné à personne</p></div>
+    <div class="ractions on"><button class="btn ghost" data-again>Rejouer le son</button><button class="btn brass" data-x>Fermer l'aperçu</button></div>`, {cls: 'stage on', locked: true});
   st.style.setProperty('--rc', R.c);
-  let stop = null, aud = null;
-  const run = async () => { if(stop) stop(); if(aud) aud.pause(); stop = key ? playFX(st, key, {color: R.c, tier: R.t, card: $('.face.front .card', st)}) : null; const u = await sndP; if($('#modal') === st) aud = playSound(u, true); };
-  onClose = () => { if(stop) stop(); if(aud) aud.pause(); };
+  let aud = null;
+  const stopGyro = gyroTilt($('.face.front .card', st));
+  const play = async () => { if(aud) aud.pause(); const u = await sndP; if($('#modal') === st) aud = playSound(u, true); };
+  onClose = () => { stopGyro(); if(aud) aud.pause(); };
   $('[data-x]', st).onclick = closeModal;
-  $('[data-again]', st).onclick = run;
-  run();
+  $('[data-again]', st).onclick = play;
+  play();
 }
 // champ « animation + son », partagé par le créateur de cartes et les saisons
 function fxFieldHTML(st, empty){
@@ -1162,7 +1123,7 @@ function fxFieldHTML(st, empty){
     <select class="inp" data-fx><option value="">${esc(empty)}</option>${Object.entries(FXL).map(([k, l]) => `<option value="${k}" ${st.fx === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
     <div class="row fxrow"><button type="button" class="btn ghost sm" data-snd-pick>${ic('plus')}${st.has_sound ? 'Changer le son' : 'Ajouter un son'}</button>
       ${st.has_sound ? `<button type="button" class="btn ghost sm" data-snd-play>${ic('vol')}Écouter</button><button type="button" class="btn ghost sm" data-snd-rm>Retirer le son</button>` : ''}
-      <button type="button" class="btn ghost sm" data-fx-prev>${ic('eye')}Aperçu de la révélation</button></div>
+      <button type="button" class="btn ghost sm" data-fx-prev>${ic('eye')}Aperçu de la carte</button></div>
     <small class="muted" style="font-size:12px">Son : mp3, ogg ou wav, 1 Mo maximum (environ 30 secondes). Il se joue quand la carte se retourne, pour les joueurs qui ont le son activé.${st.sound ? ' <b style="color:var(--gold)">Nouveau son : pense à enregistrer.</b>' : ''}</small>`;
 }
 function bindFx(box, st, kind, getCard, redraw, fallbackFx){
@@ -1565,15 +1526,14 @@ async function reveal(cs, c, isNew){
   if(c.rarity === 'prismatique') st.classList.add('prism');
   const flip = $('.flipper', st);
   const stopGyro = gyroTilt($('.face.front .card', st));
-  const fxKey = fxFor(c), sSrc = soundSrc(c); let stopFx = null, aud = null;
-  onClose = () => { stopGyro(); if(stopFx) stopFx(); if(aud) aud.pause(); };
+  const sSrc = soundSrc(c); let aud = null;
+  onClose = () => { stopGyro(); if(aud) aud.pause(); };
   if(!RM){
     await sleep(650);
     if(t >= 4){ flip.classList.add('charge'); sfx.charge(); if(t >= 7) st.classList.add('dark'); await sleep(1250); }
     else await sleep(250);
   }
   flip.classList.remove('charge'); flip.classList.add('open');
-  if(fxKey) stopFx = playFX(st, fxKey, {color: RAR[c.rarity].c, tier: t, card: $('.face.front .card', st)});
   if(sSrc) fetchSound(sSrc).then(u => { if($('#modal') === st) aud = playSound(u); });
   setTimeout(() => { const bk = $('.face.back', st); if(bk) bk.remove(); }, 950);
   if(t >= 4){ const f = document.createElement('div'); f.className = 'flash'; st.appendChild(f); setTimeout(() => f.remove(), 800); st.classList.remove('dark'); }
@@ -2347,6 +2307,7 @@ function aCards(av, keep){
     if(!TOPR.includes(d.rarity)){ box.innerHTML = '<span>Animation spéciale et son</span><small class="muted" style="font-size:12px">Réservé aux cartes légendaires et plus rares. Une carte de saison prend aussi l\'animation et le son de sa saison.</small>'; return; }
     const se = (ad.seasons || []).find(x => x.id === d.season_id);
     box.innerHTML = fxFieldHTML(d, se && se.fx ? `Celle de la saison (${FXL[se.fx]})` : 'Par défaut (selon la rareté)');
+    $('[data-fx]', box).addEventListener('change', () => setTimeout(preview));
     bindFx(box, d, 'card', () => ({...d, num: d.num ?? nextNum, prof2: d.duo ? d.prof2 : null, image2: d.duo ? d.image2 : null}), updFx, () => se && se.fx);
   };
   updFx();
