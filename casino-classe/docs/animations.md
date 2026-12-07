@@ -45,3 +45,17 @@ En JS, les mêmes valeurs sont dans `M.D` (durées) et `M.E` (courbes).
 - **Effet visible** : `<html data-motion="reduced">`. Les animations CSS s'arrêtent sur leur état final. Les transitions ne gardent que l'opacité et les couleurs, en 160 ms.
 - **Version calme** : par défaut, `M.animate` ne garde que les images clés d'opacité. On peut donner une autre version avec l'option `calm`. Sans opacité, l'élément passe directement à son état final.
 - **Dans le code** : la variable `RM` suit ce réglage pour le code existant.
+
+## Animations spéciales et sons personnalisés
+
+- **Choix** : dans l'admin, une carte légendaire ou plus rare peut recevoir une animation de révélation et un son. Une saison peut aussi en recevoir, pour toutes ses cartes.
+- **Priorité** : ce que la carte a choisi, sinon ce que sa saison a choisi, sinon l'animation par défaut de la rareté.
+- **Animations** (`playFX(scène, clé, options)`), 9 au choix : foudre, tempête de neige, braises, galaxie, pétales de cerisier, pluie d'or, aurore boréale, glitch, onde de choc.
+  - Particules dessinées dans un canvas, avec un `requestAnimationFrame` qui s'arrête tout seul.
+  - Les autres sont des calques DOM animés en transform et opacity.
+  - La foudre fait 3 éclairs espacés de 450 ms ou plus, et son flash passe par `M.canFlash()`.
+  - En mode réduit, il reste un simple halo de la couleur de la rareté, qui apparaît en fondu.
+- **Sons** : mp3, ogg ou wav, 1 Mo maximum, stockés en base.
+  - Le catalogue ne dit que s'il y a un son (`has_sound`). Le son lui-même est chargé par `casino_sound` pendant l'ouverture du booster.
+  - Il se joue quand la carte se retourne, seulement si le joueur a le son activé. Il remplace alors le son par défaut.
+- **Aperçu** : un bouton dans l'admin rejoue la révélation sans rien donner à personne.
