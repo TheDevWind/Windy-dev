@@ -17,8 +17,18 @@
   --brass:var(--gold);--brass2:var(--gold2);--ivory:var(--text);
   --commune:#a7adb6;--rare:#5b9bff;--epique:#a979ff;--legendaire:#f0b648;--mythique:#ff5d7d;--prismatique:#7dd3fc;--secrete:#e5c07b;
   --serif:'Instrument Serif',Georgia,serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
   --r:14px;
+  /* ---- système d'animation : une seule source pour tout le site (module M en JS) ---- */
+  --d-micro:120ms;   /* retour immédiat : appui, survol */
+  --d-ui:240ms;      /* éléments d'interface : menus, onglets, toasts */
+  --d-scene:600ms;   /* changement de scène : page, modale, carte qui arrive */
+  --d-cere:1200ms;   /* cérémonie : ouverture de booster, gros gain */
+  --stagger:45ms;    /* décalage entre deux éléments d'une cascade */
+  --ease:cubic-bezier(.2,.8,.2,1);       /* sortie douce, la courbe par défaut */
+  --ease-in:cubic-bezier(.5,0,.75,0);    /* départ, pour ce qui quitte l'écran */
+  --ease-io:cubic-bezier(.65,0,.35,1);   /* aller-retour */
+  --spring:cubic-bezier(.34,1.56,.64,1); /* rebond ; remplacé par un vrai ressort linear() si le navigateur le gère */
+  --spring-soft:cubic-bezier(.22,1.2,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -554,10 +564,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .rpick button{padding:9px 4px;border-radius:10px;font-weight:500;font-size:13px;background:var(--bg2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px}
 .rpick button.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
 .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
-.toggle input{appearance:none;width:40px;height:23px;border-radius:99px;background:var(--s3);position:relative;transition:.2s;flex:none;cursor:pointer;border:1px solid var(--line2)}
-.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--text);transition:.2s var(--ease)}
+.toggle input{appearance:none;width:40px;height:23px;border-radius:99px;background:var(--s3);position:relative;transition:background-color var(--d-ui),border-color var(--d-ui);flex:none;cursor:pointer;border:1px solid var(--line2)}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--text);transition:transform var(--d-ui) var(--spring-soft),background-color var(--d-ui)}
 .toggle input:checked{background:var(--gold);border-color:var(--gold)}
-.toggle input:checked::after{left:19px;background:#1d1407}
+.toggle input:checked::after{transform:translateX(17px);background:#1d1407}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
+.pref p{font-size:13.5px;margin-top:2px}
 .gab{margin-top:4px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
 .gab-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;margin-bottom:10px}
 .gab-h b{font-weight:600}
@@ -665,7 +677,10 @@ table.pl tr.ban td{opacity:.5}
 .patch-old{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
 .patch-old h4{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:12px;color:var(--mute)}
 .patch-foot{padding:18px 28px 24px;display:flex;justify-content:flex-end;gap:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Animations réduites (préférence système ou réglage du profil, voir M.reduced) :
+   rien ne bouge ni ne clignote, mais les fondus et les changements de couleur restent pour garder un retour visuel calme */
+html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion=reduced] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
+  transition-property:opacity,color,background-color,border-color,box-shadow!important;transition-duration:160ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -732,7 +747,84 @@ const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n||0).toLocaleString('fr-FR');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =================================================================
+   SYSTÈME D'ANIMATION (M)
+   Règles : n'animer que transform et opacity ; Web Animations API ou transitions CSS ;
+   requestAnimationFrame pour le JS ; will-change posé le temps de l'animation seulement.
+   Chaque animation a une version calme quand les animations sont réduites :
+   un simple fondu, sans déplacement, sans secousse, sans flash.
+   ================================================================= */
+const M = (() => {
+  const css = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)) || 0;
+  const sys = matchMedia('(prefers-reduced-motion: reduce)');
+  const D = {micro: 120, ui: 240, scene: 600, cere: 1200, stagger: 45};
+  const E = {ease: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.5,0,.75,0)', io: 'cubic-bezier(.65,0,.35,1)'};
+  // vrai ressort amorti, échantillonné en linear() (repli : cubic-bezier qui dépasse légèrement)
+  const springCurve = (zeta, n = 48) => {
+    const w = 2 * Math.PI * 1.25, wd = w * Math.sqrt(1 - zeta * zeta), T = 1.6, pts = [];
+    for(let i = 0; i <= n; i++){ const t = i / n * T; pts.push((1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + zeta * w / wd * Math.sin(wd * t))).toFixed(4)); }
+    pts[n] = '1'; return `linear(${pts.join(',')})`;
+  };
+  const linearOk = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+  E.spring = linearOk ? springCurve(.42) : 'cubic-bezier(.34,1.56,.64,1)';
+  E.springSoft = linearOk ? springCurve(.62) : 'cubic-bezier(.22,1.2,.36,1)';
+  if(linearOk){ document.documentElement.style.setProperty('--spring', E.spring); document.documentElement.style.setProperty('--spring-soft', E.springSoft); }
+
+  const reduced = () => sys.matches || ls('casino_motion') === 'reduced';
+  const apply = () => { document.documentElement.dataset.motion = reduced() ? 'reduced' : 'full'; RM = reduced(); };
+  sys.addEventListener && sys.addEventListener('change', apply);
+
+  // version calme : on ne garde que l'opacité des images clés (ou rien)
+  const calmOf = frames => { const f = (Array.isArray(frames) ? frames : []).filter(k => 'opacity' in k).map(k => ({opacity: k.opacity, offset: k.offset})); return f.length >= 2 ? f : null; };
+  // anime un élément ; renvoie une promesse résolue à la fin (jamais rejetée)
+  function animate(el, frames, o = {}){
+    if(!el || !el.animate) return Promise.resolve();
+    const red = reduced(), kf = red ? (o.calm || calmOf(frames)) : frames;
+    if(!kf){ return Promise.resolve(); }
+    const opt = {duration: red ? Math.min(o.duration ?? D.ui, 200) : (o.duration ?? D.ui), easing: red ? 'linear' : (o.easing || E.ease), delay: red ? 0 : (o.delay || 0), fill: o.fill || 'both', iterations: red ? 1 : (o.iterations || 1)};
+    if(!red && o.wc) el.style.willChange = o.wc;
+    const a = el.animate(kf, opt);
+    return a.finished.catch(() => {}).then(() => { if(o.wc) el.style.willChange = ''; if(o.keep === false) a.cancel(); return a; });
+  }
+  // cascade : chaque élément part avec un décalage (plafonné pour ne pas faire attendre)
+  function stagger(els, frames, o = {}){
+    const list = [...els], step = o.step ?? D.stagger, max = o.max ?? 600;
+    return Promise.all(list.map((el, i) => animate(el, typeof frames === 'function' ? frames(el, i) : frames, {...o, delay: (o.delay || 0) + Math.min(i * step, max)})));
+  }
+  // FLIP : mémorise les positions, applique le changement, puis anime chaque élément de l'ancienne à la nouvelle place
+  function flip(container, sel, mutate, o = {}){
+    const key = el => el.dataset.flip || el.dataset.id;
+    const before = new Map([...container.querySelectorAll(sel)].map(el => [key(el), el.getBoundingClientRect()]));
+    mutate();
+    if(reduced()) return Promise.resolve();
+    const now = [...container.querySelectorAll(sel)];
+    return Promise.all(now.map((el, i) => {
+      const b = before.get(key(el)), a = el.getBoundingClientRect();
+      if(!b) return animate(el, [{opacity: 0, transform: 'scale(.92)'}, {opacity: 1, transform: 'none'}], {duration: D.scene, easing: E.springSoft, delay: Math.min(i * 18, 260)});
+      const dx = b.left - a.left, dy = b.top - a.top; if(!dx && !dy) return null;
+      return animate(el, [{transform: `translate(${dx}px,${dy}px)`}, {transform: 'none'}], {duration: o.duration || D.scene, easing: E.springSoft, wc: 'transform', fill: 'none'});
+    }));
+  }
+  // compteur qui défile (requestAnimationFrame) ; format = fonction d'affichage
+  function count(el, from, to, o = {}){
+    const fmtf = o.format || (x => Math.round(x).toLocaleString('fr-FR'));
+    if(reduced() || from === to){ el.textContent = fmtf(to); return Promise.resolve(); }
+    const dur = o.duration ?? Math.min(1400, 420 + Math.abs(to - from) * .6), t0 = performance.now();
+    el._cnt && cancelAnimationFrame(el._cnt);
+    return new Promise(res => { const f = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = fmtf(from + (to - from) * e); if(k < 1) el._cnt = requestAnimationFrame(f); else { el._cnt = 0; res(); } }; el._cnt = requestAnimationFrame(f); });
+  }
+  // limiteur de flashs : jamais plus de 3 par seconde (WCAG 2.3.1), aucun en mode réduit
+  const flashes = [];
+  function canFlash(){ if(reduced()) return false; const t = performance.now(); while(flashes.length && t - flashes[0] > 1000) flashes.shift(); if(flashes.length >= 3) return false; flashes.push(t); return true; }
+  // regroupe les écritures déclenchées par le pointeur sur une seule image
+  function frame(fn){ let id = 0, last; return (...a) => { last = a; if(!id) id = requestAnimationFrame(() => { id = 0; fn(...last); }); }; }
+  const vibrate = pat => { if(!reduced() && navigator.vibrate) try{ navigator.vibrate(pat); }catch(e){} };
+  const wait = ms => new Promise(r => setTimeout(r, reduced() ? 0 : ms));
+  return {D, E, css, reduced, apply, animate, stagger, flip, count, canFlash, frame, vibrate, wait,
+    set(on){ ls('casino_motion', on ? 'reduced' : null); apply(); }, system: () => sys.matches};
+})();
+let RM = M.reduced();
+M.apply();
 
 async function rpc(fn, args = {}){
   let r;
@@ -1756,8 +1848,11 @@ async function pBoard(main){
 /* ---------- profil ---------- */
 async function pProfile(main){
   main.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:26px"><div><h1 class="page-title">${esc(S.me.pseudo)}</h1><p class="muted num">${fmt(S.me.coins)} jetons</p></div><button class="btn danger" id="lo">${ic('out')}Se déconnecter</button></div>
+    <div class="panel pref"><div><b>Animations réduites</b><p class="muted">Coupe les mouvements, les secousses et les flashs. Les fondus restent. ${M.system() ? 'Activé par le réglage de ton appareil.' : 'Mémorisé sur cet appareil.'}</p></div>
+      <label class="toggle"><input type="checkbox" id="rmset" ${M.reduced() ? 'checked' : ''} ${M.system() ? 'disabled' : ''}><span class="sr">Animations réduites</span></label></div>
     <h2 style="margin-bottom:14px;font-size:32px">Historique des jetons</h2><div class="hist" id="hist"><div class="muted">Chargement…</div></div>`;
   $('#lo').onclick = () => logout();
+  $('#rmset').onchange = e => { M.set(e.target.checked); toast(e.target.checked ? 'Animations réduites activées' : 'Animations complètes activées'); };
   try{
     const h = await rpc('casino_history', {p_token: S.token});
     $('#hist').innerHTML = h.length ? h.map(x => `<div><span>${esc(x.detail || x.kind)}<br><small class="muted">${new Date(x.at).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'})}</small></span><span class="num ${x.amount >= 0 ? 'p' : 'm'}">${x.amount >= 0 ? '+' : ''}${fmt(x.amount)}</span></div>`).join('') : '<div class="muted">Aucun mouvement pour l\'instant.</div>';
