@@ -1,0 +1,15 @@
+[Unit]
+Description=Casino : gardien (accès, kill switch, analyse réseau)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Environment=CASINO_ENV=/etc/casino/casino.env
+ExecStart=/usr/bin/python3 /opt/casino/gardien/gardien.py
+Restart=always
+RestartSec=3
+# root est nécessaire pour nftables, la table ARP et l'extinction
+
+[Install]
+WantedBy=multi-user.target

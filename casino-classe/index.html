@@ -782,6 +782,31 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 .cosrev h3{font-size:34px;margin-bottom:6px}
 .cosrev .row{justify-content:center;margin-top:20px}
 .cosprev{display:flex;align-items:center;gap:18px;padding:16px;border:1px dashed var(--line2);border-radius:14px;margin-bottom:16px}
+.nlock{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:20px;border-color:rgba(231,102,36,.5)}
+.nlock h2{font-size:24px;margin-bottom:6px}
+.nreq,.nal{display:grid;gap:8px}
+.nrow{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.nrow>div:first-child,.nal .nrow>div{display:grid;gap:2px;min-width:0}
+.nal .nrow{justify-content:flex-start}.nal .nrow.new{border-color:var(--line2);background:var(--s2)}
+.nrow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nmac{display:block;font-size:12px}
+.nbtns{display:flex;gap:8px;flex:none}
+.nact,.pl th.nact{text-align:right;white-space:nowrap}
+.nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.nst{padding:2px 9px;font-size:12px;white-space:nowrap}
+.nst-autorise,.nst-proprio{color:var(--text)}.nst-demande{color:var(--text);border-color:var(--line2)}
+.nst-bloque,.nst-refuse,.nst-suspendu,.nst-vu{color:var(--mute)}
+.nlv{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;flex:none;width:96px;color:var(--mute)}
+.nlv svg{width:15px;height:15px}.nlv-grave{color:var(--text)}
+.nchart{position:relative}
+.nleg{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;color:var(--mute)}
+.nleg span,.ntip span{display:inline-flex;align-items:center;gap:6px}
+.nleg i,.ntip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.nplot{overflow:hidden}.nplot svg{display:block;font-size:12px;fill:var(--mute)}
+.pl a[data-dv]{text-decoration:none;color:inherit}
+.ntip{position:absolute;top:36px;pointer-events:none;background:var(--s3);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;display:grid;gap:4px;font-size:12px;white-space:nowrap}
+.ntab{margin-top:10px}.ntab summary{cursor:pointer;color:var(--mute);font-size:13px}.ntab .tablewrap{max-height:240px;overflow:auto;margin-top:8px}
+@media (max-width:640px){.nlock,.nrow{flex-direction:column;align-items:stretch}.nal .nrow{flex-direction:row}}
 </style>
 </head>
 <body>
@@ -792,6 +817,8 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 <script>
 'use strict';
 const SB = 'https://vevezyxavdfykvcbsiws.supabase.co';
+// sur le Raspberry Pi, publier-site.sh met SB à '' : l'API est servie par le Pi lui-même
+const ON_PI = SB === '';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZldmV6eXhhdmRmeWt2Y2JzaXdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MTUyMTgsImV4cCI6MjEwOTE5MTIxOH0.iYMuJCFRPIBcVRosRU7Hg5tBkKNwrYBuDdUOLIzYuwE';
 
 const RAR = {
@@ -824,6 +851,7 @@ const I = {
   gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/>',
   vol:'<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>',
   mute:'<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/>',
+  wifi:'<path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"/><circle cx="12" cy="19.5" r="1"/>',
   shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/>',
   out:'<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
   img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
@@ -935,12 +963,32 @@ const M = (() => {
 let RM = M.reduced();
 M.apply();
 
+// kill switch du Raspberry Pi : la page devient noire, plus rien ne s'affiche
+function blackout(){
+  if(S.black) return;
+  S.black = true;
+  document.documentElement.style.background = '#000';
+  document.body.replaceChildren();
+  document.body.style.cssText = 'background:#000;margin:0;min-height:100vh';
+  window.onhashchange = null;
+}
+// sur le Pi : toutes les 5 s, on demande au gardien si cet appareil a toujours accès
+if(ON_PI) setInterval(async () => {
+  try{
+    const j = await (await fetch('/acces/statut', {cache:'no-store'})).json();
+    if(j.lockdown) blackout();
+    else if(S.black) location.replace('/');            // casino rouvert
+    else if(!['autorise','proprio'].includes(j.status)) location.replace('/acces/');
+  }catch(e){}
+}, 5000);
 async function rpc(fn, args = {}){
   let r;
   try{ r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer '+KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args)}); }
   catch(e){ throw new Error('Connexion impossible. Vérifie ton internet.'); }
   const txt = await r.text(); let data = null;
   try{ data = txt ? JSON.parse(txt) : null; }catch(e){ data = txt; }
+  if(r.status === 503 && data && data.lockdown){ blackout(); throw new Error('Serveur fermé'); }
+  if(r.status === 401 && ON_PI){ location.replace('/acces/'); throw new Error('Accès à valider'); }
   if(!r.ok){
     const msg = (data && data.message) || 'Erreur serveur';
     if(/Session expirée|Compte suspendu/.test(msg) && S.token) logout(true);
@@ -951,7 +999,7 @@ async function rpc(fn, args = {}){
 function toast(msg, type=''){
   const t = document.createElement('div'); t.className = 'toast ' + type;
   t.innerHTML = (type === 'err' ? ic('x') : ic('check')) + `<span>${esc(msg)}</span>`;
-  $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3200);
+  const box = $('#toasts'); if(!box) return; box.appendChild(t); setTimeout(() => t.remove(), 3200);
 }
 
 /* ---------- son ---------- */
@@ -2123,9 +2171,9 @@ function drawCos(){
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
 async function loadAdmin(){ S.ad = await adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'); }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
-const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => t[0] !== 'equipe' || S.who.owner);
+const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
 
 function renderAdminShell(){
@@ -2168,7 +2216,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2666,6 +2714,136 @@ async function aTeam(av){
       toast('Modification enregistrée'); aTeam(av);
     }catch(err){ toast(err.message, 'err'); }
   });
+}
+
+/* ---------- réseau (Raspberry Pi, code admin principal) ---------- */
+const NET_ST = {vu:'Vu', demande:'Demande en attente', autorise:'Autorisé', refuse:'Refusé', bloque:'Bloqué', suspendu:'Suspendu', proprio:'Propriétaire'};
+const NET_LV = {info:['Info','eye'], attention:['Attention','clock'], grave:['Grave','ban']};
+const fmtB = n => { n = +n || 0; const u = ['o','Ko','Mo','Go']; let i = 0; while(n >= 1024 && i < 3){ n /= 1024; i++; } return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i]; };
+const fmtT = d => d ? new Date(d).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
+const fmtH = d => new Date(d).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+// débit sur 24 h : deux séries, un seul axe, légende + étiquettes directes, réticule au survol, tableau
+const NSER = [['rx','Reçu par le serveur','#338ced'], ['tx','Envoyé par le serveur','#e76624']];
+function netChart(rows){
+  if(!rows.length) return `<div class="empty">${ic('wifi')}<b>Pas encore de trafic</b>Le débit apparaît ici dès que des appareils utilisent le site.</div>`;
+  return `<div class="nchart"><div class="nleg">${NSER.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
+    <div class="nplot"></div><div class="ntip hidden"></div>
+    <details class="ntab"><summary>Voir en tableau</summary><div class="tablewrap"><table class="pl"><thead><tr><th>Heure</th>${NSER.map(([, l]) => `<th class="num">${l}</th>`).join('')}</tr></thead>
+      <tbody>${rows.slice().reverse().map(r => `<tr><td>${fmtH(r.at)}</td><td class="num">${fmtB(r.rx)}</td><td class="num">${fmtB(r.tx)}</td></tr>`).join('')}</tbody></table></div></details></div>`;
+}
+// dessiné à la largeur réelle du bloc, pour que le texte garde sa taille
+function bindChart(box, rows){
+  const plot = box && $('.nplot', box); if(!plot || !rows.length) return;
+  const W = Math.max(280, plot.clientWidth), H = 220, L = 58, R = 70, T = 12, B = 26, t0 = Date.now() - 864e5;
+  const x = d => L + (new Date(d) - t0) / 864e5 * (W - L - R);
+  const max = Math.max(1, ...rows.flatMap(r => [+r.rx, +r.tx])), y = v => T + (1 - v / max) * (H - T - B);
+  const grid = [0, .5, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${y(max * f) + 4}" text-anchor="end">${fmtB(max * f)}</text>`).join('');
+  const ticks = (W < 480 ? [0, 12, 24] : [0, 6, 12, 18, 24]).map(h => { const d = t0 + h * 36e5; return `<text x="${x(d)}" y="${H - 6}" text-anchor="middle">${fmtH(d)}</text>`; }).join('');
+  const last = rows[rows.length - 1];
+  const lines = NSER.map(([k, , c]) => `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${rows.map(r => `${x(r.at).toFixed(1)},${y(+r[k]).toFixed(1)}`).join(' ')}"/>`).join('');
+  let ly = NSER.map(([k]) => y(+last[k]) + 4); if(Math.abs(ly[0] - ly[1]) < 14){ const m = (ly[0] + ly[1]) / 2; ly = ly[0] <= ly[1] ? [m - 7, m + 7] : [m + 7, m - 7]; }
+  const labels = NSER.map(([, l], i) => `<text x="${x(last.at) + 8}" y="${ly[i]}" fill="var(--text)">${l.split(' ')[0]}</text>`).join('');
+  plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Débit sur 24 heures">${grid}${ticks}${lines}${labels}
+    <line class="nx" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,.35)" visibility="hidden"/>${NSER.map(([, , c]) => `<circle class="nd" r="4" fill="${c}" stroke="#131315" stroke-width="2" visibility="hidden"/>`).join('')}
+    <rect class="nhit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  // redessiné si la largeur change (rotation du téléphone, fenêtre redimensionnée)
+  plot._w = W; plot._rows = rows;
+  if(!plot._ro && window.ResizeObserver){ plot._ro = new ResizeObserver(() => { if(Math.abs(Math.max(280, plot.clientWidth) - plot._w) > 4) bindChart(box, plot._rows); }); plot._ro.observe(plot); }
+  const svg = $('svg', plot), tip = $('.ntip', box), nx = $('.nx', svg), dots = $$('.nd', svg);
+  const hide = () => { tip.classList.add('hidden'); nx.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  $('.nhit', svg).onpointermove = e => {
+    const px = e.clientX - svg.getBoundingClientRect().left;
+    const r = rows.reduce((a, c) => Math.abs(x(c.at) - px) < Math.abs(x(a.at) - px) ? c : a), cx = x(r.at);
+    nx.setAttribute('x1', cx); nx.setAttribute('x2', cx); nx.setAttribute('visibility', 'visible');
+    NSER.forEach(([k], i) => { dots[i].setAttribute('cx', cx); dots[i].setAttribute('cy', y(+r[k])); dots[i].setAttribute('visibility', 'visible'); });
+    tip.innerHTML = `<b>${fmtH(r.at)}</b>${NSER.map(([k, l, c]) => `<span><i style="background:${c}"></i>${l.split(' ')[0]} ${fmtB(r[k])}</span>`).join('')}`;
+    tip.classList.remove('hidden');
+    tip.style.left = (cx + 12 + tip.offsetWidth > W ? cx - tip.offsetWidth - 12 : cx + 12) + 'px';
+  };
+  $('.nhit', svg).onpointerleave = hide;
+}
+async function aNet(av){
+  if(!av.dataset.net) av.innerHTML = '<p class="muted">Chargement…</p>';
+  let n; try{ n = await adminRpc('casino_admin_net'); }catch(e){ av.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  if(S.atab !== 'reseau' || !av.isConnected) return;
+  av.dataset.net = '1';
+  const dev = n.devices, web = dev.filter(d => d.kind === 'web'), pend = web.filter(d => d.status === 'demande');
+  const visitors = web.filter(d => d.status !== 'demande'), lan = dev.filter(d => d.kind === 'lan'), ips = dev.filter(d => d.kind === 'ip');
+  const unseen = n.alerts.filter(a => !a.seen).length, bd = $('[data-cl=reseau]'); if(bd){ bd.textContent = pend.length; bd.classList.toggle('hidden', !pend.length); }
+  const sub = d => [d.kind === 'lan' ? d.id : '', d.ip ? 'IP ' + d.ip : '', d.vendor].filter(Boolean).map(esc).join(' · ');
+  const who = d => `<b>${esc(d.name || 'Sans nom')}</b><small class="muted nmac">${sub(d)}</small>`;
+  const btn = (a, d, title, icon, cls = '') => `<button class="ibtn ${cls}" data-n="${a}" data-id="${esc(d.id)}" title="${title}" aria-label="${title}">${ic(icon)}</button>`;
+  const acts = d => d.status === 'proprio' ? btn('rename', d, 'Renommer', 'key') + ' ' + btn('forget', d, 'Oublier cet appareil', 'trash', 'dg') : [
+    d.status !== 'autorise' && btn('autorise', d, d.status === 'suspendu' ? 'Rouvrir' : 'Autoriser', 'check'),
+    d.status === 'autorise' && btn('suspendu', d, 'Suspendre', 'clock'),
+    d.status !== 'bloque' && btn('bloque', d, 'Bloquer', 'ban'),
+    d.ip && !ips.some(x => x.ip === d.ip) && btn('blockip', d, 'Bloquer aussi son adresse IP', 'shield'),
+    btn('rename', d, 'Renommer', 'key'), btn('forget', d, 'Oublier', 'trash', 'dg')].filter(Boolean).join(' ');
+  const table = (rows, cols, row) => rows.length ? `<div class="tablewrap"><table class="pl"><thead><tr>${cols.map(c => `<th${c[1] ? ` class="${c[1]}"` : ''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>` : '';
+  const vol = d => `${fmtB(+d.rx24 + +d.tx24)}<small class="muted nmac">${d.hits24} requêtes</small>`;
+  const mode = n.state.lockdown_mode === 'extinction' ? 'puis serveur éteint' : 'serveur resté allumé';
+  av.innerHTML = `${n.state.lockdown ? `<div class="panel nlock"><div><h2>Kill switch déclenché le ${fmtT(n.state.lockdown_at)}</h2><p class="muted">Page noire pour tout le monde sauf tes appareils (${mode}). Rouvre les visiteurs un par un ci-dessous, puis rouvre le casino pour accepter de nouveau les demandes d'accès.</p></div><button class="btn brass" id="nunl">${ic('undo')}Rouvrir le casino</button></div>` : ''}
+    <div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:12px">Demandes d'accès <span class="muted" style="font-weight:500">${pend.length}</span></h2>
+      ${pend.length ? `<div class="nreq">${pend.map(d => `<div class="nrow"><div>${who(d)}<small class="muted">Demandé le ${fmtT(d.requested_at)}</small></div>
+        <div class="nbtns"><button class="btn brass sm" data-n="autorise" data-id="${esc(d.id)}">${ic('check')}Accepter</button><button class="btn ghost sm" data-n="refuse" data-id="${esc(d.id)}">${ic('x')}Refuser</button></div></div>`).join('')}</div>`
+      : `<div class="empty">${ic('check')}<b>Aucune demande en attente</b>Quelqu'un qui ouvre le site pour la première fois voit la page « Demander l'accès » et apparaît ici.</div>`}</div>
+    <div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:12px">Trafic du site, dernières 24 h</h2><div id="nch">${netChart(n.traffic)}</div></div>
+    <div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:12px">Visiteurs du site <span class="muted" style="font-weight:500">${visitors.length}</span></h2>
+      ${table(visitors, [['Appareil'], ['État'], ['Vu'], ['24 h', 'num'], ['Actions', 'nact']], d => `<tr class="${['bloque','refuse'].includes(d.status) ? 'ban' : ''}"><td><a href="#admin" data-dv="${esc(d.id)}">${who(d)}</a></td><td><span class="pill nst nst-${d.status}">${NET_ST[d.status]}</span></td><td>${fmtT(d.last_seen)}</td><td class="num">${vol(d)}</td><td class="nact">${acts(d)}</td></tr>`)
+        || `<div class="empty">${ic('users')}<b>Personne pour l'instant</b>Les visiteurs acceptés apparaissent ici.</div>`}</div>
+    ${ips.length ? `<div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:12px">Adresses IP bloquées <span class="muted" style="font-weight:500">${ips.length}</span></h2>
+      ${table(ips, [['Adresse'], ['Depuis'], ['Actions', 'nact']], d => `<tr><td><b>${esc(d.ip)}</b></td><td>${fmtT(d.decided_at)}</td><td class="nact">${btn('forget', d, 'Débloquer', 'undo')}</td></tr>`)}</div>` : ''}
+    <div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:4px">Réseau de la maison <span class="muted" style="font-weight:500">${lan.length}</span></h2>
+      <p class="muted" style="margin-bottom:12px">Appareils vus par le Pi sur ton réseau. Pour information : ils passent par la même demande d'accès que tout le monde.</p>
+      ${table(lan, [['Appareil'], ['Vu'], ['Actions', 'nact']], d => `<tr><td><a href="#admin" data-dv="${esc(d.id)}">${who(d)}</a></td><td>${fmtT(d.last_seen)}</td><td class="nact">${btn('rename', d, 'Renommer', 'key')} ${btn('forget', d, 'Oublier', 'trash', 'dg')}</td></tr>`)
+        || `<div class="empty">${ic('wifi')}<b>Rien de vu pour l'instant</b>Les appareils de la maison qui parlent au Pi apparaissent ici.</div>`}</div>
+    <div class="panel" style="margin-bottom:20px"><div class="nhead"><h2 style="font-size:26px">Alertes ${unseen ? `<span class="badge">${unseen}</span>` : ''}</h2>${unseen ? '<button class="btn ghost sm" id="nseen">Tout marquer comme vu</button>' : ''}</div>
+      ${n.alerts.length ? `<div class="nal">${n.alerts.map(a => `<div class="nrow ${a.seen ? '' : 'new'}"><span class="nlv nlv-${a.level}">${ic(NET_LV[a.level][1])}${NET_LV[a.level][0]}</span><div><b>${esc(a.detail)}</b><small class="muted">${fmtT(a.at)}${a.name ? ' · ' + esc(a.name) : ''}${a.ip ? ' · IP ' + esc(a.ip) : ''}</small></div></div>`).join('')}</div>`
+      : `<div class="empty">${ic('shield')}<b>Aucune alerte</b>Demandes, codes faux, scans de ports et tentatives de kill switch s'affichent ici.</div>`}</div>
+    <form class="panel" id="nset" style="max-width:680px"><h2 style="font-size:26px;margin-bottom:12px">Réglage</h2>
+      <label class="field"><span>Bloquer une demande restée sans réponse après (heures, 0 = jamais)</span><input class="inp" type="number" min="0" max="720" name="h" value="${n.state.pending_hours || 0}"></label>
+      <button class="btn brass">Enregistrer</button></form>`;
+  bindChart($('#nch', av), n.traffic);
+  const again = () => aNet(av);
+  if($('#nunl', av)) $('#nunl', av).onclick = async () => { try{ await adminRpc('casino_admin_net_unlock'); toast('Casino rouvert aux demandes'); again(); }catch(e){ toast(e.message, 'err'); } };
+  if($('#nseen', av)) $('#nseen', av).onclick = async () => { try{ await adminRpc('casino_admin_net_alerts_seen'); again(); }catch(e){ toast(e.message, 'err'); } };
+  $('#nset', av).onsubmit = async e => { e.preventDefault(); try{ await adminRpc('casino_admin_net_settings', {p_pending_hours: +e.target.h.value}); toast('Réglage enregistré'); again(); }catch(err){ toast(err.message, 'err'); } };
+  $$('[data-n]', av).forEach(b => b.onclick = async () => {
+    const d = dev.find(x => x.id === b.dataset.id), a = b.dataset.n, nm = d.name || d.ip || d.id;
+    try{
+      if(a === 'rename'){
+        const r = await ask('Renommer', [{name:'name', label:'Nom', value: d.name || ''}], 'Enregistrer'); if(!r) return;
+        await adminRpc('casino_admin_net_rename', {p_id: d.id, p_name: r.name});
+      } else if(a === 'forget'){
+        const txt = d.kind === 'ip' ? `Cette adresse pourra de nouveau joindre le casino.` : d.kind === 'lan' ? 'Il réapparaîtra s\'il reparle au Pi.' : 'Son historique est effacé. S\'il revient, il repassera par la page « Demander l\'accès ».';
+        if(!await ask(d.kind === 'ip' ? `Débloquer ${d.ip} ?` : `Oublier ${nm} ?`, [{type:'info', label: txt}], d.kind === 'ip' ? 'Débloquer' : 'Oublier', d.kind !== 'ip')) return;
+        await adminRpc('casino_admin_net_forget', {p_id: d.id});
+      } else if(a === 'blockip'){
+        if(!await ask(`Bloquer l'adresse ${d.ip} ?`, [{type:'info', label:'Plus aucun appareil ne pourra joindre le casino depuis cette connexion. Attention : à l\'école, tout le monde peut partager la même adresse.'}], 'Bloquer l\'adresse', true)) return;
+        await adminRpc('casino_admin_net_block_ip', {p_ip: d.ip});
+      } else {
+        if(a === 'bloque' && !await ask(`Bloquer ${nm} ?`, [{type:'info', label:'Cet appareil ne pourra plus joindre le casino, même la page de demande.'}], 'Bloquer', true)) return;
+        await adminRpc('casino_admin_net_decide', {p_id: d.id, p_status: a});
+      }
+      toast('Modification enregistrée'); again();
+    }catch(err){ toast(err.message, 'err'); }
+  });
+  $$('[data-dv]', av).forEach(l => l.onclick = e => { e.preventDefault(); netDevice(dev.find(x => x.id === l.dataset.dv)); });
+  // rafraîchi toutes les 15 s tant que l'onglet est ouvert (pas pendant une fenêtre ouverte)
+  clearTimeout(S.netT);
+  const tick = () => { if(S.atab !== 'reseau' || !av.isConnected) return; if($('#modal')) S.netT = setTimeout(tick, 15000); else aNet(av); };
+  S.netT = setTimeout(tick, 15000);
+}
+async function netDevice(d){
+  let x; try{ x = await adminRpc('casino_admin_net_device', {p_id: d.id}); }catch(e){ toast(e.message, 'err'); return; }
+  const web = d.kind === 'web';
+  const m = modal(`<div class="mbox" style="max-width:720px;width:100%"><h2 style="font-size:28px;margin-bottom:4px">${esc(d.name || 'Sans nom')}</h2><p class="muted" style="margin-bottom:16px">${[web ? NET_ST[d.status] : d.id, d.ip && 'IP ' + d.ip, d.vendor].filter(Boolean).map(esc).join(' · ')}</p>
+    ${web ? `<h3 style="margin-bottom:8px">Trafic des dernières 24 h</h3><div id="ndch">${netChart(x.traffic)}</div>${d.user_agent ? `<p class="muted" style="margin-top:12px;font-size:13px">${esc(d.user_agent)}</p>` : ''}` : `<h3 style="margin-bottom:8px">Sites demandés (7 jours)</h3>
+    ${x.dns.length ? `<div class="tablewrap" style="max-height:300px;overflow:auto"><table class="pl"><thead><tr><th>Site</th><th class="num">Requêtes</th></tr></thead><tbody>${x.dns.map(r => `<tr><td>${esc(r.domain)}</td><td class="num">${r.hits}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="muted">Rien pour l\'instant. Les sites ne sont visibles que si la box donne le Pi comme serveur DNS.</p>'}`}
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn ghost" data-x>Fermer</button></div></div>`);
+  $('[data-x]', m).onclick = closeModal;
+  if(web) bindChart($('#ndch', m), x.traffic);
 }
 
 /* ---------- réglages ---------- */

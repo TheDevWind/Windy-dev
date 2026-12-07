@@ -1,0 +1,22 @@
+// Copie ce fichier en config.h (même dossier) et remplis-le. config.h n'est pas publié (.gitignore).
+
+// Wi-Fi sur lequel l'ESP32 sera branché (celui de l'école, ton partage de connexion…).
+// Plusieurs réseaux possibles : il essaie le premier, puis le second.
+#define WIFI_SSID      "nom-du-wifi"
+#define WIFI_PASSWORD  "mot-de-passe"
+#define WIFI2_SSID     ""            // facultatif, ex. le partage de connexion de ton téléphone
+#define WIFI2_PASSWORD ""
+
+// Adresse publique du serveur (donnée par Tailscale Funnel), sans / à la fin
+#define SERVER_URL "https://casino.nom-du-reseau.ts.net"
+
+// Même valeur que KILL_SECRET dans /etc/casino/casino.env sur le Pi
+#define KILL_SECRET "colle-ici-le-secret"
+
+// Combinaisons d'appuis : C = appui court (< 0,4 s), L = appui long (0,8 s à 3 s). 4 à 8 appuis conseillés.
+#define PATTERN_LOCK "CCLC"     // verrouille : page noire pour tous sauf toi, le serveur reste allumé
+#define PATTERN_OFF  "LLCC"     // verrouille puis éteint le Raspberry Pi
+
+// Câblage : bouton entre BTN_PIN et GND ; LED de la carte (souvent GPIO 2)
+#define BTN_PIN 13
+#define LED_PIN 2

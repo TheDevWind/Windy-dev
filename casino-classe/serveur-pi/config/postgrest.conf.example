@@ -1,0 +1,10 @@
+# PostgREST : expose les fonctions casino_* comme le faisait Supabase.
+# install.sh remplace MOT_DE_PASSE et copie ce fichier dans /etc/casino/postgrest.conf.
+db-uri = "postgres://authenticator:MOT_DE_PASSE@127.0.0.1:5432/casino"
+db-schemas = "public"
+db-anon-role = "anon"
+db-pool = 10
+db-extra-search-path = "public, extensions"
+server-host = "127.0.0.1"
+server-port = 3000
+log-level = "warn"

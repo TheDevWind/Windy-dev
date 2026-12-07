@@ -1,0 +1,63 @@
+# Serveur web du Casino. Tailscale Funnel l'expose en HTTPS sur Internet (https://<nom>.<réseau>.ts.net) ;
+# à la maison il répond aussi sur http://casino.local.
+# Chaque requête du site passe d'abord par le gardien (/verifier) : appareil validé, sinon page de demande.
+{
+	admin off
+	auto_https off
+	servers {
+		# Tailscale relaie les visiteurs depuis le Pi lui-même : on lit leur vraie IP dans X-Forwarded-For
+		trusted_proxies static 127.0.0.1/32 ::1/128
+	}
+}
+
+:80 {
+	encode gzip
+
+	log {
+		output file /var/log/caddy/casino.json {
+			roll_size 20MiB
+			roll_keep 5
+		}
+		format json
+	}
+
+	# page « Demander l'accès », appareil du propriétaire, kill switch : servis par le gardien, ouverts à tous
+	handle /acces* {
+		reverse_proxy 127.0.0.1:8081
+	}
+	handle /kill* {
+		reverse_proxy 127.0.0.1:8081
+	}
+
+	# tout le reste, dans cet ordre exact (route) : contrôle d'accès d'abord, puis le site ou l'API
+	route {
+		# personne ne choisit son identité : l'en-tête vient uniquement du gardien
+		request_header -X-Casino-Device
+		forward_auth 127.0.0.1:8081 {
+			uri /verifier
+			copy_headers X-Casino-Device
+		}
+		# recopié dans la réponse pour que le journal dise quel appareil a fait la requête (analyse du trafic)
+		header X-Casino-Device {http.request.header.X-Casino-Device} {
+			defer
+		}
+
+		# seuls les appels de fonctions (rpc) passent vers la base, rien d'autre
+		handle /rest/v1/rpc/* {
+			uri strip_prefix /rest/v1
+			reverse_proxy 127.0.0.1:3000 {
+				header_up -Authorization
+				header_up -apikey
+				header_up -X-Casino-Device
+			}
+		}
+		handle /rest/* {
+			respond 404
+		}
+		handle {
+			root * /var/www/casino
+			header /index.html Cache-Control "no-cache"
+			file_server
+		}
+	}
+}

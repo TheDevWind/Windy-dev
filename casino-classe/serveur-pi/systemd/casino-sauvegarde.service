@@ -1,0 +1,7 @@
+[Unit]
+Description=Casino : sauvegarde de la base
+
+[Service]
+Type=oneshot
+User=postgres
+ExecStart=/bin/sh -c 'pg_dump -Fc casino > /var/backups/casino/casino-$(date +%%F).dump && find /var/backups/casino -name "casino-*.dump" -mtime +14 -delete'

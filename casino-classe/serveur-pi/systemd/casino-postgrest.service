@@ -1,0 +1,16 @@
+[Unit]
+Description=Casino : API (PostgREST)
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=postgrest
+ExecStart=/usr/local/bin/postgrest /etc/casino/postgrest.conf
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
