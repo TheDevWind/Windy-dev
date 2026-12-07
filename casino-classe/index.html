@@ -681,6 +681,58 @@ table.pl tr.ban td{opacity:.5}
    rien ne bouge ni ne clignote, mais les fondus et les changements de couleur restent pour garder un retour visuel calme */
 html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion=reduced] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
   transition-property:opacity,color,background-color,border-color,box-shadow!important;transition-duration:160ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+
+/* ---------- badges et cadres de profil ---------- */
+.pfr{--fc:#d6b67a;--sz:34px;position:relative;display:inline-grid;place-items:center;border-radius:50%;padding:max(3px,calc(var(--sz)*.085));flex:none;isolation:isolate;overflow:hidden;vertical-align:middle}
+.pfr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--fc)}
+.pfr .avatar{border-color:rgba(0,0,0,.55);background:#141416}
+.f-or::before{background:conic-gradient(#8a6a2c,#f3dc9b,#b38a3e,#fff1c4,#8a6a2c)}
+.f-or{box-shadow:0 0 calc(var(--sz)*.28) rgba(214,182,122,.32)}
+.f-argent::before{background:conic-gradient(#6f7680,#eef2f7,#9aa2ad,#fff,#6f7680)}
+.f-givre::before{background:conic-gradient(from 20deg,#bfe9ff,#5cc8ff,#fff,#7dd3fc,#bfe9ff)}
+.f-givre{box-shadow:0 0 calc(var(--sz)*.3) rgba(125,211,252,.4)}
+.f-flamme::before,.f-prisme::before{inset:-30%;border-radius:0;animation:pfrot 3s linear infinite}
+.f-flamme::before{background:conic-gradient(#ff3d00,#ffb300,#ff6d00,#ffd54f,#ff3d00)}
+.f-flamme{box-shadow:0 0 calc(var(--sz)*.35) rgba(255,109,0,.42)}
+.f-prisme::before{background:conic-gradient(#ff6b6b,#ffd166,#5ee6a0,#5cc8ff,#a78bfa,#ff7ad9,#ff6b6b);animation-duration:4.5s}
+.f-prisme{box-shadow:0 0 calc(var(--sz)*.35) rgba(167,139,250,.35)}
+.f-neon{box-shadow:0 0 calc(var(--sz)*.12) var(--fc),0 0 calc(var(--sz)*.45) color-mix(in srgb,var(--fc) 45%,transparent)}
+.f-etoiles::before{background:radial-gradient(1.5px 1.5px at 22% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 18%,#fff,transparent),radial-gradient(1px 1px at 62% 86%,#ffe7b0,transparent),radial-gradient(1px 1px at 14% 74%,#fff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),conic-gradient(#1b1f3a,#3b3f7a,#1b1f3a,#2a1f4a,#1b1f3a)}
+.f-lauriers::before{background:repeating-conic-gradient(#6f9a45 0 11deg,#d6b67a 11deg 16deg)}
+@keyframes pfrot{to{transform:rotate(1turn)}}
+.pbadge{--bc:#d6b67a;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;vertical-align:middle;color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,#0a0a0b);border:1px solid color-mix(in srgb,var(--bc) 45%,transparent);flex:none}
+.pbadge .i{width:14px;height:14px}
+.pbadge.lg{width:46px;height:46px;border-radius:14px}.pbadge.lg .i{width:26px;height:26px}
+.pbadge.xl{width:96px;height:96px;border-radius:26px}.pbadge.xl .i{width:52px;height:52px}
+.pbadge.r-mythique,.pbadge.r-prismatique,.pbadge.r-secrete{box-shadow:0 0 14px color-mix(in srgb,var(--bc) 45%,transparent)}
+.avlink{display:block;border-radius:50%;flex:none;text-decoration:none;line-height:0}
+.avlink:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.phead{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.phead h1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cos{margin:34px 0 40px}
+.cos h3{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px;font-family:inherit}
+.cosgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cosi{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:16px;color:var(--text);font:inherit;text-align:center;cursor:pointer;min-height:44px;
+  transition:transform var(--d-micro) var(--ease),border-color var(--d-ui) var(--ease),background-color var(--d-ui) var(--ease)}
+.cosi:hover{transform:translateY(-2px);border-color:var(--line2)}
+.cosi:active{transform:translateY(0) scale(.98)}
+.cosi.on{border-color:color-mix(in srgb,var(--rc) 70%,transparent);background:color-mix(in srgb,var(--rc) 8%,var(--s1))}
+.cosi .pv{height:64px;display:grid;place-items:center}
+.cosi b{font-weight:600;font-size:14.5px;line-height:1.2}
+.cosi small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.cosi .rr{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rc)}
+.cosi .tagon{position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gold);color:#1a1408}
+.cosi.lock{cursor:default}
+.cosi.lock:hover{transform:none}
+.cosi.lock .pv{filter:grayscale(1) brightness(.45);opacity:.7}
+.cosi.lock b{color:var(--mute)}
+.cosempty{color:var(--mute);font-size:14px;padding:6px 0}
+.cosrev{position:relative;text-align:center;max-width:420px;overflow:hidden}
+.cosrev .glow{position:absolute;left:50%;top:38%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 45%,transparent),transparent 65%);pointer-events:none}
+.cosrev .item{position:relative;height:150px;display:grid;place-items:center;margin:8px 0 14px}
+.cosrev h3{font-size:34px;margin-bottom:6px}
+.cosrev .row{justify-content:center;margin-top:20px}
+.cosprev{display:flex;align-items:center;gap:18px;padding:16px;border:1px dashed var(--line2);border-radius:14px;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -709,6 +761,14 @@ const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique
 const I = {
   box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
   dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+  flame:'<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4.2 3 7 7 7z"/>',
+  clover:'<circle cx="12" cy="7.5" r="3.5"/><circle cx="7.5" cy="12" r="3.5"/><circle cx="16.5" cy="12" r="3.5"/><path d="M12 12v9"/>',
+  diamond:'<path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6L12 21"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
   cards:'<rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 6.5v11A2.5 2.5 0 007.5 20H15"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>',
@@ -986,7 +1046,7 @@ function modal(html, opts = {}){
   return m;
 }
 let onClose = null;
-function closeModal(){ const m = $('#modal'); if(m) m.remove(); if(onClose){ const f = onClose; onClose = null; f(); } }
+function closeModal(){ const m = $('#modal'); if(m) m.remove(); if(onClose){ const f = onClose; onClose = null; f(); } if(S.cosQ && S.cosQ.length) setTimeout(showCosQ, 350); }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#modal') && !$('#modal').dataset.locked) closeModal(); });
 function ask(title, fields, okLabel = 'Valider', danger = false){
   return new Promise(res => {
@@ -1004,7 +1064,67 @@ function ask(title, fields, okLabel = 'Valider', danger = false){
 }
 
 /* ---------- session & jetons ---------- */
-async function loadMe(){ S.me = await rpc('casino_me', {p_token: S.token}); }
+async function loadMe(){
+  const [me] = await Promise.all([rpc('casino_me', {p_token: S.token}), loadCos()]);
+  S.me = me;
+}
+/* ---------- badges et cadres de profil ---------- */
+const BADGE_ICONS = {couronne:['crown','Couronne'], eclair:['bolt','Éclair'], etoile:['star','Étoile'], flocon:['snow','Flocon'], flamme:['flame','Flamme'], trefle:['clover','Trèfle'], diamant:['diamond','Diamant'], coeur:['heart','Cœur'], lune:['moon','Lune']};
+const FRAME_STYLES = {or:'Or', argent:'Argent', givre:'Givre', flamme:'Flamme (animé)', prisme:'Prisme (animé)', neon:'Néon (couleur au choix)', etoiles:'Ciel étoilé', lauriers:'Lauriers'};
+const COS_RAR = ['rare','epique','legendaire','mythique','prismatique','secrete'];
+S.cosQ = [];
+async function loadCos(){
+  try{ S.cos = await rpc('casino_my_cosmetics', {p_token: S.token}); }
+  catch(e){ S.cos = S.cos || {items: [], badge: null, frame: null}; return; }
+  const fresh = S.cos.items.filter(x => x.owned && !x.seen && !S.cosQ.some(q => q.id === x.id));
+  if(fresh.length){ S.cosQ.push(...fresh); setTimeout(showCosQ, 400); }
+}
+const myCos = kind => { const id = S.cos && (kind === 'badge' ? S.cos.badge : S.cos.frame); return id ? S.cos.items.find(x => x.id === id) : null; };
+const avHTML = (pseudo, f, sz = 34) => {
+  const a = `<span class="avatar" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * .4)}px">${esc((pseudo || '?')[0].toUpperCase())}</span>`;
+  return f ? `<span class="pfr f-${esc(f.style)}" style="--fc:${esc(f.color)};--sz:${sz}px" title="Cadre ${esc(f.name)}">${a}</span>` : a;
+};
+const badgeHTML = (b, size = '') => b ? `<span class="pbadge ${size} r-${esc(b.rarity)}" style="--bc:${esc(b.color)}" title="Badge ${esc(b.name)}" role="img" aria-label="Badge ${esc(b.name)}">${ic((BADGE_ICONS[b.style] || BADGE_ICONS.etoile)[0])}</span>` : '';
+const cosPreview = (it, big) => it.kind === 'badge' ? badgeHTML(it, big ? 'xl' : 'lg') : avHTML(S.me ? S.me.pseudo : '?', it, big ? 112 : 56);
+const rate = x => String(+x).replace('.', ',') + '\u00a0%';
+function cosSource(it){
+  const d = x => new Date(x).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
+  const how = [+it.pack_rate > 0 ? `booster ${rate(it.pack_rate)}` : '', +it.daily_rate > 0 ? `bonus du jour ${rate(it.daily_rate)}` : ''].filter(Boolean).join(' ou ');
+  let when = '';
+  if(it.ends_at && new Date(it.ends_at) < new Date()) when = 'Événement terminé';
+  else if(it.starts_at || it.ends_at) when = `Événement${it.starts_at ? ' du ' + d(it.starts_at) : ''}${it.ends_at ? ' au ' + d(it.ends_at) : ''}`;
+  if(!how && !when) return 'Offert par l\'admin';
+  return [when, when === 'Événement terminé' ? '' : how].filter(Boolean).join(' · ');
+}
+// découverte d'un objet rare : file d'attente, affichée dès qu'aucune autre fenêtre n'est ouverte
+async function showCosQ(){
+  if(!S.cosQ.length || $('#modal') || S.busy || !$('.shell[data-kind=player]')) return;
+  const it = S.cosQ.shift(), R = RAR[it.rarity] || RAR.legendaire;
+  const m = modal(`<div class="mbox cosrev" style="--rc:${R.c}"><div class="glow"></div>
+    <div class="eyebrow" style="color:${R.c}">Objet très rare obtenu</div>
+    <div class="item">${cosPreview(it, true)}</div>
+    <h3>${esc(it.name)}</h3><p class="muted">${it.kind === 'badge' ? 'Badge' : 'Cadre'} ${R.l.toLowerCase()}${it.source ? ' · ' + esc(it.source) : ''}</p>
+    ${it.description ? `<p class="muted" style="margin-top:8px;font-style:italic">« ${esc(it.description)} »</p>` : ''}
+    <div class="row"><button class="btn ghost" data-x>Plus tard</button><button class="btn brass" data-eq>Équiper</button></div></div>`, {locked: true});
+  rpc('casino_cosmetics_seen', {p_token: S.token}).catch(() => {});
+  S.cos.items.forEach(x => { if(x.owned) x.seen = true; });
+  sfx.big(); M.vibrate([30, 40, 60]);
+  M.animate($('.glow', m), [{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'scale(1)'}], {duration: M.D.cere, easing: M.E.ease});
+  M.animate($('.item', m), [{opacity: 0, transform: 'scale(.3) rotate(-12deg)'}, {opacity: 1, transform: 'scale(1) rotate(0)'}], {duration: M.D.scene + 200, easing: M.E.spring, delay: 120});
+  M.stagger($$('h3,p,.row', m), [{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {delay: 420});
+  const done = () => { closeModal(); setTimeout(showCosQ, 300); };
+  $('[data-x]', m).onclick = done;
+  $('[data-eq]', m).onclick = async () => { await equipCos(it); done(); };
+}
+async function equipCos(it, off){
+  try{
+    await rpc('casino_equip', {p_token: S.token, p_kind: it.kind, p_id: off ? null : it.id});
+    S.cos[it.kind === 'badge' ? 'badge' : 'frame'] = off ? null : it.id;
+    const av = $('#av'); if(av && $('.shell[data-kind=player]')) av.innerHTML = avHTML(S.me.pseudo, myCos('cadre'), 34);
+    if($('#pav')){ $('#pav').innerHTML = avHTML(S.me.pseudo, myCos('cadre'), 76); $('#pbd').innerHTML = badgeHTML(myCos('badge'), 'lg'); drawCos(); }
+    toast(off ? `${it.kind === 'badge' ? 'Badge' : 'Cadre'} retiré` : `${esc(it.name)} équipé`);
+  }catch(e){ toast(e.message, 'err'); }
+}
 async function loadCatalog(){ S.cat = await rpc('casino_catalog'); }
 async function loadInv(){ S.inv = await rpc('casino_my_cards', {p_token: S.token}); }
 let shownCoins = 0, coinAnim;
@@ -1056,7 +1176,7 @@ function render(){
         <button class="hbtn" data-snd></button>
         <button class="hbtn gift" id="gift" title="Bonus du jour">${ic('gift')}</button>
         <div class="wallet" title="Tes jetons"><span class="chip"></span><b class="num" data-coins>0</b></div>
-        <a class="avatar" href="#profil" title="Mon profil" id="av"></a>
+        <a class="avlink" href="#profil" title="Mon profil" id="av"></a>
       </header>
       <main id="main"></main>
       <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
@@ -1069,7 +1189,7 @@ function render(){
     shownCoins = S.me.coins;
   }
   setCoins(S.me.coins, false);
-  $('#av').textContent = S.me.pseudo[0].toUpperCase();
+  $('#av').innerHTML = avHTML(S.me.pseudo, myCos('cadre'), 34);
   $('#gift').classList.toggle('ready', !!S.me.daily_ready);
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
@@ -1135,6 +1255,7 @@ async function claimDaily(){
     const c = await rpc('casino_daily', {p_token: S.token});
     S.me.daily_ready = false; g.classList.remove('ready'); setCoins(c); sfx.win();
     toast(`Bonus récupéré : +${fmt(S.me.daily_amount)} jetons`);
+    loadCos();
     const d = $('.daily'); if(d){ d.style.transition = '.4s'; d.style.opacity = 0; d.style.transform = 'scale(.97)'; setTimeout(() => d.remove(), 400); }
   }catch(e){ toast(e.message, 'err'); }
   g.disabled = false;
@@ -1207,6 +1328,7 @@ async function openCase(cs){
   try{ [res] = await Promise.all([req, sleep(RM ? 0 : 750)]); }
   catch(e){ S.busy = false; closeModal(); return toast(e.message, 'err'); }
   setCoins(res.coins);
+  if(res.cosmetic){ res.cosmetic.owned = true; res.cosmetic.source = cs.name; S.cosQ.push(res.cosmetic); const own = S.cos && S.cos.items.find(x => x.id === res.cosmetic.id); if(own) Object.assign(own, {owned: true, seen: false, source: cs.name}); else if(S.cos) S.cos.items.push(res.cosmetic); }
   S.inv[res.card_id] = (S.inv[res.card_id] || 0) + 1;
   let win = cardById(res.card_id);
   if(!win){ await loadCatalog(); win = cardById(res.card_id); }
@@ -1837,8 +1959,8 @@ async function pBoard(main){
     const top = sorted.slice(0, 3);
     main.innerHTML = `<div class="lbwrap"><div class="eyebrow">Toute la classe</div><h1 class="page-title">Le <em>classement</em></h1><p class="page-sub">${m === 'coins' ? 'Les plus riches de la classe.' : 'Ceux qui ont le plus de cartes différentes.'}</p>
       <div class="seg" style="max-width:340px;margin-bottom:26px"><button data-l="coins" class="${m === 'coins' ? 'on' : ''}">Jetons</button><button data-l="cards" class="${m === 'cards' ? 'on' : ''}">Collection</button></div>
-      ${sorted.length ? `<div class="podium">${[1,0,2].map(i => top[i] ? `<div class="pod g${i + 1}"><span class="medal">${i + 1}</span><b>${esc(top[i].pseudo)}</b><div class="base num">${val(top[i])}</div></div>` : '<div></div>').join('')}</div>
-      <div class="lb">${sorted.map((p, i) => `<div class="lbr ${p.pseudo === S.me.pseudo ? 'me' : ''}"><span class="n num">${i + 1}</span><span class="avatar" style="width:32px;height:32px;font-size:13px">${esc(p.pseudo[0].toUpperCase())}</span><b>${esc(p.pseudo)}${p.pseudo === S.me.pseudo ? ' <span class="muted" style="font-weight:500">(toi)</span>' : ''}</b><span class="v num">${val(p)}</span></div>`).join('')}</div>`
+      ${sorted.length ? `<div class="podium">${[1,0,2].map(i => top[i] ? `<div class="pod g${i + 1}"><span class="medal">${i + 1}</span>${top[i].frame ? avHTML(top[i].pseudo, top[i].frame, 44) : ''}<b>${esc(top[i].pseudo)}${top[i].badge ? ' ' + badgeHTML(top[i].badge) : ''}</b><div class="base num">${val(top[i])}</div></div>` : '<div></div>').join('')}</div>
+      <div class="lb">${sorted.map((p, i) => `<div class="lbr ${p.pseudo === S.me.pseudo ? 'me' : ''}"><span class="n num">${i + 1}</span>${avHTML(p.pseudo, p.frame, 32)}<b>${esc(p.pseudo)}${p.badge ? ' ' + badgeHTML(p.badge) : ''}${p.pseudo === S.me.pseudo ? ' <span class="muted" style="font-weight:500">(toi)</span>' : ''}</b><span class="v num">${val(p)}</span></div>`).join('')}</div>`
       : `<div class="empty"><b>Personne pour l'instant</b></div>`}</div>`;
     $$('[data-l]', main).forEach(b => b.onclick = () => { S.lbMode = b.dataset.l; draw(); });
   };
@@ -1847,16 +1969,40 @@ async function pBoard(main){
 
 /* ---------- profil ---------- */
 async function pProfile(main){
-  main.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:26px"><div><h1 class="page-title">${esc(S.me.pseudo)}</h1><p class="muted num">${fmt(S.me.coins)} jetons</p></div><button class="btn danger" id="lo">${ic('out')}Se déconnecter</button></div>
+  main.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:26px"><div class="phead"><span id="pav">${avHTML(S.me.pseudo, myCos('cadre'), 76)}</span><div><h1 class="page-title">${esc(S.me.pseudo)}<span id="pbd">${badgeHTML(myCos('badge'), 'lg')}</span></h1><p class="muted num">${fmt(S.me.coins)} jetons</p></div></div><button class="btn danger" id="lo">${ic('out')}Se déconnecter</button></div>
     <div class="panel pref"><div><b>Animations réduites</b><p class="muted">Coupe les mouvements, les secousses et les flashs. Les fondus restent. ${M.system() ? 'Activé par le réglage de ton appareil.' : 'Mémorisé sur cet appareil.'}</p></div>
       <label class="toggle"><input type="checkbox" id="rmset" ${M.reduced() ? 'checked' : ''} ${M.system() ? 'disabled' : ''}><span class="sr">Animations réduites</span></label></div>
+    <section class="cos" id="cos" aria-labelledby="cosh"></section>
     <h2 style="margin-bottom:14px;font-size:32px">Historique des jetons</h2><div class="hist" id="hist"><div class="muted">Chargement…</div></div>`;
   $('#lo').onclick = () => logout();
+  drawCos();
+  loadCos().then(() => { if(route() === 'profil') drawCos(); });
   $('#rmset').onchange = e => { M.set(e.target.checked); toast(e.target.checked ? 'Animations réduites activées' : 'Animations complètes activées'); };
   try{
     const h = await rpc('casino_history', {p_token: S.token});
     $('#hist').innerHTML = h.length ? h.map(x => `<div><span>${esc(x.detail || x.kind)}<br><small class="muted">${new Date(x.at).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'})}</small></span><span class="num ${x.amount >= 0 ? 'p' : 'm'}">${x.amount >= 0 ? '+' : ''}${fmt(x.amount)}</span></div>`).join('') : '<div class="muted">Aucun mouvement pour l\'instant.</div>';
   }catch(e){ toast(e.message, 'err'); }
+}
+
+function drawCos(){
+  const box = $('#cos'); if(!box || !S.cos) return;
+  const items = S.cos.items, owned = items.filter(x => x.owned).length;
+  const tile = it => {
+    const R = RAR[it.rarity] || RAR.legendaire, on = it.id === (it.kind === 'badge' ? S.cos.badge : S.cos.frame);
+    const sub = it.owned ? (on ? 'Porté · touche pour retirer' : 'Touche pour équiper') : cosSource(it);
+    return `<button class="cosi ${it.owned ? '' : 'lock'} ${on ? 'on' : ''}" style="--rc:${R.c}" data-cos="${it.id}" ${it.owned ? `aria-pressed="${on}"` : 'aria-disabled="true"'}>
+      ${on ? '<span class="tagon">Porté</span>' : ''}<span class="pv">${cosPreview(it)}</span><span class="rr">${R.l}</span><b>${esc(it.name)}</b><small>${esc(sub)}</small>
+      <small>${it.holders ? `${it.holders} joueur${it.holders > 1 ? 's' : ''} sur toute la classe` : 'Personne ne l\'a encore'}</small></button>`;
+  };
+  const group = (kind, label) => { const l = items.filter(x => x.kind === kind); return `<h3>${label}</h3>${l.length ? `<div class="cosgrid">${l.map(tile).join('')}</div>` : '<p class="cosempty">Aucun pour l\'instant. Les prochains arriveront avec les événements.</p>'}`; };
+  box.innerHTML = `<h2 id="cosh" style="font-size:32px">Badges et cadres <span class="muted num" style="font-size:20px">${owned}/${items.length}</span></h2>
+    <p class="muted" style="max-width:62ch;margin-top:6px">Ils sont très rares. Ils tombent parfois en ouvrant un booster, ou avec le bonus du jour certains jours d'événement. Chacun ne peut être obtenu qu'une fois.</p>
+    ${group('cadre', 'Cadres')}${group('badge', 'Badges')}`;
+  if(!M.reduced()) M.stagger($$('.cosi', box), [{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}]);
+  $$('.cosi:not(.lock)', box).forEach(b => b.onclick = async () => {
+    const it = items.find(x => x.id === b.dataset.cos), on = it.id === (it.kind === 'badge' ? S.cos.badge : S.cos.frame);
+    await equipCos(it, on);
+  });
 }
 
 /* =================================================================
@@ -1865,7 +2011,7 @@ async function pProfile(main){
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
 async function loadAdmin(){ S.ad = await adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'); }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => t[0] !== 'equipe' || S.who.owner);
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -1910,7 +2056,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2200,6 +2346,64 @@ function aSeasons(av, edit){
   if($('#sedel', av)) $('#sedel', av).onclick = async () => {
     if(!await ask('Supprimer cette saison ?', [{type: 'info', label: `« ${esc(se.name)} » sera supprimée. Ses ${se.cards} carte(s) deviendront des cartes permanentes et ses ${se.cases} booster(s) des boosters permanents. Pour arrêter la saison sans rien changer, avance plutôt sa date de fin.`}], 'Supprimer', true)) return;
     try{ await adminRpc('casino_admin_delete_season', {p_id: se.id}); toast('Saison supprimée'); await loadAdmin(); aSeasons(av); loadCatalog().catch(() => {}); }catch(err){ toast(err.message, 'err'); }
+  };
+}
+
+/* ---------- badges et cadres (admin) ---------- */
+async function aCosmetics(av, edit){
+  if(!S.ad.cosmetics){ av.innerHTML = '<p class="muted">Chargement…</p>'; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); }catch(e){ return toast(e.message, 'err'); } }
+  const list = S.ad.cosmetics, cases = S.ad.cases || [];
+  const x = edit || {id: null, kind: 'cadre', name: '', description: '', rarity: 'legendaire', style: 'or', color: '#d6b67a', pack_rate: 0.5, case_ids: [], daily_rate: 0, starts_at: null, ends_at: null, active: true};
+  const opts = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(Array.isArray(l) ? l[1] : l)}</option>`).join('');
+  av.innerHTML = `<div class="creator eq">
+    <form class="panel" id="cof"><h2 style="font-size:30px;margin-bottom:6px">${x.id ? 'Modifier l\'objet' : 'Nouvel objet de profil'}</h2>
+      <p class="muted" style="margin-bottom:18px">Un badge s'affiche à côté du pseudo, un cadre autour de l'avatar, dans le profil et le classement. Chaque joueur ne peut l'obtenir qu'une fois. Garde des chances très basses : 0,5 % par booster, c'est environ un booster sur 200.</p>
+      <div class="cosprev" id="copv"></div>
+      <div class="two"><label class="field"><span>Type</span><select class="inp" name="kind">${opts({cadre: 'Cadre d\'avatar', badge: 'Badge'}, x.kind)}</select></label>
+        <label class="field"><span>Rareté</span><select class="inp" name="rarity">${COS_RAR.map(r => `<option value="${r}" ${r === x.rarity ? 'selected' : ''}>${RAR[r].l}</option>`).join('')}</select></label></div>
+      <label class="field"><span>Nom</span><input class="inp" name="name" required maxlength="40" value="${esc(x.name)}" placeholder="Cadre de Noël"></label>
+      <label class="field"><span>Phrase (facultatif)</span><input class="inp" name="description" maxlength="140" value="${esc(x.description || '')}" placeholder="Seuls les plus chanceux l'ont eu."></label>
+      <div class="two"><label class="field"><span>Apparence</span><select class="inp" name="style" id="costy"></select></label>
+        <label class="field"><span>Couleur</span><input class="inp" name="color" type="color" value="${esc(x.color)}" style="height:46px;padding:4px"></label></div>
+      <div class="two"><label class="field"><span>Chance par booster ouvert (%)</span><input class="inp num" name="pack_rate" type="number" min="0" max="100" step="0.01" value="${+x.pack_rate}"></label>
+        <label class="field"><span>Chance au bonus du jour (%)</span><input class="inp num" name="daily_rate" type="number" min="0" max="100" step="0.01" value="${+x.daily_rate}"></label></div>
+      <label class="field"><span>Boosters concernés (aucun coché = tous)</span><div class="filters" style="flex-wrap:wrap">${cases.map(c => `<label class="pill"><input type="checkbox" name="case" value="${c.id}" ${(x.case_ids || []).includes(c.id) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('') || '<span class="muted">Aucun booster</span>'}</div></label>
+      <p class="muted" style="font-size:13px;margin:-4px 0 12px">Événement : l'objet ne peut tomber qu'entre ces deux dates. Laisse vide pour qu'il tombe toute l'année.</p>
+      <div class="two"><label class="field"><span>Début de l'événement</span><input class="inp" name="starts_at" type="datetime-local" value="${x.starts_at ? localInput(x.starts_at) : ''}"></label>
+        <label class="field"><span>Fin de l'événement</span><input class="inp" name="ends_at" type="datetime-local" value="${x.ends_at ? localInput(x.ends_at) : ''}"></label></div>
+      <label class="row" style="gap:10px;margin-bottom:16px"><input type="checkbox" name="active" ${x.active ? 'checked' : ''}> Actif (décoché : ne tombe plus et disparaît des objets à gagner, mais ceux qui l'ont le gardent)</label>
+      <div class="row"><button class="btn brass">${x.id ? 'Enregistrer' : 'Créer l\'objet'}</button>${x.id ? `<button type="button" class="btn ghost" id="conew">${ic('plus')}Nouveau</button><button type="button" class="btn ghost" id="cogive">${ic('gift')}Offrir à un joueur</button><button type="button" class="btn danger" id="codel">Supprimer</button>` : ''}</div>
+    </form>
+    <div><h2 style="font-size:30px;margin-bottom:14px">Objets <span class="muted" style="font-weight:500">${list.length}</span></h2>
+      <div class="alist">${list.map(c => `<div class="aitem" style="${c.active ? '' : 'opacity:.55'}">${c.kind === 'badge' ? badgeHTML(c, 'lg') : avHTML('A', c, 46)}
+        <div class="t"><b>${esc(c.name)}</b><small>${c.kind === 'badge' ? 'Badge' : 'Cadre'} ${RAR[c.rarity] ? RAR[c.rarity].l.toLowerCase() : ''} · ${esc(cosSource(c))} · ${c.holders} joueur${c.holders > 1 ? 's' : ''}</small></div>
+        <button class="btn ghost sm" data-e="${c.id}">Modifier</button></div>`).join('') || '<div class="empty"><b>Aucun objet</b>Crée le premier cadre ou badge à gauche.</div>'}</div></div></div>`;
+  const f = $('#cof', av), sty = $('#costy', av);
+  const fillStyles = () => { const k = f.kind.value, cur = sty.value || x.style; sty.innerHTML = opts(k === 'badge' ? BADGE_ICONS : FRAME_STYLES, cur); if(!sty.value) sty.selectedIndex = 0; };
+  const prev = () => { const it = {kind: f.kind.value, style: sty.value, color: f.color.value, rarity: f.rarity.value, name: f.name.value || 'Aperçu'};
+    $('#copv', av).innerHTML = `${it.kind === 'badge' ? badgeHTML(it, 'lg') + badgeHTML(it) : avHTML('A', it, 72) + avHTML('A', it, 32)}<span class="muted">Aperçu dans le profil et dans le classement</span>`; };
+  fillStyles(); prev();
+  f.kind.onchange = () => { fillStyles(); prev(); };
+  f.oninput = prev;
+  f.onsubmit = async e => {
+    e.preventDefault(); const fd = new FormData(f);
+    const iso = v => v ? new Date(v).toISOString() : null;
+    const d = {id: x.id, kind: fd.get('kind'), name: fd.get('name'), description: fd.get('description'), rarity: fd.get('rarity'), style: fd.get('style'), color: fd.get('color'),
+      pack_rate: fd.get('pack_rate'), daily_rate: fd.get('daily_rate'), case_ids: fd.getAll('case'), starts_at: iso(fd.get('starts_at')), ends_at: iso(fd.get('ends_at')), active: fd.get('active') === 'on'};
+    try{ const id = await adminRpc('casino_admin_save_cosmetic', {d}); toast('Objet enregistré'); S.ad.cosmetics = null; await aCosmetics(av); aCosmetics(av, S.ad.cosmetics.find(c => c.id === id)); }
+    catch(err){ toast(err.message, 'err'); }
+  };
+  $$('[data-e]', av).forEach(b => b.onclick = () => aCosmetics(av, list.find(c => c.id === b.dataset.e)));
+  if($('#conew', av)) $('#conew', av).onclick = () => aCosmetics(av);
+  if($('#cogive', av)) $('#cogive', av).onclick = async () => {
+    const r = await ask(`Offrir « ${x.name} »`, [{type: 'select', name: 'pl', label: 'Joueur', options: (S.ad.players || []).map(p => ({v: p.id, l: p.pseudo}))}], 'Offrir');
+    if(!r) return;
+    try{ await adminRpc('casino_admin_give_cosmetic', {p_player: r.pl, p_id: x.id}); toast('Objet offert. Le joueur le découvrira à sa prochaine connexion.'); S.ad.cosmetics = null; await aCosmetics(av); aCosmetics(av, S.ad.cosmetics.find(c => c.id === x.id)); }
+    catch(err){ toast(err.message, 'err'); }
+  };
+  if($('#codel', av)) $('#codel', av).onclick = async () => {
+    if(!await ask('Supprimer cet objet ?', [{type: 'info', label: `« ${esc(x.name)} » sera retiré à tous les joueurs qui l'ont (${x.holders}). Pour seulement arrêter les tirages, décoche « Actif ».`}], 'Supprimer', true)) return;
+    try{ await adminRpc('casino_admin_delete_cosmetic', {p_id: x.id}); toast('Objet supprimé'); S.ad.cosmetics = null; aCosmetics(av); }catch(err){ toast(err.message, 'err'); }
   };
 }
 
