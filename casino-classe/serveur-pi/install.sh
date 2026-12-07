@@ -86,6 +86,8 @@ systemctl enable --now avahi-daemon; systemctl restart avahi-daemon
 say "Gardien et services"
 install -d -m 755 /opt/casino/gardien
 install -m 755 gardien/gardien.py /opt/casino/gardien/gardien.py
+install -d -m 755 /opt/casino/gardien/controle
+install -m 644 gardien/controle/* /opt/casino/gardien/controle/
 install -m 644 systemd/*.service systemd/*.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now casino-postgrest casino-sauvegarde.timer

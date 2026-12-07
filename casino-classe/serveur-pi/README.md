@@ -88,6 +88,17 @@ Sécurité : le serveur envoie un défi à usage unique (valable 20 s), l'ESP32 
 
 Si le Wi-Fi de l'école demande une page de connexion (portail captif), l'ESP32 ne pourra pas s'y connecter : utilise le partage de connexion de ton téléphone comme second réseau.
 
+## Appli de contrôle (téléphone)
+
+Adresse : `https://<ton-pi>.ts.net/controle/`. Elle est réservée à tes appareils propriétaire. Sur un appareil qui ne l'est pas encore, elle demande le code admin principal.
+
+- **Installer sur l'écran d'accueil.** Sur Android (Chrome) : menu ⋮ → *Ajouter à l'écran d'accueil* (ou *Installer l'appli*). Sur iPhone (Safari) : bouton Partager → *Sur l'écran d'accueil*.
+- **Sur iPhone,** l'appli installée a ses propres cookies, séparés de Safari : au premier lancement, elle redemande le code admin principal. C'est normal, une seule fois suffit.
+- **Suspendre les accès :** tout le monde sauf toi voit la page noire. Les visiteurs gardent leur accès, et **Rouvrir le casino** les fait revenir d'un coup. Le kill switch, lui, suspend chaque visiteur, qu'il faut ensuite rouvrir un par un.
+- **En attente :** accepte ou refuse les demandes d'accès et rouvre les visiteurs suspendus par le kill switch.
+- **Redémarrer** et **Éteindre** demandent une confirmation. On voit aussi la température, le processeur, la mémoire, le disque, l'état des services et les dernières alertes.
+- **Rallumer :** un Pi éteint n'écoute plus rien, donc ni l'appli ni rien d'autre ne peut le rallumer à distance. Il faut couper puis remettre son courant. Une prise connectée (avec son appli) permet de le faire de partout.
+
 ## Rouvrir après un kill switch
 
 1. Mode **extinction** seulement : à la maison, débranche puis rebranche le Pi. Il redémarre **fermé**.
@@ -111,7 +122,7 @@ Tu as perdu le cookie de ton appareil (navigateur vidé) ? `/acces/proprio` marc
 | État des services | `systemctl status casino-gardien casino-postgrest caddy` |
 | Journal du gardien | `journalctl -u casino-gardien -f` |
 | Mettre à jour le site | `sudo ./publier-site.sh` |
-| Mettre à jour le gardien ou les réglages | `sudo ./install.sh` |
+| Mettre à jour le gardien, l'appli de contrôle et Caddy | `sudo ./mettre-a-jour.sh` |
 | Administrer le Pi de n'importe où | `tailscale ssh <utilisateur>@casino` (depuis un appareil relié à ton compte Tailscale) |
 | Sauvegardes (chaque nuit, 14 jours) | `/var/backups/casino/` |
 | Restaurer une sauvegarde | `sudo -u postgres pg_restore --clean -d casino /var/backups/casino/casino-AAAA-MM-JJ.dump` |
@@ -124,7 +135,9 @@ Tu as perdu le cookie de ton appareil (navigateur vidé) ? `/acces/proprio` marc
 | `install.sh` | installe et configure tout, Tailscale compris (rejouable) |
 | `migrer-supabase.sh` | copie le Casino depuis Supabase |
 | `publier-site.sh` | publie `index.html` en le branchant sur le Pi |
+| `mettre-a-jour.sh` | met à jour un Pi déjà installé (gardien, appli, Caddy, base, site) |
 | `gardien/gardien.py` | contrôle d'accès, page de demande, page noire, kill switch, analyse |
+| `gardien/controle/` | appli de contrôle pour téléphone (`/controle/`) |
 | `db/init.sql`, `db/pi.sql` | rôles de l'API, tables et fonctions `casino_net_*` |
 | `config/` | Caddy, PostgREST, dnsmasq, logrotate, modèle de `casino.env` |
 | `systemd/` | services et sauvegarde nocturne |

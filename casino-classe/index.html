@@ -2782,7 +2782,10 @@ async function aNet(av){
   const table = (rows, cols, row) => rows.length ? `<div class="tablewrap"><table class="pl"><thead><tr>${cols.map(c => `<th${c[1] ? ` class="${c[1]}"` : ''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>` : '';
   const vol = d => `${fmtB(+d.rx24 + +d.tx24)}<small class="muted nmac">${d.hits24} requêtes</small>`;
   const mode = n.state.lockdown_mode === 'extinction' ? 'puis serveur éteint' : 'serveur resté allumé';
-  av.innerHTML = `${n.state.lockdown ? `<div class="panel nlock"><div><h2>Kill switch déclenché le ${fmtT(n.state.lockdown_at)}</h2><p class="muted">Page noire pour tout le monde sauf tes appareils (${mode}). Rouvre les visiteurs un par un ci-dessous, puis rouvre le casino pour accepter de nouveau les demandes d'accès.</p></div><button class="btn brass" id="nunl">${ic('undo')}Rouvrir le casino</button></div>` : ''}
+  const pause = n.state.lockdown_mode === 'pause';
+  av.innerHTML = `${n.state.lockdown ? `<div class="panel nlock"><div><h2>${pause ? 'Accès suspendus' : 'Kill switch déclenché'} le ${fmtT(n.state.lockdown_at)}</h2><p class="muted">${pause
+    ? "Suspendus depuis l'appli de contrôle : page noire pour tout le monde sauf tes appareils. À la réouverture, chacun retrouve son accès."
+    : `Page noire pour tout le monde sauf tes appareils (${mode}). Rouvre les visiteurs un par un ci-dessous, puis rouvre le casino pour accepter de nouveau les demandes d'accès.`}</p></div><button class="btn brass" id="nunl">${ic('undo')}Rouvrir le casino</button></div>` : ''}
     <div class="panel" style="margin-bottom:20px"><h2 style="font-size:26px;margin-bottom:12px">Demandes d'accès <span class="muted" style="font-weight:500">${pend.length}</span></h2>
       ${pend.length ? `<div class="nreq">${pend.map(d => `<div class="nrow"><div>${who(d)}<small class="muted">Demandé le ${fmtT(d.requested_at)}</small></div>
         <div class="nbtns"><button class="btn brass sm" data-n="autorise" data-id="${esc(d.id)}">${ic('check')}Accepter</button><button class="btn ghost sm" data-n="refuse" data-id="${esc(d.id)}">${ic('x')}Refuser</button></div></div>`).join('')}</div>`

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Serveur">
+<title>Contrôle du serveur</title>
+<link rel="manifest" href="/controle/app.webmanifest">
+<link rel="icon" href="/controle/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/controle/icone-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0a0a0b;--s1:#131315;--s2:#1a1a1d;--line:rgba(255,255,255,.07);--ink:#eeece6;--mut:#a29e95;--dim:#6f6c66;
+  --gold:#d6b67a;--ok:#5fbf8a;--warn:#e7a54a;--bad:#ef6b6b;--r:16px}
+html{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+main{max-width:520px;margin:0 auto}
+h1{font:400 34px/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+h1 em{color:var(--gold)}
+h2{font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:28px 4px 10px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:var(--s1);border:1px solid var(--line);font-size:13px;color:var(--mut);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.ok i{background:var(--ok)}.pill.warn i{background:var(--warn)}.pill.bad i{background:var(--bad)}
+.upd{font-size:12px;color:var(--dim);margin-top:6px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.state{margin-top:22px;display:grid;gap:14px}
+.state b{display:block;font:400 26px/1.15 Georgia,serif}
+.state p{color:var(--mut);font-size:14px;margin-top:4px}
+.state.locked{border-color:rgba(231,165,74,.35);background:linear-gradient(180deg,rgba(231,165,74,.08),transparent 70%),var(--s1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);
+  background:var(--s2);font-weight:600;font-size:16px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.gold{background:var(--gold);color:#1a1408;border-color:transparent}
+.btn.warn{background:rgba(231,165,74,.14);color:#f3c27f;border-color:rgba(231,165,74,.3)}
+.btn.bad{background:rgba(239,107,107,.12);color:#f59a9a;border-color:rgba(239,107,107,.3)}
+.btn svg{width:20px;height:20px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{padding:14px 16px}
+.m small{display:block;font-size:12px;color:var(--dim)}
+.m b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.m .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:10px;overflow:hidden}
+.m .bar span{display:block;height:100%;border-radius:2px;background:var(--mut);transition:width .4s}
+.m .bar span.hot{background:var(--warn)}.m .bar span.vhot{background:var(--bad)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
+.row .who b{display:block;font-weight:600}.row .who small{display:block;font-size:13px;color:var(--dim)}
+.acts{display:flex;gap:8px;flex:none}
+.sm{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);font-weight:600;font-size:14px}
+.sm.gold{background:var(--gold);color:#1a1408;border-color:transparent}
+.svc{display:flex;align-items:center;gap:10px;font-size:15px}
+.svc i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.svc i.off{background:var(--bad)}
+.svc span{margin-left:auto;font-size:13px;color:var(--dim)}
+.list{display:grid;gap:10px}
+.al{font-size:14px;color:var(--mut);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.al i{width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--dim)}
+.al i.attention{background:var(--warn)}.al i.grave{background:var(--bad)}
+.al small{grid-column:2;font-size:12px;color:var(--dim)}
+.power{display:grid;gap:10px}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+.empty{color:var(--dim);font-size:14px}
+.center{min-height:70vh;display:grid;place-items:center;text-align:center}
+.center p{color:var(--mut);margin:10px auto 22px;max-width:340px}
+input{width:100%;font:inherit;color:inherit;background:var(--s1);border:1px solid #2a2a2e;border-radius:12px;padding:14px 16px;min-height:52px;margin-bottom:10px}
+.err{color:#ff8a8a;min-height:1.4em;margin-top:8px;font-size:14px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);margin:0 auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog{margin:auto auto 0;width:100%;max-width:520px;border:0;border-radius:22px 22px 0 0;background:var(--s1);color:var(--ink);
+  padding:24px 18px calc(env(safe-area-inset-bottom) + 18px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{font:400 26px/1.15 Georgia,serif}
+dialog p{color:var(--mut);margin:8px 0 20px;font-size:15px}
+dialog .power{grid-template-columns:1fr 1fr}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);opacity:0;
+  background:#23232a;border:1px solid var(--line);padding:12px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,480px);
+  transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><div class="center"><div><div class="spin"></div><p>Connexion au serveur…</p></div></div></main>
+
+<dialog id="dlg">
+  <h3 id="dlg-t"></h3>
+  <p id="dlg-p"></p>
+  <div class="power"><button class="btn" id="dlg-no">Annuler</button><button class="btn" id="dlg-yes"></button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const I = {
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg>',
+  reboot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
+};
+let S = null, timer = 0, busy = false, waitingBack = null;
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800);
+}
+const fmtB = n => { const u = ['o', 'Ko', 'Mo', 'Go', 'To']; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return (i > 1 ? n.toFixed(1) : Math.round(n)) + ' ' + u[i]; };
+function fmtUp(s) {
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+}
+function ago(iso) {
+  if (!iso) return '';
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return 'à l\'instant';
+  if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`;
+  return new Date(iso).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+}
+const pct = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
+const heat = p => p >= 90 ? 'vhot' : p >= 75 ? 'hot' : '';
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Casino-Controle': '1'},
+    body: JSON.stringify(body), cache: 'no-store'} : {cache: 'no-store'});
+  let j = {}; try { j = await r.json(); } catch (_) {}
+  if (!r.ok) { const e = new Error(j.error || j.message || `Erreur ${r.status}`); e.status = r.status; throw e; }
+  return j;
+}
+
+async function refresh() {
+  clearTimeout(timer);
+  try {
+    S = await api('/controle/etat');
+    if (waitingBack) { toast(waitingBack === 'reboot' ? 'Le Pi est de retour.' : 'Serveur joignable.'); waitingBack = null; }
+    render();
+  } catch (e) {
+    if (e.status === 403) return renderEnrol();
+    if (waitingBack === 'off') return renderOff();
+    renderDown();
+  }
+  timer = setTimeout(refresh, document.hidden ? 30000 : 5000);
+}
+
+function render() {
+  const s = S, lock = s.lockdown;
+  const memP = pct(s.mem.used, s.mem.total), diskP = pct(s.disk.used, s.disk.total);
+  const cpuP = pct(s.load[0], s.cpus), tempP = s.temp == null ? 0 : pct(s.temp, 85);
+  const down = Object.entries(s.services).filter(([, v]) => v !== 'active');
+  const pill = lock ? ['warn', 'Accès suspendus'] : down.length ? ['bad', 'Service en panne'] : ['ok', 'En ligne'];
+  const modeTxt = s.mode === 'pause' ? 'depuis cette appli' : s.mode === 'extinction' ? 'par le kill switch (extinction)' : 'par le kill switch';
+  const c = s.counts;
+  const wait = s.waiting.map(d => `<div class="row"><div class="who"><b>${esc(d.name || 'Sans nom')}</b>
+      <small>${d.status === 'demande' ? 'Demande' : 'Suspendu'} ${ago(d.at)} · ${esc(d.device || '')}</small></div>
+      <div class="acts"><button class="sm gold" data-act="autoriser" data-id="${esc(d.id)}">${d.status === 'demande' ? 'Accepter' : 'Rouvrir'}</button>
+      <button class="sm" data-act="refuser" data-id="${esc(d.id)}" aria-label="Refuser ${esc(d.name || '')}">Refuser</button></div></div>`).join('');
+  app.innerHTML = `
+    <div class="top"><div><h1>Le <em>serveur</em></h1><div class="upd">En marche depuis ${fmtUp(s.uptime)} · mis à jour ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}</div></div>
+      <span class="pill ${pill[0]}"><i></i>${pill[1]}</span></div>
+
+    <div class="card state ${lock ? 'locked' : ''}">
+      <div><b>${lock ? 'Accès suspendus' : 'Casino ouvert'}</b>
+      <p>${lock ? `Page noire pour tout le monde sauf toi, ${modeTxt}, ${ago(s.since)}.`
+        : `${c.autorise} visiteur${c.autorise > 1 ? 's' : ''} autorisé${c.autorise > 1 ? 's' : ''}, ${c.visiteurs_1h} actif${c.visiteurs_1h > 1 ? 's' : ''} cette dernière heure.`}</p></div>
+      ${lock ? `<button class="btn gold" data-act="rouvrir">${I.play}Rouvrir le casino</button>`
+        : `<button class="btn warn" data-act="suspendre">${I.pause}Suspendre les accès</button>`}
+    </div>
+
+    ${s.waiting.length ? `<h2>En attente · ${s.waiting.length}</h2><div class="card">${wait}</div>` : ''}
+
+    <h2>Raspberry Pi</h2>
+    <div class="grid">
+      <div class="card m"><small>Température</small><b>${s.temp == null ? '–' : s.temp.toLocaleString('fr-FR') + ' °C'}</b><div class="bar"><span class="${s.temp >= 80 ? 'vhot' : s.temp >= 70 ? 'hot' : ''}" style="width:${tempP}%"></span></div></div>
+      <div class="card m"><small>Processeur</small><b>${cpuP} %</b><div class="bar"><span class="${heat(cpuP)}" style="width:${cpuP}%"></span></div></div>
+      <div class="card m"><small>Mémoire · ${fmtB(s.mem.total)}</small><b>${memP} %</b><div class="bar"><span class="${heat(memP)}" style="width:${memP}%"></span></div></div>
+      <div class="card m"><small>Disque · ${fmtB(s.disk.total)}</small><b>${diskP} %</b><div class="bar"><span class="${heat(diskP)}" style="width:${diskP}%"></span></div></div>
+    </div>
+
+    <h2>Services</h2>
+    <div class="card list">${Object.entries(s.services).map(([k, v]) => `<div class="svc"><i class="${v === 'active' ? '' : 'off'}"></i>${{
+      caddy: 'Site web (Caddy)', 'casino-postgrest': 'API du casino', postgresql: 'Base de données', tailscaled: 'Accès Internet (Tailscale)', dnsmasq: 'DNS de la maison'}[k] || esc(k)}
+      <span>${v === 'active' ? 'en marche' : esc(v)}</span></div>`).join('')}</div>
+
+    <h2>Alertes${s.unseen ? ` · ${s.unseen} non vue${s.unseen > 1 ? 's' : ''}` : ''}</h2>
+    <div class="card list">${s.alerts.length ? s.alerts.map(a => `<div class="al"><i class="${esc(a.level)}"></i><span>${esc(a.detail)}</span><small>${ago(a.at)}</small></div>`).join('')
+      : '<p class="empty">Aucune alerte.</p>'}</div>
+
+    <h2>Alimentation</h2>
+    <div class="card"><div class="power">
+      <button class="btn" data-act="redemarrer">${I.reboot}Redémarrer</button>
+      <button class="btn bad" data-act="eteindre">${I.power}Éteindre</button></div>
+      <p class="note">Une fois éteint, le Pi n'écoute plus rien : pour le rallumer, il faut couper puis remettre son courant (prise connectée ou débrancher le câble).</p></div>`;
+}
+
+function renderDown() {
+  app.innerHTML = `<div class="center"><div><div class="spin"></div><h1>Serveur <em>injoignable</em></h1>
+    <p>Le Pi redémarre, n'a plus Internet ou est éteint. Je réessaie toutes les 5 secondes.</p>
+    <button class="btn" onclick="refresh()">Réessayer maintenant</button></div></div>`;
+}
+function renderOff() {
+  app.innerHTML = `<div class="center"><div><h1>Pi <em>éteint</em></h1>
+    <p>Pour le rallumer, coupe puis remets son courant. Il revient en ligne environ une minute après.</p>
+    <button class="btn" onclick="refresh()">Vérifier s'il est revenu</button></div></div>`;
+}
+function renderEnrol() {
+  app.innerHTML = `<div class="center"><div style="width:100%"><h1>Appareil <em>inconnu</em></h1>
+    <p>Cette appli est réservée aux appareils du propriétaire. Entre le code admin principal pour enregistrer ce téléphone.</p>
+    <form id="enrol"><label class="sr" for="code" style="position:absolute;left:-9999px">Code admin principal</label>
+      <input id="code" name="code" autocomplete="off" autocapitalize="characters" placeholder="Code admin principal" required>
+      <button class="btn gold">Enregistrer ce téléphone</button><div class="err" id="err"></div></form></div></div>`;
+  $('#enrol').onsubmit = async ev => {
+    ev.preventDefault();
+    const b = ev.target.querySelector('button'); b.disabled = true; $('#err').textContent = '';
+    try {
+      const r = await fetch('/acces/proprio', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({code: $('#code').value.trim()})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Erreur');
+      toast('Téléphone enregistré.'); refresh();
+    } catch (e) { $('#err').textContent = e.message; b.disabled = false; }
+  };
+}
+
+const CONFIRM = {
+  suspendre: ['Suspendre les accès ?', 'Tout le monde sauf toi voit une page noire. Les visiteurs gardent leur accès : ils reviennent dès que tu rouvres.', 'Suspendre', 'warn'],
+  redemarrer: ['Redémarrer le Pi ?', 'Le site est coupé environ une minute, puis tout repart tout seul.', 'Redémarrer', 'gold'],
+  eteindre: ['Éteindre le Pi ?', 'Le site s\'arrête. Tu ne pourras pas le rallumer depuis cette appli : il faudra couper puis remettre son courant.', 'Éteindre', 'bad'],
+};
+function confirmDlg(act) {
+  return new Promise(res => {
+    const [t, p, yes, cls] = CONFIRM[act], d = $('#dlg');
+    $('#dlg-t').textContent = t; $('#dlg-p').textContent = p;
+    const y = $('#dlg-yes'); y.textContent = yes; y.className = 'btn ' + cls;
+    const done = v => { d.close(); res(v); };
+    y.onclick = () => done(true); $('#dlg-no').onclick = () => done(false); d.oncancel = () => res(false);
+    d.showModal(); $('#dlg-no').focus();
+  });
+}
+
+app.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || busy) return;
+  const act = b.dataset.act;
+  if (CONFIRM[act] && !(await confirmDlg(act))) return;
+  busy = true; b.disabled = true;
+  try {
+    const j = await api('/controle/action', {action: act, id: b.dataset.id});
+    toast(j.message || 'Fait.');
+    if (act === 'redemarrer' || act === 'eteindre') {
+      waitingBack = act === 'redemarrer' ? 'reboot' : 'off';
+      clearTimeout(timer);
+      if (act === 'eteindre') { setTimeout(renderOff, 1500); return; }
+      setTimeout(() => { renderDown(); timer = setTimeout(refresh, 20000); }, 1500);
+      return;
+    }
+    await refresh();
+  } catch (e) { toast(e.message); b.disabled = false; }
+  finally { busy = false; }
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && waitingBack !== 'off') refresh(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/controle/sw.js', {scope: '/controle/'}).catch(() => {});
+refresh();
+</script>
+</body>
+</html>

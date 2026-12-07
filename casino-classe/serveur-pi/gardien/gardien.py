@@ -81,6 +81,12 @@ SCAN_PORTS = int(C.get("SCAN_PORTS", 12))          # ports différents en 30 s p
 MAX_PENDING = int(C.get("MAX_PENDING", 40))         # demandes en attente au maximum (contre l'inondation)
 COOKIE = "casino_appareil"
 TRUSTED = {"127.0.0.1", "::1"}                      # Caddy et Tailscale, sur le Pi lui-même
+# appli de contrôle pour téléphone (/controle/), fichiers à côté de ce programme
+CONTROLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "controle")
+CONTROLE_FILES = {"index.html": "text/html; charset=utf-8", "app.webmanifest": "application/manifest+json",
+                  "sw.js": "text/javascript; charset=utf-8", "icone.svg": "image/svg+xml",
+                  "icone-192.png": "image/png", "icone-512.png": "image/png"}
+SERVICES = ("caddy", "casino-postgrest", "postgresql", "tailscaled", "dnsmasq")
 
 
 # ---------------------------------------------------------------- base de données
@@ -330,6 +336,12 @@ class H(BaseHTTPRequestHandler):
             return self.challenge()
         if p == "/kill/ping":
             return self.send(200, "verrouille" if St.lockdown else "normal", "text/plain")
+        if p == "/controle":
+            return self.send(301, "", "text/plain", [("Location", "/controle/")])
+        if p == "/controle/etat":
+            return self.owner_only() and self.json(200, server_status())
+        if p.startswith("/controle/"):
+            return self.controle_file(p[len("/controle/"):] or "index.html")
         self.send(404, "", "text/plain")
 
     do_HEAD = do_GET
@@ -349,6 +361,8 @@ class H(BaseHTTPRequestHandler):
                 return self.enrol_owner()
             if p == "/kill":
                 return self.kill()
+            if p == "/controle/action":
+                return self.control_action()
         except (ValueError, json.JSONDecodeError):
             return self.json(400, {"error": "Demande illisible"})
         self.send(404, "", "text/plain")
@@ -462,25 +476,138 @@ class H(BaseHTTPRequestHandler):
         self.send(200, "ok", "text/plain")
         threading.Thread(target=lockdown, args=(mode, ip), daemon=True).start()
 
+    # --- appli de contrôle (téléphone du propriétaire)
+    def controle_file(self, name):
+        if name not in CONTROLE_FILES:
+            return self.send(404, "", "text/plain")
+        try:
+            with open(os.path.join(CONTROLE_DIR, name), "rb") as f:
+                data = f.read()
+        except FileNotFoundError:
+            return self.send(404, "", "text/plain")
+        extra = [("Service-Worker-Allowed", "/controle/")] if name == "sw.js" else []
+        self.send(200, data, CONTROLE_FILES[name], extra)
+
+    def owner_only(self):
+        """Vrai pour un appareil du propriétaire ; sinon répond 403 et renvoie faux."""
+        _, dev, st, _ = self.device()
+        if st == "proprio":
+            self._dev = dev
+            return True
+        self.json(403, {"error": "Cet appareil n'est pas enregistré comme appareil du propriétaire."})
+        return False
+
+    def control_action(self):
+        # en-tête obligatoire : un autre site ne peut pas l'ajouter sans autorisation (CORS), donc pas de clic piégé
+        if self.headers.get("X-Casino-Controle") != "1":
+            return self.json(403, {"error": "Demande refusée"})
+        if not self.owner_only():
+            return
+        ip = self.client_ip() or "?"
+        data = self.body_json()
+        act, dev = str(data.get("action", "")), str(data.get("id", ""))[:40]
+        if act == "suspendre":
+            if St.lockdown:
+                return self.json(200, {"ok": True, "message": "Les accès sont déjà suspendus."})
+            lockdown("pause", ip)
+            return self.json(200, {"ok": True, "message": "Accès suspendus : page noire pour tout le monde sauf toi."})
+        if act == "rouvrir":
+            q("update casino_net_state set lockdown = false, lockdown_mode = null where id = 1")
+            St.load(force=True)
+            n = q("select count(*) from casino_net_devices where status = 'suspendu'", one=True)[0]
+            alert("deverrouillage", "Casino rouvert depuis l'appli de contrôle", "info", ip=ip, every=0)
+            msg = "Casino rouvert." + (f" {n} visiteur{'s' if n > 1 else ''} encore suspendu{'s' if n > 1 else ''} après le kill switch : "
+                                       "rouvre-les un par un." if n else "")
+            return self.json(200, {"ok": True, "message": msg})
+        if act in ("autoriser", "refuser"):
+            new = "autorise" if act == "autoriser" else "refuse"
+            row = q("update casino_net_devices set status = %s, decided_at = now() where id = %s and kind = 'web' "
+                    "and status in ('demande', 'suspendu') returning name", (new, dev), one=True)
+            if not row:
+                return self.json(404, {"error": "Appareil introuvable ou déjà traité."})
+            St.load(force=True)
+            return self.json(200, {"ok": True, "message": f"{row[0] or 'Appareil'} : {'accès autorisé' if new == 'autorise' else 'refusé'}."})
+        if act in ("redemarrer", "eteindre"):
+            alert("alimentation", f"{'Redémarrage demandé' if act == 'redemarrer' else 'Extinction demandée'} depuis l'appli de contrôle",
+                  "attention", ip=ip, every=0)
+            self.json(200, {"ok": True, "message": "Le Pi redémarre. Retour dans une minute environ." if act == "redemarrer"
+                            else "Le Pi s'éteint. Pour le rallumer, il faut couper puis remettre son courant."})
+            threading.Thread(target=power, args=("reboot" if act == "redemarrer" else "poweroff",), daemon=True).start()
+            return
+        self.json(400, {"error": "Action inconnue"})
+
 
 # ---------------------------------------------------------------- kill switch
 def lockdown(mode, from_ip):
-    """Page noire pour tous sauf les appareils du propriétaire ; en mode « extinction », le Pi s'éteint ensuite."""
-    log.warning("KILL SWITCH (%s) déclenché depuis %s", mode, from_ip)
+    """Page noire pour tous sauf les appareils du propriétaire ; en mode « extinction », le Pi s'éteint ensuite.
+    En mode « pause » (appli de contrôle), les visiteurs gardent leur accès pour la réouverture."""
+    log.warning("VERROUILLAGE (%s) depuis %s", mode, from_ip)
     q("update casino_net_state set lockdown = true, lockdown_at = now(), lockdown_mode = %s where id = 1", (mode,))
-    # chacun devra être rouvert à la main par le propriétaire
-    q("update casino_net_devices set status = 'suspendu', decided_at = now() where status in ('autorise', 'demande')")
+    if mode != "pause":
+        # kill switch : chacun devra être rouvert à la main par le propriétaire
+        q("update casino_net_devices set status = 'suspendu', decided_at = now() where status in ('autorise', 'demande')")
     St.load(force=True)
+    if mode == "pause":
+        alert("pause", "Accès suspendus depuis l'appli de contrôle", "attention", ip=from_ip, every=0)
+        return
     what = "page noire, tout fermé sauf le propriétaire" + (", extinction" if mode == "extinction" else "")
     alert("kill_switch", f"Kill switch déclenché depuis {from_ip} : {what}", "grave", ip=from_ip, every=0)
     if mode != "extinction":
         return
     time.sleep(BLACK_SECONDS)                 # le temps que les pages ouvertes passent au noir
+    power("poweroff", wait=0)
+
+
+def power(what, wait=1.5):
+    """Redémarre (reboot) ou éteint (poweroff) le Pi, après avoir laissé partir la réponse HTTP."""
+    time.sleep(wait)
     run(["sync"])
     if DRY:
-        log.warning("(test) extinction simulée")
+        log.warning("(test) %s simulé", what)
     else:
-        subprocess.Popen(["systemctl", "poweroff"])
+        subprocess.Popen(["systemctl", what])
+
+
+def _read(path, default=""):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return default
+
+
+def server_status():
+    """État du Pi et du casino pour l'appli de contrôle."""
+    mem = dict((l.split(":")[0], int(l.split()[1]) * 1024) for l in _read("/proc/meminfo").splitlines() if l.split()[1:2])
+    du = os.statvfs("/")
+    temp = _read("/sys/class/thermal/thermal_zone0/temp").strip()
+    try:
+        load = [float(x) for x in _read("/proc/loadavg", "0 0 0").split()[:3]]
+    except ValueError:
+        load = [0, 0, 0]
+    act = run(["systemctl", "is-active", *SERVICES]).stdout.split() if not DRY else ["active"] * len(SERVICES)
+    lock, mode, since = q("select lockdown, lockdown_mode, lockdown_at from casino_net_state where id = 1", one=True)
+    counts = dict(q("select status, count(*) from casino_net_devices where kind = 'web' group by status"))
+    visitors = q("select count(distinct dev) from casino_net_traffic where at > now() - interval '1 hour'", one=True)[0]
+    waiting = q("""select id, name, status, ip, vendor, coalesce(requested_at, decided_at, first_seen) from casino_net_devices
+                   where kind = 'web' and status in ('demande', 'suspendu')
+                   order by status, coalesce(requested_at, decided_at, first_seen) desc limit 50""")
+    alerts = q("select at, level, detail from casino_net_alerts order by at desc limit 6")
+    unseen = q("select count(*) from casino_net_alerts where not seen", one=True)[0]
+    iso = lambda t: t.isoformat() if t else None  # noqa: E731
+    return {
+        "lockdown": bool(lock), "mode": mode, "since": iso(since),
+        "uptime": int(float(_read("/proc/uptime", "0").split()[0] or 0)),
+        "temp": round(int(temp) / 1000, 1) if temp.isdigit() else None,
+        "load": load, "cpus": os.cpu_count() or 1,
+        "mem": {"total": mem.get("MemTotal", 0), "used": mem.get("MemTotal", 0) - mem.get("MemAvailable", 0)},
+        "disk": {"total": du.f_blocks * du.f_frsize, "used": (du.f_blocks - du.f_bfree) * du.f_frsize},
+        "services": {s: (act[i] if i < len(act) else "inconnu") for i, s in enumerate(SERVICES)},
+        "counts": {"autorise": counts.get("autorise", 0), "demande": counts.get("demande", 0),
+                   "suspendu": counts.get("suspendu", 0), "proprio": counts.get("proprio", 0), "visiteurs_1h": visitors},
+        "waiting": [{"id": i, "name": n, "status": s, "ip": ip, "device": v, "at": iso(t)} for i, n, s, ip, v, t in waiting],
+        "alerts": [{"at": iso(t), "level": lv, "detail": d} for t, lv, d in alerts], "unseen": unseen,
+    }
 
 
 # ---------------------------------------------------------------- pare-feu du réseau de la maison

@@ -28,6 +28,10 @@
 	handle /kill* {
 		reverse_proxy 127.0.0.1:8081
 	}
+	# appli de contrôle du téléphone : le gardien vérifie lui-même que c'est un appareil du propriétaire
+	handle /controle* {
+		reverse_proxy 127.0.0.1:8081
+	}
 
 	# tout le reste, dans cet ordre exact (route) : contrôle d'accès d'abord, puis le site ou l'API
 	route {
