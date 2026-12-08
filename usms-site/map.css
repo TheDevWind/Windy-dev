@@ -56,3 +56,13 @@ main:has(.mapview) { max-width: none; padding: 16px 20px 20px; }
 @media (max-width: 980px) { .mapview { grid-template-columns: 1fr; } .mapcol, .mapside { position: static; max-height: none; } .mapbox { height: 62vh; min-height: 380px; } }
 @media (max-width: 600px) { main:has(.mapview) { padding: 10px; } .mapnow { right: 12px; top: 56px; } }
 @media print { .mapview { display: block; } .mapcol { display: none; } }
+
+/* ---- fond satellite ---- */
+.mapbox { background: #143d6b; }
+.m-sea { fill: #143d6b; }
+.rt-off { stroke: #fff; stroke-width: calc(var(--kz, 1) * 3px); stroke-dasharray: 4 6; opacity: .9; }
+#ov text { fill: #fff; stroke: rgba(10, 24, 44, .85); stroke-width: 3.2px; }
+#ov .m-area { fill: #F3EBD2; } #ov .m-area.big { fill: #fff; opacity: .9; } #ov .m-area.sea { fill: #BFD8EE; stroke: rgba(10, 24, 44, .6); }
+#ov .poi-l { fill: #fff; }
+.m-tiles image { image-rendering: auto; }
+.lg.credit { cursor: default; margin-left: auto; font-size: 11.5px; opacity: .8; }

@@ -1,40 +1,8 @@
 // ---------- Carte de San Andreas : GPS, itinéraires et points de passage ----------
-// Carte schématique dessinée à la main (coordonnées de jeu approximatives, 1 unité ≈ 1 m).
+// Fond : carte satellite en tuiles ; routes et lieux calés sur les coordonnées de jeu (1 unité ≈ 1 m).
 const GEO = (() => {
   // [x, y, nom] — y vers le nord
-  const NODES = {
-    vesp: [-1108, -845, 'Vespucci'], pier: [-1850, -1230, 'Del Perro'], dtn: [-75, -818, 'Centre-ville'], mrpd: [428, -981, 'Mission Row'],
-    pill: [298, -584, 'Pillbox Hill'], rock: [-540, -205, 'Rockford Hills'], vine: [320, 200, 'Vinewood'], strw: [100, -1400, 'Strawberry'],
-    davis: [360, -1585, 'Davis'], elys: [100, -2500, 'Elysian Island'], lsia: [-1037, -2737, 'LSIA'], port: [1000, -2900, 'Port de Los Santos'],
-    lamesa: [900, -1700, 'La Mesa'], murr: [1100, -1000, 'Murrieta Heights'], mirror: [1050, -250, 'Mirror Park'],
-    bluff: [-2000, -500, 'Pacific Bluffs'], chum: [-3000, 350, 'Chumash'], banh: [-2900, 1500, 'Banham Canyon'], zanc: [-2500, 2700, 'Zancudo'],
-    gon: [-2500, 4200, 'Great Ocean Nord'], paleto: [-450, 6000, 'Paleto Bay'], pfor: [-100, 5300, 'Paleto Forest'], chil: [450, 5600, 'Mont Chiliad'],
-    r68a: [-1500, 2800, 'Route 68 ouest'], r68b: [-500, 2750, 'Route 68'], harm: [590, 2700, 'Harmony'], r68c: [1200, 2750, 'Route 68 est'],
-    bolin: [1700, 2600, 'Bolingbroke'], sen1: [1300, 300, 'Senora Fwy 1'], sen2: [1600, 1100, 'Senora Fwy 2'], sen3: [2000, 2000, 'Senora Fwy 3'],
-    sen4: [2050, 2700, 'Senora Fwy 4'], sandy: [1853, 3687, 'Sandy Shores'], grape: [1700, 4800, 'Grapeseed'], gr2: [1000, 5000, 'Route 13'],
-    proc1: [1900, 6200, 'Procopio est'], proc2: [500, 6900, 'Procopio'], gal: [-410, 1170, 'Galileo'], tongv: [-300, 2000, 'Tongva'],
-    zfort: [-2300, 3150, 'Fort Zancudo'],
-  };
-  // [a, b, classe, nom de route, points intermédiaires]
-  const EDGES = [
-    ['vesp', 'dtn', 'fwy', 'Del Perro Fwy', [[-600, -800]]], ['dtn', 'mrpd', 'st', "Adam's Apple Blvd"], ['dtn', 'pill', 'st', 'Alta Street'],
-    ['mrpd', 'pill', 'st', 'Alta Street'], ['pill', 'vine', 'hwy', 'Vinewood Blvd', [[320, -100]]], ['rock', 'vine', 'st', 'Eclipse Blvd', [[-100, 0]]],
-    ['rock', 'dtn', 'fwy', 'Los Santos Fwy', [[-300, -500]]], ['vesp', 'pier', 'st', 'Vespucci Blvd', [[-1500, -1050]]], ['mrpd', 'strw', 'st', 'Strawberry Ave', [[300, -1200]]],
-    ['strw', 'davis', 'st', 'Strawberry Ave'], ['dtn', 'strw', 'fwy', 'Olympic Fwy'], ['davis', 'elys', 'fwy', 'Elysian Fields Fwy', [[300, -2000]]],
-    ['elys', 'lsia', 'fwy', 'Elysian Fields Fwy', [[-500, -2500]]], ['lsia', 'vesp', 'hwy', 'La Puerta Fwy', [[-1100, -1800]]],
-    ['elys', 'port', 'fwy', 'Elysian Fields Fwy', [[500, -2800]]], ['davis', 'lamesa', 'st', 'Carson Ave', [[600, -1650]]],
-    ['lamesa', 'murr', 'hwy', 'Olympic Fwy', [[1000, -1350]]], ['murr', 'mirror', 'hwy', 'Popular Street'], ['mirror', 'mrpd', 'hwy', 'Mirror Park Blvd', [[800, -650]]],
-    ['mirror', 'vine', 'hwy', 'Vinewood Blvd', [[700, -50]]], ['mirror', 'sen1', 'fwy', 'Senora Fwy'], ['sen1', 'sen2', 'fwy', 'Senora Fwy'],
-    ['sen2', 'sen3', 'fwy', 'Senora Fwy', [[1850, 1500]]], ['sen3', 'sen4', 'fwy', 'Senora Fwy'], ['sen4', 'sandy', 'hwy', 'Senora Fwy', [[1950, 3200]]],
-    ['sandy', 'grape', 'hwy', 'Grapeseed Main St', [[1950, 4200]]], ['grape', 'proc1', 'hwy', 'Procopio Promenade', [[1700, 5500]]], ['proc1', 'proc2', 'hwy', 'Procopio Promenade', [[1200, 6700]]],
-    ['proc2', 'paleto', 'hwy', 'Procopio Promenade', [[0, 6600]]], ['pier', 'bluff', 'hwy', 'Great Ocean Hwy', [[-2000, -900]]], ['rock', 'bluff', 'hwy', 'Route 1', [[-1300, -300]]],
-    ['bluff', 'chum', 'hwy', 'Great Ocean Hwy', [[-2600, -100]]], ['chum', 'banh', 'hwy', 'Great Ocean Hwy', [[-3100, 900]]], ['banh', 'zanc', 'hwy', 'Great Ocean Hwy', [[-2800, 2100]]],
-    ['zanc', 'gon', 'hwy', 'Great Ocean Hwy', [[-3000, 3400]]], ['gon', 'paleto', 'hwy', 'Great Ocean Hwy', [[-2000, 5000], [-1200, 5700]]], ['paleto', 'pfor', 'st', 'Paleto Blvd'],
-    ['pfor', 'chil', 'st', 'Route du Mont Chiliad', [[200, 5500]]], ['pfor', 'gr2', 'hwy', 'Route 13', [[450, 5100]]], ['gr2', 'grape', 'hwy', 'Route 13', [[1400, 4900]]],
-    ['zanc', 'r68a', 'hwy', 'Route 68', [[-2000, 2750]]], ['r68a', 'r68b', 'hwy', 'Route 68'], ['r68b', 'harm', 'hwy', 'Route 68', [[0, 2720]]],
-    ['harm', 'r68c', 'hwy', 'Route 68'], ['r68c', 'bolin', 'hwy', 'Route 68'], ['bolin', 'sen4', 'hwy', 'Route 68'], ['zanc', 'zfort', 'st', 'Zancudo Ave'],
-    ['vine', 'gal', 'hwy', 'Mount Haan Rd', [[0, 700]]], ['gal', 'tongv', 'hwy', 'Tongva Dr', [[-450, 1600]]], ['tongv', 'r68b', 'hwy', 'Tongva Dr', [[-400, 2400]]],
-  ];
+  const NODES = NET.nodes, EDGES = NET.edges;
   const SPEED = { fwy: 33, hwy: 25, st: 15 }; // m/s
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const plen = p => p.slice(1).reduce((s, q, i) => s + dist(p[i], q), 0);
@@ -133,33 +101,11 @@ const GEO = (() => {
   return { NODES, E, snap, route, steps, SPEED };
 })();
 
-const SA = {
-  // contour de la terre ferme, lacs et reliefs (coordonnées de jeu)
-  land: [[-1500, -3400], [-600, -3500], [600, -3500], [1400, -3300], [2100, -2600], [2800, -1800], [3300, -300], [3300, 1200], [3500, 2600], [3700, 3800], [3500, 5000], [3000, 5900], [2400, 6600], [1500, 7100], [500, 7300], [-600, 7200], [-1300, 6700], [-1700, 6000], [-2300, 5300], [-2900, 4600], [-3300, 3600], [-3500, 2600], [-3400, 1500], [-3400, 400], [-2800, -300], [-2300, -800], [-2100, -1300], [-2100, -2200], [-1900, -3000]],
-  lakes: [[1050, 4050, 760, 480], [-2100, 3100, 260, 150], [-1500, 2050, 300, 180]],
-  hills: [[450, 5600, 620, 520, 'Mont Chiliad'], [2500, 1800, 560, 520, ''], [-400, 1300, 520, 300, ''], [2800, 5600, 520, 420, ''], [-2900, 1500, 420, 560, ''], [-2000, 5100, 520, 420, '']],
-  // type: 1 = toujours, 2 = zoom moyen, 3 = zoom fort
-  areas: [
-    ['LOS SANTOS', 0, -1300, 1, 'big'], ['BLAINE COUNTY', -300, 3450, 1, 'big'], ['PALETO BAY', -450, 6350, 1], ['Sandy Shores', 1950, 3500, 1], ['Grapeseed', 1700, 4950, 2], ['Harmony', 600, 2850, 2],
-    ['Mont Chiliad', 450, 5900, 2], ['Mont Gordo', 2800, 5950, 3], ['Vinewood', 330, 380, 2], ['Rockford Hills', -700, -50, 3], ['Vespucci', -1150, -1050, 3], ['Del Perro', -1700, -800, 3],
-    ['Davis', 520, -1750, 3], ['La Mesa', 1000, -1500, 3], ['Mirror Park', 1150, -80, 3], ['Chumash', -2850, 520, 2], ['Banham Canyon', -2750, 1300, 3], ['Zancudo', -2250, 3300, 2],
-    ['Mer d\'Alamo', 1050, 4050, 2, 'sea'], ['Grand Senora', 1700, 3100, 2], ['Great Chaparral', -1000, 2500, 3], ['Tongva', -500, 1950, 3], ['Port de LS', 1050, -3100, 3], ['OCÉAN PACIFIQUE', -3300, -2200, 1, 'sea'], ['OCÉAN PACIFIQUE', 3600, 6300, 1, 'sea'],
-  ],
-};
-
 // catégories de lieux : forme + couleur
 const CAT = {
   law: { n: 'Police et shérifs', c: '#1D2C47' }, prison: { n: 'Prison et justice', c: '#B0413A' }, med: { n: 'Hôpitaux', c: '#2F7A4D' },
   air: { n: 'Aéroports', c: '#4A6A8A' }, spot: { n: 'Lieux', c: '#B8932A' },
 };
-const POIS = [
-  ['USMS · Mission Row PD', 428, -981, 'law', 1], ['Poste de Vespucci', -1108, -845, 'law', 2], ['Shérif de Davis', 360, -1585, 'law', 2], ['Shérif de Sandy Shores', 1853, 3687, 'law', 1],
-  ['Shérif de Paleto Bay', -448, 6012, 'law', 1], ['Hôtel de ville · Tribunal', -540, -205, 'prison', 1], ['Pénitencier de Bolingbroke', 1700, 2600, 'prison', 1],
-  ['Hôpital Pillbox', 298, -584, 'med', 1], ['Hôpital de Sandy Shores', 1839, 3640, 'med', 3], ['Hôpital de Paleto', -247, 6331, 'med', 2],
-  ['Aéroport international (LSIA)', -1037, -2737, 'air', 1], ['Aérodrome de Sandy Shores', 1700, 3250, 'air', 2], ['Fort Zancudo', -2300, 3150, 'air', 2],
-  ['Maze Bank Tower', -75, -818, 'spot', 2], ['Jetée de Del Perro', -1850, -1230, 'spot', 2], ['Port de Los Santos', 1000, -2900, 'spot', 3], ['Observatoire Galileo', -410, 1170, 'spot', 2],
-  ['Mont Chiliad', 450, 5600, 'spot', 2], ['Harmony', 590, 2700, 'spot', 3], ['Grapeseed', 1700, 4800, 'spot', 3], ['Mirror Park', 1050, -250, 'spot', 3], ['Vinewood', 320, 200, 'spot', 3],
-].map(([n, x, y, c, t], i) => ({ id: i, n, x, y, c, t }));
 
 function viewMap(params) {
   const KEY = 'usms-carte', KEYR = 'usms-carte-routes', SPEED_LBL = 'Vitesse de patrouille normale';
@@ -178,7 +124,7 @@ function viewMap(params) {
       <div class="mappop" id="pop" hidden></div>
       <div class="mapnow" id="now" hidden></div>
     </div>
-    <div class="maplegend" id="legend">${Object.entries(CAT).map(([k, c]) => `<label class="lg"><input type="checkbox" data-c="${k}" ${hidden.has(k) ? '' : 'checked'}><i style="background:${c.c}"></i>${c.n}</label>`).join('')}<span class="lg route"><i></i>Itinéraire</span></div></div>
+    <div class="maplegend" id="legend">${Object.entries(CAT).map(([k, c]) => `<label class="lg"><input type="checkbox" data-c="${k}" ${hidden.has(k) ? '' : 'checked'}><i style="background:${c.c}"></i>${c.n}</label>`).join('')}<span class="lg route"><i></i>Itinéraire</span><span class="lg credit">Fond : carte satellite de GTA V, projet ZeroDream 3DMap (GPL-3.0)</span></div></div>
     <aside class="mapside">
       <section class="panel"><div class="panel-head"><h2>${ic('route')}Itinéraire</h2><div class="row-btns"><button class="btn sm ghost" id="swap" title="Inverser départ et arrivée">${ic('arrows-exchange')}Inverser</button><button class="btn sm ghost" id="clear">${ic('trash')}Effacer</button></div></div>
         <ol class="stops" id="stops"></ol>
@@ -195,13 +141,13 @@ function viewMap(params) {
 
   // ----- vue : svg x = tx + k·x ; svg y = ty − k·y
   const V = { k: .06, tx: 0, ty: 0 }, KMIN = .035, KMAX = 1.6, KFIT = () => Math.min(box.clientWidth / 8000, box.clientHeight / 11400);
-  const fit = () => { const w = box.clientWidth, h = box.clientHeight; V.k = KFIT(); V.tx = w / 2 - V.k * 150; V.ty = h / 2 + V.k * 1950; KMIN_ = V.k * .8; apply(); };
+  const fit = () => { const w = box.clientWidth, h = box.clientHeight; V.k = KFIT(); V.tx = w / 2 - V.k * 529; V.ty = h / 2 + V.k * 2025; KMIN_ = V.k * .8; apply(); };
   let KMIN_ = KMIN;
   function apply() {
     V.k = Math.max(KMIN_, Math.min(KMAX, V.k));
     world.setAttribute('transform', `translate(${V.tx} ${V.ty}) scale(${V.k})`);
     svg.style.setProperty('--kz', Math.pow(V.k / KFIT(), .42).toFixed(3));
-    placeAll();
+    placeAll(); updateTiles();
   }
   const toWorld = (px, py) => [(px - V.tx) / V.k, (V.ty - py) / V.k];
   const toScreen = (x, y) => [V.tx + V.k * x, V.ty - V.k * y];
@@ -209,11 +155,20 @@ function viewMap(params) {
 
   // ----- fond de carte
   el('rect', { x: -9000, y: -12000, width: 18000, height: 24000, class: 'm-sea' }, world);
-  el('path', { d: P(SA.land) + 'Z', class: 'm-land' }, world);
-  SA.hills.forEach(([x, y, rx, ry]) => el('ellipse', { cx: x, cy: -y, rx, ry, class: 'm-hill' }, world));
-  SA.lakes.forEach(([x, y, rx, ry]) => el('ellipse', { cx: x, cy: -y, rx, ry, class: 'm-sea m-lake' }, world));
-  const roads = el('g', { class: 'm-roads' }, world);
-  ['st', 'hwy', 'fwy'].forEach(c => { const es = GEO.E.filter(e => e.cls === c); es.forEach(e => el('path', { d: P(e.pts), class: `rd-c rd-${c}` }, roads)); es.forEach(e => el('path', { d: P(e.pts), class: `rd-f rd-${c}` }, roads)); });
+  // tuiles satellite (pyramide 4 niveaux, tuiles de 512 px)
+  const TL = { X0: -5713, Y0: 8406, W: 12493 }, LV = [1024, 2048, 4096, 8192], HAVE = new Set(TILES), tileG = el('g', { class: 'm-tiles' }, world), tiles = new Map();
+  function updateTiles() {
+    const w = box.clientWidth, h = box.clientHeight, [wx0, wy1] = toWorld(0, h), [wx1, wy0] = toWorld(w, 0), want = new Set();
+    let z = 0; while (z < 3 && V.k * TL.W / LV[z] > 1.4) z++;
+    for (const zz of z ? [0, z] : [0]) {
+      const n = LV[zz] / 512, u = TL.W / n, x0 = Math.max(0, Math.floor((wx0 - TL.X0) / u)), x1 = Math.min(n - 1, Math.floor((wx1 - TL.X0) / u)), y0 = Math.max(0, Math.floor((TL.Y0 - wy0) / u)), y1 = Math.min(n - 1, Math.floor((TL.Y0 - wy1) / u));
+      for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+        const key = `${zz}/${tx}_${ty}`; want.add(key);
+        if (!tiles.has(key) && HAVE.has(key)) tiles.set(key, el('image', { href: `tiles/${key}.jpg`, x: TL.X0 + tx * u, y: ty * u - TL.Y0, width: u + 1.5, height: u + 1.5, preserveAspectRatio: 'none', alt: '' }, tileG));
+      }
+    }
+    tiles.forEach((im, key) => { if (!want.has(key)) { im.remove(); tiles.delete(key); } });
+  }
   const routeG = el('g', { class: 'm-route' }, world);
 
   // ----- éléments à taille d'écran fixe (libellés, marqueurs)
@@ -223,7 +178,7 @@ function viewMap(params) {
     for (const it of items) { const [sx, sy] = toScreen(it.x, it.y); it.g.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`); it.g.style.display = V.k >= it.minK && !it.hide ? '' : 'none'; }
     if (pop) placePop();
   }
-  SA.areas.forEach(([n, x, y, t, kind]) => { const tx = el('text', { class: 'm-area ' + (kind || '') }); tx.textContent = n; item(x, y, t === 1 ? 0 : t === 2 ? 0.1 : 0.22, tx); });
+  AREAS.forEach(([n, x, y, t, kind]) => { const tx = el('text', { class: 'm-area ' + (kind || '') }); tx.textContent = n; item(x, y, t === 1 ? 0 : t === 2 ? 0.1 : 0.22, tx); });
   const GLYPH = {
     law: 'M0-6 L1.7-2 L6-1.8 L2.7 1 L3.7 5.4 L0 3 L-3.7 5.4 L-2.7 1 L-6-1.8 L-1.7-2Z',
     prison: 'M-5-5H5V5H-5Z M-2.5-5V5 M0-5V5 M2.5-5V5',
@@ -251,7 +206,7 @@ function viewMap(params) {
 
   // ----- plan : départ, étapes, arrivée
   const stopsList = () => [plan.start, ...plan.via, plan.end].filter(Boolean);
-  const mk = (x, y, label) => { const s = GEO.snap(x, y); return { x: Math.round(s.x), y: Math.round(s.y), label: label || nameAt(s.x, s.y) }; };
+  const mk = (x, y, label) => ({ x: Math.round(x), y: Math.round(y), label: label || nameAt(x, y) });
   function setStop(kind, x, y, label) {
     const s = mk(x, y, label);
     if (kind === 'start') plan.start = s; else if (kind === 'end') plan.end = s; else plan.via.push(s);
@@ -315,6 +270,7 @@ function viewMap(params) {
   }
   function drawRoute() {
     routeG.innerHTML = '';
+    const L = stopsList(); (res && res.snaps || []).forEach((sp, i) => { if (L[i] && Math.hypot(sp.x - L[i].x, sp.y - L[i].y) > 25) el('path', { d: P([[L[i].x, L[i].y], [sp.x, sp.y]]), class: 'rt-off' }, routeG); });
     if (!routePts.length) return;
     const d = P(routePts); el('path', { d, class: 'rt-case' }, routeG); el('path', { d, class: 'rt-line' }, routeG); el('path', { d, class: 'rt-flow' }, routeG);
   }
