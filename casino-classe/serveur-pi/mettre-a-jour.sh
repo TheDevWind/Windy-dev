@@ -18,11 +18,11 @@ install -m 644 systemd/*.service systemd/*.timer /etc/systemd/system/
 systemctl daemon-reload
 
 echo "3/4  Base de données (partie réseau)…"
-sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d casino -f db/pi.sql >/dev/null
+sudo -u postgres PGOPTIONS="-c client_min_messages=warning" psql -X -q -v ON_ERROR_STOP=1 -d casino -f db/pi.sql >/dev/null
 
 echo "4/4  Site et redémarrage des services…"
 ./publier-site.sh >/dev/null
-systemctl reload caddy
+systemctl restart caddy        # « reload » passe par l API d admin de Caddy, coupée ici (admin off)
 systemctl restart casino-gardien
 sleep 2
 systemctl is-active --quiet casino-gardien || { echo "Le gardien ne démarre pas : journalctl -u casino-gardien -n 30"; exit 1; }
