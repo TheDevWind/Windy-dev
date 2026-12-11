@@ -626,6 +626,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .pform .pdrop{display:grid;place-items:center;gap:6px;aspect-ratio:480/330;border:1.5px dashed var(--line2);border-radius:14px;background:var(--s2) center/cover no-repeat;cursor:pointer;color:var(--mute);font-size:13.5px;text-align:center;margin-bottom:14px}
 .pform .pdrop.has{border-style:solid}.pform .pdrop.has>*{display:none}
 .pform textarea.inp{min-height:70px;resize:vertical}
+.hrow{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.hrow b{font-weight:600}.hrow small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.hrow .now{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;background:rgba(74,222,128,.12);color:#4ade80}
+.hrow .now.off{background:rgba(248,113,113,.12);color:#f87171}
+.hrow .seg button{font-size:13px;padding:7px 10px}
+@media (max-width:760px){.hrow{grid-template-columns:1fr}}
+.sched .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sched .days{display:flex;gap:4px}.sched .days button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);color:var(--mute);font-size:13px;font-weight:600}
+.sched .days button.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.sched input.inp{width:auto;min-height:38px;padding:7px 10px}
+.sched h4{font-size:14px;font-weight:600;margin:16px 0 4px}
+.tabclosed{max-width:460px;margin:12vh auto 0;text-align:center}
+.tabclosed .ic{width:54px;height:54px;margin:0 auto 18px;border-radius:16px;display:grid;place-items:center;background:var(--s2);color:var(--gold)}
 .aitem{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
 .aitem .t{flex:1;min-width:170px}
 .aitem .t b{display:block;font-weight:600}
@@ -1014,6 +1027,7 @@ if(ON_PI) setInterval(async () => {
   try{
     const j = await (await fetch('/acces/statut', {cache:'no-store'})).json();
     if(j.lockdown) blackout();
+    else if(j.closed) location.replace('/');            // fermeture prévue : le gardien sert la page « Casino fermé »
     else if(S.black) location.replace('/');            // casino rouvert
     else if(!['autorise','proprio'].includes(j.status)) location.replace('/acces/');
   }catch(e){}
@@ -1355,17 +1369,27 @@ window.addEventListener('hashchange', () => {
 });
 const brand = sub => `<a class="brand" href="#caisses"><span class="brand-mark">C</span><span class="brand-name">Casino <em>${sub}</em></span></a>`;
 
+// onglets masqués par l'admin (à la main ou par le calendrier)
+const tabHidden = k => !!(S.conf && S.conf.tabs && S.conf.tabs[k]);
+const navList = () => NAV.filter(([k]) => !tabHidden(k));
+async function loadConf(){ try{ S.conf = await rpc('casino_config'); }catch(e){ S.conf = S.conf || {tabs: {}}; } }
+function tabClosed(main, k){
+  const n = NAV.find(x => x[0] === k);
+  main.innerHTML = `<div class="tabclosed"><div class="ic">${ic('clock')}</div><h1 class="page-title" style="font-size:40px">${n ? esc(n[2]) : 'Cet onglet'} : <em>fermé</em></h1>
+    <p class="page-sub" style="margin:0 auto 22px">L'admin a fermé cet onglet pour le moment. Il rouvrira tout seul à l'heure prévue.</p>${navList().length ? `<a class="btn brass" href="#${navList()[0][0]}">Aller sur ${esc(navList()[0][2])}</a>` : ''}</div>`;
+}
 function render(){
   const r = route();
   lastHash = location.hash;
   closeModal();
   if(r === 'admin') return renderAdminShell();
   if(!S.token || !S.me) return renderAuth();
-  const root = $('#root');
+  const root = $('#root'), hk = NAV.filter(([k]) => tabHidden(k)).map(x => x[0]).join(',');
+  const old = $('.shell[data-kind=player]', root); if(old && old.dataset.h !== hk) old.remove();
   if(!$('.shell[data-kind=player]', root)){
-    root.innerHTML = `<div class="shell" data-kind="player">
+    root.innerHTML = `<div class="shell" data-kind="player" data-h="${hk}">
       <header class="topbar">${brand('de la classe')}
-        <nav class="topnav">${NAV.map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}${k === 'missions' ? '<span class="badge hidden" data-pend></span>' : ''}</a>`).join('')}</nav>
+        <nav class="topnav">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}${k === 'missions' ? '<span class="badge hidden" data-pend></span>' : ''}</a>`).join('')}</nav>
         <div class="grow"></div>
         <button class="hbtn" data-snd></button>
         <button class="hbtn gift" id="gift" title="Bonus du jour">${ic('gift')}</button>
@@ -1374,7 +1398,7 @@ function render(){
       </header>
       <main id="main"></main>
       <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
-      <nav class="tabbar">${NAV.map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}</a>`).join('')}</nav></div>`;
+      <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}</a>`).join('')}</nav></div>`;
     const snd = $('[data-snd]');
     const drawSnd = () => { snd.innerHTML = S.sound ? ic('vol') : ic('mute'); snd.title = S.sound ? 'Couper le son' : 'Activer le son'; };
     drawSnd(); snd.onclick = () => { S.sound = !S.sound; ls('casino_sound', S.sound ? 'on' : 'off'); drawSnd(); if(S.sound) sfx.coin(); };
@@ -1387,7 +1411,8 @@ function render(){
   $('#gift').classList.toggle('ready', !!S.me.daily_ready);
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'joueur' ? 'classement' : r)));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
-  const main = $('#main');
+  const main = $('#main'), rk = r === 'joueur' ? 'classement' : (r || 'caisses');
+  if(tabHidden(rk) || (!NAV.some(x => x[0] === rk) && !['profil'].includes(rk) && tabHidden('caisses'))){ tabClosed(main, tabHidden(rk) ? rk : 'caisses'); window.scrollTo(0, 0); return; }
   ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, profil: pProfile}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
@@ -2309,11 +2334,12 @@ function drawCos(){
    ================================================================= */
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
 async function loadAdmin(){
-  const [ad, props] = await Promise.all([adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'), isAdmin() ? adminRpc('casino_admin_proposals').catch(() => null) : null]);
-  S.ad = ad; S.ad.props = props || {reward: 200, items: []};
+  const [ad, props, opt] = await Promise.all([adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'),
+    isAdmin() ? adminRpc('casino_admin_proposals').catch(() => null) : null, isAdmin() ? adminRpc('casino_admin_options').catch(() => null) : null]);
+  S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -2359,7 +2385,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2805,6 +2831,74 @@ function aProposals(av){
   });
 }
 
+/* ---------- onglets et horaires (admin) ---------- */
+const DAYS = ['L','M','M','J','V','S','D'], DAYN = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const TABKEYS = [['caisses','Caisses'],['jeux','Jeux'],['collection','Collection'],['marche','Marché'],['missions','Missions'],['classement','Classement']];
+function schedText(sc){
+  const w = (sc && sc.weekly) || [], p = (sc && sc.periods) || [];
+  if(!w.length && !p.length) return 'Aucun créneau';
+  const days = ds => ds.length === 7 ? 'tous les jours' : ds.join(',') === '1,2,3,4,5' ? 'en semaine' : ds.join(',') === '6,7' ? 'le week-end' : ds.map(d => DAYN[d - 1].slice(0, 3)).join(', ');
+  const dt = v => new Date(v).toLocaleString('fr-FR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+  return [...w.map(x => `${days(x.days || [])} de ${x.from} à ${x.to}`), ...p.map(x => `du ${dt(x.from)} au ${dt(x.to)}`)].join(' · ');
+}
+function editSched(title, sc){
+  const st = {weekly: JSON.parse(JSON.stringify((sc && sc.weekly) || [])), periods: JSON.parse(JSON.stringify((sc && sc.periods) || []))};
+  return new Promise(res => {
+    const m = modal(`<div class="mbox sched" style="width:min(620px,100%)"><h3>${esc(title)}</h3><p class="muted" style="font-size:14px">Heure de Paris. Un créneau qui finit avant son début passe minuit (22:00 → 07:00).</p><div id="sb"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" data-x>Annuler</button><button class="btn brass" data-ok>Enregistrer</button></div></div>`, {locked: true});
+    const draw = () => {
+      $('#sb', m).innerHTML = `<h4>Chaque semaine</h4>${st.weekly.map((w, i) => `<div class="srow"><div class="days">${DAYS.map((d, j) => `<button type="button" data-wd="${i}:${j + 1}" class="${(w.days || []).includes(j + 1) ? 'on' : ''}" aria-pressed="${(w.days || []).includes(j + 1)}" aria-label="${DAYN[j]}">${d}</button>`).join('')}</div>
+          de <input class="inp" type="time" value="${esc(w.from)}" data-wf="${i}"> à <input class="inp" type="time" value="${esc(w.to)}" data-wt="${i}"><button type="button" class="btn ghost sm" data-wx="${i}" aria-label="Supprimer ce créneau">${ic('x')}</button></div>`).join('') || '<p class="muted" style="font-size:14px">Aucun.</p>'}
+        <button type="button" class="btn ghost sm" data-wa style="margin-top:8px">${ic('plus')}Ajouter un créneau</button>
+        <h4>Périodes précises</h4>${st.periods.map((p, i) => `<div class="srow">du <input class="inp" type="datetime-local" value="${esc(p.from)}" data-pf="${i}"> au <input class="inp" type="datetime-local" value="${esc(p.to)}" data-pt="${i}"><button type="button" class="btn ghost sm" data-px="${i}" aria-label="Supprimer cette période">${ic('x')}</button></div>`).join('') || '<p class="muted" style="font-size:14px">Aucune.</p>'}
+        <button type="button" class="btn ghost sm" data-pa style="margin-top:8px">${ic('plus')}Ajouter une période (vacances, contrôle…)</button>`;
+      $$('[data-wd]', m).forEach(b => b.onclick = () => { const [i, d] = b.dataset.wd.split(':').map(Number), ds = st.weekly[i].days; const k = ds.indexOf(d); k < 0 ? ds.push(d) : ds.splice(k, 1); ds.sort(); draw(); });
+      $$('[data-wf]', m).forEach(x => x.onchange = () => st.weekly[x.dataset.wf].from = x.value);
+      $$('[data-wt]', m).forEach(x => x.onchange = () => st.weekly[x.dataset.wt].to = x.value);
+      $$('[data-pf]', m).forEach(x => x.onchange = () => st.periods[x.dataset.pf].from = x.value);
+      $$('[data-pt]', m).forEach(x => x.onchange = () => st.periods[x.dataset.pt].to = x.value);
+      $$('[data-wx]', m).forEach(b => b.onclick = () => { st.weekly.splice(+b.dataset.wx, 1); draw(); });
+      $$('[data-px]', m).forEach(b => b.onclick = () => { st.periods.splice(+b.dataset.px, 1); draw(); });
+      $('[data-wa]', m).onclick = () => { st.weekly.push({days: [1,2,3,4,5], from: '08:00', to: '17:00'}); draw(); };
+      $('[data-pa]', m).onclick = () => { const t = new Date(Date.now() + 864e5), d = t.toISOString().slice(0, 10); st.periods.push({from: d + 'T08:00', to: d + 'T18:00'}); draw(); };
+    };
+    draw();
+    $('[data-x]', m).onclick = () => { closeModal(); res(null); };
+    $('[data-ok]', m).onclick = () => {
+      if(st.weekly.some(w => !w.days.length || !w.from || !w.to)) return toast('Chaque créneau a besoin d\'au moins un jour et de ses deux heures.', 'err');
+      if(st.periods.some(p => !p.from || !p.to || p.to <= p.from)) return toast('Chaque période doit finir après son début.', 'err');
+      closeModal(); res(st);
+    };
+  });
+}
+function aHours(av){
+  const O = (S.ad.opt && S.ad.opt.options) || {}, tabsO = {...(O.tabs || {})}, now = (S.ad.opt && S.ad.opt.tabs_now) || {};
+  const site = {mode: 'auto', ...(O.site || {})}, lock = S.ad.opt && S.ad.opt.lockdown, owner = S.who.owner;
+  const MODES = [['auto','Calendrier'],['cache','Toujours masqué'],['visible','Toujours visible']];
+  av.innerHTML = `<h2 style="font-size:26px">Onglets du casino</h2><p class="muted" style="margin-bottom:16px;max-width:70ch">Un onglet masqué disparaît du menu et ses actions sont refusées par le serveur. En mode Calendrier, il est masqué <b>pendant</b> les créneaux choisis.</p>
+    <div class="alist">${TABKEYS.map(([k, l]) => { const t = tabsO[k] || {}, m = t.mode || 'auto';
+      return `<div class="hrow"><div><b>${l}</b><span class="now ${now[k] ? 'off' : ''}">${now[k] ? 'Masqué' : 'Visible'}</span><small>${m === 'auto' ? esc(schedText(t)) : m === 'cache' ? 'Masqué jusqu\'à nouvel ordre' : 'Visible, calendrier ignoré'}</small></div>
+        <div class="seg">${MODES.map(([v, n]) => `<button data-tm="${k}:${v}" class="${m === v ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <button class="btn ghost sm" data-tc="${k}" ${m !== 'auto' ? 'disabled' : ''}>XX
+    ${owner ? `<h2 style="font-size:26px;margin-top:36px">Tout le site</h2><p class="muted" style="margin-bottom:16px;max-width:70ch">Pendant une fermeture, les joueurs voient une page « Casino fermé » qui se rouvre toute seule. Tes appareils enregistrés comme propriétaire passent toujours.${ON_PI ? '' : ' Fonctionne sur le Raspberry Pi.'}</p>
+      <div class="alist"><div class="hrow"><div><b>Fermeture prévue</b><span class="now ${S.ad.opt && S.ad.opt.site_closed ? 'off' : ''}">${S.ad.opt && S.ad.opt.site_closed ? 'Fermé' : 'Ouvert'}</span><small>${site.mode === 'auto' ? 'Fermé pendant : ' + esc(schedText(site)) : site.mode === 'ferme' ? 'Fermé jusqu\'à nouvel ordre' : 'Ouvert, calendrier ignoré'}</small></div>
+        <div class="seg">${[['auto','Calendrier'],['ferme','Fermé'],['ouvert','Toujours ouvert']].map(([v, n]) => `<button data-sm="${v}" class="${site.mode === v ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <button class="btn ghost sm" data-sc ${site.mode !== 'auto' ? 'disabled' : ''}>${ic('clock')}Créneaux</button></div>
+        <form class="hrow" id="smsg" style="grid-template-columns:1fr auto"><label class="field" style="margin:0"><span>Message sur la page de fermeture</span><input class="inp" name="m" maxlength="160" value="${esc(site.message || '')}" placeholder="Le casino rouvre demain à 8 h."></label><button class="btn ghost sm">Enregistrer</button></form>
+        ${lock ? `<div class="hrow" style="grid-template-columns:1fr auto"><div><b>Suspendre les accès maintenant</b><span class="now ${lock.lockdown ? 'off' : ''}">${lock.lockdown ? 'Suspendus' : 'Ouverts'}</span><small>Page noire pour tout le monde sauf toi, comme le bouton de l'appli de contrôle. Les accès des joueurs sont gardés pour la réouverture.</small></div>
+          ${lock.lockdown ? `<button class="btn ok" id="nunlock">${ic('check')}Rouvrir le casino</button>` : `<button class="btn danger" id="nlock">${ic('shield')}Suspendre les accès</button>`}</div>` : ''}</div>` : ''}`;
+  const saveTabs = async () => { try{ await adminRpc('casino_admin_set_options', {k: 'tabs', v: tabsO}); toast('Onglets enregistrés'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
+  const saveSite = async () => { try{ await adminRpc('casino_admin_set_options', {k: 'site', v: site}); toast('Fermeture du site enregistrée'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
+  $$('[data-tm]', av).forEach(b => b.onclick = () => { const [k, v] = b.dataset.tm.split(':'); tabsO[k] = {...(tabsO[k] || {}), mode: v}; saveTabs(); });
+  $$('[data-tc]', av).forEach(b => b.onclick = async () => { const k = b.dataset.tc, r = await editSched('Masquer « ' + TABKEYS.find(x => x[0] === k)[1] + ' » pendant…', tabsO[k]); if(r){ tabsO[k] = {...(tabsO[k] || {}), mode: 'auto', ...r}; saveTabs(); } });
+  $$('[data-sm]', av).forEach(b => b.onclick = async () => { if(b.dataset.sm === 'ferme' && !await ask('Fermer le site maintenant ?', [{type:'info', label:'Les joueurs verront la page « Casino fermé » jusqu\'à ce que tu repasses en Calendrier ou Toujours ouvert.'}], 'Fermer', true)) return; site.mode = b.dataset.sm; saveSite(); });
+  if($('[data-sc]', av)) $('[data-sc]', av).onclick = async () => { const r = await editSched('Fermer le site pendant…', site); if(r){ Object.assign(site, r); saveSite(); } };
+  if($('#smsg', av)) $('#smsg', av).onsubmit = e => { e.preventDefault(); site.message = e.target.m.value.trim(); saveSite(); };
+  if($('#nlock', av)) $('#nlock', av).onclick = async () => { if(!await ask('Suspendre les accès ?', [{type:'info', label:'Tout le monde passe sur une page noire, sauf tes appareils. Tu rouvres d\'ici ou depuis l\'appli de contrôle.'}], 'Suspendre', true)) return;
+    try{ await adminRpc('casino_admin_net_lock'); toast('Accès suspendus'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
+  if($('#nunlock', av)) $('#nunlock', av).onclick = async () => { try{ await adminRpc('casino_admin_net_unlock'); toast('Casino rouvert'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
+}
+
 function aClaims(av){
   const cl = S.ad.claims;
   av.innerHTML = `<h2 style="font-size:26px;margin-bottom:14px">Demandes à valider</h2>
@@ -3056,7 +3150,7 @@ function aSettings(av){
 /* ---------- démarrage ---------- */
 (async function boot(){
   try{
-    await loadCatalog();
+    await Promise.all([loadCatalog(), loadConf()]);
     if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); }catch(e){ S.token = null; ls('casino_token', null); } }
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
@@ -3067,7 +3161,7 @@ function aSettings(av){
   document.addEventListener('visibilitychange', ping);
   setInterval(async () => {
     if(!S.token || document.hidden || S.busy || route() === 'admin') return;
-    try{ await loadMe(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
+    try{ const h0 = JSON.stringify(S.conf && S.conf.tabs); await Promise.all([loadMe(), loadConf()]); if(JSON.stringify(S.conf.tabs) !== h0) render(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
   }, 45000);
 })();
 </script>

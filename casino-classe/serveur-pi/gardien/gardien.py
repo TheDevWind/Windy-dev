@@ -142,6 +142,8 @@ class St:
     """Cache de la base, vidé dès que l'admin change quelque chose (et relu toutes les 30 s)."""
     lock = threading.Lock()
     lockdown = False
+    closed = False          # fermeture prévue au calendrier (Admin → Onglets et horaires)
+    closed_msg = None
     devices = {}            # hachage du jeton -> (id, statut, nom, ip)
     blocked_ips = set()
     loaded = 0
@@ -152,6 +154,11 @@ class St:
             if not force and time.time() - cls.loaded < 30:
                 return
             cls.lockdown = bool(q("select lockdown from casino_net_state where id = 1", one=True)[0])
+            try:
+                cls.closed, cls.closed_msg = q("select casino_site_closed(), casino_site_message()", one=True)
+                cls.closed = bool(cls.closed)
+            except Exception:  # noqa: BLE001  (base pas encore mise à jour en v4)
+                cls.closed, cls.closed_msg = False, None
             cls.devices = {h: (i, s, n, ip) for h, i, s, n, ip in
                            q("select token_hash, id, status, name, ip from casino_net_devices where kind = 'web' and token_hash is not null")}
             cls.blocked_ips = {ip for (ip,) in q("select ip from casino_net_devices where kind = 'ip' and status = 'bloque'")}
@@ -189,6 +196,13 @@ else if(document.body.dataset.poll)poll();
 BLACK_PAGE = ('<!doctype html><html style="background:#000"><head><meta charset="utf-8"><title>.</title></head>'
               '<body style="background:#000;margin:0;min-height:100vh"><script>setInterval(()=>fetch("/acces/statut",{cache:"no-store"})'
               '.then(r=>r.json()).then(j=>{if(!j.lockdown)location.replace("/")}).catch(()=>{}),15000)</script></body></html>')
+
+
+def closed_page(msg):
+    return page(f'<h1>Casino <em>fermé</em></h1><p>{esc(msg) if msg else "Le casino est fermé pour le moment. Il rouvrira tout seul à l’heure prévue."}</p>'
+                '<p style="margin:0"><span class="dot"></span>Cette page se recharge dès la réouverture.</p>'
+                '<script>setInterval(()=>fetch("/acces/statut",{cache:"no-store"}).then(r=>r.json())'
+                '.then(j=>{if(!j.closed&&!j.lockdown)location.replace("/")}).catch(()=>{}),20000)</script>')
 
 
 def esc(s):
@@ -324,7 +338,8 @@ class H(BaseHTTPRequestHandler):
             return self.verify()
         if p == "/acces/statut":
             _, _, st, _ = self.device()
-            return self.json(200, {"status": st or "nouveau", "lockdown": St.lockdown and st != "proprio"})
+            return self.json(200, {"status": st or "nouveau", "lockdown": St.lockdown and st != "proprio",
+                                   "closed": St.closed and st != "proprio"})
         if p == "/acces/proprio":
             return self.send(200, owner_page())
         if p in ("/acces", "/acces/"):
@@ -379,6 +394,10 @@ class H(BaseHTTPRequestHandler):
             if api:
                 return self.json(503, {"lockdown": True, "message": "Serveur fermé"})
             return self.send(503, BLACK_PAGE)
+        if St.closed and st == "autorise":
+            if api:
+                return self.json(503, {"closed": True, "message": St.closed_msg or "Le casino est fermé pour le moment"})
+            return self.send(503, closed_page(St.closed_msg))
         if (ip and ip in St.blocked_ips) or st in ("bloque", "refuse"):
             if api:
                 return self.json(403, {"message": "Accès refusé"})

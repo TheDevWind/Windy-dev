@@ -46,10 +46,6 @@ create or replace function casino_hidden_by(s jsonb) returns boolean language sq
 create or replace function casino_tab_hidden(p_tab text) returns boolean language sql stable security definer set search_path to 'public' as $$
   select casino_hidden_by(casino_opt('tabs')->p_tab) $$;
 
--- le site entier est-il fermé par le calendrier ? (lu par le gardien du Raspberry Pi)
-create or replace function casino_site_closed() returns boolean language sql stable security definer set search_path to 'public' as $$
-  select coalesce(casino_opt('site')->>'mode', 'auto') = 'auto' and casino_sched_on(casino_opt('site')) $$;
-
 create or replace function casino_tabs_state() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_object_agg(t, casino_tab_hidden(t))
     from unnest(array['caisses','jeux','collection','marche','missions','classement','banque']) t $$;

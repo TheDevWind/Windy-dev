@@ -8,3 +8,5 @@ db-extra-search-path = "public, extensions"
 server-host = "127.0.0.1"
 server-port = 3000
 log-level = "warn"
+# vérifie chaque appel (onglets masqués par l'admin) : la fonction vient de db/v4/02_options.sql
+db-pre-request = "casino_pre_request"

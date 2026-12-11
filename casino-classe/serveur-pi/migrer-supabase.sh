@@ -64,6 +64,7 @@ echo "4/5  Import (tout ou rien)…"
 } > "$TMP/import.sql"
 asdb -d casino -1 -f "$TMP/import.sql"
 asdb -d casino -f db/pi.sql
+for f in db/v4/*.sql; do asdb -d casino -f "$f"; done
 
 echo "5/5  Vérification…"
 asdb -d casino -At -c "select 'joueurs : ' || count(*) from casino_players" || true
