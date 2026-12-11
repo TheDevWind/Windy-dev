@@ -129,7 +129,13 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
 #uxbar{position:fixed;left:0;top:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2));box-shadow:0 0 10px rgba(214,182,122,.6);opacity:0;transition:opacity .2s;pointer-events:none}
 #uxbar.on{opacity:1;animation:uxload 1.6s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes uxload{0%{width:0}60%{width:70%}100%{width:92%}}
-@media (prefers-reduced-motion:reduce){.ux-rip{display:none}#uxbar.on{animation:none;width:60%}}
+/* squelettes de chargement */
+.ux-skel{display:flex;flex-direction:column;gap:12px;padding:8px 0;width:100%}
+.ux-skel i{display:block;height:58px;border-radius:14px;background:linear-gradient(100deg,var(--s1) 30%,var(--s2) 50%,var(--s1) 70%) 0 0/300% 100%;border:1px solid var(--line);animation:uxsh 1.3s linear infinite}
+.ux-skel i:nth-child(2){width:86%;animation-delay:.1s}.ux-skel i:nth-child(3){width:64%;animation-delay:.2s}
+.ux-skel.sm i{height:22px;border-radius:8px}
+@keyframes uxsh{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.ux-skel i{animation:none}.ux-rip{display:none}#uxbar.on{animation:none;width:60%}}
 .btn.brass{background:var(--text);color:#0b0b0c}
 .btn.brass:hover:not(:disabled){background:#fff}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1407}
@@ -1139,6 +1145,7 @@ if(ON_PI) setInterval(async () => {
     else if(!['autorise','proprio'].includes(j.status)) location.replace('/acces/');
   }catch(e){}
 }, 5000);
+const SKEL = '<div class="ux-skel" role="status" aria-label="Chargement"><i></i><i></i><i></i></div>', SKEL_SM = SKEL.replace('ux-skel', 'ux-skel sm');
 // chargement visible : barre en haut + bouton cliqué qui tourne (les appels en boucle restent discrets)
 const UX_QUIET = new Set(['casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
 let uxPending = 0, uxTimer = null, uxLast = {el: null, t: 0};
@@ -1936,7 +1943,7 @@ function gRoom(el, game){
         <p class="rules">Tout le monde mise la même somme. Le gagnant remporte le pot, moins 5 % pour la banque. Chaque tour dure 30 secondes.</p></div>
       <div class="rm-box"><h3>Rejoindre</h3>
         <div style="display:flex;gap:8px"><input class="inp" id="rcode" maxlength="4" placeholder="Code du salon" style="text-transform:uppercase;letter-spacing:.2em;flex:1" autocomplete="off"><button class="btn ghost" id="rjoin">Rejoindre</button></div>
-        <div class="rm-list" id="rlist"><p class="muted">Chargement des salons…</p></div>
+        <div class="rm-list" id="rlist">${SKEL_SM}</div>
         <p class="rules">${info.rules}</p></div></div>`;
     bindBet(el);
     $('#rmax', el).oninput = e => { S.roomMax = +e.target.value; $('#rmx', el).textContent = S.roomMax; };
@@ -2468,7 +2475,7 @@ function proposeCard(){
   };
 }
 async function myProposals(){
-  const m = modal(`<div class="mbox" style="width:min(640px,100%)"><h3>Mes propositions</h3><div id="mpl" class="muted">Chargement…</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-x>Fermer</button></div></div>`);
+  const m = modal(`<div class="mbox" style="width:min(640px,100%)"><h3>Mes propositions</h3><div id="mpl">${SKEL_SM}</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-x>Fermer</button></div></div>`);
   $('[data-x]', m).onclick = closeModal;
   let l; try{ l = await rpc('casino_my_proposals', {p_token: S.token}); }catch(e){ $('#mpl', m).textContent = e.message; return; }
   const box = $('#mpl', m); if(!box) return;
@@ -2547,7 +2554,7 @@ function ago(ts){
   return `il y a ${Math.floor(h / 24)} j`;
 }
 async function pMarket(main){
-  main.innerHTML = `<div class="eyebrow">Entre joueurs</div><h1 class="page-title">Le <em>marché</em></h1><p class="page-sub">Chargement des annonces…</p>`;
+  main.innerHTML = `<div class="eyebrow">Entre joueurs</div><h1 class="page-title">Le <em>marché</em></h1><p class="page-sub">Chargement des annonces…</p>${SKEL}`;
   let L;
   try{ L = await rpc('casino_market_list', {p_token: S.token}); }catch(e){ return toast(e.message, 'err'); }
   if(route() !== 'marche') return;
@@ -2686,7 +2693,7 @@ function loanHTML(l, admin){
     ${acts ? `<div class="acts" style="grid-column:1/-1">${acts}</div>` : ''}</div>`;
 }
 async function pBank(main){
-  main.innerHTML = `<div class="eyebrow">Jetons à crédit</div><h1 class="page-title">La <em>banque</em></h1><p class="page-sub">Chargement…</p>`;
+  main.innerHTML = `<div class="eyebrow">Jetons à crédit</div><h1 class="page-title">La <em>banque</em></h1><p class="page-sub">Chargement…</p>${SKEL}`;
   let d; try{ d = await rpc('casino_my_loans', {p_token: S.token}); }catch(e){ main.querySelector('.page-sub').textContent = e.message; return; }
   if(route() !== 'banque') return;
   const B = d.conf.bank, P = d.conf.p2p, L = d.loans, open = L.filter(l => ['actif','offre','demande'].includes(l.status)), done = L.filter(l => !open.includes(l));
@@ -2727,7 +2734,7 @@ async function pBank(main){
 }
 
 async function pMissions(main){
-  main.innerHTML = `<h1 class="page-title">Missions</h1><p class="page-sub">Chargement des missions…</p>`;
+  main.innerHTML = `<h1 class="page-title">Missions</h1><p class="page-sub">Chargement des missions…</p>${SKEL}`;
   let ms;
   try{ ms = await rpc('casino_missions_for', {p_token: S.token}); }catch(e){ return toast(e.message, 'err'); }
   if(route() !== 'missions') return;
@@ -2758,7 +2765,7 @@ async function pMissions(main){
 
 /* ---------- classement ---------- */
 async function pBoard(main){
-  main.innerHTML = `<h1 class="page-title">Classement</h1><p class="page-sub">Chargement…</p>`;
+  main.innerHTML = `<h1 class="page-title">Classement</h1><p class="page-sub">Chargement…</p>${SKEL}`;
   let lb;
   let st = [];
   try{ [lb, st] = await Promise.all([rpc('casino_leaderboard'), rpc('casino_stats_all', {p_token: S.token}).catch(() => [])]); }catch(e){ return toast(e.message, 'err'); }
@@ -2784,7 +2791,7 @@ async function pBoard(main){
 /* ---------- fiche joueur (publique) ---------- */
 async function pPlayer(main){
   const who = decodeURIComponent(subRoute() || S.me.pseudo);
-  main.innerHTML = `<a class="pback" href="#classement">← Classement</a><h1 class="page-title">${esc(who)}</h1><p class="page-sub">Chargement…</p>`;
+  main.innerHTML = `<a class="pback" href="#classement">← Classement</a><h1 class="page-title">${esc(who)}</h1><p class="page-sub">Chargement…</p>${SKEL}`;
   let d;
   try{ d = await rpc('casino_player_stats', {p_token: S.token, p_pseudo: who}); }catch(e){ main.querySelector('.page-sub').textContent = e.message; return; }
   if(route() !== 'joueur') return;
@@ -2825,7 +2832,7 @@ async function pProfile(main){
     <div class="panel pref"><div><b>Animations réduites</b><p class="muted">Coupe les mouvements, les secousses et les flashs. Les fondus restent. ${M.system() ? 'Activé par le réglage de ton appareil.' : 'Mémorisé sur cet appareil.'}</p></div>
       <label class="toggle"><input type="checkbox" id="rmset" ${M.reduced() ? 'checked' : ''} ${M.system() ? 'disabled' : ''}><span class="sr">Animations réduites</span></label></div>
     <section class="cos" id="cos" aria-labelledby="cosh"></section>
-    <h2 style="margin-bottom:14px;font-size:32px">Historique des jetons</h2><div class="hist" id="hist"><div class="muted">Chargement…</div></div>`;
+    <h2 style="margin-bottom:14px;font-size:32px">Historique des jetons</h2><div class="hist" id="hist">${SKEL}</div>`;
   $('#lo').onclick = () => logout();
   drawCos();
   loadCos().then(() => { if(route() === 'profil') drawCos(); });
@@ -2875,7 +2882,7 @@ function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes
 function renderAdminShell(){
   const root = $('#root');
   if(S.admin && !S.who){
-    root.innerHTML = '<p class="muted" style="padding:40px">Chargement…</p>';
+    root.innerHTML = '<div style="padding:40px">' + SKEL + '</div>';
     adminRpc('casino_admin_who').then(w => { if(!w) throw new Error('Code incorrect'); S.who = w; renderAdminShell(); })
       .catch(e => { toast(e.message, 'err'); adminOut(); renderAdminShell(); });
     return;
@@ -2900,7 +2907,7 @@ function renderAdminShell(){
     };
     return;
   }
-  main.innerHTML = '<p class="muted">Chargement…</p>';
+  main.innerHTML = SKEL;
   loadAdmin().then(adminView).catch(e => { toast(e.message, 'err'); if(/code/i.test(e.message)){ adminOut(); renderAdminShell(); } });
 }
 async function refreshAdmin(){ await loadAdmin(); adminView(); loadCatalog().catch(() => {}); }
@@ -3229,7 +3236,7 @@ function aSeasons(av, edit){
 
 /* ---------- badges et cadres (admin) ---------- */
 async function aCosmetics(av, edit){
-  if(!S.ad.cosmetics){ av.innerHTML = '<p class="muted">Chargement…</p>'; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); }catch(e){ return toast(e.message, 'err'); } }
+  if(!S.ad.cosmetics){ av.innerHTML = SKEL; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); }catch(e){ return toast(e.message, 'err'); } }
   const list = S.ad.cosmetics, cases = S.ad.cases || [];
   const x = edit || {id: null, kind: 'cadre', name: '', description: '', rarity: 'legendaire', style: 'or', color: '#d6b67a', pack_rate: 0.5, case_ids: [], daily_rate: 0, starts_at: null, ends_at: null, active: true};
   const opts = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(Array.isArray(l) ? l[1] : l)}</option>`).join('');
@@ -3462,7 +3469,7 @@ function aWheel(av){
   };
 }
 async function aLoans(av){
-  av.innerHTML = '<p class="muted">Chargement…</p>';
+  av.innerHTML = SKEL;
   let d; try{ d = await adminRpc('casino_admin_loans'); }catch(e){ av.textContent = e.message; return; }
   const B = d.conf.bank, P = d.conf.p2p, act = d.loans.filter(l => ['actif','offre','demande'].includes(l.status)), done = d.loans.filter(l => !act.includes(l));
   const num = (k, o, l, max, step = 1) => `<label class="field"><span>${l}</span><input class="inp" type="number" min="0" max="${max}" step="${step}" data-${k}="${o}" value="${(k === 'b' ? B : P)[o]}"></label>`;
@@ -3538,7 +3545,7 @@ function showCode(name, code){
   return ask('Code de ' + name, [{type:'info', label:`Donne ce code à <b>${esc(name)}</b>. Il sert à entrer sur la page admin du site. Note-le maintenant : il ne pourra plus être réaffiché, seulement remplacé.<br><br><code style="font-size:22px;letter-spacing:.06em;color:var(--gold);user-select:all">${esc(code)}</code>`}], 'C\'est noté');
 }
 async function aTeam(av){
-  av.innerHTML = '<p class="muted">Chargement…</p>';
+  av.innerHTML = SKEL;
   let st; try{ st = await adminRpc('casino_admin_staff'); }catch(e){ av.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
   av.innerHTML = `<div class="creator eq">
     <form class="panel" id="stf"><h2 style="font-size:30px;margin-bottom:6px">Ajouter quelqu'un</h2>
@@ -3622,7 +3629,7 @@ function bindChart(box, rows){
   $('.nhit', svg).onpointerleave = hide;
 }
 async function aNet(av){
-  if(!av.dataset.net) av.innerHTML = '<p class="muted">Chargement…</p>';
+  if(!av.dataset.net) av.innerHTML = SKEL;
   let n; try{ n = await adminRpc('casino_admin_net'); }catch(e){ av.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
   if(S.atab !== 'reseau' || !av.isConnected) return;
   av.dataset.net = '1';
