@@ -639,6 +639,18 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .sched h4{font-size:14px;font-weight:600;margin:16px 0 4px}
 .tabclosed{max-width:460px;margin:12vh auto 0;text-align:center}
 .tabclosed .ic{width:54px;height:54px;margin:0 auto 18px;border-radius:16px;display:grid;place-items:center;background:var(--s2);color:var(--gold)}
+.loan{padding:16px 18px;background:var(--s1);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}
+.loan.late{border-color:rgba(248,113,113,.45);background:linear-gradient(0deg,rgba(248,113,113,.05),rgba(248,113,113,.05)),var(--s1)}
+.loan h4{font-weight:600;font-size:15.5px}.loan .big{font-family:var(--serif);font-size:30px;line-height:1}
+.loan .meta{color:var(--mute);font-size:13px}.loan .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.loan .bar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--s3);overflow:hidden}.loan .bar i{display:block;height:100%;background:var(--gold)}
+.loan .warn{grid-column:1/-1;color:#f87171;font-size:13.5px}
+.tagl{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s3);color:var(--mute);margin-left:6px;vertical-align:middle}
+.tagl.red{background:rgba(248,113,113,.14);color:#f87171}.tagl.gold{background:rgba(214,182,122,.14);color:var(--gold)}.tagl.green{background:rgba(74,222,128,.12);color:#4ade80}
+.bankgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px}@media (max-width:820px){.bankgrid{grid-template-columns:1fr}}
+.bankgrid .panel h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
+.terms{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px;margin:6px 0 16px}.terms b{color:var(--text);font-weight:600}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .aitem{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
 .aitem .t{flex:1;min-width:170px}
 .aitem .t b{display:block;font-weight:600}
@@ -908,6 +920,7 @@ const I = {
   coins:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>',
   ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>', users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M16 4a4 4 0 010 8M22 21a7 7 0 00-4-6.3"/>',
+  bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
   cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="M15 6l-6 6 6 6"/>',
   tag:'<path d="M3 12.5V4a1 1 0 011-1h8.5l8.5 8.5-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
@@ -1356,7 +1369,8 @@ function logout(silent){
 }
 
 /* ---------- rendu ---------- */
-const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['collection','cards','Collection'],['marche','tag','Marché'],['missions','target','Missions'],['classement','trophy','Classement']];
+const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['collection','cards','Collection'],['marche','tag','Marché'],['missions','target','Missions'],['banque','bank','Banque'],['classement','trophy','Classement']];
+const NAV_SHORT = {collection:'Cartes', classement:'Top'};   // libellés courts de la barre du téléphone
 const hashParts = () => (location.hash.replace(/^#\/?/, '') || 'caisses').split('?')[0].split('/');
 const route = () => hashParts()[0];
 const subRoute = () => hashParts()[1] || '';
@@ -1398,7 +1412,7 @@ function render(){
       </header>
       <main id="main"></main>
       <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
-      <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}</a>`).join('')}</nav></div>`;
+      <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${NAV_SHORT[k] || l}</a>`).join('')}</nav></div>`;
     const snd = $('[data-snd]');
     const drawSnd = () => { snd.innerHTML = S.sound ? ic('vol') : ic('mute'); snd.title = S.sound ? 'Couper le son' : 'Activer le son'; };
     drawSnd(); snd.onclick = () => { S.sound = !S.sound; ls('casino_sound', S.sound ? 'on' : 'off'); drawSnd(); if(S.sound) sfx.coin(); };
@@ -1413,7 +1427,7 @@ function render(){
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
   const main = $('#main'), rk = r === 'joueur' ? 'classement' : (r || 'caisses');
   if(tabHidden(rk) || (!NAV.some(x => x[0] === rk) && !['profil'].includes(rk) && tabHidden('caisses'))){ tabClosed(main, tabHidden(rk) ? rk : 'caisses'); window.scrollTo(0, 0); return; }
-  ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, profil: pProfile}[r] || pCases)(main);
+  ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, banque: pBank, profil: pProfile}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
 
@@ -2198,6 +2212,70 @@ function showPatchNotes(force){
 }
 
 /* ---------- missions ---------- */
+/* ---------- banque et prêts ---------- */
+const dtShort = v => new Date(v).toLocaleString('fr-FR', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const untilTxt = v => { const ms = new Date(v) - Date.now(), h = Math.round(Math.abs(ms) / 36e5); const t = h < 48 ? `${h} h` : `${Math.round(h / 24)} jours`; return ms >= 0 ? 'dans ' + t : 'depuis ' + t; };
+function loanHTML(l, admin){
+  const mine = l.me === 'emprunteur', other = mine ? (l.lender || 'la banque') : l.borrower, pend = l.status === 'offre' || l.status === 'demande';
+  const iAuthor = pend && ((l.status === 'offre' && l.me === 'preteur') || (l.status === 'demande' && l.me === 'emprunteur'));
+  const title = admin ? `${esc(l.borrower)} doit à ${esc(l.lender || 'la banque')}` : pend ? (iAuthor ? `Proposition envoyée à ${esc(other)}` : `${esc(other)} ${l.status === 'offre' ? 'te propose un prêt' : 'te demande un prêt'}`)
+    : mine ? `Tu dois à ${esc(other)}` : `${esc(other)} te doit`;
+  const st = {actif: l.late ? '<span class="tagl red">En retard</span>' : '<span class="tagl gold">En cours</span>', offre: '<span class="tagl">En attente</span>', demande: '<span class="tagl">En attente</span>',
+    rembourse: '<span class="tagl green">Remboursé</span>', saisi: '<span class="tagl red">Saisi</span>', refuse: '<span class="tagl">Refusé</span>', annule: '<span class="tagl">Annulé</span>'}[l.status];
+  const pct = l.due ? Math.min(100, l.repaid / l.due * 100) : 0;
+  let acts = '';
+  if(admin){ if(['actif','offre','demande'].includes(l.status)) acts = `<button class="btn ghost sm" data-lf="${l.id}">Effacer la dette</button>`; }
+  else if(pend) acts = iAuthor ? `<button class="btn ghost sm" data-la="${l.id}:0">Annuler</button>` : `<button class="btn ghost sm" data-la="${l.id}:0">Refuser</button><button class="btn brass sm" data-la="${l.id}:1">${l.status === 'offre' ? 'Accepter le prêt' : 'Prêter ' + fmt(l.principal)}</button>`;
+  else if(l.status === 'actif' && mine) acts = `<button class="btn brass sm" data-lr="${l.id}">Rembourser</button>`;
+  return `<div class="loan ${l.late ? 'late' : ''}"><div><h4>${title}${st}</h4>
+      <div class="meta">${fmt(l.principal)} jetons prêtés · intérêt ${+l.fee_pct} % · ${l.days} jour${l.days > 1 ? 's' : ''}${l.note ? ` · « ${esc(l.note)} »` : ''}</div>
+      <div class="meta">${l.status === 'actif' ? `À rendre ${untilTxt(l.due_at).startsWith('dans') ? 'avant le' : 'depuis le'} ${dtShort(l.due_at)}` : pend ? `À rendre : ${fmt(l.due)} jetons` : l.closed_at ? 'Clos le ' + dtShort(l.closed_at) : ''}</div></div>
+    <div style="text-align:right">${['actif'].includes(l.status) ? `<div class="big num">${fmt(l.left)}</div><div class="meta">sur ${fmt(l.due)} à rendre</div>` : l.status === 'saisi' && l.seized ? `<div class="meta">Saisi : ${fmt(l.seized.coins)} jetons, ${l.seized.cards.length} carte${l.seized.cards.length > 1 ? 's' : ''}</div>` : ''}</div>
+    ${l.status === 'actif' ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}
+    ${l.late ? `<div class="warn">Retard : +${+l.late_pct} % par jour sur ce qui reste. ${mine || admin ? 'Saisie des jetons puis des cartes' : 'Saisie au profit du prêteur'} ${new Date(l.seize_at) > Date.now() ? 'le ' + dtShort(l.seize_at) : 'imminente'}.</div>` : ''}
+    ${acts ? `<div class="acts" style="grid-column:1/-1">${acts}</div>` : ''}</div>`;
+}
+async function pBank(main){
+  main.innerHTML = `<div class="eyebrow">Jetons à crédit</div><h1 class="page-title">La <em>banque</em></h1><p class="page-sub">Chargement…</p>`;
+  let d; try{ d = await rpc('casino_my_loans', {p_token: S.token}); }catch(e){ main.querySelector('.page-sub').textContent = e.message; return; }
+  if(route() !== 'banque') return;
+  const B = d.conf.bank, P = d.conf.p2p, L = d.loans, open = L.filter(l => ['actif','offre','demande'].includes(l.status)), done = L.filter(l => !open.includes(l));
+  const bankLoan = open.find(l => l.me === 'emprunteur' && !l.lender && l.status === 'actif');
+  main.innerHTML = `<div class="eyebrow">Jetons à crédit</div><h1 class="page-title">La <em>banque</em></h1>
+    <p class="page-sub">Emprunte à la banque du casino ou entre joueurs. Un prêt doit être rendu à temps : après la date, des intérêts s'ajoutent chaque jour, puis la banque saisit tes jetons et tes cartes.</p>
+    ${open.length ? `<h2 style="font-size:30px;margin-bottom:12px">En cours</h2><div class="alist" style="margin-bottom:30px">${open.map(l => loanHTML(l)).join('')}</div>` : ''}
+    <div class="bankgrid">
+      <div class="panel"><h3>Emprunter à la banque</h3>${B.enabled ? `<div class="terms"><span>Jusqu'à <b>${fmt(B.max)}</b> jetons</span><span>À rendre en <b>${B.days} jours</b></span><span>Frais <b>${+B.fee_pct} %</b></span><span>Retard <b>+${+B.late_pct} %/jour</b></span><span>Saisie après <b>${B.seize_days} jours</b> de retard</span></div>
+        ${bankLoan ? `<p class="muted">Rembourse ton prêt en cours avant d'en prendre un autre.</p>` : `<form id="bk" class="row" style="gap:10px;align-items:flex-end"><label class="field" style="margin:0;flex:1"><span>Montant</span><input class="inp" name="a" type="number" min="10" max="${B.max}" step="10" value="${Math.min(500, B.max)}" required></label><button class="btn brass">Emprunter</button></form><p class="muted" id="bkp" style="font-size:13px;margin-top:8px"></p>`}`
+        : '<p class="muted">La banque ne prête pas pour le moment.</p>'}</div>
+      <div class="panel"><h3>Entre joueurs</h3>${P.enabled ? `<div class="terms"><span>Intérêt <b>0 à ${+P.max_fee_pct} %</b></span><span>Durée <b>1 à ${P.max_days} jours</b></span><span>Retard <b>+${+P.late_pct} %/jour</b></span><span>Saisie après <b>${P.seize_days} jours</b> : jetons puis cartes, pour le prêteur</span></div>
+        <form id="pp"><div class="seg" style="margin-bottom:12px"><button type="button" data-as="preteur" class="on">Je prête</button><button type="button" data-as="emprunteur">J'emprunte</button></div>
+          <label class="field"><span id="ppw">À qui ?</span><input class="inp" name="who" list="pplist" required placeholder="Pseudo"></label><datalist id="pplist"></datalist>
+          <div class="frow"><label class="field"><span>Montant</span><input class="inp" name="a" type="number" min="10" step="10" value="200" required></label><label class="field"><span>Intérêt (%)</span><input class="inp" name="f" type="number" min="0" max="${P.max_fee_pct}" step="1" value="10" required></label></div>
+          <div class="frow"><label class="field"><span>Durée (jours)</span><input class="inp" name="d" type="number" min="1" max="${P.max_days}" value="3" required></label><label class="field"><span>Mot (facultatif)</span><input class="inp" name="n" maxlength="140" placeholder="Pour la roulette"></label></div>
+          <button class="btn brass block" id="ppb">Proposer le prêt</button></form>` : '<p class="muted">Les prêts entre joueurs sont fermés pour le moment.</p>'}</div>
+    </div>
+    ${done.length ? `<h2 style="font-size:26px;margin-bottom:12px">Terminés (30 derniers jours)</h2><div class="alist">${done.map(l => loanHTML(l)).join('')}</div>` : ''}`;
+  const reload = () => { loadMe().then(() => setCoins(S.me.coins)).catch(() => {}); pBank(main); };
+  const bk = $('#bk', main);
+  if(bk){ const upd = () => { const a = +bk.a.value || 0; $('#bkp', main).textContent = a >= 10 ? `Tu rendras ${fmt(Math.ceil(a * (1 + B.fee_pct / 100)))} jetons avant le ${dtShort(Date.now() + B.days * 864e5)}.` : ''; }; bk.a.oninput = upd; upd();
+    bk.onsubmit = async e => { e.preventDefault(); const a = +bk.a.value;
+      if(!await ask('Emprunter ' + fmt(a) + ' jetons ?', [{type:'info', label:`Tu dois rendre <b>${fmt(Math.ceil(a * (1 + B.fee_pct / 100)))} jetons</b> en ${B.days} jours. En retard : +${+B.late_pct} % par jour, puis saisie de tes jetons et de tes cartes après ${B.seize_days} jours.`}], 'Emprunter')) return;
+      try{ await rpc('casino_loan_take', {p_token: S.token, p_amount: a}); sfx.coin(); toast('Prêt accordé : +' + fmt(a) + ' jetons'); reload(); }catch(err){ toast(err.message, 'err'); } }; }
+  const pp = $('#pp', main);
+  if(pp){ let as = 'preteur';
+    rpc('casino_leaderboard').then(lb => { $('#pplist', main).innerHTML = lb.filter(x => x.pseudo !== S.me.pseudo).map(x => `<option value="${esc(x.pseudo)}">`).join(''); }).catch(() => {});
+    $$('[data-as]', pp).forEach(b => b.onclick = () => { as = b.dataset.as; $$('[data-as]', pp).forEach(x => x.classList.toggle('on', x === b)); $('#ppw', main).textContent = as === 'preteur' ? 'À qui ?' : 'À qui demander ?'; $('#ppb', main).textContent = as === 'preteur' ? 'Proposer le prêt' : 'Demander le prêt'; });
+    pp.onsubmit = async e => { e.preventDefault(); const a = +pp.a.value, f = +pp.f.value, dd = +pp.d.value, who = pp.who.value.trim(), due = Math.ceil(a * (1 + f / 100));
+      if(!await ask(as === 'preteur' ? `Prêter ${fmt(a)} jetons à ${who} ?` : `Demander ${fmt(a)} jetons à ${who} ?`, [{type:'info', label: as === 'preteur' ? `Les ${fmt(a)} jetons sont mis de côté jusqu'à sa réponse. S'il accepte, il te rendra <b>${fmt(due)} jetons</b> en ${dd} jour${dd > 1 ? 's' : ''}. Sinon, tu récupères tout.` : `S'il accepte, tu reçois ${fmt(a)} jetons et tu devras rendre <b>${fmt(due)} jetons</b> en ${dd} jour${dd > 1 ? 's' : ''}.`}], as === 'preteur' ? 'Proposer' : 'Demander')) return;
+      try{ await rpc('casino_loan_offer', {p_token: S.token, p_pseudo: who, p_amount: a, p_fee_pct: f, p_days: dd, p_as: as, p_note: pp.n.value || null}); toast('Proposition envoyée à ' + who); reload(); }catch(err){ toast(err.message, 'err'); } }; }
+  $$('[data-la]', main).forEach(b => b.onclick = async () => { const [id, ok] = b.dataset.la.split(':'); b.disabled = true;
+    try{ await rpc('casino_loan_answer', {p_token: S.token, p_id: +id, p_accept: ok === '1'}); toast(ok === '1' ? 'Prêt conclu' : 'Proposition close'); if(ok === '1') sfx.coin(); reload(); }catch(err){ toast(err.message, 'err'); b.disabled = false; } });
+  $$('[data-lr]', main).forEach(b => b.onclick = async () => { const l = L.find(x => x.id == b.dataset.lr);
+    const r = await ask('Rembourser', [{type:'info', label:`Il reste <b>${fmt(l.left)} jetons</b> à rendre. Tu as ${fmt(S.me.coins)} jetons.`}, {name:'a', label:'Montant', type:'number', value: Math.min(l.left, S.me.coins)}], 'Rembourser'); if(!r) return;
+    try{ const x = await rpc('casino_loan_repay', {p_token: S.token, p_id: l.id, p_amount: +r.a}); toast(x.status === 'rembourse' ? 'Prêt remboursé en entier' : `Remboursé. Reste ${fmt(x.left)} jetons.`); reload(); }catch(err){ toast(err.message, 'err'); } });
+}
+
 async function pMissions(main){
   main.innerHTML = `<h1 class="page-title">Missions</h1><p class="page-sub">Chargement des missions…</p>`;
   let ms;
@@ -2339,7 +2417,7 @@ async function loadAdmin(){
   S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -2385,7 +2463,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2833,7 +2911,7 @@ function aProposals(av){
 
 /* ---------- onglets et horaires (admin) ---------- */
 const DAYS = ['L','M','M','J','V','S','D'], DAYN = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
-const TABKEYS = [['caisses','Caisses'],['jeux','Jeux'],['collection','Collection'],['marche','Marché'],['missions','Missions'],['classement','Classement']];
+const TABKEYS = [['caisses','Caisses'],['jeux','Jeux'],['collection','Collection'],['marche','Marché'],['missions','Missions'],['banque','Banque'],['classement','Classement']];
 function schedText(sc){
   const w = (sc && sc.weekly) || [], p = (sc && sc.periods) || [];
   if(!w.length && !p.length) return 'Aucun créneau';
@@ -2897,6 +2975,27 @@ function aHours(av){
   if($('#nlock', av)) $('#nlock', av).onclick = async () => { if(!await ask('Suspendre les accès ?', [{type:'info', label:'Tout le monde passe sur une page noire, sauf tes appareils. Tu rouvres d\'ici ou depuis l\'appli de contrôle.'}], 'Suspendre', true)) return;
     try{ await adminRpc('casino_admin_net_lock'); toast('Accès suspendus'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
   if($('#nunlock', av)) $('#nunlock', av).onclick = async () => { try{ await adminRpc('casino_admin_net_unlock'); toast('Casino rouvert'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
+}
+
+async function aLoans(av){
+  av.innerHTML = '<p class="muted">Chargement…</p>';
+  let d; try{ d = await adminRpc('casino_admin_loans'); }catch(e){ av.textContent = e.message; return; }
+  const B = d.conf.bank, P = d.conf.p2p, act = d.loans.filter(l => ['actif','offre','demande'].includes(l.status)), done = d.loans.filter(l => !act.includes(l));
+  const num = (k, o, l, max, step = 1) => `<label class="field"><span>${l}</span><input class="inp" type="number" min="0" max="${max}" step="${step}" data-${k}="${o}" value="${(k === 'b' ? B : P)[o]}"></label>`;
+  av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Banque et prêts</h2><p class="muted" style="margin-bottom:18px">La banque a prêté <b>${fmt(d.out)}</b> jetons encore dus. Les retards sont vérifiés toutes les 10 minutes.</p>
+    <div class="bankgrid"><form class="panel" id="cb"><h3>Banque du casino</h3><label class="toggle" style="margin-bottom:14px"><input type="checkbox" data-b="enabled" ${B.enabled ? 'checked' : ''}>La banque prête</label>
+        <div class="frow">${num('b','max','Montant maximum',1000000,10)}${num('b','days','Durée (jours)',60)}</div><div class="frow">${num('b','fee_pct','Frais (%)',100)}${num('b','late_pct','Retard (% par jour)',50)}</div>${num('b','seize_days','Saisie après (jours de retard)',60)}</form>
+      <form class="panel" id="cp"><h3>Entre joueurs</h3><label class="toggle" style="margin-bottom:14px"><input type="checkbox" data-p="enabled" ${P.enabled ? 'checked' : ''}>Les joueurs peuvent se prêter</label>
+        <div class="frow">${num('p','max_fee_pct','Intérêt maximum (%)',100)}${num('p','max_days','Durée maximum (jours)',60)}</div><div class="frow">${num('p','late_pct','Retard (% par jour)',50)}${num('p','seize_days','Saisie après (jours de retard)',60)}</div></form></div>
+    <button class="btn brass" id="lsave" style="margin:-14px 0 30px">Enregistrer les règles</button>
+    <h3 style="font-size:20px;margin-bottom:12px">Prêts en cours</h3>${act.length ? `<div class="alist">${act.map(l => loanHTML(l, true)).join('')}</div>` : '<div class="empty"><b>Aucun prêt en cours</b></div>'}
+    ${done.length ? `<h3 style="font-size:20px;margin:28px 0 12px">Clos (30 derniers jours)</h3><div class="alist">${done.map(l => loanHTML(l, true)).join('')}</div>` : ''}`;
+  $('#lsave', av).onclick = async () => {
+    const rd = (sel, k) => Object.fromEntries($$(`[data-${k}]`, $(sel, av)).map(i => [i.dataset[k], i.type === 'checkbox' ? i.checked : +i.value]));
+    try{ await adminRpc('casino_admin_set_options', {k: 'loans', v: {bank: rd('#cb', 'b'), p2p: rd('#cp', 'p')}}); toast('Règles des prêts enregistrées'); aLoans(av); }catch(err){ toast(err.message, 'err'); }
+  };
+  $$('[data-lf]', av).forEach(b => b.onclick = async () => { if(!await ask('Effacer cette dette ?', [{type:'info', label:'Le prêt est clos sans saisie. Le prêteur ne récupère pas ce qui reste.'}], 'Effacer', true)) return;
+    try{ await adminRpc('casino_admin_loan_forgive', {p_id: +b.dataset.lf}); toast('Dette effacée'); aLoans(av); }catch(err){ toast(err.message, 'err'); } });
 }
 
 function aClaims(av){
@@ -3155,6 +3254,12 @@ function aSettings(av){
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
   if(S.me) setTimeout(() => showPatchNotes(), 900);
+  // rappel des prêts : en retard, ou une proposition qui attend une réponse
+  if(S.me) rpc('casino_my_loans', {p_token: S.token}).then(d => {
+    const late = d.loans.filter(l => l.late && l.me === 'emprunteur').length, ask_ = d.loans.filter(l => (l.status === 'offre' && l.me === 'emprunteur') || (l.status === 'demande' && l.me === 'preteur')).length;
+    if(late) toast(`Tu as ${late} prêt${late > 1 ? 's' : ''} en retard : rembourse vite, sinon saisie. Va dans Banque.`, 'err');
+    else if(ask_) toast(`${ask_} proposition${ask_ > 1 ? 's' : ''} de prêt t'attend${ask_ > 1 ? 'ent' : ''} dans Banque.`);
+  }).catch(() => {});
   // temps de jeu : un signal par minute tant que la page est visible
   const ping = () => { if(S.token && !document.hidden) rpc('casino_ping', {p_token: S.token}).catch(() => {}); };
   ping(); setInterval(ping, 60000);

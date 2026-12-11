@@ -847,6 +847,10 @@ class Analyse:
                 alert("demande_expiree", f"Demande sans réponse depuis {ph} h : appareil bloqué", "attention", dev=dev, every=0)
             if rows:
                 St.load(force=True)
+        try:  # prêts en retard : intérêts du jour, puis saisies (casino v4)
+            q("select casino_loans_tick()")
+        except Exception as e:  # noqa: BLE001
+            log.warning("prêts : %s", e)
         q("delete from casino_net_traffic where at < now() - interval '7 days'")
         q("delete from casino_net_dns where day < current_date - 30")
         q("delete from casino_net_alerts where at < now() - interval '30 days'")
