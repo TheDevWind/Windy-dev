@@ -615,6 +615,17 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .agrid .card.off{opacity:.35}
 .agrid .card.sel{outline:2px solid var(--gold2);outline-offset:5px}
 .alist{display:flex;flex-direction:column;gap:8px}
+.prop{display:grid;grid-template-columns:168px 1fr auto;gap:16px;align-items:center;padding:14px;background:var(--s1);border:1px solid var(--line);border-radius:16px}
+.prop .pimg{width:168px;aspect-ratio:480/330;border-radius:10px;background:var(--s3) center/cover no-repeat;display:grid;place-items:center;color:var(--dim)}
+.prop h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.prop .acts{display:flex;flex-direction:column;gap:8px}
+.prop .st{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--s3);color:var(--mute)}
+.prop .st.approved{background:rgba(74,222,128,.12);color:#4ade80}.prop .st.rejected{background:rgba(248,113,113,.12);color:#f87171}
+@media (max-width:640px){.prop{grid-template-columns:96px 1fr}.prop .pimg{width:96px}.prop .acts{grid-column:1/-1;flex-direction:row}}
+.propban{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:18px;border-radius:14px;background:rgba(214,182,122,.08);border:1px solid rgba(214,182,122,.25)}
+.pform .pdrop{display:grid;place-items:center;gap:6px;aspect-ratio:480/330;border:1.5px dashed var(--line2);border-radius:14px;background:var(--s2) center/cover no-repeat;cursor:pointer;color:var(--mute);font-size:13.5px;text-align:center;margin-bottom:14px}
+.pform .pdrop.has{border-style:solid}.pform .pdrop.has>*{display:none}
+.pform textarea.inp{min-height:70px;resize:vertical}
 .aitem{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
 .aitem .t{flex:1;min-width:170px}
 .aitem .t b{display:block;font-weight:600}
@@ -1930,6 +1941,56 @@ function gRoulette(el){
 }
 
 /* ---------- collection ---------- */
+/* ---------- proposer une carte (joueur) ---------- */
+// recadre l'image au format des cartes (480×330, centrée) et l'exporte en webp
+function fitArt(file){
+  return new Promise((res, rej) => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => { const cv = document.createElement('canvas'); cv.width = ART_W; cv.height = ART_H; const g = cv.getContext('2d');
+      const sc = Math.max(ART_W / im.naturalWidth, ART_H / im.naturalHeight), w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+      g.drawImage(im, (ART_W - w) / 2, (ART_H - h) / 2, w, h); URL.revokeObjectURL(u);
+      let d = cv.toDataURL('image/webp', .85); if(!d.startsWith('data:image/webp')) d = cv.toDataURL('image/jpeg', .85); res(d); };
+    im.onerror = () => rej(new Error('Image illisible')); im.src = u;
+  });
+}
+function proposeCard(){
+  let img = null;
+  const m = modal(`<form class="mbox pform"><h3>Proposer une carte</h3>
+    <div class="pdrop" tabindex="0" role="button" aria-label="Ajouter une image">${ic('img')}<span>Ajoute l'image du mème<br><small class="muted">Elle sera recadrée au format des cartes</small></span></div>
+    <input type="file" accept="image/*" hidden>
+    <label class="field"><span>Nom de la carte</span><input class="inp" name="name" required minlength="2" maxlength="60" placeholder="Le café du lundi"></label>
+    <label class="field"><span>Prof</span><input class="inp" name="prof" maxlength="60" placeholder="M. Dupont"></label>
+    <label class="field"><span>Citation (facultatif)</span><textarea class="inp" name="quote" maxlength="200" placeholder="« On se calme. »"></textarea></label>
+    <label class="field"><span>Rareté que tu imagines</span><select class="inp" name="rarity"><option value="">Je laisse l'admin choisir</option>${RORDER.map(r => `<option value="${r}">${RAR[r].l}</option>`).join('')}</select></label>
+    <p class="muted" style="font-size:13px;margin-bottom:12px">Récompense si elle est acceptée : ${fmt((S.conf && S.conf.proposals && S.conf.proposals.reward) || 200)} jetons. 3 propositions en attente maximum.</p>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-x>Annuler</button><button class="btn brass">Envoyer</button></div></form>`);
+  const f = $('form', m), drop = $('.pdrop', m), inp = $('input[type=file]', m);
+  const pick = async file => { if(!file || !file.type.startsWith('image/')) return; try{ img = await fitArt(file); drop.style.backgroundImage = `url('${img}')`; drop.classList.add('has'); }catch(e){ toast(e.message, 'err'); } };
+  drop.onclick = () => inp.click(); drop.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); inp.click(); } };
+  inp.onchange = () => pick(inp.files[0]);
+  drop.ondragover = e => e.preventDefault(); drop.ondrop = e => { e.preventDefault(); pick(e.dataTransfer.files[0]); };
+  $('[data-x]', m).onclick = closeModal;
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = $('button.brass', f), o = Object.fromEntries(new FormData(f));
+    if(!img && !await ask('Sans image ?', [{type:'info', label:'Une proposition avec image a beaucoup plus de chances d\'être acceptée. Envoyer quand même ?'}], 'Envoyer quand même')) return proposeCard();
+    b.disabled = true; b.textContent = 'Envoi…';
+    try{ await rpc('casino_proposal_submit', {p_token: S.token, p: {...o, image: img}}); closeModal(); toast('Proposition envoyée. Un admin va la regarder.'); }
+    catch(err){ toast(err.message, 'err'); b.disabled = false; b.textContent = 'Envoyer'; }
+  };
+}
+async function myProposals(){
+  const m = modal(`<div class="mbox" style="width:min(640px,100%)"><h3>Mes propositions</h3><div id="mpl" class="muted">Chargement…</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-x>Fermer</button></div></div>`);
+  $('[data-x]', m).onclick = closeModal;
+  let l; try{ l = await rpc('casino_my_proposals', {p_token: S.token}); }catch(e){ $('#mpl', m).textContent = e.message; return; }
+  const box = $('#mpl', m); if(!box) return;
+  box.className = 'alist';
+  box.innerHTML = l.length ? l.map(x => `<div class="prop" style="grid-template-columns:96px 1fr auto"><div class="pimg" style="width:96px;${x.image ? `background-image:url('${x.image}')` : ''}">${x.image ? '' : ic('img')}</div>
+    <div><h4 style="font-size:20px">${esc(x.name)}</h4><p style="margin-top:4px"><span class="st ${x.status}">${x.status === 'pending' ? 'En attente' : x.status === 'approved' ? `Acceptée · +${fmt(x.reward)} jetons` : 'Refusée'}</span></p>${x.note ? `<p class="muted" style="margin-top:4px">${esc(x.note)}</p>` : ''}</div>
+    ${x.status === 'pending' ? `<button class="btn ghost sm" data-pc="${x.id}">Retirer</button>` : '<span></span>'}</div>`).join('')
+    : '<p class="muted">Tu n\'as encore rien proposé.</p>';
+  $$('[data-pc]', box).forEach(b => b.onclick = async () => { try{ await rpc('casino_proposal_cancel', {p_token: S.token, p_id: +b.dataset.pc}); toast('Proposition retirée'); myProposals(); }catch(e){ toast(e.message, 'err'); } });
+}
+
 function pCollection(main){
   const all = S.cat.cards.filter(c => c.active || S.inv[c.id]);
   const owned = all.filter(c => S.inv[c.id]);
@@ -1947,12 +2008,15 @@ function pCollection(main){
       <div class="stat"><span>Valeur à la revente</span><b class="num">${fmt(value)} <span class="chip"></span></b></div>
       <div class="stat" style="display:flex;align-items:center"><button class="btn ghost block" id="selldupes" ${dupes ? '' : 'disabled'} style="white-space:normal">Revendre les doublons<br>+${fmt(dupes)} ${chip}</button></div>
     </div>
+    <div class="propbar row" style="justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-8px 0 22px"><p class="muted" style="max-width:52ch">Une idée de mème ? Propose ta carte : si un admin la valide, elle entre dans les boosters et tu gagnes des jetons.</p><div class="row" style="gap:8px"><button class="btn ghost sm" id="myprops">Mes propositions</button><button class="btn brass sm" id="propose">${ic('plus')}Proposer une carte</button></div></div>
     <div class="filters">${[['all','Toutes'],['owned','Possédées'],['missing','Manquantes'],...(all.some(isDuo) ? [['duo','Duo']] : []),...[...new Set(all.map(c => c.season_id).filter(Boolean))].map(id => seasonById(id)).filter(Boolean).map(se => ['s:' + se.id, se.name]),...present.map(r => [r, RAR[r].l])].map(([k, l]) =>
       `<button class="pill ${f === k ? 'on' : ''}" data-f="${k}">${RAR[k] ? `<span class="dot ${k}" style="background:${RAR[k].c}"></span>` : ''}${l}</button>`).join('')}</div>
     ${!all.length ? `<div class="empty">${ic('cards')}<b>Aucune carte pour l'instant</b>L'admin doit d'abord créer des cartes.</div>`
       : list.length ? `<div class="cgrid">${list.map(c => S.inv[c.id] ? cardHTML(c, {count: S.inv[c.id], tilt: true}) : cardHTML(c, {locked: true})).join('')}</div>`
       : `<div class="empty"><b>Aucune carte avec ce filtre</b></div>`}`;
   $$('[data-f]', main).forEach(b => b.onclick = () => { S.colFilter = b.dataset.f; pCollection(main); });
+  $('#propose', main).onclick = proposeCard;
+  $('#myprops', main).onclick = myProposals;
   $$('.cgrid .card:not(.locked)', main).forEach(el => el.onclick = () => cardModal(cardById(el.dataset.id)));
   $('#selldupes', main).onclick = async e => {
     const b = e.currentTarget; b.disabled = true;
@@ -2244,9 +2308,12 @@ function drawCos(){
    ADMIN
    ================================================================= */
 async function adminRpc(fn, args = {}){ return rpc(fn, {p: S.admin, ...args}); }
-async function loadAdmin(){ S.ad = await adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'); }
+async function loadAdmin(){
+  const [ad, props] = await Promise.all([adminRpc(isAdmin() ? 'casino_admin_data' : 'casino_creator_data'), isAdmin() ? adminRpc('casino_admin_proposals').catch(() => null) : null]);
+  S.ad = ad; S.ad.props = props || {reward: 200, items: []};
+}
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -2288,10 +2355,11 @@ function adminView(){
   const main = $('#main'), t = S.atab, ad = S.ad;
   $$('.nav [data-t]').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   const nc = (ad.claims || []).length, b = $('[data-cl=valid]'); if(b){ b.textContent = nc; b.classList.toggle('hidden', !nc); }
+  const np = ad.props.items.filter(x => x.status === 'pending').length, bp = $('[data-cl=propositions]'); if(bp){ bp.textContent = np; bp.classList.toggle('hidden', !np); }
   const tl = tabs();
-  main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
+  main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2378,6 +2446,7 @@ function aCards(av, keep){
   const dropBox = i => { const u = d[i ? 'image2' : 'image']; return `<div class="drop ${d.duo && slot === i ? 'act' : ''}" data-drop="${i}">${u ? `<img src="${u}" alt="">` : ic('img')}<b>${d.duo ? (i ? 'Image du prof 2' : 'Image du prof 1') : (u ? 'Changer l\'image' : 'Ajouter le mème')}</b><span class="muted" style="font-size:12px">Clique, glisse ou colle (Ctrl+V)</span></div>`; };
   av.innerHTML = `<div class="creator">
     <div class="panel">
+      ${d.fromProposal ? `<div class="propban">${ic('spark')}<span>Proposition de <b>${esc(d.fromProposal.pseudo)}</b>. Ajuste la carte, puis enregistre-la : tu choisiras ensuite sa récompense.</span><button type="button" class="btn ghost sm" id="cpcancel" style="margin-left:auto">Annuler</button></div>` : ''}
       <h2 style="font-size:26px;margin-bottom:4px">${d.id ? 'Modifier la carte' : 'Nouvelle carte'}</h2><p class="muted" style="margin-bottom:18px">L'aperçu se met à jour pendant que tu tapes.${isAdmin() ? '' : ' Tu peux modifier et supprimer uniquement les cartes que tu as créées.'}</p>
       <label class="toggle" style="margin-bottom:16px"><input type="checkbox" data-k="duo" ${d.duo ? 'checked' : ''}>Carte duo (deux profs sur la même carte)</label>
       <div class="drops ${d.duo ? 'two' : ''}">${dropBox(0)}${d.duo ? dropBox(1) : ''}</div>
@@ -2473,6 +2542,7 @@ function aCards(av, keep){
     updGab(); preview(); updFx();
   });
   $('#cnew', av).onclick = () => { newDraft(); aCards(av, true); };
+  if($('#cpcancel', av)) $('#cpcancel', av).onclick = () => { newDraft(); S.atab = 'propositions'; adminView(); };
   $$('.agrid .card', av).forEach(el => el.onclick = () => { editDraft(ad.cards.find(c => c.id === el.dataset.id)); aCards(av, true); window.scrollTo({top: 0, behavior: 'smooth'}); });
   $('#csave', av).onclick = async e => {
     const b = e.currentTarget;
@@ -2486,6 +2556,7 @@ function aCards(av, keep){
       const id = await adminRpc('casino_admin_save_card', {d: {id: d.id, season_id: d.season_id || null, name: d.name, prof: d.prof, prof2: d.prof2, duo: d.duo, rarity: d.rarity, quote: d.quote, active: d.active, image: d.image, image2: d.duo ? d.image2 : null, fx: d.fx || null, ...soundPayload(d),
         stats: d.stats.filter(s => s.label.trim()).map(s => ({label: s.label.trim(), value: s.value}))}});
       toast(d.id ? 'Carte enregistrée' : 'Carte créée');
+      if(d.fromProposal) await settleProposal(d.fromProposal, id);
       await loadAdmin(); editDraft(S.ad.cards.find(c => c.id === id)); aCards(av, true); if(isAdmin()) loadCatalog().catch(() => {});
     }catch(err){ toast(err.message, 'err'); b.disabled = false; }
   };
@@ -2698,6 +2769,42 @@ function aMissions(av, edit){
 }
 
 /* ---------- validations ---------- */
+/* ---------- propositions de cartes (admin) ---------- */
+async function settleProposal(fp, cardId){
+  const r = await ask('Récompense pour ' + fp.pseudo, [{type:'info', label:`La carte est créée. Combien de jetons pour <b>${esc(fp.pseudo)}</b>, qui l'a proposée ?`},
+    {name:'reward', label:'Jetons', type:'number', value: S.ad.props.reward}, {name:'note', label:'Petit mot (facultatif)', ph:'Merci pour l\'idée !'}], 'Valider et payer');
+  if(!r){ toast('Carte créée. La proposition reste en attente : tu peux la valider plus tard.'); return; }
+  try{ await adminRpc('casino_admin_proposal_decide', {p_id: fp.id, p_accept: true, p_card: cardId, p_reward: Math.max(0, parseInt(r.reward) || 0), p_note: r.note || null}); toast(`Proposition validée, ${fmt(parseInt(r.reward) || 0)} jetons envoyés`); }
+  catch(err){ toast(err.message, 'err'); }
+}
+function aProposals(av){
+  const P = S.ad.props, pend = P.items.filter(x => x.status === 'pending'), done = P.items.filter(x => x.status !== 'pending');
+  const item = x => `<div class="prop"><div class="pimg" style="${x.image ? `background-image:url('${x.image}')` : ''}">${x.image ? '' : ic('img')}</div>
+    <div><small class="muted">${esc(x.pseudo)} · ${new Date(x.at).toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'})}${x.rarity ? ` · rareté proposée : <b style="color:${RAR[x.rarity].c}">${RAR[x.rarity].l}</b>` : ''}</small>
+      <h4>${esc(x.name)}</h4>${x.prof ? `<div class="muted" style="font-variant:small-caps;letter-spacing:.04em">${esc(x.prof)}</div>` : ''}${x.quote ? `<p style="font-style:italic;margin-top:4px">« ${esc(x.quote)} »</p>` : ''}
+      ${x.status !== 'pending' ? `<p style="margin-top:6px"><span class="st ${x.status}">${x.status === 'approved' ? `Acceptée · +${fmt(x.reward)} jetons` : 'Refusée'}</span>${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</p>` : ''}</div>
+    ${x.status === 'pending' ? `<div class="acts"><button class="btn brass sm" data-pa="${x.id}">${ic('check')}Ajuster et valider</button><button class="btn danger sm" data-pr="${x.id}">${ic('x')}Refuser</button></div>` : ''}</div>`;
+  av.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap;gap:12px"><div><h2 style="font-size:26px">Cartes proposées par les joueurs</h2>
+      <p class="muted">« Ajuster et valider » ouvre la proposition dans le créateur de cartes. L'auteur est payé une fois la carte enregistrée.</p></div>
+      <form id="prw" class="row" style="gap:8px;align-items:center"><label class="muted" for="prwi" style="font-size:13px">Récompense par défaut</label><input id="prwi" class="inp" type="number" min="0" value="${P.reward}" style="width:110px"><button class="btn ghost sm">Enregistrer</button></form></div>
+    ${pend.length ? `<div class="alist">${pend.map(item).join('')}</div>` : `<div class="empty">${ic('spark')}<b>Aucune proposition en attente</b>Les joueurs proposent leurs cartes depuis leur collection.</div>`}
+    ${done.length ? `<h3 style="font-size:20px;margin:28px 0 12px">Déjà traitées (30 derniers jours)</h3><div class="alist">${done.map(item).join('')}</div>` : ''}`;
+  $('#prw', av).onsubmit = async e => { e.preventDefault(); const v = Math.max(0, parseInt($('#prwi', av).value) || 0);
+    try{ await adminRpc('casino_admin_set_options', {k: 'proposals', v: {reward: v, max_pending: 3}}); P.reward = v; toast('Récompense par défaut : ' + fmt(v) + ' jetons'); }catch(err){ toast(err.message, 'err'); } };
+  $$('[data-pa]', av).forEach(b => b.onclick = () => {
+    const x = P.items.find(y => y.id == b.dataset.pa);
+    newDraft(); Object.assign(draft, {name: x.name, prof: x.prof || '', quote: x.quote || '', rarity: x.rarity || 'commune', image: x.image || null, fromProposal: {id: x.id, pseudo: x.pseudo}});
+    rollStats(draft.stats, draft.rarity, draft.sp);
+    if(x.image){ const im = new Image(); im.onload = () => { if(draft.fromProposal && draft.fromProposal.id === x.id) src[0] = im; }; im.src = x.image; }
+    S.atab = 'cartes'; adminView();
+  });
+  $$('[data-pr]', av).forEach(b => b.onclick = async () => {
+    const x = P.items.find(y => y.id == b.dataset.pr);
+    const r = await ask('Refuser « ' + x.name + ' » ?', [{name:'note', label:'Raison (visible par le joueur)', ph:'Déjà une carte proche, image floue…'}], 'Refuser', true); if(!r) return;
+    try{ await adminRpc('casino_admin_proposal_decide', {p_id: x.id, p_accept: false, p_card: null, p_reward: 0, p_note: r.note || null}); toast('Proposition refusée'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); }
+  });
+}
+
 function aClaims(av){
   const cl = S.ad.claims;
   av.innerHTML = `<h2 style="font-size:26px;margin-bottom:14px">Demandes à valider</h2>
