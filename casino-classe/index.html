@@ -2879,7 +2879,7 @@ function aHours(av){
     <div class="alist">${TABKEYS.map(([k, l]) => { const t = tabsO[k] || {}, m = t.mode || 'auto';
       return `<div class="hrow"><div><b>${l}</b><span class="now ${now[k] ? 'off' : ''}">${now[k] ? 'Masqué' : 'Visible'}</span><small>${m === 'auto' ? esc(schedText(t)) : m === 'cache' ? 'Masqué jusqu\'à nouvel ordre' : 'Visible, calendrier ignoré'}</small></div>
         <div class="seg">${MODES.map(([v, n]) => `<button data-tm="${k}:${v}" class="${m === v ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <button class="btn ghost sm" data-tc="${k}" ${m !== 'auto' ? 'disabled' : ''}>XX
+        <button class="btn ghost sm" data-tc="${k}" ${m !== 'auto' ? 'disabled' : ''}>${ic('clock')}Créneaux</button></div>`; }).join('')}</div>
     ${owner ? `<h2 style="font-size:26px;margin-top:36px">Tout le site</h2><p class="muted" style="margin-bottom:16px;max-width:70ch">Pendant une fermeture, les joueurs voient une page « Casino fermé » qui se rouvre toute seule. Tes appareils enregistrés comme propriétaire passent toujours.${ON_PI ? '' : ' Fonctionne sur le Raspberry Pi.'}</p>
       <div class="alist"><div class="hrow"><div><b>Fermeture prévue</b><span class="now ${S.ad.opt && S.ad.opt.site_closed ? 'off' : ''}">${S.ad.opt && S.ad.opt.site_closed ? 'Fermé' : 'Ouvert'}</span><small>${site.mode === 'auto' ? 'Fermé pendant : ' + esc(schedText(site)) : site.mode === 'ferme' ? 'Fermé jusqu\'à nouvel ordre' : 'Ouvert, calendrier ignoré'}</small></div>
         <div class="seg">${[['auto','Calendrier'],['ferme','Fermé'],['ouvert','Toujours ouvert']].map(([v, n]) => `<button data-sm="${v}" class="${site.mode === v ? 'on' : ''}">${n}</button>`).join('')}</div>
