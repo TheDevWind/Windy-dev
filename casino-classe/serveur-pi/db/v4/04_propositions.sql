@@ -89,4 +89,4 @@ revoke all on function casino_proposal_submit(text, jsonb), casino_my_proposals(
   casino_admin_proposals(text), casino_admin_proposal_decide(text, bigint, boolean, uuid, int, text), casino_admin_set_options(text, text, jsonb) from public;
 grant execute on function casino_proposal_submit(text, jsonb), casino_my_proposals(text), casino_proposal_cancel(text, bigint),
   casino_admin_proposals(text), casino_admin_proposal_decide(text, bigint, boolean, uuid, int, text), casino_admin_set_options(text, text, jsonb) to anon, authenticated;
-revoke all on function casino_opt(text), casino_sched_on(jsonb, timestamptz), casino_hidden_by(jsonb), casino_tab_hidden(text), casino_site_closed() from public, anon, authenticated;
+revoke all on function casino_opt(text), casino_sched_on(jsonb, timestamptz), casino_hidden_by(jsonb), casino_tab_hidden(text) from public, anon, authenticated;

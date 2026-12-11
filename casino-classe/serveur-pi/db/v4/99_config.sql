@@ -9,3 +9,8 @@ create or replace function casino_config() returns jsonb language sql stable sec
     'loans', casino_loans_conf(),
     'proposals', jsonb_build_object('reward', (casino_opt('proposals')->>'reward')::int, 'max_pending', (casino_opt('proposals')->>'max_pending')::int))
 $$;
+
+-- droits : explicites, pour ne pas dépendre du droit par défaut de PUBLIC
+revoke all on function casino_config(), casino_tabs_state() from public;
+grant execute on function casino_config(), casino_tabs_state() to anon, authenticated;
+revoke all on function casino_bet_ok(int) from public, anon, authenticated;
