@@ -651,6 +651,17 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .bankgrid .panel h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
 .terms{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px;margin:6px 0 16px}.terms b{color:var(--text);font-weight:600}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.dwheel{position:relative;width:min(340px,78vw);aspect-ratio:1}
+.dwheel svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.dwheel .dw-rot{transform-origin:50% 50%;transform-box:fill-box}
+.dwheel .dw-pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--gold);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));z-index:2}
+.dwheel .dw-hub{position:absolute;inset:41%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1d79a,#a8803f);box-shadow:0 0 0 4px #0a0a0b,0 4px 14px rgba(0,0,0,.6)}
+.wres{min-height:62px}.wres b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
+.wchances{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:12px;color:var(--dim);max-width:380px}
+.wtab{width:100%;border-collapse:collapse;margin-bottom:12px}.wtab td,.wtab th{padding:6px 6px;text-align:left;font-size:13.5px}.wtab th{color:var(--mute);font-weight:500;font-size:12.5px}
+.wtab input.inp,.wtab select.inp{min-height:36px;padding:6px 9px;width:100%}.wtab td:nth-child(1) .inp{width:92px}.wtab td:nth-child(2) .inp{min-width:136px}.wtab td:nth-child(3) .inp{min-width:110px}
+.wtabw{overflow-x:auto;margin:0 -6px}.wtab input[type=color]{width:42px;height:36px;padding:2px;border-radius:8px;border:1px solid var(--line2);background:var(--s2)}
 .aitem{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--s1);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
 .aitem .t{flex:1;min-width:170px}
 .aitem .t b{display:block;font-weight:600}
@@ -1481,7 +1492,55 @@ function renderAuth(){
 }
 
 /* ---------- bonus du jour ---------- */
+/* ---------- roue du jour ---------- */
+function dailyWheelSVG(segs){
+  const n = segs.length, R = 100, a = 2 * Math.PI / n;
+  const pt = (r, t) => `${(R + r * Math.sin(t)).toFixed(2)} ${(R - r * Math.cos(t)).toFixed(2)}`;
+  const light = c => { const h = (c || '#333').replace('#', ''), v = parseInt(h.length === 3 ? h.replace(/./g, x => x + x) : h, 16); return ((v >> 16) * .299 + (v >> 8 & 255) * .587 + (v & 255) * .114) > 150; };
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><g class="dw-rot">${segs.map((g, i) => { const t0 = i * a - a / 2, t1 = t0 + a, mid = i * a;
+    return `<path d="M${R} ${R} L${pt(98, t0)} A98 98 0 0 1 ${pt(98, t1)} Z" fill="${esc(g.color || '#2a2a2f')}" stroke="#0a0a0b" stroke-width="1.2"/>
+      <text x="${R}" y="${R - 70}" transform="rotate(${(mid * 180 / Math.PI).toFixed(2)} ${R} ${R})" text-anchor="middle" dominant-baseline="middle" font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="${g.label.length > 6 ? 8 : 11}" fill="${light(g.color) ? '#1a1408' : '#f2efe8'}">${esc(g.label)}</text>`; }).join('')}
+    <circle cx="${R}" cy="${R}" r="98" fill="none" stroke="#d6b67a" stroke-width="2.5"/>${segs.map((_, i) => `<circle cx="${pt(92, i * a - a / 2).split(' ')[0]}" cy="${pt(92, i * a - a / 2).split(' ')[1]}" r="1.8" fill="#f1d79a"/>`).join('')}</g></svg>`;
+}
+function openWheel(){
+  const W = S.conf.wheel, segs = W.segments;
+  const m = modal(`<div class="mbox wheelbox" style="width:min(460px,100%)"><div class="eyebrow">Une fois par jour</div><h3 style="margin:0">La roue du <em>jour</em></h3>
+    <div class="dwheel"><div class="dw-pin"></div>${dailyWheelSVG(segs)}<div class="dw-hub"></div></div>
+    <div class="wres muted">Tente ta chance : jetons, booster offert ou objet rare.</div>
+    <div class="row" style="gap:10px"><button class="btn ghost" data-x>Plus tard</button><button class="btn brass" id="wspin">Tourner la roue</button></div>
+    <div class="wchances">${segs.map(g => `<span>${esc(g.label)} ${String(g.chance).replace('.', ',')} %</span>`).join('')}</div></div>`, {locked: true});
+  $('[data-x]', m).onclick = closeModal;
+  $('#wspin', m).onclick = async e => {
+    const b = e.currentTarget; b.disabled = true; $('[data-x]', m).disabled = true; S.busy = true;
+    let r; try{ r = await rpc('casino_wheel_spin', {p_token: S.token}); }catch(err){ S.busy = false; toast(err.message, 'err'); b.disabled = false; $('[data-x]', m).disabled = false; return; }
+    S.me.daily_ready = false; const g = $('#gift'); if(g) g.classList.remove('ready');
+    const n = segs.length, step = 360 / n, jitter = (Math.random() - .5) * step * .6, end = 360 * 6 - r.index * step + jitter, dur = RM ? 0 : 5200;
+    const rot = $('.dw-rot', m); rot.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; rot.style.transform = `rotate(${end}deg)`;
+    if(!RM){ let last = 0; const t0 = performance.now(); const tick = now => { const k = (now - t0) / dur; if(k >= 1 || !$('.dw-rot', m)) return;
+        const cur = new DOMMatrix(getComputedStyle(rot).transform), ang = (Math.atan2(cur.b, cur.a) * 180 / Math.PI + 360) % 360, seg = Math.floor((ang + step / 2) / step);
+        if(seg !== last){ last = seg; sfx.tick(); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+    await sleep(dur + 250); S.busy = false;
+    const res = $('.wres', m); res.classList.remove('muted');
+    const card = r.card_id && (cardById(r.card_id) || (await loadCatalog().catch(() => {}), cardById(r.card_id)));
+    res.innerHTML = r.kind === 'rien' ? `<b>Perdu</b><span class="muted">Rien cette fois. Reviens demain !</span>`
+      : r.fallback ? `<b>+${fmt(r.won)} jetons</b><span class="muted">${r.kind === 'booster' ? 'Aucun booster disponible : jetons à la place.' : 'Tu as déjà tous les objets : jetons à la place.'}</span>`
+      : r.kind === 'jetons' ? `<b>+${fmt(r.won)} jetons</b><span class="muted">Ajoutés à ton solde.</span>`
+      : r.kind === 'booster' ? `<b>Booster offert !</b><span class="muted">${card ? 'Découvre ta carte.' : ''}</span>`
+      : `<b>Objet rare !</b><span class="muted">${r.cosmetic ? esc(r.cosmetic.name) : ''}</span>`;
+    if(r.kind === 'rien') sfx.lose(); else if(r.won >= 500 || r.kind !== 'jetons') sfx.big(); else sfx.win();
+    setCoins(r.coins);
+    const d = $('.daily'); if(d) d.remove();
+    $('.row', m).innerHTML = r.kind === 'booster' && card ? `<button class="btn brass" id="wopen">Ouvrir le booster</button>` : `<button class="btn brass" data-x>Super</button>`;
+    if($('[data-x]', m)) $('[data-x]', m).onclick = closeModal;
+    if($('#wopen', m)) $('#wopen', m).onclick = async () => { S.inv[card.id] = (S.inv[card.id] || 0) + 1; closeModal(); await reveal(S.cat.cases.find(c => c.id === r.case_id) || {price: 0, name: 'Roue du jour'}, card, r.new); };
+    if(r.cosmetic) loadCos();
+  };
+}
 async function claimDaily(){
+  if(S.conf && S.conf.wheel && S.conf.wheel.enabled && S.conf.wheel.segments.length){
+    if(!S.me.daily_ready){ toast('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.', 'err'); return; }
+    return openWheel();
+  }
   if(!S.me.daily_ready){ toast('Bonus déjà récupéré aujourd\'hui. Reviens demain.', 'err'); return; }
   const g = $('#gift'); g.disabled = true;
   try{
@@ -1496,8 +1555,9 @@ async function claimDaily(){
 function dailyBanner(){
   if(!S.me.daily_ready) return '';
   return `<div class="daily"><div class="chipstack"><span class="chip"></span><span class="chip"></span><span class="chip"></span></div>
-    <div class="grow"><b>Ton bonus du jour t'attend</b><span>${fmt(S.me.daily_amount)} jetons gratuits, une fois par jour.</span></div>
-    <button class="btn brass" data-daily>Récupérer</button></div>`;
+    ${S.conf && S.conf.wheel && S.conf.wheel.enabled ? `<div class="grow"><b>La roue du jour t'attend</b><span>Un tour gratuit par jour : jetons, booster offert ou objet rare.</span></div>
+    <button class="btn brass" data-daily>Tourner la roue</button></div>` : `<div class="grow"><b>Ton bonus du jour t'attend</b><span>${fmt(S.me.daily_amount)} jetons gratuits, une fois par jour.</span></div>
+    <button class="btn brass" data-daily>Récupérer</button></div>`}`;
 }
 const bindDaily = main => { const b = $('[data-daily]', main); if(b) b.onclick = claimDaily; };
 
@@ -2417,7 +2477,7 @@ async function loadAdmin(){
   S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['roue','spark','Roue du jour'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -2463,7 +2523,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -2977,6 +3037,40 @@ function aHours(av){
   if($('#nunlock', av)) $('#nunlock', av).onclick = async () => { try{ await adminRpc('casino_admin_net_unlock'); toast('Casino rouvert'); await refreshAdmin(); }catch(err){ toast(err.message, 'err'); } };
 }
 
+function aWheel(av){
+  const W0 = (S.ad.opt && S.ad.opt.options && S.ad.opt.options.wheel) || {};
+  const cur = S.ad.wheelDraft || (S.ad.wheelDraft = {enabled: W0.enabled ?? true, segments: JSON.parse(JSON.stringify(W0.segments && W0.segments.length ? W0.segments : (S.conf && S.conf.wheel ? S.conf.wheel.segments.map(g => ({...g, weight: g.chance})) : [])))});
+  const segs = cur.segments, cases = S.ad.cases || [];
+  const tot = segs.reduce((a, g) => a + Math.max(0, +g.weight || 0), 0) || 1;
+  const ev = segs.reduce((a, g) => a + (g.kind === 'jetons' ? (+g.amount || 0) * Math.max(0, +g.weight || 0) / tot : 0), 0);
+  const KINDS = [['jetons','Jetons'],['booster','Booster offert'],['cosmetique','Objet rare'],['rien','Rien']];
+  av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Roue du jour</h2><p class="muted" style="margin-bottom:16px;max-width:72ch">Elle remplace le bonus fixe : chaque joueur la tourne une fois par jour. Les chances viennent des poids (un poids de 20 sur un total de 100 = 20 %). Un booster offert tire une carte du booster choisi ; un objet rare donne un badge ou un cadre que le joueur n'a pas encore.</p>
+    <div class="creator"><div class="panel">
+      <label class="toggle" style="margin-bottom:16px"><input type="checkbox" id="wen" ${cur.enabled ? 'checked' : ''}>Roue activée (sinon, bonus fixe de ${fmt(S.ad.settings && S.ad.settings.daily_amount || 100)} jetons)</label>
+      <div class="wtabw"><table class="wtab"><thead><tr><th>Texte</th><th>Gain</th><th>Jetons / booster</th><th>Poids</th><th>Chance</th><th></th><th></th></tr></thead><tbody>
+      ${segs.map((g, i) => `<tr><td><input class="inp" data-w="${i}:label" value="${esc(g.label)}" maxlength="12"></td>
+        <td><select class="inp" data-w="${i}:kind">${KINDS.map(([v, l]) => `<option value="${v}" ${g.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+        <td>${g.kind === 'jetons' ? `<input class="inp" type="number" min="0" data-w="${i}:amount" value="${+g.amount || 0}">` : g.kind === 'booster' ? `<select class="inp" data-w="${i}:case_id"><option value="">Le moins cher</option>${cases.map(c => `<option value="${c.id}" ${g.case_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : '<span class="muted">—</span>'}</td>
+        <td><input class="inp" type="number" min="0" step="0.5" data-w="${i}:weight" value="${+g.weight || 0}" style="width:76px"></td>
+        <td class="num">${(Math.max(0, +g.weight || 0) * 100 / tot).toFixed(1).replace('.', ',')} %</td>
+        <td><input type="color" data-w="${i}:color" value="${esc(g.color || '#2a2a2f')}" aria-label="Couleur"></td>
+        <td><button class="btn ghost sm" data-wd="${i}" aria-label="Supprimer">${ic('x')}</button></td></tr>`).join('')}</tbody></table></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="wadd">${ic('plus')}Ajouter une case</button><button class="btn ghost sm" id="wreset">Remettre la roue par défaut</button><span class="grow"></span><button class="btn brass" id="wsave">Enregistrer la roue</button></div>
+      <p class="muted" style="margin-top:14px">Gain moyen en jetons par tour : <b>${fmt(Math.round(ev))}</b> (hors boosters et objets). Le bonus fixe était de ${fmt(S.ad.settings && S.ad.settings.daily_amount || 100)}.</p>
+    </div><div class="panel" style="display:grid;place-items:center"><div class="dwheel"><div class="dw-pin"></div>${dailyWheelSVG(segs.length ? segs : [{label:'?', color:'#2a2a2f'}])}<div class="dw-hub"></div></div></div></div>`;
+  $$('[data-w]', av).forEach(x => x.onchange = () => { const [i, k] = x.dataset.w.split(':'); segs[i][k] = ['amount','weight'].includes(k) ? +x.value : x.value; aWheel(av); });
+  $$('[data-wd]', av).forEach(b => b.onclick = () => { segs.splice(+b.dataset.wd, 1); aWheel(av); });
+  $('#wadd', av).onclick = () => { if(segs.length >= 16) return toast('16 cases maximum', 'err'); segs.push({label: '100', kind: 'jetons', amount: 100, weight: 10, color: '#2a2a2f'}); aWheel(av); };
+  $('#wreset', av).onclick = async () => { if(!await ask('Remettre la roue par défaut ?', [{type:'info', label:'Les cases actuelles sont remplacées par la roue de départ (environ 100 jetons en moyenne).'}], 'Remettre')) return;
+    try{ await adminRpc('casino_admin_set_options', {k: 'wheel', v: {enabled: cur.enabled, segments: []}}); S.ad.wheelDraft = null; await loadConf(); await refreshAdmin(); toast('Roue par défaut remise'); }catch(err){ toast(err.message, 'err'); } };
+  $('#wen', av).onchange = e => { cur.enabled = e.target.checked; };
+  $('#wsave', av).onclick = async () => {
+    if(!segs.length || !segs.some(g => +g.weight > 0)) return toast('La roue a besoin d\'au moins une case avec un poids.', 'err');
+    if(segs.some(g => !String(g.label).trim())) return toast('Chaque case a besoin d\'un texte.', 'err');
+    try{ await adminRpc('casino_admin_set_options', {k: 'wheel', v: {enabled: cur.enabled, segments: segs.map(g => ({label: String(g.label).trim(), kind: g.kind, amount: +g.amount || 0, case_id: g.case_id || null, weight: +g.weight || 0, color: g.color || '#2a2a2f'}))}});
+      S.ad.wheelDraft = null; await loadConf(); await refreshAdmin(); toast('Roue enregistrée'); }catch(err){ toast(err.message, 'err'); }
+  };
+}
 async function aLoans(av){
   av.innerHTML = '<p class="muted">Chargement…</p>';
   let d; try{ d = await adminRpc('casino_admin_loans'); }catch(e){ av.textContent = e.message; return; }
