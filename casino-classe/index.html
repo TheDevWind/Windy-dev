@@ -406,7 +406,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 
 /* ---------- jeux : accueil ---------- */
 .gtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
-@media (max-width:760px){.gtabs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.gtabs{grid-template-columns:repeat(2,1fr)}.hr-lane{height:44px}}
 .gtab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px 18px;border-radius:16px;background:var(--s1);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s;position:relative;overflow:hidden}
 .gtab:hover{border-color:var(--line2);background:var(--s2)}
 .gtab.on{border-color:rgba(214,182,122,.5);background:linear-gradient(180deg,rgba(214,182,122,.09),var(--s1))}
@@ -471,6 +471,26 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .crashbox canvas{position:absolute;inset:0;width:100%;height:100%}
 .crashm{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(48px,10vw,92px);line-height:1;pointer-events:none;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .crashm.boom{color:#f87171}.crashm.win{color:#5ee6a0}
+/* courses de chevaux */
+.hr-track{display:flex;flex-direction:column;gap:6px;position:relative}
+.hr-lane{position:relative;height:52px;border-radius:10px;background:rgba(0,0,0,.18);border-bottom:1px dashed rgba(255,255,255,.08)}
+.hr-lane::after{content:'';position:absolute;right:34px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(0deg,#eee 0 6px,#111 0 12px);opacity:.75}
+.hr-run{position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;will-change:transform}
+.hr-silk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;z-index:1}
+.hr-run::before{content:'';position:absolute;right:30px;top:50%;height:3px;margin-top:-1.5px;width:0;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35));transition:width .2s}
+.hr-run.go::before{width:46px}
+.hr-name{position:absolute;left:46px;top:50%;transform:translateY(-50%);font-size:12px;color:rgba(255,255,255,.5);pointer-events:none}
+.hr-live{text-align:center;color:rgba(255,255,255,.85);font-size:15px;min-height:22px;margin-top:12px}
+.hr-pod{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hr-pod div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px}
+.hr-pod .hr-silk{width:26px;height:26px;font-size:12px}
+.hr-list{display:flex;flex-direction:column;gap:6px}
+.hr-row{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.hr-row .hr-silk{width:28px;height:28px;font-size:12px;border-width:1.5px}
+.hr-row b{font-size:14px;font-weight:600}.hr-row small{display:block;color:var(--mute);font-size:11.5px;font-weight:400}
+.hr-pick{height:34px;min-width:68px;padding:0 8px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:12.5px;line-height:1.1;cursor:pointer}
+.hr-pick i{display:block;font-style:normal;color:var(--mute);font-size:11px}
+.hr-pick.on{background:var(--gold);border-color:var(--gold);color:#111}.hr-pick.on i{color:#3a2f18}
 /* salons multijoueur */
 .rm-lob{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.rm-lob{grid-template-columns:1fr}}
 .rm-box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -1045,7 +1065,7 @@ const fmt = n => Number(n||0).toLocaleString('fr-FR');
 const chipLabel = v => v >= 1000 ? (v / 1000) + 'k' : String(v);
 const BET_CHIPS = [10, 50, 100, 500, 1000, 5000, 10000];
 const fmtDur = sec => { sec = +sec || 0; if(sec < 60) return sec ? 'moins d\'une minute' : '0 min'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`; };
-const GAME_NAMES = {machine:'Machine à sous', pileface:'Pile ou face', roulette:'Roulette', blackjack:'Blackjack', flechettes:'Fléchettes', mines:'Mines', crash:'Crash', couleurs:'Couleurs', grille:'Grille'};
+const GAME_NAMES = {machine:'Machine à sous', pileface:'Pile ou face', roulette:'Roulette', blackjack:'Blackjack', flechettes:'Fléchettes', mines:'Mines', crash:'Crash', couleurs:'Couleurs', grille:'Grille', chevaux:'Courses de chevaux'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* =================================================================
    SYSTÈME D'ANIMATION (M)
@@ -1859,6 +1879,7 @@ const GAMES = [
   ['roulette', 'Roulette', 'Européenne, un seul zéro', '36', false],
   ['couleurs', 'Couleurs', 'À plusieurs : vide ta main en premier', '◐', true],
   ['grille', 'Grille', 'À plusieurs : le plus petit score gagne', '▦', true],
+  ['chevaux', 'Courses', 'Parie sur le cheval qui gagne', '1·2·3', true],
   ['mines', 'Mines', 'Évite les mines, encaisse quand tu veux', '✦', true],
   ['crash', 'Crash', 'Encaisse avant que ça tombe', '×2', true],
   ['slots', 'Machine à sous', 'Aligne trois symboles', '777', false],
@@ -1889,7 +1910,7 @@ function pGames(main){
     <nav class="gtabs">${GAMES.map(([k, l, d, gi, isNew]) => `<a class="gtab ${k === g ? 'on' : ''}" href="#jeux/${k}"><span class="gi">${gi}</span><b>${l}</b><small>${d}</small>${isNew ? '<span class="new">Nouveau</span>' : ''}</a>`).join('')}</nav>
     <div id="gv"></div>`;
   bindDaily(main);
-  ({blackjack: gBlackjack, roulette: gRoulette, slots: gSlots, pile: gFlip, mines: gMines, crash: gCrash, couleurs: el => gRoom(el, 'couleurs'), grille: el => gRoom(el, 'grille')}[g])($('#gv', main));
+  ({blackjack: gBlackjack, roulette: gRoulette, slots: gSlots, pile: gFlip, mines: gMines, crash: gCrash, chevaux: gHorses, couleurs: el => gRoom(el, 'couleurs'), grille: el => gRoom(el, 'grille')}[g])($('#gv', main));
 }
 
 /* ---------- salons à plusieurs (Couleurs, Grille) ---------- */
@@ -2248,6 +2269,74 @@ function gCrash(el){
     run.poll = setInterval(async () => { if(!run) return; try{ const p = await rpc('casino_crash_peek', {p_token: S.token}); if(p.over && !p.none) finish(p); }catch(e){} }, 400);
   };
   plot(0);
+}
+
+/* ---------- courses de chevaux ---------- */
+// mêmes valeurs que casino_horses_conf() (les cotes comprennent la mise)
+const HORSES = {names: ['Éclair', 'Caramel', 'Tornade', 'Biscotte', 'Comète', 'Pistache'], colors: ['#e2725b', '#2fa39a', '#d9a63a', '#4f74d6', '#b0566f', '#6f9a3e'],
+  gagnant: [3.16, 4.31, 5.58, 7.30, 9.50, 11.87], place: [1.27, 1.49, 1.76, 2.16, 2.70, 3.29]};
+const silk = i => `<div class="hr-silk" style="background:${HORSES.colors[i]}">${i + 1}</div>`;
+const cote = v => '×' + v.toFixed(2).replace('.', ',');
+function gHorses(el){
+  const sel = S.hsel || (S.hsel = new Set(['0:gagnant']));
+  el.innerHTML = `<section class="game">
+    <div class="felt" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="hr-track">${HORSES.names.map((n, i) => `<div class="hr-lane"><div class="hr-run" data-h="${i}">${silk(i)}</div><span class="hr-name">${n}</span></div>`).join('')}</div>
+      <div class="hr-live" id="hlive" aria-live="polite">Choisis tes chevaux, puis lance la course.</div><div class="hr-pod" id="hpod"></div>
+      <div class="result" id="hres" aria-live="polite" style="margin-top:6px"></div></div>
+    <div class="gside"><h3>Courses</h3>
+      <div class="hr-list">${HORSES.names.map((n, i) => `<div class="hr-row">${silk(i)}<b>${n}<small>Gagne ${Math.round(.95 / HORSES.gagnant[i] * 100)} % des courses${i === 0 ? ' · favori' : i === 5 ? ' · outsider' : ''}</small></b>
+        <button class="hr-pick" data-p="${i}:gagnant">Gagnant<i>${cote(HORSES.gagnant[i])}</i></button><button class="hr-pick" data-p="${i}:place">Placé<i>${cote(HORSES.place[i])}</i></button></div>`).join('')}</div>
+      ${betUI('h')}
+      <button class="btn gold lg block" id="hgo">Lancer la course</button>
+      <p class="rules"><b>Gagnant</b> : ton cheval finit 1er. <b>Placé</b> : il finit dans les 3 premiers. La mise s'applique à chaque pari choisi. Les cotes comprennent ta mise.</p>
+    </div></section>`;
+  bindBet(el);
+  const go = $('#hgo', el), live = $('#hlive', el), out = $('#hres', el), pod = $('#hpod', el), runs = $$('.hr-run', el);
+  const label = () => { const n = sel.size; go.textContent = n ? `Lancer la course${n > 1 ? ` (${n} paris)` : ''}` : 'Choisis un pari'; go.disabled = !n; };
+  $$('.hr-pick', el).forEach(b => { b.classList.toggle('on', sel.has(b.dataset.p));
+    b.onclick = () => { sel.has(b.dataset.p) ? sel.delete(b.dataset.p) : sel.add(b.dataset.p); b.classList.toggle('on'); sfx.tick(); label(); }; });
+  label();
+  let racing = false;
+  go.onclick = async () => {
+    if(racing || !sel.size) return;
+    const per = Math.round(+$('[data-bet=h]', el).value || 0), total = per * sel.size;
+    if(per < 1 || total < 10){ return toast('Mise totale : 10 jetons minimum.', 'err'); }
+    if(total > S.me.coins){ return toast(`Il faut ${fmt(total)} jetons pour ces ${sel.size} paris.`, 'err'); }
+    if(innerWidth < 900) $('.felt', el).scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'});
+    S.bet = per; racing = true; go.disabled = true; out.textContent = ''; out.className = 'result'; pod.innerHTML = '';
+    const bets = [...sel].map(k => { const [h, type] = k.split(':'); return {horse: +h, type, amount: per}; });
+    let r;
+    try{ r = await rpc('casino_horses', {p_token: S.token, p_bets: bets}); }
+    catch(e){ racing = false; label(); return toast(e.message, 'err'); }
+    setCoins(S.me.coins - total);
+    // animation : l'arrivée est celle du serveur ; chaque cheval a sa propre allure, avec des dépassements en route
+    const rank = []; r.order.forEach((h, k) => rank[h] = k);
+    const D = RM ? 300 : 6200, lane = runs[0].parentElement, W = lane.clientWidth - 36 - 36;
+    const F = rank.map(k => D * (0.86 + 0.028 * k + Math.random() * 0.012 * (k ? 1 : 0)));
+    const ph = HORSES.names.map(() => Math.random() * 6.28), fq = HORSES.names.map(() => 1.2 + Math.random() * 1.6);
+    const pos = (h, t) => { const u = Math.min(1, t / F[h]); return Math.min(1, u + 0.07 * Math.sin(Math.PI * u) * Math.sin(6.28 * fq[h] * u + ph[h])); };
+    tone(660, .15, 'square', .05); tone(880, .3, 'square', .05, .2);
+    runs.forEach(x => x.classList.add('go'));
+    const t0 = performance.now(); let lead = -1, hoof = 0;
+    await new Promise(done => {
+      const frame = now => {
+        const t = now - t0; let best = -1, bx = -1;
+        runs.forEach((x, h) => { const p = pos(h, t); x.style.transform = `translateX(${p * W}px)`; if(p > bx){ bx = p; best = h; } if(p >= 1) x.classList.remove('go'); });
+        if(best !== lead && t < D * .85){ lead = best; live.textContent = `${HORSES.names[best]} passe en tête !`; }
+        if(t - hoof > 120){ hoof = t; tone(180 + Math.random() * 60, .03, 'triangle', .02); }
+        if(t < Math.max(...F) + 50) requestAnimationFrame(frame); else done();
+      };
+      requestAnimationFrame(frame);
+    });
+    live.textContent = `${HORSES.names[r.order[0]]} gagne la course !`;
+    pod.innerHTML = r.order.slice(0, 3).map((h, k) => `<div>${silk(h)}<span>${k + 1}<sup>${k ? 'e' : 'er'}</sup> ${HORSES.names[h]}</span></div>`).join('');
+    setCoins(r.coins);
+    if(r.won > 0){ out.className = 'result w'; out.textContent = r.net >= 0 ? `Gagné : +${fmt(r.net)} jetons` : `Tu récupères ${fmt(r.won)} jetons (−${fmt(-r.net)})`; r.net > total * 3 ? sfx.big() : sfx.win(); }
+    else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(total)} jetons`; sfx.lose(); }
+    setTimeout(() => { runs.forEach(x => { x.style.transition = 'transform .5s'; x.style.transform = 'translateX(0)'; }); setTimeout(() => runs.forEach(x => x.style.transition = ''), 520); }, 2600);
+    racing = false; label();
+  };
 }
 
 /* ---------- blackjack ---------- */
@@ -2647,6 +2736,7 @@ const PATCHES = [
   {v: '4.0', date: '2026-12-11', title: 'La grosse mise à jour', items: [
     ['cards', 'Jeux à plusieurs', 'Couleurs et Grille : crée un salon, donne le code à tes amis, le gagnant rafle le pot.'],
     ['diamond', 'Mines et Crash', 'Deux nouveaux jeux solo : évite les mines, ou encaisse avant que la courbe tombe.'],
+    ['trophy', 'Courses de chevaux', 'Six chevaux, du favori à l\'outsider. Parie gagnant ou placé, sur un ou plusieurs chevaux.'],
     ['coins', 'Plus de plafond de mise', 'Mise ce que tu veux, avec de nouveaux jetons de 1k, 5k et 10k, et les boutons ½, ×2 et Tapis.'],
     ['gift', 'La roue du jour', 'Le bonus quotidien devient une roue : jetons, booster, objet rare… ou rien.'],
     ['bank', 'La banque', 'Emprunte au casino ou à un autre joueur. Attention : en retard, les intérêts montent, puis tes cartes sont saisies.'],

@@ -57,7 +57,7 @@ declare fn text := regexp_replace(coalesce(current_setting('request.path', true)
 begin
   tab := case
     when fn = 'casino_open_case' then 'caisses'
-    when fn in ('casino_slots','casino_flip','casino_blackjack','casino_roulette') or fn like 'casino\_table\_%'
+    when fn in ('casino_slots','casino_flip','casino_blackjack','casino_roulette','casino_horses') or fn like 'casino\_table\_%'
       or ((fn like 'casino\_mines\_%' or fn like 'casino\_crash\_%') and fn not similar to '%(cashout|peek|state|pick)')
       or (fn like 'casino\_room%' and fn not in ('casino_room_state', 'casino_room_leave')) then 'jeux'
     when fn in ('casino_sell','casino_proposal_submit') then 'collection'
