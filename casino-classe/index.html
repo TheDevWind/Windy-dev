@@ -117,6 +117,19 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
 /* ---------- ui ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14.5px;line-height:1.1;transition:transform .12s,filter .15s,background .15s,border-color .15s,opacity .15s;white-space:nowrap;user-select:none}
 .btn:active:not(:disabled){transform:scale(.98)}
+/* clic : onde + état « en cours » */
+.ux-rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:uxrip .5s ease-out forwards}
+@keyframes uxrip{to{transform:scale(1);opacity:0}}
+.ux-host{position:relative;overflow:hidden}
+.btn.is-busy{color:transparent!important;pointer-events:none;position:relative}
+.btn.is-busy>*{visibility:hidden}
+.btn.is-busy::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid rgba(128,128,128,.35);border-top-color:var(--gold);animation:uxspin .7s linear infinite;visibility:visible}
+.btn.gold.is-busy::after{border-color:rgba(0,0,0,.2);border-top-color:#111}
+@keyframes uxspin{to{transform:rotate(360deg)}}
+#uxbar{position:fixed;left:0;top:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2));box-shadow:0 0 10px rgba(214,182,122,.6);opacity:0;transition:opacity .2s;pointer-events:none}
+#uxbar.on{opacity:1;animation:uxload 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes uxload{0%{width:0}60%{width:70%}100%{width:92%}}
+@media (prefers-reduced-motion:reduce){.ux-rip{display:none}#uxbar.on{animation:none;width:60%}}
 .btn.brass{background:var(--text);color:#0b0b0c}
 .btn.brass:hover:not(:disabled){background:#fff}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1407}
@@ -436,6 +449,75 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13.5px}
 .pay div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
 .pay .sy{height:auto;font-size:18px;display:inline;font-family:var(--serif)}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(440px,100%);margin:0 auto;aspect-ratio:1}
+.mcell{border-radius:12px;background:linear-gradient(180deg,#26262b,#1b1b1f);border:1px solid var(--line2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);display:grid;place-items:center;font-size:clamp(18px,4vw,28px);transition:transform .12s,background .2s;color:transparent}
+.mcell:not(:disabled):hover{transform:translateY(-2px);background:linear-gradient(180deg,#2e2e34,#222227)}
+.mcell:not(:disabled):active{transform:scale(.94)}
+.mcell.gem{background:radial-gradient(circle at 50% 40%,rgba(94,230,160,.25),#16251d);border-color:rgba(94,230,160,.5);color:#5ee6a0;animation:mpop .35s var(--ease)}
+.mcell.bomb{background:radial-gradient(circle at 50% 45%,rgba(248,113,113,.35),#2a1414);border-color:rgba(248,113,113,.6);color:#f87171}
+.mcell.bomb.hit{animation:mboom .5s}.mcell.dim{opacity:.45}
+@keyframes mpop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:none}}
+@keyframes mboom{0%,100%{transform:none}20%{transform:scale(1.25) rotate(-6deg)}40%{transform:scale(.95) rotate(5deg)}60%{transform:scale(1.1)}}
+.mstat{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}.mstat b{color:var(--text);font-weight:600}
+.btn.cash{background:#5ee6a0;color:#0b2015;box-shadow:0 0 0 0 rgba(94,230,160,.5);animation:cashp 1.2s infinite}@keyframes cashp{70%{box-shadow:0 0 0 10px rgba(94,230,160,0)}}
+@media (prefers-reduced-motion:reduce){.btn.cash{animation:none}}
+.crashbox{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;background:radial-gradient(ellipse at 20% 100%,rgba(214,182,122,.08),transparent 60%),#0e0e10;border:1px solid var(--line);overflow:hidden}
+.crashbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.crashm{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(48px,10vw,92px);line-height:1;pointer-events:none;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.crashm.boom{color:#f87171}.crashm.win{color:#5ee6a0}
+/* salons multijoueur */
+.rm-lob{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.rm-lob{grid-template-columns:1fr}}
+.rm-box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.rm-box h3{margin:0;font-family:var(--serif);font-weight:400;font-size:26px}
+.rm-list{display:flex;flex-direction:column;gap:8px}
+.rm-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.rm-row b{font-family:ui-monospace,monospace;letter-spacing:.12em}.rm-row span{flex:1;color:var(--mute);font-size:14px}
+.rm-code{font-family:ui-monospace,monospace;font-size:34px;letter-spacing:.3em;color:var(--gold)}
+.rm-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
+.rm-head .sp{flex:1}
+.rm-seats{display:flex;flex-wrap:wrap;gap:8px}
+.rm-seat{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:14px}
+.rm-seat i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-style:normal;font-weight:600;font-size:12px}
+.rm-seat.turn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,182,122,.15)}.rm-seat.out{opacity:.4;text-decoration:line-through}
+.rm-seat small{color:var(--mute)}
+.rm-last{color:var(--mute);font-size:14px;min-height:20px}
+.rm-timer{height:4px;border-radius:4px;background:var(--s3);overflow:hidden}.rm-timer>div{height:100%;background:var(--gold);transition:width .25s linear}
+.rm-timer.me>div{background:#5ee6a0}
+.rm-table{background:radial-gradient(120% 90% at 50% 0%,#17171b,#0d0d0f);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:18px}
+.rm-mid{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.rm-end{text-align:center;padding:10px}.rm-end h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 6px}
+/* Couleurs : cartes maison */
+.kc{--k:#666;width:62px;height:92px;border-radius:12px;flex:none;position:relative;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 92%,#fff),color-mix(in srgb,var(--k) 78%,#000));color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 14px rgba(0,0,0,.35);font-weight:700;font-size:28px;font-family:var(--serif);user-select:none;transition:transform .15s}
+.kc::before{content:'';position:absolute;inset:7px;border-radius:7px;border:1px solid rgba(255,255,255,.35)}
+.kc small{position:absolute;top:5px;left:8px;font-size:12px;font-family:Geist,system-ui,sans-serif}
+.kc.k0{--k:#e2725b}.kc.k1{--k:#2fa39a}.kc.k2{--k:#d9a63a}.kc.k3{--k:#4f74d6}
+.kc.k4{background:conic-gradient(from 45deg,#e2725b 0 25%,#2fa39a 0 50%,#d9a63a 0 75%,#4f74d6 0)}
+.kc.k4 span{background:#111;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px}
+.kc.back{background:repeating-linear-gradient(45deg,#1d1d22 0 6px,#26262c 0 12px);color:var(--gold)}
+.kc.lg{width:84px;height:124px;font-size:40px}
+.kc.ok{cursor:pointer}.kc.ok:hover{transform:translateY(-8px)}
+.kc.no{filter:saturate(.35) brightness(.6)}
+.kc.fresh{animation:kcIn .35s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes kcIn{from{transform:translateY(-30px) scale(.8);opacity:0}}
+.khand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:8px}
+.kcolor{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.kcolor i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.kpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpick button{height:64px;border-radius:14px;border:0;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+/* Grille */
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:max-content}
+.gc{width:52px;height:68px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:22px;font-family:var(--serif);background:var(--s3);border:1px solid var(--line2);color:#111;transition:transform .15s}
+.gc.hid{background:repeating-linear-gradient(135deg,#1d1d22 0 5px,#25252b 0 10px);color:transparent}
+.gc.gone{background:none;border:1px dashed var(--line)}
+.gc.v0{background:#9fd2ff}.gc.v1{background:#e9e6dc}.gc.v2{background:#86e0a8}.gc.v3{background:#f3cf6a}.gc.v4{background:#f2a35e}.gc.v5{background:#ef7f74}
+.gc.ok{cursor:pointer;outline:2px solid var(--gold);outline-offset:1px}.gc.ok:hover{transform:translateY(-4px)}
+.gc.fresh{animation:kcIn .3s}
+.gg.sm .gc{width:30px;height:40px;font-size:14px;border-radius:6px}
+.gopp{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.gopp>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.gopp>div.turn{color:var(--gold)}
+.gpile{display:flex;gap:16px;align-items:center}
+.gpile .lab{font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+.crashm small{display:block;font-family:Geist,system-ui,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;margin-top:6px}
 .result{min-height:30px;text-align:center;font-weight:500;font-size:17px}
 .result.w{color:var(--green)}.result.l{color:#ff9b9e}
 .coinwrap{perspective:900px;height:300px;display:grid;place-items:center}
@@ -547,14 +629,14 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 /* ---------- fiche joueur ---------- */
 .pback{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:18px}
 .pback:hover{color:var(--ink)}
-.gtab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);margin-bottom:28px}
-.gtab table{width:100%;border-collapse:collapse}
-.gtab th,.gtab td{padding:12px 18px;border-bottom:1px solid var(--line);text-align:right;font-weight:500}
-.gtab th{color:var(--mute);font-size:12.5px;padding:10px 18px}
-.gtab th:first-child,.gtab td:first-child{text-align:left}
-.gtab tr:last-child td{border-bottom:0;font-weight:600}
-.gtab .p{color:#4ade80}.gtab .m{color:#f87171}
-@media (max-width:560px){.gtab th,.gtab td{padding:11px 12px;font-size:13.5px}.gtab .hide-s{display:none}}
+.gstat{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);margin-bottom:28px}
+.gstat table{width:100%;border-collapse:collapse}
+.gstat th,.gstat td{padding:12px 18px;border-bottom:1px solid var(--line);text-align:right;font-weight:500}
+.gstat th{color:var(--mute);font-size:12.5px;padding:10px 18px}
+.gstat th:first-child,.gstat td:first-child{text-align:left}
+.gstat tr:last-child td{border-bottom:0;font-weight:600}
+.gstat .p{color:#4ade80}.gstat .m{color:#f87171}
+@media (max-width:560px){.gstat th,.gstat td{padding:11px 12px;font-size:13.5px}.gstat .hide-s{display:none}}
 @media (max-width:560px){.phead.pst{flex-wrap:nowrap;gap:14px}.phead.pst .avatar{flex:none}}
 .rbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--s3);gap:2px;margin:10px 0 8px}
 .rbar i{display:block;height:100%}
@@ -881,6 +963,7 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 <body>
 <div id="root"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
+<div id="uxbar" aria-hidden="true"></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -1056,7 +1139,34 @@ if(ON_PI) setInterval(async () => {
     else if(!['autorise','proprio'].includes(j.status)) location.replace('/acces/');
   }catch(e){}
 }, 5000);
+// chargement visible : barre en haut + bouton cliqué qui tourne (les appels en boucle restent discrets)
+const UX_QUIET = new Set(['casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
+let uxPending = 0, uxTimer = null, uxLast = {el: null, t: 0};
+function uxStart(fn){
+  if(UX_QUIET.has(fn)) return null;
+  if(++uxPending === 1) uxTimer = setTimeout(() => $('#uxbar')?.classList.add('on'), 180);
+  const b = uxLast.el && performance.now() - uxLast.t < 80 && uxLast.el.isConnected ? uxLast.el : null;
+  let bt = null; if(b){ uxLast.el = null; bt = setTimeout(() => b.classList.add('is-busy'), 120); }
+  return () => { clearTimeout(bt); if(b) b.classList.remove('is-busy');
+    if(--uxPending <= 0){ uxPending = 0; clearTimeout(uxTimer); $('#uxbar')?.classList.remove('on'); } };
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.btn'); if(b) uxLast = {el: b, t: performance.now()}; }, true);
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('.btn, .gtab, .topnav a, .tabbar a, .cbtn, .betq button, .sides button, .kc.ok, .gc.ok, .mcell');
+  if(!b || b.disabled) return;
+  if(!b.closest('.mcell, .kc, .gc')) tone(2200, .018, 'sine', .018);
+  if(RM || !b.matches('.btn, .gtab, .topnav a, .tabbar a')) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, x = document.createElement('span');
+  if(getComputedStyle(b).position === 'static') b.style.position = 'relative';
+  if(getComputedStyle(b).overflow === 'visible') b.style.overflow = 'hidden';
+  x.className = 'ux-rip'; x.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(x); setTimeout(() => x.remove(), 520);
+}, {passive: true});
 async function rpc(fn, args = {}){
+  const done = uxStart(fn);
+  try{ return await rpcRaw(fn, args); } finally{ if(done) done(); }
+}
+async function rpcRaw(fn, args = {}){
   let r;
   try{ r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer '+KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args)}); }
   catch(e){ throw new Error('Connexion impossible. Vérifie ton internet.'); }
@@ -1738,8 +1848,12 @@ async function reveal(cs, c, isNew){
 
 /* ---------- jeux ---------- */
 const GAMES = [
-  ['blackjack', 'Blackjack', 'Fais 21 sans le dépasser', '21', true],
-  ['roulette', 'Roulette', 'Européenne, un seul zéro', '36', true],
+  ['blackjack', 'Blackjack', 'Fais 21 sans le dépasser', '21', false],
+  ['roulette', 'Roulette', 'Européenne, un seul zéro', '36', false],
+  ['couleurs', 'Couleurs', 'À plusieurs : vide ta main en premier', '◐', true],
+  ['grille', 'Grille', 'À plusieurs : le plus petit score gagne', '▦', true],
+  ['mines', 'Mines', 'Évite les mines, encaisse quand tu veux', '✦', true],
+  ['crash', 'Crash', 'Encaisse avant que ça tombe', '×2', true],
   ['slots', 'Machine à sous', 'Aligne trois symboles', '777', false],
   ['pile', 'Pile ou face', 'Une chance sur deux', '½', false]
 ];
@@ -1768,7 +1882,170 @@ function pGames(main){
     <nav class="gtabs">${GAMES.map(([k, l, d, gi, isNew]) => `<a class="gtab ${k === g ? 'on' : ''}" href="#jeux/${k}"><span class="gi">${gi}</span><b>${l}</b><small>${d}</small>${isNew ? '<span class="new">Nouveau</span>' : ''}</a>`).join('')}</nav>
     <div id="gv"></div>`;
   bindDaily(main);
-  ({blackjack: gBlackjack, roulette: gRoulette, slots: gSlots, pile: gFlip}[g])($('#gv', main));
+  ({blackjack: gBlackjack, roulette: gRoulette, slots: gSlots, pile: gFlip, mines: gMines, crash: gCrash, couleurs: el => gRoom(el, 'couleurs'), grille: el => gRoom(el, 'grille')}[g])($('#gv', main));
+}
+
+/* ---------- salons à plusieurs (Couleurs, Grille) ---------- */
+const ROOM_GAMES = {
+  couleurs: {name: 'Couleurs', rules: 'Pose une carte de la même couleur ou du même symbole que celle du dessus. <b>⊘</b> fait sauter le suivant, <b>⇄</b> change le sens, <b>+2</b> et <b>+4</b> font piocher. Les caméléons vont sur tout et choisissent la couleur. Le premier qui n\'a plus de carte gagne le pot.'},
+  grille: {name: 'Grille', rules: 'Chacun a une grille de 12 cartes cachées (de −2 à 12). À ton tour, pioche ou prends la défausse, puis remplace une de tes cartes, ou défausse la carte piochée et retourne une carte cachée. <b>Trois cartes identiques dans une colonne</b> disparaissent. Quand quelqu\'un a tout retourné, chacun joue une dernière fois : <b>le plus petit total gagne</b>.'}
+};
+const K_COL = ['Corail', 'Lagon', 'Ambre', 'Azur'], K_HEX = ['#e2725b', '#2fa39a', '#d9a63a', '#4f74d6'];
+function kcHTML(c, cls = ''){
+  if(!c) return `<div class="kc back ${cls}">◐</div>`;
+  const [k, v] = c.split(':'), lab = {S: '⊘', R: '⇄', D: '+2', W: '◐', W4: '+4'}[v] || v;
+  return `<div class="kc k${k} ${cls}" data-card="${c}">${k === '4' ? `<span>${lab}</span>` : `<small>${lab}</small>${lab}`}</div>`;
+}
+const gcCls = v => v === 'x' ? 'gone' : v == null ? 'hid' : 'v' + (v < 0 ? 0 : v === 0 ? 1 : v <= 4 ? 2 : v <= 8 ? 3 : v <= 10 ? 4 : 5);
+const gcHTML = (v, i, cls = '') => `<div class="gc ${gcCls(v)} ${cls}" data-i="${i}">${v === 'x' || v == null ? '' : v}</div>`;
+
+function gRoom(el, game){
+  const info = ROOM_GAMES[game];
+  let R = null, timer = null, busy = false, lastTop = null, handN = 0;
+  const alive = () => el.isConnected;
+  const stop = () => { clearInterval(timer); timer = null; };
+  const act = async (fn, args, quiet) => {
+    if(busy) return; busy = true;
+    try{ const r = await rpc(fn, {p_token: S.token, ...args}); if(r) { R = r; paint(); } return r; }
+    catch(e){ if(!quiet) toast(e.message, 'err'); }
+    finally{ busy = false; }
+  };
+  const poll = async () => {
+    if(!alive()) return stop();
+    if(!R || busy) return;
+    try{
+      const r = await rpc('casino_room_state', {p_token: S.token, p_code: R.code, p_version: R.version});
+      if(!alive()) return stop();
+      if(r.same){ R.left_ms = r.left_ms; R._at = performance.now(); tick(); }
+      else { const was = R.status; R = r; paint(); if(was !== 'done' && r.status === 'done') ended(); }
+    }catch(e){ if(/introuvable/.test(e.message)){ R = null; stop(); lobby(); } }
+  };
+  const startPoll = () => { if(!timer) timer = setInterval(poll, 1200); };
+  const tick = () => {
+    const b = $('.rm-timer', el); if(!b || !R || R.left_ms == null) return;
+    const left = Math.max(0, R.left_ms - (performance.now() - (R._at || performance.now())));
+    b.firstElementChild.style.width = (left / 300) + '%';
+  };
+  const tk = setInterval(() => { if(alive()) tick(); else { clearInterval(tk); stop(); } }, 250);
+
+  async function lobby(){
+    stop(); R = null;
+    el.innerHTML = `<div class="rm-lob"><div class="rm-box"><h3>Créer un salon</h3>${betUI('r')}
+        <label class="field" style="margin:0"><span>Joueurs maximum : <b id="rmx">${S.roomMax || 4}</b></span><input type="range" min="2" max="6" value="${S.roomMax || 4}" id="rmax"></label>
+        <button class="btn gold lg block" id="rcreate">Créer le salon</button>
+        <p class="rules">Tout le monde mise la même somme. Le gagnant remporte le pot, moins 5 % pour la banque. Chaque tour dure 30 secondes.</p></div>
+      <div class="rm-box"><h3>Rejoindre</h3>
+        <div style="display:flex;gap:8px"><input class="inp" id="rcode" maxlength="4" placeholder="Code du salon" style="text-transform:uppercase;letter-spacing:.2em;flex:1" autocomplete="off"><button class="btn ghost" id="rjoin">Rejoindre</button></div>
+        <div class="rm-list" id="rlist"><p class="muted">Chargement des salons…</p></div>
+        <p class="rules">${info.rules}</p></div></div>`;
+    bindBet(el);
+    $('#rmax', el).oninput = e => { S.roomMax = +e.target.value; $('#rmx', el).textContent = S.roomMax; };
+    $('#rcreate', el).onclick = async () => { const bet = readBet('r'); if(!bet) return;
+      const r = await act('casino_room_create', {p_game: game, p_bet: bet, p_max: S.roomMax || 4}); if(r){ setCoins(S.me.coins - bet); sfx.coin(); startPoll(); } };
+    const join = async code => { const r = await act('casino_room_join', {p_code: code}); if(r){ refreshMe(); sfx.coin(); startPoll(); } };
+    $('#rjoin', el).onclick = () => { const c = $('#rcode', el).value.trim().toUpperCase(); if(c.length === 4) join(c); else toast('Le code fait 4 lettres.', 'err'); };
+    $('#rcode', el).onkeydown = e => { if(e.key === 'Enter') $('#rjoin', el).click(); };
+    try{
+      const L = await rpc('casino_rooms_list', {p_token: S.token});
+      if(!alive()) return;
+      if(L.mine){ let r = null; try{ r = await rpc('casino_room_state', {p_token: S.token, p_code: L.mine, p_version: null}); }catch(e){}
+        if(!alive()) return;
+        if(r && r.game === game){ R = r; paint(); startPoll(); return; }
+        if(r){ $('#rlist', el).innerHTML = `<p class="muted">Tu es déjà dans le salon <b>${esc(L.mine)}</b> (${ROOM_GAMES[r.game].name}).</p><a class="btn ghost" href="#jeux/${r.game}">Y retourner</a>`; return; } }
+      const open = L.open.filter(o => o.game === game);
+      $('#rlist', el).innerHTML = open.length ? open.map(o => `<div class="rm-row"><b>${esc(o.code)}</b><span>${esc(o.host)} · ${o.n}/${o.max} · mise ${fmt(o.bet)}</span><button class="btn ghost sm" data-j="${esc(o.code)}">Rejoindre</button></div>`).join('')
+        : '<p class="muted">Aucun salon ouvert pour l\'instant. Crée le tien et donne le code à tes amis.</p>';
+      $$('[data-j]', el).forEach(b => b.onclick = () => join(b.dataset.j));
+    }catch(e){ $('#rlist', el).innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+  }
+  async function refreshMe(){ try{ const m = await rpc('casino_me', {p_token: S.token}); if(m && m.coins != null) setCoins(m.coins); }catch(e){} }
+  function ended(){
+    const w = R.state.winners || [], meP = R.players.find(p => p.me);
+    if(meP && w.includes(meP.id)){ sfx.big(); } else sfx.lose();
+    refreshMe();
+  }
+
+  function seats(){
+    const t = R.status === 'playing' ? R.state.turn : -1;
+    return `<div class="rm-seats">${R.players.map((p, i) => `<div class="rm-seat ${i === t ? 'turn' : ''} ${p.out ? 'out' : ''}"><i>${esc(p.pseudo[0].toUpperCase())}</i>${esc(p.pseudo)}${p.me ? ' <small>(toi)</small>' : ''}${p.cards != null ? ` <small>· ${p.cards} carte${p.cards > 1 ? 's' : ''}</small>` : ''}${p.score != null && game === 'grille' ? ` <small>· ${p.score} points visibles</small>` : ''}</div>`).join('')}</div>`;
+  }
+  function paint(){
+    if(!R || !alive()) return;
+    R._at = performance.now();
+    const me = R.players.findIndex(p => p.me), myTurn = R.status === 'playing' && R.state.turn === me;
+    const head = `<div class="rm-head"><div><div class="muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Salon</div><div class="rm-code">${esc(R.code)}</div></div>
+      <div><div class="muted" style="font-size:13px">Mise ${fmt(R.bet)} · pot ${fmt(R.bet * R.players.length)}</div><div class="muted" style="font-size:13px">${R.players.length}/${R.max} joueurs</div></div><div class="sp"></div>
+      <button class="btn ghost sm" id="rleave">${R.status === 'playing' ? 'Abandonner' : R.status === 'done' ? 'Retour aux salons' : 'Quitter (mise rendue)'}</button></div>`;
+    if(R.status === 'lobby'){
+      el.innerHTML = `<div class="rm-table">${head}${seats()}
+        <p class="rm-last">${R.host ? (R.players.length < 2 ? 'Donne le code à tes amis : il faut au moins 2 joueurs.' : 'Lance la partie quand tout le monde est là.') : 'En attente que l\'hôte lance la partie…'}</p>
+        ${R.host ? `<button class="btn gold lg" id="rstart" ${R.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>` : ''}</div>`;
+      if($('#rstart', el)) $('#rstart', el).onclick = () => act('casino_room_start', {p_code: R.code}).then(r => r && sfx.charge && sfx.charge());
+    } else {
+      const done = R.status === 'done', w = R.state.winners || [];
+      const endHTML = done ? `<div class="rm-end"><h3>${w.includes(R.players[me]?.id) ? 'Tu as gagné !' : 'Partie terminée'}</h3><p class="muted">${w.map(id => esc(R.players.find(p => p.id === id)?.pseudo || '?')).join(', ')} ${w.length > 1 ? 'se partagent' : 'remporte'} ${fmt(R.state.share * w.length)} jetons${w.length > 1 ? ` (${fmt(R.state.share)} chacun)` : ''}.</p></div>` : '';
+      el.innerHTML = `<div class="rm-table">${head}${seats()}
+        ${done ? '' : `<div class="rm-timer ${myTurn ? 'me' : ''}"><div></div></div>`}
+        <p class="rm-last" aria-live="polite">${esc(R.state.last || '')}${!done ? (myTurn ? ' — <b style="color:#5ee6a0">à toi de jouer</b>' : ` — au tour de ${esc(R.players[R.state.turn]?.pseudo || '')}`) : ''}</p>
+        ${endHTML}<div id="rgame"></div></div>`;
+      (game === 'couleurs' ? paintCouleurs : paintGrille)($('#rgame', el), me, myTurn && !done);
+    }
+    $('#rleave', el).onclick = async () => {
+      if(R.status === 'done'){ return lobby(); }
+      if(R.status === 'playing' && !(await ask('Abandonner la partie ?', [{type: 'info', label: 'Ta mise reste dans le pot et tu sors de la partie.'}], 'Abandonner', true))) return;
+      await act('casino_room_leave', {p_code: R.code}); refreshMe(); lobby();
+    };
+    tick();
+  }
+
+  function paintCouleurs(box, me, mine){
+    const st = R.state, hand = R.hand || [], top = st.top;
+    const can = c => { const [k, v] = c.split(':'), [tk, tv] = top.split(':'); return k === '4' || +k === st.color || v === tv; };
+    const drawnIdx = st.drawn ? hand.length - 1 : -1;
+    const fresh = top !== lastTop; lastTop = top;
+    const grew = hand.length > handN; const oldN = handN; handN = hand.length;
+    box.innerHTML = `<div class="rm-mid"><div style="text-align:center">${kcHTML(null, 'lg')}<div class="muted" style="font-size:12px;margin-top:4px">${R.deck} dans la pioche</div></div>
+        <div style="text-align:center">${kcHTML(top, 'lg' + (fresh ? ' fresh' : ''))}<div class="kcolor" style="justify-content:center;margin-top:6px"><i style="background:${K_HEX[st.color]}"></i>${K_COL[st.color]}</div></div>
+        ${mine ? `<div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" id="kdraw" ${st.drawn ? 'disabled' : ''}>Piocher</button><button class="btn ghost" id="kpass" ${st.drawn ? '' : 'disabled'}>Passer</button></div>` : ''}</div>
+      <div class="khand">${hand.map((c, i) => kcHTML(c, (mine && can(c) && (drawnIdx < 0 || i === drawnIdx) ? 'ok' : mine ? 'no' : '') + (grew && i >= oldN ? ' fresh' : ''))).join('') || '<p class="muted">Aucune carte</p>'}</div>`;
+    if(!mine) return;
+    $('#kdraw', box).onclick = () => act('casino_room_act', {p_code: R.code, p_action: {type: 'draw'}}).then(r => r && sfx.tick());
+    $('#kpass', box).onclick = () => act('casino_room_act', {p_code: R.code, p_action: {type: 'pass'}});
+    $$('.kc.ok', box).forEach(n => n.onclick = async () => {
+      const c = n.dataset.card; let color = null;
+      if(c.startsWith('4:')){
+        color = await new Promise(res => { modal(`<div class="mbox"><h3 style="margin-top:0">Quelle couleur ?</h3><div class="kpick">${K_COL.map((k, i) => `<button style="background:${K_HEX[i]}" data-kc="${i}">${k}</button>`).join('')}</div></div>`);
+          let picked = null; onClose = () => res(picked);
+          $$('[data-kc]').forEach(b => b.onclick = () => { picked = +b.dataset.kc; closeModal(); }); });
+        if(color == null) return;
+      }
+      const r = await act('casino_room_act', {p_code: R.code, p_action: {type: 'play', card: c, color}});
+      if(r){ tone(560, .08, 'triangle', .06); if(r.status === 'done') ended(); }
+    });
+  }
+
+  function paintGrille(box, me, mine){
+    const st = R.state, P = R.players, my = P[me];
+    const ph = st.phase, myGrid = my.grid || [];
+    const okCell = i => mine && ((ph === 'place' && myGrid[i] !== 'x') || (ph === 'flip' && myGrid[i] == null));
+    box.innerHTML = `<div class="gopp">${P.map((p, i) => i === me ? '' : `<div class="${i === st.turn ? 'turn' : ''}"><div class="gg sm">${(p.grid || []).map((v, j) => gcHTML(v, j)).join('')}</div>${esc(p.pseudo)}${R.status === 'done' && st.scores ? ` · <b>${st.scores[p.id]}</b>` : ''}</div>`).join('')}</div>
+      <div class="rm-mid">
+        <div class="gpile"><div><div class="gc hid" id="gdeck" style="${mine && ph === 'draw' ? 'cursor:pointer;outline:2px solid var(--gold)' : ''}"></div><div class="lab">Pioche (${R.deck})</div></div>
+          <div><div class="${R.pile != null ? 'gc ' + gcCls(R.pile) : 'gc gone'}" id="gpile" style="${mine && ph === 'draw' && R.pile != null ? 'cursor:pointer;outline:2px solid var(--gold)' : ''}">${R.pile ?? ''}</div><div class="lab">Défausse</div></div>
+          ${st.hold != null ? `<div><div class="gc ${gcCls(st.hold)} fresh">${st.hold}</div><div class="lab">En main</div></div>` : ''}</div>
+        ${mine ? `<div style="max-width:240px;font-size:14px" class="muted">${ph === 'draw' ? 'Pioche une carte ou prends celle de la défausse.' : ph === 'place' ? (st.from === 'pioche' ? 'Clique une case pour l\'échanger, ou défausse la carte.' : 'Clique une case pour l\'échanger.') : 'Retourne une de tes cartes cachées.'}
+          ${ph === 'place' && st.from === 'pioche' ? '<button class="btn ghost sm" id="gdis" style="margin-top:8px">Défausser</button>' : ''}</div>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="gg">${myGrid.map((v, i) => gcHTML(v, i, okCell(i) ? 'ok' : '')).join('')}</div>
+        <div class="muted" style="font-size:13px">Ta grille${R.status === 'done' && st.scores ? ` · total <b>${st.scores[my.id]}</b>` : ` · ${my.score} points visibles`}</div></div>`;
+    if(!mine) return;
+    const A = a => act('casino_room_act', {p_code: R.code, p_action: a}).then(r => { if(r){ sfx.tick(); if(r.status === 'done') ended(); } });
+    if(ph === 'draw'){ $('#gdeck', box).onclick = () => A({type: 'draw'}); if(R.pile != null) $('#gpile', box).onclick = () => A({type: 'take'}); }
+    if($('#gdis', box)) $('#gdis', box).onclick = () => A({type: 'discard'});
+    $$('.gc.ok', box).forEach(c => c.onclick = () => A({type: ph === 'place' ? 'swap' : 'flip', i: +c.dataset.i}));
+  }
+
+  lobby();
 }
 
 /* ---------- machine à sous ---------- */
@@ -1851,6 +2128,119 @@ function gFlip(el){
       btn.disabled = false;
     }, RM ? 50 : 2250);
   };
+}
+
+/* ---------- mines ---------- */
+function gMines(el){
+  let G = null, busy = false;
+  el.innerHTML = `<section class="game">
+    <div style="display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="mgrid" id="mg">${Array.from({length: 25}, (_, i) => `<button class="mcell" data-c="${i}" disabled aria-label="Case ${i + 1}">?</button>`).join('')}</div>
+      <div class="result" id="mres" aria-live="polite"></div></div>
+    <div class="gside"><h3>Mines</h3><div id="mset">${betUI('m')}
+      <label class="field" style="margin:0"><span>Nombre de mines : <b id="mnv">${S.mines || 3}</b></span><input type="range" min="1" max="24" value="${S.mines || 3}" id="mn"></label></div>
+      <div class="mstat"><span>Prochaine case</span><b id="mnext">×${casinoMinesMult(S.mines || 3, 1)}</b></div>
+      <button class="btn gold lg block" id="mgo">Jouer</button>
+      <p class="rules">Découvre les cases une par une. Chaque diamant fait monter ton gain ; une mine et tu perds ta mise. <b>Encaisse quand tu veux.</b> Plus il y a de mines, plus ça monte vite.</p>
+    </div></section>`;
+  bindBet(el);
+  const cells = $$('.mcell', el), go = $('#mgo', el), out = $('#mres', el);
+  const draw = () => {
+    const on = !!G && !G.over;
+    cells.forEach((c, i) => { const rev = G && G.revealed.includes(i), mine = G && G.grid && G.grid.includes(i);
+      c.className = 'mcell' + (rev ? ' gem' : '') + (mine ? ' bomb' : '') + (G && G.over && !rev && !mine ? ' dim' : '') + (G && G.boom === i ? ' hit' : '');
+      c.textContent = rev ? '✦' : mine ? '✸' : '?'; c.disabled = !on || rev; });
+    $('#mset', el).style.opacity = on ? .45 : 1; $$('#mset input, #mset button', el).forEach(x => x.disabled = on);
+    go.textContent = on ? (G.revealed.length ? `Encaisser ${fmt(G.cashout)} jetons` : 'Choisis une case') : 'Jouer';
+    go.disabled = on && !G.revealed.length;
+    $('#mnext', el).textContent = '×' + String(on ? G.next : casinoMinesMult(S.mines || 3, 1)).replace('.', ',');
+  };
+  $('#mn', el).oninput = e => { S.mines = +e.target.value; $('#mnv', el).textContent = S.mines; draw(); };
+  rpc('casino_mines_state', {p_token: S.token}).then(g => { if(g){ G = g; draw(); out.textContent = 'Partie en cours reprise.'; } }).catch(() => {});
+  go.onclick = async () => {
+    if(busy) return; busy = true; out.className = 'result';
+    try{
+      if(G && !G.over){
+        const r = await rpc('casino_mines_cashout', {p_token: S.token}); G = r; draw(); setCoins(r.coins);
+        out.className = 'result w'; out.textContent = `Encaissé : +${fmt(r.net)} jetons (×${String(r.mult).replace('.', ',')})`; sfx.win();
+      } else {
+        const bet = readBet('m'); if(!bet){ busy = false; return; }
+        G = await rpc('casino_mines_start', {p_token: S.token, p_bet: bet, p_mines: S.mines || 3}); setCoins(G.coins); out.textContent = ''; draw(); sfx.coin();
+      }
+    }catch(e){ toast(e.message, 'err'); }
+    busy = false;
+  };
+  cells.forEach(c => c.onclick = async () => {
+    if(busy || !G || G.over) return; busy = true;
+    try{
+      const r = await rpc('casino_mines_pick', {p_token: S.token, p_cell: +c.dataset.c}); G = r;
+      if(r.over && r.boom !== undefined){ draw(); sfx.lose(); out.className = 'result l'; out.textContent = `Boum ! Perdu : −${fmt(-r.net)} jetons`; if(!RM){ const g = $('#mg', el); g.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}], 300); } }
+      else if(r.over){ draw(); setCoins(r.coins); sfx.big(); out.className = 'result w'; out.textContent = `Grille terminée ! +${fmt(r.net)} jetons`; }
+      else { draw(); tone(660 + r.revealed.length * 60, .12, 'triangle', .06); }
+    }catch(e){ toast(e.message, 'err'); }
+    busy = false;
+  });
+  draw();
+}
+// même formule que casino_mines_mult (affichage seulement)
+function casinoMinesMult(m, k){ let p = 1; for(let i = 0; i < k; i++) p *= (25 - m - i) / (25 - i); return Math.floor(.97 / p * 100) / 100; }
+
+/* ---------- crash ---------- */
+function gCrash(el){
+  el.innerHTML = `<section class="game">
+    <div style="display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="crashbox"><canvas id="cc"></canvas><div class="crashm" id="cm">×1,00<small>Prêt</small></div></div>
+      <div class="result" id="cres" aria-live="polite"></div></div>
+    <div class="gside"><h3>Crash</h3><div id="cset">${betUI('c')}
+      <label class="toggle"><input type="checkbox" id="cauto" ${S.crashAuto ? 'checked' : ''}>Encaisser tout seul à</label>
+      <input class="inp num" type="number" min="1.01" max="1000" step="0.1" value="${S.crashT || 2}" id="ct" aria-label="Multiplicateur d'encaissement automatique"></div>
+      <button class="btn gold lg block" id="cgo">Lancer</button>
+      <p class="rules">Le multiplicateur monte… jusqu'au crash, tiré au hasard par le serveur. <b>Encaisse avant</b> pour gagner ta mise × le multiplicateur. Le crash peut arriver très tôt, ou très tard.</p>
+    </div></section>`;
+  bindBet(el);
+  const cv = $('#cc', el), cx = cv.getContext('2d'), cm = $('#cm', el), go = $('#cgo', el), out = $('#cres', el);
+  let run = null;
+  const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; };
+  size();
+  const mAt = t => Math.floor(Math.exp(.1 * t) * 100) / 100;
+  const plot = (t, col) => {
+    const W = cv.width, H = cv.height, d = devicePixelRatio || 1, T = Math.max(8, t * 1.15), M = Math.max(2, Math.exp(.1 * T));
+    cx.clearRect(0, 0, W, H);
+    cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = d;
+    for(let i = 1; i < 4; i++){ cx.beginPath(); cx.moveTo(0, H * i / 4); cx.lineTo(W, H * i / 4); cx.stroke(); }
+    if(t <= 0) return;
+    const X = s => 16 * d + s / T * (W - 32 * d), Y = m => H - 16 * d - (m - 1) / (M - 1) * (H - 40 * d);
+    const grd = cx.createLinearGradient(0, H, 0, 0); grd.addColorStop(0, 'rgba(214,182,122,0)'); grd.addColorStop(1, col === 'b' ? 'rgba(248,113,113,.25)' : 'rgba(214,182,122,.28)');
+    cx.beginPath(); cx.moveTo(X(0), Y(1)); for(let s = 0; s <= t; s += t / 80) cx.lineTo(X(s), Y(Math.exp(.1 * s))); cx.lineTo(X(t), Y(1)); cx.closePath(); cx.fillStyle = grd; cx.fill();
+    cx.beginPath(); cx.moveTo(X(0), Y(1)); for(let s = 0; s <= t; s += t / 80) cx.lineTo(X(s), Y(Math.exp(.1 * s)));
+    cx.strokeStyle = col === 'b' ? '#f87171' : col === 'w' ? '#5ee6a0' : '#d6b67a'; cx.lineWidth = 3 * d; cx.lineCap = 'round'; cx.stroke();
+  };
+  const finish = r => {
+    if(!run) return; const st = run; run = null; cancelAnimationFrame(st.raf); clearInterval(st.poll);
+    const t = Math.log(r.at || r.crash) / .1; plot(t, r.at ? 'w' : 'b');
+    setCoins(r.coins); $$('#cset input, #cset button', el).forEach(x => x.disabled = false); $('#cset', el).style.opacity = 1;
+    go.textContent = 'Relancer'; go.classList.remove('cash');
+    if(r.at){ cm.className = 'crashm win'; cm.innerHTML = `×${String(r.at).replace('.', ',')}<small>Encaissé · crash à ×${String(r.crash).replace('.', ',')}</small>`; out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; sfx.win(); }
+    else { cm.className = 'crashm boom'; cm.innerHTML = `×${String(r.crash).replace('.', ',')}<small>Crash</small>`; out.className = 'result l'; out.textContent = `Perdu : −${fmt(-r.net)} jetons`; sfx.lose(); }
+  };
+  go.onclick = async () => {
+    if(run){ go.disabled = true; try{ finish(await rpc('casino_crash_cashout', {p_token: S.token})); }catch(e){ toast(e.message, 'err'); } go.disabled = false; return; }
+    const bet = readBet('c'); if(!bet) return;
+    const auto = $('#cauto', el).checked, tg = Math.round((+$('#ct', el).value || 2) * 100) / 100; S.crashAuto = auto; S.crashT = tg;
+    go.disabled = true; let r;
+    try{ r = await rpc('casino_crash_start', {p_token: S.token, p_bet: bet, p_target: auto ? tg : null}); }catch(e){ go.disabled = false; return toast(e.message, 'err'); }
+    go.disabled = false; setCoins(r.coins); out.textContent = ''; out.className = 'result'; cm.className = 'crashm';
+    $$('#cset input, #cset button', el).forEach(x => x.disabled = true); $('#cset', el).style.opacity = .45;
+    go.classList.add('cash');
+    const t0 = performance.now(); run = {bet, t0};
+    let lastTick = 1;
+    const frame = now => { if(!run) return; const t = (now - t0) / 1000, m = mAt(t);
+      cm.innerHTML = `×${m.toFixed(2).replace('.', ',')}<small>${auto ? 'Encaissement auto à ×' + String(tg).replace('.', ',') : 'En cours'}</small>`;
+      go.textContent = `Encaisser ${fmt(Math.floor(bet * m))} jetons`; plot(t);
+      if(m >= lastTick + .25){ lastTick = m; tone(400 + m * 40, .04, 'sine', .03); }
+      run.raf = requestAnimationFrame(frame); };
+    run.raf = requestAnimationFrame(frame);
+    run.poll = setInterval(async () => { if(!run) return; try{ const p = await rpc('casino_crash_peek', {p_token: S.token}); if(p.over && !p.none) finish(p); }catch(e){} }, 400);
+  };
+  plot(0);
 }
 
 /* ---------- blackjack ---------- */
@@ -2422,7 +2812,7 @@ async function pPlayer(main){
     ${c.total ? `<div class="rbar" role="img" aria-label="Répartition des cartes par rareté">${rar.map(r => `<i style="flex:${c.by_rarity[r]};background:${rbg(r)}"></i>`).join('')}</div>
       <div class="rleg">${rar.map(r => `<span><i style="background:${rbg(r)}"></i>${RAR[r].l} ${c.by_rarity[r]}</span>`).join('')}</div>` : ''}
     <h2 style="font-size:30px;margin-bottom:12px">Jeux</h2>
-    ${games.length ? `<div class="gtab"><table><thead><tr><th scope="col">Jeu</th><th scope="col">Parties</th><th scope="col" class="hide-s">Gagnées</th><th scope="col">Bilan</th><th scope="col" class="hide-s">Record</th></tr></thead><tbody>
+    ${games.length ? `<div class="gstat"><table><thead><tr><th scope="col">Jeu</th><th scope="col">Parties</th><th scope="col" class="hide-s">Gagnées</th><th scope="col">Bilan</th><th scope="col" class="hide-s">Record</th></tr></thead><tbody>
       ${games.map(([k, g]) => `<tr><td>${GAME_NAMES[k] || esc(k)}</td><td class="num">${fmt(g.plays)}</td><td class="num hide-s">${fmt(g.wins)}</td><td>${sign(g.net)}</td><td class="num hide-s">${g.best > 0 ? '+' + fmt(g.best) : '—'}</td></tr>`).join('')}
       <tr><td>Total</td><td class="num">${fmt(plays)}</td><td class="num hide-s">${fmt(wins)}</td><td>${sign(net)}</td><td class="hide-s"></td></tr></tbody></table></div>`
       : `<div class="empty" style="margin-bottom:28px"><b>Aucune partie pour l'instant</b></div>`}
