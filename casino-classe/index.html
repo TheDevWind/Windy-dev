@@ -431,6 +431,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .cbtn.on{transform:translateY(-4px);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold2),0 6px 12px rgba(0,0,0,.4)}
 .cbtn.c1{background:#e8e4da;color:#222}.cbtn.c1::before{border-color:rgba(0,0,0,.35)}
 .cbtn.c10{background:#3b6fd8}.cbtn.c50{background:#cf3b3f}.cbtn.c100{background:#1f1f22}.cbtn.c250{background:#2b8a57}.cbtn.c500{background:#7b4bc4}
+.cbtn.c1000{background:#c8962c;color:#1d1405}.cbtn.c1000::before{border-color:rgba(40,25,0,.45)}.cbtn.c5000{background:#d1477a}.cbtn.c10000{background:linear-gradient(135deg,#1a1a1d,#3a3020);color:#f1d79a}.cbtn.c10000::before{border-color:rgba(241,215,154,.7)}
+.betq{display:flex;gap:6px}.betq button{flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--s2,#18181b);color:var(--text);font-weight:600;font-size:13px;transition:transform .12s,background .15s}.betq button:hover{background:#222226}.betq button:active{transform:scale(.96)}
 .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13.5px}
 .pay div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
 .pay .sy{height:auto;font-size:18px;display:inline;font-family:var(--serif)}
@@ -538,6 +540,26 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .lbr .n{color:var(--dim);font-weight:500;text-align:center}
 .lbr b{font-weight:500}
 .lbr .v{font-weight:600;display:flex;align-items:center;gap:6px}
+.lbr[data-who]{cursor:pointer;transition:background .15s}
+.lbr[data-who]:hover{background:var(--s2)}
+.lbr[data-who]:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.onl{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+/* ---------- fiche joueur ---------- */
+.pback{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:18px}
+.pback:hover{color:var(--ink)}
+.gtab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);margin-bottom:28px}
+.gtab table{width:100%;border-collapse:collapse}
+.gtab th,.gtab td{padding:12px 18px;border-bottom:1px solid var(--line);text-align:right;font-weight:500}
+.gtab th{color:var(--mute);font-size:12.5px;padding:10px 18px}
+.gtab th:first-child,.gtab td:first-child{text-align:left}
+.gtab tr:last-child td{border-bottom:0;font-weight:600}
+.gtab .p{color:#4ade80}.gtab .m{color:#f87171}
+@media (max-width:560px){.gtab th,.gtab td{padding:11px 12px;font-size:13.5px}.gtab .hide-s{display:none}}
+@media (max-width:560px){.phead.pst{flex-wrap:nowrap;gap:14px}.phead.pst .avatar{flex:none}}
+.rbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--s3);gap:2px;margin:10px 0 8px}
+.rbar i{display:block;height:100%}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:28px}
+.rleg span{display:inline-flex;align-items:center;gap:6px}.rleg i{width:9px;height:9px;border-radius:3px}
 
 /* ---------- historique ---------- */
 .hist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1)}
@@ -883,6 +905,10 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n||0).toLocaleString('fr-FR');
+const chipLabel = v => v >= 1000 ? (v / 1000) + 'k' : String(v);
+const BET_CHIPS = [10, 50, 100, 500, 1000, 5000, 10000];
+const fmtDur = sec => { sec = +sec || 0; if(sec < 60) return sec ? 'moins d\'une minute' : '0 min'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`; };
+const GAME_NAMES = {machine:'Machine à sous', pileface:'Pile ou face', roulette:'Roulette', blackjack:'Blackjack', flechettes:'Fléchettes', mines:'Mines', crash:'Crash', couleurs:'Couleurs', grille:'Grille'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* =================================================================
    SYSTÈME D'ANIMATION (M)
@@ -1348,10 +1374,10 @@ function render(){
   setCoins(S.me.coins, false);
   $('#av').innerHTML = avHTML(S.me.pseudo, myCos('cadre'), 34);
   $('#gift').classList.toggle('ready', !!S.me.daily_ready);
-  $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+  $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'joueur' ? 'classement' : r)));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
   const main = $('#main');
-  ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, profil: pProfile}[r] || pCases)(main);
+  ({caisses: pCases, jeux: pGames, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, profil: pProfile}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
 
@@ -1608,15 +1634,21 @@ const GAMES = [
   ['pile', 'Pile ou face', 'Une chance sur deux', '½', false]
 ];
 function betUI(id){
-  return `<div class="bet"><div class="betrow"><span class="muted" style="font-weight:500">Mise</span><input class="inp num" type="number" inputmode="numeric" min="10" max="500" step="10" value="${S.bet}" data-bet="${id}">${chip}</div>
-    <div class="chips">${[10,50,100,250,500].map(v => `<button class="cbtn c${v}" data-chip="${id}" data-v="${v}" aria-label="Miser ${v}"><span>${v}</span></button>`).join('')}</div></div>`;
+  return `<div class="bet"><div class="betrow"><span class="muted" style="font-weight:500">Mise</span><input class="inp num" type="number" inputmode="numeric" min="10" step="10" value="${S.bet}" data-bet="${id}">${chip}</div>
+    <div class="chips">${BET_CHIPS.map(v => `<button class="cbtn c${v}" data-chip="${id}" data-v="${v}" aria-label="Miser ${fmt(v)}"><span>${chipLabel(v)}</span></button>`).join('')}</div>
+    <div class="betq"><button type="button" data-bq="${id}" data-k="half">½</button><button type="button" data-bq="${id}" data-k="double">×2</button><button type="button" data-bq="${id}" data-k="all">Tapis</button></div></div>`;
 }
 function bindBet(el){
   $$('[data-chip]', el).forEach(ch => ch.onclick = () => { $(`[data-bet=${ch.dataset.chip}]`, el).value = Math.min(+ch.dataset.v, Math.max(10, S.me.coins)); sfx.tick(); });
+  $$('[data-bq]', el).forEach(b => b.onclick = () => {
+    const inp = $(`[data-bet=${b.dataset.bq}]`, el), v = Math.round(+inp.value || 10), max = Math.max(10, S.me.coins);
+    inp.value = Math.max(10, Math.min(max, b.dataset.k === 'half' ? Math.floor(v / 2) : b.dataset.k === 'double' ? v * 2 : max));
+    sfx.tick();
+  });
 }
 function readBet(id){
   const v = Math.round(+$(`[data-bet=${id}]`).value || 0);
-  if(v < 10 || v > 500){ toast('La mise doit être entre 10 et 500 jetons.', 'err'); return 0; }
+  if(v < 10){ toast('Mise : 10 jetons minimum.', 'err'); return 0; }
   if(v > S.me.coins){ toast('Pas assez de jetons pour cette mise.', 'err'); return 0; }
   S.bet = v; return v;
 }
@@ -1666,9 +1698,10 @@ function gSlots(el){
     setCoins(res.coins);
     if(res.win > 0){
       const triple = res.reels[0] === res.reels[1] && res.reels[1] === res.reels[2];
-      out.className = 'result w'; out.textContent = triple ? `Jackpot ! +${fmt(res.win)} jetons` : `Gagné : +${fmt(res.win)} jetons`;
+      const net = res.win - bet, mul = (res.win / bet).toLocaleString('fr-FR');
+      out.className = 'result w'; out.textContent = triple ? `Jackpot ×${mul} ! +${fmt(net)} jetons` : `Paire ×${mul} : +${fmt(net)} jetons`;
       if(triple){ sfx.big(); $('#machine', el).classList.add('win'); } else sfx.win();
-    } else { out.className = 'result l'; out.textContent = 'Perdu. Retente ta chance.'; sfx.lose(); }
+    } else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(bet)} jetons`; sfx.lose(); }
     btn.disabled = false;
   };
 }
@@ -1844,8 +1877,8 @@ function gRoulette(el){
     </div></div>
     <div class="gside"><h3>Roulette</h3>
       <div><p class="muted" style="font-size:13px;margin-bottom:10px">Choisis un jeton, puis clique sur le tapis pour miser.</p>
-      <div class="chips">${[[5,'c1'],[10,'c10'],[25,'c250'],[50,'c50'],[100,'c100']].map(([v, c]) => `<button class="cbtn ${c} ${v === chipV ? 'on' : ''}" data-cv="${v}" aria-label="Jeton de ${v}"><span>${v}</span></button>`).join('')}</div></div>
-      <div class="rl-total">Mise totale <b class="num" id="rtot">0</b> / 500</div>
+      <div class="chips">${[[5,'c1'],[10,'c10'],[50,'c50'],[100,'c100'],[500,'c500'],[1000,'c1000'],[5000,'c5000'],[10000,'c10000']].map(([v, c]) => `<button class="cbtn ${c} ${v === chipV ? 'on' : ''}" data-cv="${v}" aria-label="Jeton de ${fmt(v)}"><span>${chipLabel(v)}</span></button>`).join('')}</div></div>
+      <div class="rl-total">Mise totale <b class="num" id="rtot">0</b></div>
       <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn ghost grow" id="rundo">${ic('undo')}Annuler</button><button class="btn ghost grow" id="rclear">${ic('trash')}Effacer</button></div>
       <button class="btn gold lg block" id="rspin">Lancer la bille</button>
       <p class="rules">Un numéro paie <b>35 contre 1</b>. Douzaine ou colonne : <b>2 contre 1</b>. Rouge, noir, pair, impair, 1 à 18, 19 à 36 : <b>1 contre 1</b>. Si le 0 sort, seules les mises sur le 0 gagnent.</p>
@@ -1859,7 +1892,6 @@ function gRoulette(el){
   $$('[data-cv]', el).forEach(b => b.onclick = () => { chipV = +b.dataset.cv; $$('[data-cv]', el).forEach(x => x.classList.toggle('on', x === b)); sfx.tick(); });
   $('#rtable', el).onclick = e => {
     const c = e.target.closest('.rc'); if(!c || spinning) return;
-    if(total() + chipV > 500) return toast('Mise totale maximum : 500 jetons.', 'err');
     if(total() + chipV > S.me.coins) return toast('Pas assez de jetons.', 'err');
     $$('.rc.hit', el).forEach(x => x.classList.remove('hit'));
     bets.set(c.dataset.k, (bets.get(c.dataset.k) || 0) + chipV); stack.push([c.dataset.k, chipV]); sfx.tick(); draw();
@@ -1890,8 +1922,9 @@ function gRoulette(el){
     hist.unshift(r); hist = hist.slice(0, 10);
     $('#rhist', el).innerHTML = hist.map(h => `<span class="${h.color === 'rouge' ? 'red' : h.color}">${h.n}</span>`).join('');
     setCoins(r.coins);
-    if(r.win > 0){ out.className = 'result w'; out.textContent = `+${fmt(r.win)} jetons`; r.net > tot ? sfx.big() : sfx.win(); }
-    else { out.className = 'result l'; out.textContent = 'Perdu'; sfx.lose(); }
+    if(r.net > 0){ out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; r.net >= tot * 5 ? sfx.big() : sfx.win(); }
+    else if(r.win > 0){ out.className = 'result'; out.textContent = r.net === 0 ? 'Mise récupérée' : `Récupéré ${fmt(r.win)}, perdu ${fmt(-r.net)} au total`; sfx.coin(); }
+    else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(tot)} jetons`; sfx.lose(); }
     spinning = false; btn.disabled = false;
   };
 }
@@ -2110,26 +2143,68 @@ async function pMissions(main){
 async function pBoard(main){
   main.innerHTML = `<h1 class="page-title">Classement</h1><p class="page-sub">Chargement…</p>`;
   let lb;
-  try{ lb = await rpc('casino_leaderboard'); }catch(e){ return toast(e.message, 'err'); }
+  let st = [];
+  try{ [lb, st] = await Promise.all([rpc('casino_leaderboard'), rpc('casino_stats_all', {p_token: S.token}).catch(() => [])]); }catch(e){ return toast(e.message, 'err'); }
   if(route() !== 'classement') return;
+  const byP = Object.fromEntries((st || []).map(x => [x.pseudo, x]));
+  lb.forEach(p => { const x = byP[p.pseudo] || {}; p.play = x.play || 0; p.online = !!x.online; p.games = x.games || 0; });
   const draw = () => {
-    const m = S.lbMode;
-    const sorted = lb.slice().sort((a, b) => m === 'coins' ? b.coins - a.coins : (b.uniq - a.uniq || b.value - a.value));
-    const val = p => m === 'coins' ? `${fmt(p.coins)} ${chip}` : `${p.uniq} cartes`;
+    const m = S.lbMode || 'coins';
+    const sorted = lb.slice().sort((a, b) => m === 'coins' ? b.coins - a.coins : m === 'play' ? b.play - a.play : (b.uniq - a.uniq || b.value - a.value));
+    const val = p => m === 'coins' ? `${fmt(p.coins)} ${chip}` : m === 'play' ? fmtDur(p.play) : `${p.uniq} cartes`;
     const top = sorted.slice(0, 3);
-    main.innerHTML = `<div class="lbwrap"><div class="eyebrow">Toute la classe</div><h1 class="page-title">Le <em>classement</em></h1><p class="page-sub">${m === 'coins' ? 'Les plus riches de la classe.' : 'Ceux qui ont le plus de cartes différentes.'}</p>
-      <div class="seg" style="max-width:340px;margin-bottom:26px"><button data-l="coins" class="${m === 'coins' ? 'on' : ''}">Jetons</button><button data-l="cards" class="${m === 'cards' ? 'on' : ''}">Collection</button></div>
-      ${sorted.length ? `<div class="podium">${[1,0,2].map(i => top[i] ? `<div class="pod g${i + 1}"><span class="medal">${i + 1}</span>${top[i].frame ? avHTML(top[i].pseudo, top[i].frame, 44) : ''}<b>${esc(top[i].pseudo)}${top[i].badge ? ' ' + badgeHTML(top[i].badge) : ''}</b><div class="base num">${val(top[i])}</div></div>` : '<div></div>').join('')}</div>
-      <div class="lb">${sorted.map((p, i) => `<div class="lbr ${p.pseudo === S.me.pseudo ? 'me' : ''}"><span class="n num">${i + 1}</span>${avHTML(p.pseudo, p.frame, 32)}<b>${esc(p.pseudo)}${p.badge ? ' ' + badgeHTML(p.badge) : ''}${p.pseudo === S.me.pseudo ? ' <span class="muted" style="font-weight:500">(toi)</span>' : ''}</b><span class="v num">${val(p)}</span></div>`).join('')}</div>`
+    main.innerHTML = `<div class="lbwrap"><div class="eyebrow">Toute la classe</div><h1 class="page-title">Le <em>classement</em></h1><p class="page-sub">${m === 'coins' ? 'Les plus riches de la classe.' : m === 'play' ? 'Ceux qui ont passé le plus de temps sur le casino.' : 'Ceux qui ont le plus de cartes différentes.'} Touche un joueur pour voir ses stats.</p>
+      <div class="seg" style="max-width:460px;margin-bottom:26px"><button data-l="coins" class="${m === 'coins' ? 'on' : ''}">Jetons</button><button data-l="cards" class="${m === 'cards' ? 'on' : ''}">Collection</button><button data-l="play" class="${m === 'play' ? 'on' : ''}">Temps de jeu</button></div>
+      ${sorted.length ? `<div class="podium">${[1,0,2].map(i => top[i] ? `<div class="pod g${i + 1}" data-who="${esc(top[i].pseudo)}" style="cursor:pointer"><span class="medal">${i + 1}</span>${top[i].frame ? avHTML(top[i].pseudo, top[i].frame, 44) : ''}<b>${esc(top[i].pseudo)}${top[i].badge ? ' ' + badgeHTML(top[i].badge) : ''}</b><div class="base num">${val(top[i])}</div></div>` : '<div></div>').join('')}</div>
+      <div class="lb">${sorted.map((p, i) => `<div class="lbr ${p.pseudo === S.me.pseudo ? 'me' : ''}" data-who="${esc(p.pseudo)}" role="link" tabindex="0" aria-label="Stats de ${esc(p.pseudo)}"><span class="n num">${i + 1}</span>${avHTML(p.pseudo, p.frame, 32)}<b>${esc(p.pseudo)}${p.online ? '<span class="onl" title="En ligne"></span>' : ''}${p.badge ? ' ' + badgeHTML(p.badge) : ''}${p.pseudo === S.me.pseudo ? ' <span class="muted" style="font-weight:500">(toi)</span>' : ''}</b><span class="v num">${val(p)}</span></div>`).join('')}</div>`
       : `<div class="empty"><b>Personne pour l'instant</b></div>`}</div>`;
     $$('[data-l]', main).forEach(b => b.onclick = () => { S.lbMode = b.dataset.l; draw(); });
+    $$('[data-who]', main).forEach(r => { const go = () => location.hash = '#joueur/' + encodeURIComponent(r.dataset.who); r.onclick = go; r.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; });
   };
   draw();
 }
 
+/* ---------- fiche joueur (publique) ---------- */
+async function pPlayer(main){
+  const who = decodeURIComponent(subRoute() || S.me.pseudo);
+  main.innerHTML = `<a class="pback" href="#classement">← Classement</a><h1 class="page-title">${esc(who)}</h1><p class="page-sub">Chargement…</p>`;
+  let d;
+  try{ d = await rpc('casino_player_stats', {p_token: S.token, p_pseudo: who}); }catch(e){ main.querySelector('.page-sub').textContent = e.message; return; }
+  if(route() !== 'joueur') return;
+  const me = d.pseudo === S.me.pseudo, c = d.cards, games = Object.entries(d.games || {}).sort((a, b) => b[1].plays - a[1].plays);
+  const plays = games.reduce((t, [, g]) => t + g.plays, 0), wins = games.reduce((t, [, g]) => t + g.wins, 0);
+  const net = games.reduce((t, [, g]) => t + g.net, 0);
+  const rar = RORDER.filter(r => c.by_rarity[r]);
+  const sign = n => `<span class="num ${n > 0 ? 'p' : n < 0 ? 'm' : ''}">${n > 0 ? '+' : ''}${fmt(n)}</span>`;
+  main.innerHTML = `<a class="pback" href="#classement">← Classement</a>
+    <div class="phead pst" style="margin-bottom:26px">${avHTML(d.pseudo, null, 64)}<div><div class="eyebrow">${me ? 'Tes stats' : 'Stats du joueur'}${d.online ? ' · <span style="color:#4ade80">en ligne</span>' : ''}</div><h1 class="page-title" style="margin:0">${esc(d.pseudo)}</h1>
+      <p class="muted">Inscrit le ${new Date(d.since).toLocaleDateString('fr-FR', {dateStyle:'long'})} · ${d.rank}<sup>${d.rank === 1 ? 'er' : 'e'}</sup> en jetons</p></div></div>
+    <div class="stats4">
+      <div class="stat"><span>Temps de jeu total</span><b class="num">${fmtDur(d.play)}</b></div>
+      <div class="stat"><span>Jetons</span><b class="num">${fmt(d.coins)}${chip}</b></div>
+      <div class="stat"><span>Parties jouées</span><b class="num">${fmt(plays)}</b>${plays ? `<span>${Math.round(wins / plays * 100)} % gagnées</span>` : ''}</div>
+      <div class="stat"><span>Plus gros gain</span><b class="num">${d.biggest_win > 0 ? '+' + fmt(d.biggest_win) : '—'}</b></div>
+    </div>
+    <h2 style="font-size:30px;margin-bottom:12px">Collection</h2>
+    <div class="stats4">
+      <div class="stat"><span>Cartes différentes</span><b class="num">${c.unique}<span class="muted" style="font-size:18px">/ ${c.catalog}</span></b><div class="progress"><i style="width:${c.catalog ? c.unique / c.catalog * 100 : 0}%"></i></div></div>
+      <div class="stat"><span>Cartes au total</span><b class="num">${fmt(c.total)}</b></div>
+      <div class="stat"><span>Boosters ouverts</span><b class="num">${fmt(d.cases_opened)}</b></div>
+      <div class="stat"><span>Meilleure carte</span>${c.best ? `<b style="font-size:24px;color:${RAR[c.best.rarity].c}">${esc(c.best.name)}</b><span>${RAR[c.best.rarity].l}</span>` : '<b>—</b>'}</div>
+    </div>
+    ${c.total ? `<div class="rbar" role="img" aria-label="Répartition des cartes par rareté">${rar.map(r => `<i style="flex:${c.by_rarity[r]};background:${rbg(r)}"></i>`).join('')}</div>
+      <div class="rleg">${rar.map(r => `<span><i style="background:${rbg(r)}"></i>${RAR[r].l} ${c.by_rarity[r]}</span>`).join('')}</div>` : ''}
+    <h2 style="font-size:30px;margin-bottom:12px">Jeux</h2>
+    ${games.length ? `<div class="gtab"><table><thead><tr><th scope="col">Jeu</th><th scope="col">Parties</th><th scope="col" class="hide-s">Gagnées</th><th scope="col">Bilan</th><th scope="col" class="hide-s">Record</th></tr></thead><tbody>
+      ${games.map(([k, g]) => `<tr><td>${GAME_NAMES[k] || esc(k)}</td><td class="num">${fmt(g.plays)}</td><td class="num hide-s">${fmt(g.wins)}</td><td>${sign(g.net)}</td><td class="num hide-s">${g.best > 0 ? '+' + fmt(g.best) : '—'}</td></tr>`).join('')}
+      <tr><td>Total</td><td class="num">${fmt(plays)}</td><td class="num hide-s">${fmt(wins)}</td><td>${sign(net)}</td><td class="hide-s"></td></tr></tbody></table></div>`
+      : `<div class="empty" style="margin-bottom:28px"><b>Aucune partie pour l'instant</b></div>`}
+    <p class="muted">${fmt(d.missions)} mission${d.missions > 1 ? 's' : ''} validée${d.missions > 1 ? 's' : ''}.</p>`;
+}
+
 /* ---------- profil ---------- */
 async function pProfile(main){
-  main.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:26px"><div class="phead"><span id="pav">${avHTML(S.me.pseudo, myCos('cadre'), 76)}</span><div><h1 class="page-title">${esc(S.me.pseudo)}<span id="pbd">${badgeHTML(myCos('badge'), 'lg')}</span></h1><p class="muted num">${fmt(S.me.coins)} jetons</p></div></div><button class="btn danger" id="lo">${ic('out')}Se déconnecter</button></div>
+  main.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:26px"><div class="phead"><span id="pav">${avHTML(S.me.pseudo, myCos('cadre'), 76)}</span><div><h1 class="page-title">${esc(S.me.pseudo)}<span id="pbd">${badgeHTML(myCos('badge'), 'lg')}</span></h1><p class="muted num">${fmt(S.me.coins)} jetons · <a href="#joueur/${encodeURIComponent(S.me.pseudo)}" style="color:var(--gold)">Voir mes stats</a></p></div></div><button class="btn danger" id="lo">${ic('out')}Se déconnecter</button></div>
     <div class="panel pref"><div><b>Animations réduites</b><p class="muted">Coupe les mouvements, les secousses et les flashs. Les fondus restent. ${M.system() ? 'Activé par le réglage de ton appareil.' : 'Mémorisé sur cet appareil.'}</p></div>
       <label class="toggle"><input type="checkbox" id="rmset" ${M.reduced() ? 'checked' : ''} ${M.system() ? 'disabled' : ''}><span class="sr">Animations réduites</span></label></div>
     <section class="cos" id="cos" aria-labelledby="cosh"></section>
@@ -2879,6 +2954,10 @@ function aSettings(av){
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
   if(S.me) setTimeout(() => showPatchNotes(), 900);
+  // temps de jeu : un signal par minute tant que la page est visible
+  const ping = () => { if(S.token && !document.hidden) rpc('casino_ping', {p_token: S.token}).catch(() => {}); };
+  ping(); setInterval(ping, 60000);
+  document.addEventListener('visibilitychange', ping);
   setInterval(async () => {
     if(!S.token || document.hidden || S.busy || route() === 'admin') return;
     try{ await loadMe(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
