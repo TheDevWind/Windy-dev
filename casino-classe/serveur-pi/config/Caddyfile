@@ -52,7 +52,7 @@
 			reverse_proxy 127.0.0.1:3000 {
 				header_up -Authorization
 				header_up -apikey
-				header_up -X-Casino-Device
+				# X-Casino-Device reste : il vient du gardien (celui du visiteur est effacé plus haut) et sert à l'anti double compte
 			}
 		}
 		handle /rest/* {

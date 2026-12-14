@@ -1064,6 +1064,155 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 .ntip{position:absolute;top:36px;pointer-events:none;background:var(--s3);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;display:grid;gap:4px;font-size:12px;white-space:nowrap}
 .ntab{margin-top:10px}.ntab summary{cursor:pointer;color:var(--mute);font-size:13px}.ntab .tablewrap{max-height:240px;overflow:auto;margin-top:8px}
 @media (max-width:640px){.nlock,.nrow{flex-direction:column;align-items:stretch}.nal .nrow{flex-direction:row}}
+/* ---------- Conquête : l'Archipel ---------- */
+main.cq-main{max-width:1680px;padding-top:26px;padding-bottom:26px}
+.cq-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+.cq-head .page-title{font-size:clamp(32px,4vw,46px);margin-bottom:0}.cq-head .eyebrow{margin-bottom:8px}
+.cq{position:relative;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:520px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0d1c26;isolation:isolate;user-select:none;-webkit-user-select:none}
+.cq-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.cq-cv:active{cursor:grabbing}
+.cq-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mute)}
+.cq-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);animation:cqspin 1s linear infinite}
+@keyframes cqspin{to{transform:rotate(360deg)}}
+.cq-hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cq-hud>*{pointer-events:auto}
+.cq [hidden]{display:none!important}
+.cq-glass,.cq-rc,.cq-tb,.cq-side,.cq-panel,.cq-queue button,.cq-modebar,.cq-jc,.cq-tip{background:rgba(13,14,17,.8);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.cq-top{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.cq-top>*{pointer-events:auto}
+.cq-res{display:flex;gap:8px;flex-wrap:wrap}
+.cq-rc{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:12px;min-width:0}
+.cq-rc b{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600}
+.cq-rc small{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cq-rc.full b{color:#ff9f6b}.cq-rc.full small::after{content:" · plein"}
+.cq-rc.sh{color:#8fd3ff}.cq-rc.sh svg{width:16px;height:16px}
+.cq-tools{display:flex;gap:6px}
+.cq-tb{position:relative;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:11px;color:var(--text);font-size:13px;font-weight:500;transition:.15s}
+.cq-tb svg{width:16px;height:16px;flex:none}
+.cq-tb:hover,.cq-tb.on{background:rgba(40,40,46,.9);border-color:rgba(214,182,122,.45)}
+.cq-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ff5f57;box-shadow:0 0 0 2px #0d0e11}
+.cq-side{position:absolute;right:12px;top:58px;width:300px;max-height:calc(100% - 140px);display:flex;flex-direction:column;border-radius:16px;padding:14px 10px 10px;animation:cqin .2s var(--ease)}
+.cq-side h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:0 6px 10px;display:flex;justify-content:space-between}
+.cq-list{overflow:auto;display:grid;gap:3px}
+.cq-pl,.cq-ev{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px;border-radius:10px;font-size:13.5px;transition:.12s}
+.cq-pl:hover,.cq-ev:hover{background:rgba(255,255,255,.05)}
+.cq-pl i{width:11px;height:11px;border-radius:4px;flex:none}
+.cq-pl .n{width:18px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px}
+.cq-pl svg{width:14px;height:14px;color:#8fd3ff}
+.cq-pl small{color:var(--dim)}.cq-pl.me{background:rgba(214,182,122,.08)}
+.cq-ev{flex-direction:column;align-items:flex-start;gap:2px;border-left:2px solid transparent;border-radius:4px 10px 10px 4px}
+.cq-ev small{color:var(--dim);font-size:11.5px}
+.cq-ev.me{border-left-color:var(--gold);background:rgba(214,182,122,.05)}
+.cq-ev.k-capture span,.cq-ev.k-pillage span{color:#ffb38a}.cq-ev.k-raid span{color:#9fc9ff}
+.cq-panel{position:absolute;left:12px;bottom:12px;width:350px;max-height:calc(100% - 84px);overflow:auto;border-radius:18px;padding:14px;animation:cqin .22s var(--ease)}
+@keyframes cqin{from{opacity:0;transform:translateY(8px)}}
+.cq-ph{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.cq-pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--gold2);flex:none}
+.cq-ph small{color:var(--dim);font-size:12px;display:block;margin-bottom:2px}
+.cq-ph h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:25px;line-height:1.05}
+.cq-lv{font-family:Geist,sans-serif;font-size:12px;color:var(--gold);background:rgba(214,182,122,.12);padding:2px 7px;border-radius:6px;vertical-align:middle;margin-left:4px}
+.cq-x{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--mute);align-self:flex-start}
+.cq-x:hover{background:rgba(255,255,255,.07);color:var(--text)}.cq-x svg{width:16px;height:16px}
+.cq-own{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.cq-own i{width:12px;height:12px;border-radius:4px;flex:none}.cq-own i.free{border:1px dashed var(--dim)}
+.cq-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#8fd3ff;background:rgba(143,211,255,.1);padding:3px 8px;border-radius:7px}
+.cq-tag svg{width:13px;height:13px}
+.cq-gar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.035);margin-bottom:10px}
+.cq-u{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.05)}
+.cq-u.none{font-weight:400;color:var(--dim);background:none;padding:0}
+.cq-def{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.cq-def svg{width:14px;height:14px}
+.cq-note{font-size:13px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.cq-acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cq-c{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums;margin-left:5px}.cq-c:first-child{margin-left:0}
+.cq-c.no{color:#ff8f80}.cq-c svg{width:13px;height:13px;flex:none}
+.btn .cq-c{margin-left:6px}
+.cq-bh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:4px 0 8px}
+.cq-builds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+.cq-b{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:8px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:.14s}
+.cq-b:not(:disabled):hover{border-color:rgba(214,182,122,.5);background:rgba(214,182,122,.07);transform:translateY(-1px)}
+.cq-b:disabled{opacity:.45;cursor:not-allowed}
+.cq-bi{grid-row:span 2;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--gold2)}
+.cq-b b{font-size:13px;font-weight:500;line-height:1.2}
+.cq-b small{font-size:11.5px;color:var(--mute);display:flex;flex-wrap:wrap}
+.cq-train{padding:10px;border-radius:12px;background:rgba(255,255,255,.035);margin-bottom:10px}
+.cq-tr-h{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;margin-bottom:8px}
+.cq-tr-h svg{grid-row:span 2;color:var(--gold2)}.cq-tr-h b{font-size:14px;font-weight:500}.cq-tr-h small{color:var(--dim);font-size:12px}
+.cq-tr-r{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.cq-tr-r input{flex:1;accent-color:var(--gold)}
+.cq-tr-r b{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.cq-tr-f{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.cq-tr-f>span{display:flex;flex-wrap:wrap;gap:2px 0}
+.cq-tq{display:grid;gap:4px;margin:-4px 0 10px;font-size:13px}
+.cq-tq div{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:rgba(95,211,141,.07);color:#bfe8cf}
+.cq-tq b{font-variant-numeric:tabular-nums}
+.cq-wide{width:100%;justify-content:center;margin-top:2px}
+.btn.cq-send,.btn.cq-atk{background:#2a1716;border:1px solid rgba(255,95,87,.45);color:#ffc7c2}
+.btn.cq-send:hover,.btn.cq-atk:hover{background:#3a1b19}
+.btn.cq-send{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--text)}
+.cq-queue{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
+.cq-queue button{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:10px;font-size:12.5px;color:#bfe8cf}
+.cq-queue b{font-variant-numeric:tabular-nums;color:var(--text)}.cq-queue span{align-self:center;color:var(--dim);font-size:12px}
+.cq-alert{position:absolute;left:50%;top:62px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;background:rgba(80,18,16,.92);border:1px solid rgba(255,95,87,.6);color:#ffd9d5;font-size:13.5px;cursor:pointer;max-width:calc(100% - 24px);box-shadow:0 0 0 0 rgba(255,95,87,.5);animation:cqalarm 1.6s infinite}
+.cq-alert svg{width:16px;height:16px;color:#ff8f80;flex:none}.cq-alert .cq-cd{font-variant-numeric:tabular-nums;color:#fff}
+@keyframes cqalarm{70%{box-shadow:0 0 0 12px rgba(255,95,87,0)}100%{box-shadow:0 0 0 0 rgba(255,95,87,0)}}
+.cq-modebar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;border-radius:14px;font-size:14px;max-width:calc(100% - 24px)}
+.cq-off{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:rgba(80,18,16,.9);color:#ffd9d5;font-size:13px}
+.cq-join{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(8,10,14,.25),rgba(8,10,14,.65));padding:16px}
+.cq-jc{max-width:420px;border-radius:22px;padding:26px 26px 24px;text-align:left;animation:cqin .3s var(--ease)}
+.cq-jc h2{font-size:38px;line-height:1;margin-bottom:10px}.cq-jc p{color:var(--mute);margin-bottom:14px}
+.cq-jc ul{list-style:none;display:grid;gap:8px;margin-bottom:20px}
+.cq-jc li{display:flex;align-items:center;gap:10px;font-size:14px}.cq-jc li svg{width:16px;height:16px;color:var(--gold2);flex:none}
+.cq-jc .btn{width:100%;justify-content:center}
+.cq-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.cq-lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:3px;padding:2px 6px 2px 5px;border-radius:7px;background:rgba(10,11,14,.78);border:1px solid color-mix(in srgb,var(--oc) 70%,transparent);border-left:3px solid var(--oc);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#f3f1ea;white-space:nowrap;will-change:transform}
+.cq-lab svg{opacity:.85}.cq-lab.me{background:rgba(26,22,14,.85)}
+.cq-lab.mv{background:color-mix(in srgb,var(--oc) 35%,rgba(10,11,14,.85))}
+.cq-lab.mv i{font-style:normal;font-weight:500;opacity:.8;margin-left:4px}
+.cq-lab.foe{border-color:#ff5f57;box-shadow:0 0 10px rgba(255,95,87,.6)}
+.cq-tip{position:absolute;left:0;top:0;pointer-events:none;padding:7px 10px;border-radius:10px;font-size:12.5px;line-height:1.45;max-width:260px;z-index:4}
+.cq-tip small{color:var(--dim)}
+.cq-help ul{margin:12px 0 14px 18px;display:grid;gap:9px;font-size:14px;line-height:1.5}.cq-help p{line-height:1.5}
+.cq-send-m{width:min(460px,100%)}
+.cq-sto{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin:2px 0 14px;flex-wrap:wrap}.cq-sto svg{width:15px;height:15px;color:var(--gold)}
+.cq-sto span:first-child,.cq-sto span:last-child{color:var(--text)}
+.cq-sr{display:grid;grid-template-columns:22px 84px 1fr 44px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.cq-sr svg{color:var(--gold2)}.cq-sr b{font-weight:500;font-size:14px}.cq-sr input{accent-color:var(--gold)}
+.cq-sr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cq-sr small{grid-column:2/-1;color:#ff8f80;font-size:12px;margin-top:-4px}.cq-sr.off{opacity:.6}
+.cq-pred{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--bg2);font-size:13.5px;line-height:1.55}
+.cq-pred svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.cq-ok{color:#7ee2a8;font-weight:600}.cq-bad{color:#ff8f80;font-weight:600}.cq-mid{color:#ffd27a;font-weight:600}
+.cq-ex{width:min(480px,100%)}.cq-ex h3{display:flex;align-items:center;gap:8px}.cq-ex h3 svg{color:var(--gold)}
+.cq-seg{margin:6px 0 12px}
+.cq-exr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cq-exb{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);transition:.14s}
+.cq-exb.on{border-color:var(--gold);background:rgba(214,182,122,.08)}
+.cq-exb b{font-weight:500;font-size:14px}.cq-exb small{font-size:11.5px;color:var(--dim)}
+.cq-exs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;min-height:26px}.cq-exs .chip{width:18px;height:18px}
+@media (max-width:760px){
+  main.cq-main{padding:10px 0 0}
+  .cq-head{padding:0 14px;margin-bottom:10px}.cq-head .eyebrow{display:none}.cq-head .page-title{font-size:30px}
+  .cq{height:calc(100dvh - 178px);min-height:420px;border-radius:0;border-left:0;border-right:0}
+  .cq-top{left:8px;right:8px;top:8px;flex-direction:column;gap:6px}
+  .cq-res{gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .cq-rc{padding:5px 9px 5px 7px;gap:6px;flex:none}.cq-rc b{font-size:13.5px}.cq-rc small{font-size:10.5px}
+  .cq-tools{align-self:flex-end;position:absolute;right:0;top:44px;flex-direction:column}
+  .cq-tb{width:38px;padding:0;justify-content:center}.cq-tb span{display:none}
+  .cq-side{left:8px;right:56px;width:auto;top:52px;max-height:calc(100% - 70px)}
+  .cq-panel{left:0;right:0;bottom:0;width:auto;max-height:58%;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+  .cq-queue{bottom:auto;top:52px;left:8px;right:auto;max-width:calc(100% - 70px);justify-content:flex-start}
+  .cq-alert{top:auto;bottom:16px;font-size:12.5px}
+  .cq-modebar{bottom:12px;font-size:13px;width:calc(100% - 16px);padding-left:12px}
+  .cq-jc{padding:22px 20px}.cq-jc h2{font-size:32px}
+  .cq-builds{grid-template-columns:repeat(2,1fr)}
+}
+.alt-dev{margin-bottom:10px}.alt-dev.shared{opacity:.75}
+.alt-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.alt-pl{display:grid;gap:6px;margin-bottom:10px}
+.alt-pl>div,.alt-ok{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:var(--bg2)}
+.alt-ok{margin-bottom:6px}
+.alt-tag{font-size:12px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:var(--mute)}.alt-tag.red{background:rgba(255,95,87,.14);color:#ff9f95}
+.alt-dev .btn{margin:0 6px 4px 0}
 </style>
 </head>
 <body>
@@ -1093,6 +1242,7 @@ const REPEAT = {once:'Une seule fois', daily:'Chaque jour', unlimited:'Illimité
 const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique:.4,secrete:.1};
 
 const I = {
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
   pad:'<path d="M6 8h12a4 4 0 0 1 4 4v2.5a3.5 3.5 0 0 1-6.2 2.2L14.5 15h-5l-1.3 1.7A3.5 3.5 0 0 1 2 14.5V12a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r=".9" fill="currentColor" stroke="none"/>',
   box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
   dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
@@ -1136,6 +1286,15 @@ const S = {
   admin: ss('casino_admin'), ad: null, atab: 'cartes',
   sound: ls('casino_sound') !== 'off', bet: 50, side: 'pile', lbMode: 'coins', colFilter: 'all', busy: false
 };
+// identifiant de ce navigateur (anti double compte) : tiré une fois, gardé dans le stockage local et dans un cookie
+function devId(){
+  const ok = d => /^[a-f0-9]{32}$/.test(d || '');
+  let d = ls('casino_dev'); if(!ok(d)){ const m = document.cookie.match(/(?:^|; )casino_dev=([a-f0-9]{32})/); d = m && m[1]; }
+  if(!ok(d)) d = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  ls('casino_dev', d); document.cookie = `casino_dev=${d}; max-age=${5 * 365 * 86400}; path=/; samesite=lax`;
+  return d;
+}
+const noteDevice = () => { if(S.token) rpcRaw('casino_seen', {p_token: S.token, p_dev: devId()}).catch(() => {}); };
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
 function ss(k, v){ try{ if(v === undefined) return sessionStorage.getItem(k); if(v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); }catch(e){ return null; } }
 
@@ -1248,7 +1407,7 @@ if(ON_PI) setInterval(async () => {
 }, 5000);
 const SKEL = '<div class="ux-skel" role="status" aria-label="Chargement"><i></i><i></i><i></i></div>', SKEL_SM = SKEL.replace('ux-skel', 'ux-skel sm');
 // chargement visible : barre en haut + bouton cliqué qui tourne (les appels en boucle restent discrets)
-const UX_QUIET = new Set(['casino_avatars','casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
+const UX_QUIET = new Set(['casino_cq_state','casino_avatars','casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
 let uxPending = 0, uxTimer = null, uxLast = {el: null, t: 0};
 function uxStart(fn){
   if(UX_QUIET.has(fn)) return null;
@@ -1961,8 +2120,8 @@ function logout(silent){
 }
 
 /* ---------- rendu ---------- */
-const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['minijeux','pad','Mini-jeux'],['collection','cards','Collection'],['marche','tag','Marché'],['missions','target','Missions'],['banque','bank','Banque'],['classement','trophy','Classement']];
-const NAV_SHORT = {collection:'Cartes', classement:'Top', minijeux:'Mini'};   // libellés courts de la barre du téléphone
+const NAV = [['caisses','box','Caisses'],['jeux','dice','Jeux'],['minijeux','pad','Mini-jeux'],['conquete','globe','Conquête'],['collection','cards','Collection'],['marche','tag','Marché'],['missions','target','Missions'],['banque','bank','Banque'],['classement','trophy','Classement']];
+const NAV_SHORT = {collection:'Cartes', classement:'Top', minijeux:'Mini', conquete:'Carte'};   // libellés courts de la barre du téléphone
 const hashParts = () => (location.hash.replace(/^#\/?/, '') || 'caisses').split('?')[0].split('/');
 const route = () => hashParts()[0];
 const subRoute = () => hashParts()[1] || '';
@@ -2017,9 +2176,9 @@ function render(){
   $('#gift').classList.toggle('ready', !!S.me.daily_ready);
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : r)));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
-  const main = $('#main'), rk = r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : (r || 'caisses');
+  const main = $('#main'); main.classList.remove('cq-main'); const rk = r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : (r || 'caisses');
   if(tabHidden(rk) || (!NAV.some(x => x[0] === rk) && !['profil'].includes(rk) && tabHidden('caisses'))){ tabClosed(main, tabHidden(rk) ? rk : 'caisses'); window.scrollTo(0, 0); return; }
-  ({caisses: pCases, jeux: pGames, minijeux: pMini, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, banque: pBank, profil: pProfile, creer: pCreate}[r] || pCases)(main);
+  ({caisses: pCases, jeux: pGames, minijeux: pMini, conquete: pConq, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, banque: pBank, profil: pProfile, creer: pCreate}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
 
@@ -2061,9 +2220,9 @@ function renderAuth(){
     const f = Object.fromEntries(new FormData(e.target)), btn = $('#asub'); btn.disabled = true;
     try{
       let token;
-      if(mode === 'register') token = await rpc('casino_register', {p_class: f.code, p_pseudo: f.pseudo, p_pass: f.pass});
+      if(mode === 'register') token = await rpc('casino_register', {p_class: f.code, p_pseudo: f.pseudo, p_pass: f.pass, p_dev: devId()});
       else { const r = await rpc('casino_login', {p_pseudo: f.pseudo, p_pass: f.pass}); if(r.error) throw new Error(r.error); token = r.token; }
-      S.token = token; ls('casino_token', token);
+      S.token = token; ls('casino_token', token); noteDevice();
       await Promise.all([loadMe(), loadInv()]);
       sfx.coin();
       if(mode === 'register') toast(`Compte créé : ${fmt(S.me.coins)} jetons offerts`);
@@ -2390,6 +2549,916 @@ const MINI = [
   ['sushi', 'Sushi express', 'Sers les clients avant la fin du chrono'],
   ['naval', 'Bataille navale', 'Coule la flotte de l\'ordinateur']
 ];
+/* ===== Conquête : l'Archipel (monde partagé en 3D) =====
+   Le serveur décide de tout (casino_cq_*) ; ici on dessine la carte avec Three.js, on relit l'état toutes les 2 s
+   et on anime les troupes entre leur départ et leur arrivée. Three.js est chargé à la demande depuis vendor/. */
+let THREE_P = null;
+function loadThree(){
+  if(!THREE_P) THREE_P = import('./vendor/three.min.js')
+    .catch(() => import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js'))
+    .catch(e => { THREE_P = null; throw e; });
+  return THREE_P;
+}
+const CQ_RES = {or: ['Or', '#e8c25a', '<path d="M2.5 16.5l3-7h9l3 7z" fill="#c99a2e"/><path d="M5.5 9.5l1.8-4.2h5.4l1.8 4.2z" fill="#f2d27a"/><path d="M2.5 16.5h15" stroke="#8c6a1c" stroke-width="1"/>'],
+  acier: ['Acier', '#9fb3c8', '<path d="M4 3.5h12v3h-4.2v7H16v3H4v-3h4.2v-7H4z" fill="#9fb3c8"/><path d="M4 3.5h12v1.2H4z" fill="#d4e0ec"/>'],
+  petrole: ['Pétrole', '#9c86e0', '<path d="M10 2.5S4 9.6 4 13a6 6 0 0 0 12 0c0-3.4-6-10.5-6-10.5z" fill="#7d68c4"/><path d="M7.4 13.2a2.7 2.7 0 0 0 2.4 2.7" stroke="#cfc3f5" stroke-width="1.3" fill="none" stroke-linecap="round"/>']};
+const CQ_UNIT_IC = {s: '<circle cx="10" cy="5.6" r="3"/><path d="M4.5 18c0-4.4 2.3-7 5.5-7s5.5 2.6 5.5 7z"/>',
+  c: '<rect x="2.5" y="11" width="15" height="5" rx="2.4"/><rect x="5.5" y="7" width="7.5" height="4" rx="1.2"/><path d="M12.5 8.6H18.5" stroke="currentColor" stroke-width="1.7"/>',
+  a: '<path d="M10 1.8c.9 0 1.4 1 1.4 2.4v3.6l6.3 3.3v2l-6.3-1.6v3.6l2 1.5v1.6L10 17.2l-3.4 1v-1.6l2-1.5v-3.6l-6.3 1.6v-2l6.3-3.3V4.2c0-1.4.5-2.4 1.4-2.4z"/>'};
+const cqSvg = (inner, s = 16, cls = '') => `<svg class="${cls}" viewBox="0 0 20 20" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${inner}</svg>`;
+const cqResIc = (k, s = 16) => cqSvg(CQ_RES[k][2], s);
+const CQ_TERRAIN = {eau: 'Mer', sable: 'Plage', plaine: 'Plaine', foret: 'Forêt', montagne: 'Montagne'};
+const CQ_DEP = {or: 'Filon d\'or', fer: 'Gisement de fer', petrole: 'Nappe de pétrole'};
+const CQ_DESC = {qg: 'Ton point de départ. On ne peut pas le prendre, seulement le piller.', mine: 'Produit de l\'or, même quand tu n\'es pas connecté.',
+  acierie: 'Produit de l\'acier. Se construit sur un gisement de fer.', raffinerie: 'Produit du pétrole. Se construit sur une nappe de pétrole.',
+  caserne: 'Forme des soldats.', usine: 'Fabrique des chars, lents mais très solides.', aerodrome: 'Forme des avions : rapides, ils survolent la mer.',
+  tour: 'Renforce la défense de la case, et un peu celle des cases voisines.', dca: 'Abat les avions ennemis jusqu\'à 2 cases.',
+  entrepot: 'Augmente le stock maximum de chaque ressource.', comptoir: 'Échange tes ressources contre des jetons du casino, ou l\'inverse.'};
+const CQ_ORDER = ['mine', 'acierie', 'raffinerie', 'caserne', 'usine', 'aerodrome', 'tour', 'dca', 'entrepot', 'comptoir'];
+const CQ_BIC = {qg: '<path d="M3 18V8l2 1V5l2 1v3l3-2 3 2V6l2-1v4l2-1v10z"/>', mine: '<path d="M2 18l6-10 3 4 2-3 5 9z"/><circle cx="14" cy="5" r="2"/>',
+  acierie: '<path d="M2 18V9l5 3V9l5 3V4h3v4h2v10z"/>', raffinerie: '<rect x="2" y="9" width="7" height="9" rx="2"/><rect x="11" y="11" width="6" height="7" rx="2"/><path d="M13 3h2v8h-2z"/>',
+  caserne: '<path d="M2 10l8-6 8 6v8H2z"/><rect x="8" y="12" width="4" height="6" fill="#0b0b0c"/>', usine: '<path d="M2 18V8l4 3V8l4 3V8l4 3V4h3v14z"/>',
+  aerodrome: '<path d="M2 15h16v3H2z"/><path d="M10 3c.7 0 1 .8 1 1.8v2.6l5 2.6v1.6l-5-1.3v2.4l1.5 1.1v1.2L10 14.2l-2.5.8v-1.2L9 12.7v-2.4l-5 1.3V10l5-2.6V4.8C9 3.8 9.3 3 10 3z"/>',
+  tour: '<path d="M5 18V6h2V3h2v3h2V3h2v3h2v12z"/>', dca: '<path d="M3 18v-4h14v4z"/><path d="M6 14l3-4 8-6 1 1.5-7 6.5-1 2z"/>',
+  entrepot: '<path d="M2 9l8-5 8 5v9H2z"/><path d="M5 12h10v6H5z" fill="#0b0b0c"/><path d="M5 14.5h10" stroke="currentColor" stroke-width="1"/>',
+  comptoir: '<circle cx="10" cy="10" r="8"/><path d="M12.6 7a3 3 0 1 0 0 6M6.5 9h5M6.5 11h5" stroke="#0b0b0c" stroke-width="1.6" fill="none"/>'};
+const cqCost = (c, n = 1, res) => Object.entries(c || {}).map(([k, v]) => `<span class="cq-c ${res && (res[k] || 0) < v * n ? 'no' : ''}">${cqResIc(k, 13)}${fmt(Math.round(v * n))}</span>`).join('') || '<span class="cq-c">Gratuit</span>';
+const cqCan = (c, n, res) => Object.entries(c || {}).every(([k, v]) => (res[k] || 0) >= v * n);
+const cqDur = s => { s = Math.max(0, Math.ceil(s)); return s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const cqUnits = (u, s = 14) => ['s', 'c', 'a'].filter(k => u && u[k] > 0).map(k => `<span class="cq-u">${cqSvg(CQ_UNIT_IC[k], s)}${fmt(u[k])}</span>`).join('') || '<span class="cq-u none">Aucune troupe</span>';
+
+async function pConq(main){
+  main.classList.add('cq-main');
+  main.innerHTML = `<div class="cq-head"><div><div class="eyebrow">Construire et conquérir</div><h1 class="page-title">L'<em>Archipel</em></h1></div><div class="grow"></div>
+    <button class="btn ghost sm" id="cqhelp">${ic('eye')}Règles du jeu</button></div>
+    <div class="cq" id="cq"><div class="cq-load"><div class="cq-spin"></div><p>Chargement de la carte…</p></div></div>`;
+  $('#cqhelp', main).onclick = cqHelp;
+  const root = $('#cq', main);
+  const fail = (t, m) => { if(root.isConnected) root.innerHTML = `<div class="cq-load"><div class="empty">${ic('ban')}<b>${esc(t)}</b>${esc(m)}</div></div>`; };
+  let THREE, st;
+  try{ [THREE, st] = await Promise.all([loadThree(), rpc('casino_cq_state', {p_token: S.token, p_since: 0})]); }
+  catch(e){ return fail(/import|module|fetch dynamically/i.test(e.message) ? 'La 3D ne se charge pas' : 'Carte indisponible', /import|module|fetch dynamically/i.test(e.message) ? 'Ton navigateur n\'a pas pu charger le moteur 3D. Recharge la page.' : e.message); }
+  if(!root.isConnected) return;
+  try{ cqStart(root, THREE, st, () => pConq(main)); }
+  catch(e){ console.error(e); fail('La 3D ne démarre pas', 'Ton appareil ne prend peut-être pas en charge WebGL. Essaie un autre navigateur.'); }
+}
+
+function cqHelp(){
+  modal(`<div class="mbox cq-help"><h3>L'Archipel : comment ça marche</h3>
+    <p>Toute la classe partage la même carte. Tu débarques avec un <b>quartier général</b> et 12 soldats, puis tu agrandis ton territoire.</p>
+    <ul>
+      <li><b>Ressources.</b> Les mines, aciéries et raffineries produisent de l'or, de l'acier et du pétrole chaque heure, même quand tu n'es pas là (jusqu'à 48 h et dans la limite de ton stock). Les aciéries et raffineries se construisent sur un gisement.</li>
+      <li><b>Armée.</b> La caserne forme des soldats, l'usine des chars, l'aérodrome des avions. Les troupes au sol ne traversent pas la mer ; les avions si, mais ils ne prennent pas de case : ils bombardent la garnison puis rentrent.</li>
+      <li><b>Attaques en direct.</b> Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense.</li>
+      <li><b>Quartier général.</b> Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui.</li>
+      <li><b>Comptoir de change.</b> C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons.</li>
+      <li><b>Protection.</b> Les nouveaux arrivants sont protégés quelques heures. Attaquer quelqu'un fait perdre sa propre protection.</li>
+    </ul>
+    <p class="muted">Sur ordinateur : glisser pour déplacer, clic droit (ou Maj) pour tourner, molette pour zoomer, ZQSD ou les flèches pour bouger. Sur téléphone : un doigt pour déplacer, deux pour zoomer et tourner.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn brass" data-x>Compris</button></div></div>`);
+  $('#modal [data-x]').onclick = closeModal;
+}
+
+function cqStart(root, THREE, first, reload){
+  const SQ3 = Math.sqrt(3), key = (q, r) => q + ',' + r;
+  const G = {conf: first.conf, ver: 0, season: first.season, radius: first.radius, tiles: new Map(), list: [], players: {}, me: null, meAt: 0,
+    moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
+  const hash = (q, r, s = 0) => { const x = Math.sin(q * 127.1 + r * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); };
+  const P = (q, r) => [q + r / 2, r * SQ3 / 2];
+  const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : .08 + (t.h - .34) * 2.1;
+  const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+  const neigh = t => DIRS.map(([dq, dr]) => G.tiles.get(key(t.q + dq, t.r + dr))).filter(Boolean);
+  const dist = (a, b) => (Math.abs(a.q - b.q) + Math.abs(a.r - b.r) + Math.abs(a.q + a.r - b.q - b.r)) / 2;
+  const hexRound = (fq, fr) => { const fs = -fq - fr; let q = Math.round(fq), r = Math.round(fr); const s = Math.round(fs);
+    const dq = Math.abs(q - fq), dr = Math.abs(r - fr), ds = Math.abs(s - fs); if(dq > dr && dq > ds) q = -r - s; else if(dr > ds) r = -q - s; return [q, r]; };
+  const toAxial = (x, z) => { const r = z / (SQ3 / 2); return hexRound(x - r / 2, r); };
+  const groundAt = (x, z) => { const [q, r] = toAxial(x, z), t = G.tiles.get(key(q, r)); return t ? Math.max(0, topY(t)) : 0; };
+  const now = () => Date.now() + G.off;
+  const color = id => id && G.players[id] ? G.players[id].color : '#8b6b4a';
+  const pseudo = id => id && G.players[id] ? G.players[id].pseudo : null;
+  const mine = t => !!(t && G.me && t.owner === G.me.id);
+  const C = () => G.conf;
+
+  /* ---------- scène ---------- */
+  const canvas = document.createElement('canvas'); canvas.className = 'cq-cv';
+  root.innerHTML = ''; root.append(canvas);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: !coarse || devicePixelRatio < 2, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.75 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const bg = document.createElement('canvas'); bg.width = 4; bg.height = 256;
+  { const g = bg.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#0a1620'); gr.addColorStop(.55, '#183847'); gr.addColorStop(1, '#2c5a66'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); }
+  const bgTex = new THREE.CanvasTexture(bg); bgTex.colorSpace = THREE.SRGBColorSpace; scene.background = bgTex;
+  scene.fog = new THREE.Fog('#1d4250', G.radius * 1.6, G.radius * 3.6);
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 400);
+  scene.add(new THREE.HemisphereLight('#cfe8ff', '#3a2f1c', 1.05));
+  const sun = new THREE.DirectionalLight('#ffe0b3', 2.4);
+  sun.position.set(G.radius * .7, G.radius * 1.3, G.radius * .45); sun.castShadow = true;
+  const sm = coarse ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, {left: -G.radius * 1.25, right: G.radius * 1.25, top: G.radius * 1.25, bottom: -G.radius * 1.25, near: 1, far: G.radius * 4});
+  sun.shadow.bias = -.0008; sun.shadow.normalBias = .02;
+  scene.add(sun, sun.target);
+
+  // matériaux et géométries partagés
+  const MATS = new Map(), GEOS = new Map(), disposables = [bgTex];
+  const mat = (c, o = {}) => { const k = c + JSON.stringify(o); if(!MATS.has(k)) MATS.set(k, new THREE.MeshStandardMaterial({color: c, roughness: .75, metalness: 0, flatShading: true, ...o})); return MATS.get(k); };
+  const geo = (k, f) => { if(!GEOS.has(k)) GEOS.set(k, f()); return GEOS.get(k); };
+  const boxG = geo('box', () => new THREE.BoxGeometry(1, 1, 1));
+  const cylG = (rt, rb, h, s = 8) => geo(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, s));
+  const coneG = (r, h, s = 6) => geo(`k${r},${h},${s}`, () => new THREE.ConeGeometry(r, h, s));
+  const prismG = (r, len) => geo(`p${r},${len}`, () => new THREE.CylinderGeometry(r, r, len, 3).rotateX(-Math.PI / 2).rotateY(Math.PI / 2));
+  const shade = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+  // fusionne des morceaux [géométrie, couleur] en une seule géométrie à couleurs par sommet (pour les InstancedMesh)
+  function merge(parts){
+    const ps = parts.map(([g, c]) => [g.index ? g.toNonIndexed() : g, new THREE.Color(c)]);
+    const n = ps.reduce((a, [g]) => a + g.attributes.position.count, 0);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3); let o = 0;
+    for(const [g, c] of ps){ const k = g.attributes.position.count; pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
+      for(let i = 0; i < k; i++){ col[(o + i) * 3] = c.r; col[(o + i) * 3 + 1] = c.g; col[(o + i) * 3 + 2] = c.b; } o += k; }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return out;
+  }
+  const vmat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .7, flatShading: true});
+
+  /* ---------- terrain ---------- */
+  const TCOL = {eau: '#1d5a73', sable: '#dcc68c', plaine: '#86b45a', foret: '#4c8a3e', montagne: '#8b8274'};
+  const hexG = new THREE.CylinderGeometry(.545, .577, 1, 6); hexG.translate(0, -.5, 0);
+  let land = null;
+  const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  function tileColor(t){
+    tmpC.set(TCOL[t.terrain]); tmpC.offsetHSL((hash(t.q, t.r, 3) - .5) * .02, 0, (hash(t.q, t.r) - .5) * .07);
+    if(t.owner) tmpC.lerp(new THREE.Color(color(t.owner)), .42);
+    return tmpC;
+  }
+  function placeTile(t){
+    const y = topY(t); tmpV.set(t.x, y, t.z); tmpS.set(1, y + 1.6, 1); tmpM.compose(tmpV, tmpQ.identity(), tmpS);
+    land.setMatrixAt(t.i, tmpM); land.setColorAt(t.i, tileColor(t));
+  }
+  function buildLand(){
+    land = new THREE.InstancedMesh(hexG, new THREE.MeshStandardMaterial({roughness: .9, flatShading: true}), G.list.length);
+    land.receiveShadow = true; land.castShadow = true;
+    G.list.forEach(placeTile); land.instanceColor.needsUpdate = true; scene.add(land);
+  }
+  // mer animée et fond marin
+  const span = G.radius * 2 + 30;
+  const wG = new THREE.PlaneGeometry(span * 1.4, span * 1.4, 90, 90); wG.rotateX(-Math.PI / 2);
+  const wBase = Float32Array.from(wG.attributes.position.array);
+  const water = new THREE.Mesh(wG, new THREE.MeshStandardMaterial({color: '#2f8fb8', transparent: true, opacity: .8, roughness: .22, metalness: .15, flatShading: true}));
+  water.receiveShadow = true; scene.add(water);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(span, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#103446', roughness: 1}));
+  floor.position.y = -1.7; scene.add(floor);
+  disposables.push(wG, water.material, floor.geometry, floor.material, hexG);
+
+  /* ---------- décor (arbres, montagnes, gisements, camps) ---------- */
+  const DEC = {
+    tree: merge([[new THREE.CylinderGeometry(.018, .025, .1, 5).translate(0, .05, 0), '#6b4a2b'], [new THREE.ConeGeometry(.11, .26, 6).translate(0, .2, 0), '#ffffff'], [new THREE.ConeGeometry(.08, .2, 6).translate(0, .32, 0), '#ffffff']]),
+    peak: merge([[new THREE.ConeGeometry(.42, .62, 6).translate(0, .31, 0), '#8f877a'], [new THREE.ConeGeometry(.17, .25, 6).translate(0, .5, 0), '#f4f6f8']]),
+    rock: new THREE.DodecahedronGeometry(.07),
+    gold: new THREE.OctahedronGeometry(.06), iron: new THREE.OctahedronGeometry(.07),
+    oil: merge([[new THREE.CylinderGeometry(.2, .2, .012, 12).translate(0, .006, 0), '#15121c'], [new THREE.CylinderGeometry(.04, .04, .1, 8).translate(.12, .05, .06), '#7d2a22'], [new THREE.CylinderGeometry(.04, .04, .1, 8).translate(.04, .05, .14), '#7d2a22']]),
+    tent: merge([[new THREE.ConeGeometry(.11, .17, 4).translate(0, .085, 0), '#c9b089'], [new THREE.BoxGeometry(.03, .06, .01).translate(0, .03, .06), '#3a2a1a']]),
+    fire: new THREE.OctahedronGeometry(.04)
+  };
+  Object.values(DEC).forEach(g => disposables.push(g));
+  const decMats = {tree: vmat, peak: vmat, rock: mat('#7d776d'), gold: mat('#f1c75b', {metalness: .6, roughness: .3, emissive: '#5a3c00'}), iron: mat('#7f93ad', {metalness: .5, roughness: .35}),
+    oil: vmat, tent: vmat, fire: new THREE.MeshBasicMaterial({color: '#ffab3d'})};
+  const decor = {};
+  function inst(name, items, colorize){
+    if(decor[name]){ scene.remove(decor[name]); decor[name].dispose(); }
+    if(!items.length){ decor[name] = null; return; }
+    const m = new THREE.InstancedMesh(DEC[name], decMats[name], items.length); m.castShadow = name !== 'fire' && name !== 'oil'; m.receiveShadow = true;
+    items.forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry || 0); tmpS.setScalar(it.s || 1); if(it.sy) tmpS.y = it.sy; tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); if(colorize) m.setColorAt(i, tmpC.set(it.c)); });
+    scene.add(decor[name] = m);
+  }
+  function buildDecor(){
+    const L = {tree: [], peak: [], rock: [], gold: [], iron: [], oil: [], tent: [], fire: []};
+    for(const t of G.list){
+      if(t.terrain === 'eau') continue;
+      const y = topY(t), free = !t.b, h1 = hash(t.q, t.r, 1), h2 = hash(t.q, t.r, 2);
+      const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
+      if(t.terrain === 'foret'){ const n = free ? 4 : 2; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
+      else if(t.terrain === 'plaine' && h1 < .28 && !t.dep) L.tree.push({p: spot(0, .36), s: .8, ry: h2 * 6, c: '#5b9a45'});
+      if(t.terrain === 'montagne'){ if(free && !t.dep) L.peak.push({p: [t.x, y, t.z], s: .7 + h1 * .3, sy: .6 + h2 * .6, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
+      if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6, ry: h2 * 6});
+      if(t.dep && free){
+        if(t.dep === 'or') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .16); p[1] += .05; L.gold.push({p, ry: k, s: .8 + k * .15}); }
+        if(t.dep === 'fer') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .17); p[1] += .06; L.iron.push({p, ry: k * 2, s: .8 + k * .2, sy: 1.6}); }
+        if(t.dep === 'petrole') L.oil.push({p: [t.x, y, t.z], ry: h1 * 6});
+      }
+      const n = (t.u.s || 0) + (t.u.c || 0) + (t.u.a || 0);
+      if(!t.owner && n > 0){ L.tent.push({p: spot(6, .3), ry: h1 * 3}, {p: spot(7, .3), ry: h2 * 3, s: .85}); const f = spot(8, .1); f[1] += .04; L.fire.push({p: f}); }
+    }
+    for(const k in L) inst(k, L[k], k === 'tree');
+  }
+
+  /* ---------- frontières ---------- */
+  let borders = null;
+  function buildBorders(){
+    if(borders){ scene.remove(borders); borders.geometry.dispose(); }
+    const pos = [], col = [], R = .577;
+    for(const t of G.list){
+      if(!t.owner) continue;
+      const c = new THREE.Color(color(t.owner)), y = topY(t) + .012;
+      DIRS.forEach(([dq, dr]) => {
+        const n = G.tiles.get(key(t.q + dq, t.r + dr)); if(n && n.owner === t.owner) return;
+        const [nx, nz] = P(dq, dr), ang = Math.atan2(nz, nx), a1 = ang - Math.PI / 6, a2 = ang + Math.PI / 6;
+        const A = [Math.cos(a1) * R, Math.sin(a1) * R], B = [Math.cos(a2) * R, Math.sin(a2) * R], k = .8;
+        const quad = [[A[0], A[1]], [B[0], B[1]], [B[0] * k, B[1] * k], [A[0], A[1]], [B[0] * k, B[1] * k], [A[0] * k, A[1] * k]];
+        for(const [x, z] of quad){ pos.push(t.x + x, y, t.z + z); col.push(c.r, c.g, c.b); }
+      });
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    borders = new THREE.Mesh(g, bordMat); scene.add(borders);
+  }
+  const bordMat = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2});
+  disposables.push(bordMat);
+
+  /* ---------- bâtiments ---------- */
+  const B = (w, h, d, c, x = 0, y = 0, z = 0, o) => { const m = shade(new THREE.Mesh(boxG, mat(c, o))); m.scale.set(w, h, d); m.position.set(x, y + h / 2, z); return m; };
+  const Cy = (rt, rb, h, c, x = 0, y = 0, z = 0, s = 8, o) => { const m = shade(new THREE.Mesh(cylG(rt, rb, h, s), mat(c, o))); m.position.set(x, y + h / 2, z); return m; };
+  const Co = (r, h, c, x = 0, y = 0, z = 0, s = 6) => { const m = shade(new THREE.Mesh(coneG(r, h, s), mat(c))); m.position.set(x, y + h / 2, z); return m; };
+  const Pr = (r, len, c, x = 0, y = 0, z = 0) => { const m = shade(new THREE.Mesh(prismG(r, len), mat(c))); m.position.set(x, y + r / 2, z); return m; };
+  function flag(g, oc, x, y, z, h = .36){ g.add(Cy(.01, .01, h, '#3a3a3a', x, y, z, 5)); const f = B(.16, .09, .012, oc, 0, 0, 0); f.position.set(x + .08, y + h - .06, z); g.add(f); g.userData.flags = [...(g.userData.flags || []), f]; }
+  const BUILD = {
+    qg(g, oc){ g.add(B(.66, .1, .66, '#a99c84'), B(.52, .2, .52, '#ddd3c1', 0, .1), B(.26, .44, .26, '#ebe3d4', 0, .1));
+      g.add(Co(.2, .18, oc, 0, .54, 0, 4));
+      for(const [x, z] of [[-.26, -.26], [.26, -.26], [-.26, .26], [.26, .26]]){ g.add(Cy(.075, .085, .4, '#d3c8b2', x, .1, z), Co(.1, .13, oc, x, .5, z, 8)); }
+      flag(g, oc, 0, .72, 0, .3); },
+    mine(g, oc){ g.add(Co(.32, .26, '#8a6c4b', 0, 0, -.05, 7), B(.16, .14, .04, '#1a120c', 0, 0, .17));
+      g.add(B(.025, .17, .025, '#6b4a2b', -.09, 0, .19), B(.025, .17, .025, '#6b4a2b', .09, 0, .19), B(.22, .03, .03, '#6b4a2b', 0, .16, .19));
+      g.add(B(.12, .06, .08, '#505760', .25, .02, .18), Co(.07, .07, '#f1c75b', .25, .08, .18, 6), B(.18, .012, .02, '#4a3a2a', .14, 0, .26)); flag(g, oc, -.22, .05, -.18, .3); },
+    acierie(g, oc){ g.add(B(.5, .24, .34, '#6f7680'), B(.52, .04, .36, oc, 0, .24), Cy(.05, .065, .48, '#4a4f55', .15, 0, -.08), Cy(.045, .06, .38, '#4a4f55', -.12, 0, -.08));
+      g.add(B(.3, .05, .01, '#ff8a3d', 0, .07, .172, {emissive: '#ff6a1d', emissiveIntensity: 1.2}));
+      g.userData.smoke = [[.15, .5, -.08], [-.12, .4, -.08]]; },
+    raffinerie(g, oc){ g.add(Cy(.12, .12, .2, '#dcdcd2', -.16, 0, .1, 12), Cy(.122, .122, .03, oc, -.16, .14, .1, 12), Cy(.1, .1, .16, '#dcdcd2', .06, 0, .2, 12), Cy(.102, .102, .03, oc, .06, .1, .2, 12));
+      g.add(Cy(.03, .05, .5, '#8a8f96', .17, 0, -.14, 6), B(.34, .02, .02, '#8a8f96', 0, .08, -.02), B(.02, .02, .28, '#8a8f96', -.05, .06, .05));
+      const fl = new THREE.Mesh(geo('fl', () => new THREE.OctahedronGeometry(.045)), new THREE.MeshBasicMaterial({color: '#ffb347'})); fl.position.set(.17, .55, -.14); g.add(fl); g.userData.flame = fl; },
+    caserne(g, oc){ g.add(B(.54, .16, .28, '#b4a88d'), Pr(.17, .58, oc, 0, .16), B(.08, .1, .012, '#3a2a1a', 0, 0, .146), B(.05, .05, .012, '#9fd3ff', -.17, .06, .146), B(.05, .05, .012, '#9fd3ff', .17, .06, .146)); flag(g, oc, .3, 0, .2, .34); },
+    usine(g, oc){ g.add(B(.58, .2, .4, '#7f8b7b'));
+      for(const x of [-.19, 0, .19]){ const p = Pr(.12, .4, oc, x, .2); p.rotation.y = Math.PI / 2; p.scale.set(1, 1, .9); g.add(p); }
+      g.add(B(.2, .14, .012, '#2b2b2b', 0, 0, .206), Cy(.04, .05, .45, '#4f5a50', -.24, 0, -.14)); g.userData.smoke = [[-.24, .47, -.14]]; },
+    aerodrome(g, oc){ const rw = B(.2, .014, 1.0, '#3b3f45'); rw.rotation.y = Math.PI / 6; g.add(rw);
+      for(let k = -2; k <= 2; k++){ const d = B(.02, .016, .08, '#e8e8e0', Math.sin(Math.PI / 6) * k * .18, 0, Math.cos(Math.PI / 6) * k * .18); d.rotation.y = Math.PI / 6; g.add(d); }
+      const hg = shade(new THREE.Mesh(geo('hang', () => new THREE.CylinderGeometry(.15, .15, .3, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2)), mat(oc))); hg.position.set(-.24, 0, -.12); hg.rotation.y = Math.PI / 6; g.add(hg);
+      g.add(Cy(.035, .04, .28, '#e3e3e3', .26, 0, -.12, 6), Cy(.07, .06, .06, '#7fd0ff', .26, .28, -.12, 8, {emissive: '#2a6f9a', emissiveIntensity: .6})); },
+    tour(g, oc){ g.add(Cy(.15, .18, .62, '#c3b8a3', 0, 0, 0, 8));
+      for(let k = 0; k < 8; k++){ const a = k / 8 * Math.PI * 2; g.add(B(.06, .07, .06, '#c3b8a3', Math.cos(a) * .14, .62, Math.sin(a) * .14)); }
+      flag(g, oc, 0, .62, 0, .28); },
+    dca(g, oc){ g.add(Cy(.2, .23, .08, '#5b6357', 0, 0, 0, 10));
+      const tu = new THREE.Group(); tu.position.y = .08; tu.add(B(.16, .1, .16, oc), B(.12, .04, .12, '#4a5246', 0, .1));
+      for(const z of [-.035, .035]){ const b = shade(new THREE.Mesh(cylG(.014, .014, .3, 6), mat('#2b2b2b'))); b.rotation.z = -Math.PI / 3.2; b.position.set(.12, .16, z); tu.add(b); }
+      g.add(tu); g.userData.spin = tu; },
+    entrepot(g, oc){ g.add(B(.48, .2, .34, '#9c7c56'), Pr(.2, .52, oc, 0, .2), B(.16, .12, .012, '#3a2a1a', 0, 0, .176));
+      for(const [x, z] of [[.3, .2], [.34, .07], [.27, -.18]]) g.add(B(.09, .09, .09, '#b88f5c', x, 0, z)); },
+    comptoir(g, oc){ g.add(Cy(.26, .28, .06, '#cfc6b3', 0, 0, 0, 12), Cy(.21, .22, .2, '#efe7d6', 0, .06, 0, 12));
+      for(let k = 0; k < 8; k++){ const a = k / 8 * Math.PI * 2; g.add(Cy(.018, .018, .2, '#fffaf0', Math.cos(a) * .235, .06, Math.sin(a) * .235, 6)); }
+      const dm = shade(new THREE.Mesh(geo('dome', () => new THREE.SphereGeometry(.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2)), mat('#d6b67a', {metalness: .65, roughness: .3}))); dm.position.y = .26; g.add(dm);
+      const coin = shade(new THREE.Mesh(cylG(.085, .085, .02, 18), mat('#f1c75b', {metalness: .7, roughness: .25, emissive: '#4a3000'}))); coin.rotation.x = Math.PI / 2; coin.position.y = .6; g.add(coin);
+      g.userData.coin = coin; g.add(B(.1, .014, .1, oc, 0, .46)); }
+  };
+  const blds = new Map();
+  function buildBuilding(t){
+    const old = blds.get(t.k);
+    const sig = t.b ? `${t.b}|${t.lvl}|${t.owner}` : '';
+    if(old && old.userData.sig === sig) return;
+    if(old){ scene.remove(old); blds.delete(t.k); }
+    if(!t.b || !BUILD[t.b]) return;
+    const g = new THREE.Group(); BUILD[t.b](g, color(t.owner));
+    g.userData.sig = sig; g.userData.phase = hash(t.q, t.r) * 6;
+    const s = t.b === 'qg' ? 1.05 : .82 + .1 * t.lvl; g.scale.setScalar(s);
+    g.position.set(t.x, topY(t), t.z); g.rotation.y = (Math.floor(hash(t.q, t.r, 5) * 6)) * Math.PI / 3;
+    if(t.lvl >= 2 && t.b !== 'qg') for(let k = 0; k < t.lvl - 1; k++){ const st = B(.06, .06, .06, '#f1c75b', -.3 + k * .09, 0, .32, {metalness: .6, roughness: .3}); st.rotation.y = Math.PI / 4; g.add(st); }
+    scene.add(g); blds.set(t.k, g);
+  }
+
+  /* ---------- garnisons ---------- */
+  const UG = {
+    s: merge([[new THREE.CapsuleGeometry(.026, .05, 2, 6).translate(0, .052, 0), '#ffffff'], [new THREE.SphereGeometry(.024, 8, 6).translate(0, .12, 0), '#ffe2c8'], [new THREE.SphereGeometry(.027, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, .125, 0), '#ffffff']]),
+    c: merge([[new THREE.BoxGeometry(.13, .04, .085).translate(0, .035, 0), '#ffffff'], [new THREE.BoxGeometry(.14, .035, .028).translate(0, .018, .045), '#2d2d2d'], [new THREE.BoxGeometry(.14, .035, .028).translate(0, .018, -.045), '#2d2d2d'],
+      [new THREE.BoxGeometry(.06, .03, .055).translate(-.01, .07, 0), '#ffffff'], [new THREE.CylinderGeometry(.008, .008, .09, 6).rotateZ(Math.PI / 2).translate(.06, .072, 0), '#2d2d2d']]),
+    a: merge([[new THREE.CylinderGeometry(.017, .011, .17, 8).rotateZ(Math.PI / 2).translate(0, .06, 0), '#ffffff'], [new THREE.BoxGeometry(.05, .007, .2).translate(.01, .06, 0), '#ffffff'],
+      [new THREE.BoxGeometry(.03, .045, .007).translate(-.075, .08, 0), '#ffffff'], [new THREE.BoxGeometry(.025, .006, .07).translate(-.075, .062, 0), '#ffffff'], [new THREE.SphereGeometry(.012, 6, 4).translate(.05, .07, 0), '#9fd3ff']])
+  };
+  Object.values(UG).forEach(g => disposables.push(g));
+  const garr = {s: null, c: null, a: null};
+  const figs = n => n <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.log2(n)));
+  function buildGarrisons(){
+    const L = {s: [], c: [], a: []};
+    for(const t of G.list){
+      if(t.terrain === 'eau') continue;
+      const y = topY(t), base = t.b ? .36 : .14, oc = t.owner ? color(t.owner) : '#9a7a55';
+      let slot = 0;
+      for(const k of ['c', 's', 'a']){
+        const n = figs((t.u || {})[k] || 0) - (k === 's' ? 0 : Math.max(0, figs((t.u || {})[k] || 0) - 3));
+        for(let i = 0; i < n; i++, slot++){
+          const a = slot * 1.05 + hash(t.q, t.r, 40) * 6, rr = base + (slot % 2) * .07;
+          L[k].push({p: [t.x + Math.cos(a) * rr, y, t.z + Math.sin(a) * rr], ry: -a + Math.PI / 2, c: oc});
+        }
+      }
+    }
+    for(const k of ['s', 'c', 'a']){
+      if(garr[k]){ scene.remove(garr[k]); garr[k].dispose(); garr[k] = null; }
+      if(!L[k].length) continue;
+      const m = new THREE.InstancedMesh(UG[k], vmat, L[k].length); m.castShadow = true;
+      L[k].forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry); tmpS.setScalar(k === 'a' ? 1.3 : 1.15); tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); m.setColorAt(i, tmpC.set(it.c)); });
+      scene.add(garr[k] = m);
+    }
+  }
+
+  /* ---------- étiquettes (nombre de troupes) ---------- */
+  const labBox = document.createElement('div'); labBox.className = 'cq-labs'; root.append(labBox);
+  const labs = new Map();
+  function buildLabels(){
+    const keep = new Set();
+    for(const t of G.list){
+      const n = (t.u.s || 0) + (t.u.c || 0) + (t.u.a || 0); if(!n) continue;
+      keep.add(t.k);
+      let el = labs.get(t.k); if(!el){ el = document.createElement('div'); el.className = 'cq-lab'; labBox.append(el); labs.set(t.k, el); }
+      el.style.setProperty('--oc', t.owner ? color(t.owner) : '#9a7a55');
+      el.classList.toggle('me', mine(t));
+      el.innerHTML = ['s', 'c', 'a'].filter(k => t.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k], 11)}${t.u[k] >= 1000 ? (t.u[k] / 1000).toFixed(1) + 'k' : t.u[k]}`).join(' ');
+      el._t = t;
+    }
+    for(const [k, el] of labs) if(!keep.has(k)){ el.remove(); labs.delete(k); }
+  }
+
+  /* ---------- sélection, survol, portée ---------- */
+  const ringG = new THREE.RingGeometry(.47, .57, 6, 1, Math.PI / 6).rotateX(-Math.PI / 2);
+  const hoverRing = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: .45, toneMapped: false, depthTest: false}));
+  const selRing = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({color: '#f1c75b', transparent: true, opacity: .95, toneMapped: false, depthTest: false}));
+  hoverRing.renderOrder = selRing.renderOrder = 5; hoverRing.visible = selRing.visible = false; scene.add(hoverRing, selRing);
+  disposables.push(ringG, hoverRing.material, selRing.material);
+  const capG = new THREE.CylinderGeometry(.5, .5, .02, 6); disposables.push(capG);
+  const capMat = new THREE.MeshBasicMaterial({transparent: true, opacity: .38, toneMapped: false, depthWrite: false}); disposables.push(capMat);
+  let rangeMesh = null;
+  function showRange(list){
+    if(rangeMesh){ scene.remove(rangeMesh); rangeMesh.dispose(); rangeMesh = null; }
+    if(!list || !list.length) return;
+    rangeMesh = new THREE.InstancedMesh(capG, capMat, list.length); rangeMesh.renderOrder = 3;
+    list.forEach(([t, c], i) => { tmpV.set(t.x, Math.max(topY(t), 0) + .03, t.z); tmpM.compose(tmpV, tmpQ.identity(), tmpS.set(1, 1, 1)); rangeMesh.setMatrixAt(i, tmpM); rangeMesh.setColorAt(i, tmpC.set(c)); });
+    scene.add(rangeMesh);
+  }
+  const ringAt = (m, t) => { if(!t){ m.visible = false; return; } m.visible = true; m.position.set(t.x, Math.max(topY(t), 0) + .03, t.z); };
+
+  /* ---------- troupes en marche ---------- */
+  const moveObjs = new Map();
+  const unitMesh = (k, c) => { const m = new THREE.Mesh(UG[k], new THREE.MeshStandardMaterial({vertexColors: true, color: c, roughness: .6, flatShading: true})); m.castShadow = true; return m; };
+  function syncMoves(){
+    const keep = new Set();
+    for(const mv of G.moves){
+      keep.add(mv.id); if(moveObjs.has(mv.id)) continue;
+      const f = G.tiles.get(key(...mv.f)), t = G.tiles.get(key(...mv.t)); if(!f || !t) continue;
+      const air = !(mv.u.s || mv.u.c), oc = color(mv.p), grp = new THREE.Group();
+      const hostile = t.owner && t.owner !== mv.p && mv.k === 'aller';
+      const pts = [];
+      for(let i = 0; i <= 24; i++){ const k = i / 24, x = f.x + (t.x - f.x) * k, z = f.z + (t.z - f.z) * k; pts.push(new THREE.Vector3(x, (air ? Math.max(topY(f), 0) + (Math.max(topY(t), 0) - Math.max(topY(f), 0)) * k + Math.sin(Math.PI * k) * 1.4 : groundAt(x, z)) + .06, z)); }
+      const lg = new THREE.BufferGeometry().setFromPoints(pts);
+      const line = new THREE.Line(lg, new THREE.LineDashedMaterial({color: hostile && mine(t) ? '#ff5a5a' : oc, dashSize: .14, gapSize: .09, transparent: true, opacity: .9, toneMapped: false}));
+      line.computeLineDistances(); scene.add(line);
+      const parts = [];
+      if(air) for(let i = 0; i < Math.min(3, figs(mv.u.a)); i++) parts.push(['a', [i * -.14, i * .03, (i % 2 ? 1 : -1) * i * .08]]);
+      else { for(let i = 0; i < Math.min(3, figs(mv.u.c || 0)); i++) parts.push(['c', [-.05 - i * .16, 0, (i % 2 ? .07 : -.07)]]); for(let i = 0; i < Math.min(5, figs(mv.u.s || 0)); i++) parts.push(['s', [.12 - i * .09, 0, (i % 2 ? .08 : -.08)]]); }
+      for(const [k, o] of parts){ const m = unitMesh(k, oc); m.position.set(...o); m.scale.setScalar(k === 'a' ? 2 : 1.6); grp.add(m); }
+      const tag = document.createElement('div'); tag.className = 'cq-lab mv' + (hostile && mine(t) ? ' foe' : ''); tag.style.setProperty('--oc', oc); labBox.append(tag);
+      tag.innerHTML = ['s', 'c', 'a'].filter(k => mv.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k], 11)}${mv.u[k]}`).join(' ') + '<i></i>';
+      scene.add(grp);
+      moveObjs.set(mv.id, {mv, grp, line, pts, tag, air, f, t, d: new Date(mv.d).getTime(), a: new Date(mv.a).getTime()});
+    }
+    for(const [id, o] of moveObjs) if(!keep.has(id)){
+      scene.remove(o.grp, o.line); o.line.geometry.dispose(); o.line.material.dispose(); o.grp.traverse(m => m.material && m.material.dispose()); o.tag.remove(); moveObjs.delete(id);
+    }
+  }
+  function animMoves(){
+    const n = now();
+    for(const o of moveObjs.values()){
+      const k = Math.min(1, Math.max(0, (n - o.d) / Math.max(1, o.a - o.d))), f = k * 24, i = Math.min(23, Math.floor(f)), p = o.pts[i].clone().lerp(o.pts[i + 1], f - i);
+      o.grp.position.copy(p);
+      const dx = o.t.x - o.f.x, dz = o.t.z - o.f.z; o.grp.rotation.y = Math.atan2(-dz, dx);
+      if(!o.air) o.grp.children.forEach((m, j) => { m.position.y = Math.abs(Math.sin(performance.now() / 120 + j)) * .025; });
+      o.tag._p = p; o.tag._left = (o.a - n) / 1000;
+    }
+  }
+
+  /* ---------- effets (explosions, fumée) ---------- */
+  const fxC = document.createElement('canvas'); fxC.width = fxC.height = 64;
+  { const g = fxC.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.65)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  const fxTex = new THREE.CanvasTexture(fxC); fxTex.colorSpace = THREE.SRGBColorSpace; disposables.push(fxTex);
+  const parts = [];
+  function spawn(x, y, z, o){
+    if(parts.length > 320) return;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: fxTex, color: o.c, transparent: true, depthWrite: false, opacity: o.a ?? 1, blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !o.add}));
+    sp.position.set(x, y, z); sp.scale.setScalar(o.s); scene.add(sp);
+    parts.push({sp, v: o.v || [0, 0, 0], life: o.life, t: 0, s: o.s, grow: o.grow || 0, g: o.g || 0, a: o.a ?? 1});
+  }
+  function animFx(dt){
+    for(let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i]; p.t += dt;
+      if(p.t >= p.life){ scene.remove(p.sp); p.sp.material.dispose(); parts.splice(i, 1); continue; }
+      p.v[1] -= p.g * dt; p.sp.position.x += p.v[0] * dt; p.sp.position.y += p.v[1] * dt; p.sp.position.z += p.v[2] * dt;
+      const k = p.t / p.life; p.sp.scale.setScalar(p.s * (1 + p.grow * k)); p.sp.material.opacity = p.a * (1 - k) * (k < .1 ? k * 10 : 1);
+    }
+  }
+  let shake = 0;
+  function boom(t, big){
+    const y = Math.max(topY(t), 0) + .2, n = big ? 34 : 20;
+    for(let i = 0; i < n; i++){ const a = Math.random() * Math.PI * 2, s = .6 + Math.random() * 1.6;
+      spawn(t.x, y, t.z, {c: ['#ffd27a', '#ff8a3d', '#ff5a2a', '#fff1c2'][i % 4], s: .16 + Math.random() * .2, add: true, life: .5 + Math.random() * .5, v: [Math.cos(a) * s, 1 + Math.random() * 2.2, Math.sin(a) * s], g: 4}); }
+    for(let i = 0; i < (big ? 12 : 7); i++) spawn(t.x + (Math.random() - .5) * .4, y, t.z + (Math.random() - .5) * .4, {c: '#4b4b4b', s: .28, a: .6, life: 1.8 + Math.random(), v: [(Math.random() - .5) * .3, .45 + Math.random() * .3, (Math.random() - .5) * .3], grow: 2.2});
+    spawn(t.x, y, t.z, {c: '#fff3d0', s: 1.4, add: true, life: .25, grow: .6});
+    const d = Math.hypot(camera.position.x - t.x, camera.position.z - t.z); if(d < 22){ shake = Math.max(shake, big ? .35 : .2); if(S.sound){ tone(70, .35, 'sawtooth', .05); tone(45, .5, 'square', .03, .05); } }
+  }
+  let smokeT = 0;
+  function animBuildings(dt, tm){
+    smokeT += dt; const puff = smokeT > .45; if(puff) smokeT = 0;
+    for(const g of blds.values()){
+      const u = g.userData;
+      if(u.flags) for(const f of u.flags) f.rotation.y = Math.sin(tm * 3 + u.phase) * .35;
+      if(u.spin) u.spin.rotation.y = Math.sin(tm * .6 + u.phase) * 1.4;
+      if(u.coin) u.coin.rotation.z = tm * 1.6;
+      if(u.flame) u.flame.scale.setScalar(.8 + Math.sin(tm * 17 + u.phase) * .2 + Math.random() * .15);
+      if(u.smoke && puff && RM !== true) for(const s of u.smoke){ tmpV.set(...s).multiplyScalar(g.scale.x).applyAxisAngle(UP, g.rotation.y).add(g.position);
+        spawn(tmpV.x, tmpV.y, tmpV.z, {c: '#9a9a9a', s: .09, a: .45, life: 2.4, v: [.05, .22, .02], grow: 2.4}); }
+    }
+    if(decor.fire && puff) for(let i = 0; i < decor.fire.count; i++){ decor.fire.getMatrixAt(i, tmpM); tmpV.setFromMatrixPosition(tmpM); if(Math.random() < .5) spawn(tmpV.x, tmpV.y + .05, tmpV.z, {c: '#ff9b3d', s: .08, add: true, life: .7, v: [0, .25, 0]}); }
+  }
+
+  /* ---------- caméra ---------- */
+  const cam = {tx: 0, tz: 0, d: G.radius * 1.4, yaw: .5, phi: .95}, want = {...cam};
+  const lim = {dMin: 3.2, dMax: G.radius * 2.6};
+  function camUpdate(){
+    for(const k in cam) cam[k] += (want[k] - cam[k]) * .16;
+    const sp = Math.sin(cam.phi), cp = Math.cos(cam.phi), gy = .25;
+    camera.position.set(cam.tx + cam.d * sp * Math.sin(cam.yaw), gy + cam.d * cp, cam.tz + cam.d * sp * Math.cos(cam.yaw));
+    if(shake > 0){ camera.position.x += (Math.random() - .5) * shake; camera.position.y += (Math.random() - .5) * shake; shake = Math.max(0, shake - .02); }
+    camera.lookAt(cam.tx, gy, cam.tz);
+  }
+  const clampT = () => { const m = G.radius * 1.05; want.tx = Math.max(-m, Math.min(m, want.tx)); want.tz = Math.max(-m, Math.min(m, want.tz)); };
+  function pan(dx, dy){
+    const k = want.d * (1.9 / Math.max(300, root.clientHeight)), sy = Math.sin(want.yaw), cy = Math.cos(want.yaw);
+    want.tx += (-dx * cy - dy * sy / Math.max(.45, Math.cos(want.phi * .6))) * k; want.tz += (dx * sy - dy * cy / Math.max(.45, Math.cos(want.phi * .6))) * k; clampT();
+  }
+  const flyTo = (t, d) => { want.tx = t.x; want.tz = t.z; if(d) want.d = d; clampT(); };
+
+  /* ---------- souris et doigts ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function pick(cx, cy){
+    if(!land) return null;
+    const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera); const h = ray.intersectObject(land, false)[0];
+    return h ? G.list[h.instanceId] : null;
+  }
+  const ptr = new Map(); let pinch = null, hoverAt = 0;
+  const tip = document.createElement('div'); tip.className = 'cq-tip'; tip.hidden = true; root.append(tip);
+  const onDown = e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), rot: e.button === 2 || e.shiftKey || e.ctrlKey, moved: false}); pinch = null; tip.hidden = true; };
+  const onMove = e => {
+    const p = ptr.get(e.pointerId);
+    if(!p){ if(e.pointerType === 'mouse' && performance.now() - hoverAt > 40){ hoverAt = performance.now(); hoverTile(pick(e.clientX, e.clientY), e); } return; }
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if(Math.hypot(p.x - p.sx, p.y - p.sy) > 6) p.moved = true;
+    if(ptr.size === 1){ if(p.rot){ want.yaw -= dx * .006; want.phi = Math.max(.32, Math.min(1.22, want.phi - dy * .004)); } else pan(dx, dy); }
+    else if(ptr.size === 2){
+      const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      if(pinch){ want.d = Math.max(lim.dMin, Math.min(lim.dMax, want.d * pinch.d / Math.max(10, d))); let da = ang - pinch.ang; if(da > Math.PI) da -= Math.PI * 2; if(da < -Math.PI) da += Math.PI * 2; want.yaw -= da; pan(mx - pinch.mx, my - pinch.my); }
+      pinch = {d, ang, mx, my};
+    }
+  };
+  const onUp = e => {
+    const p = ptr.get(e.pointerId); ptr.delete(e.pointerId); pinch = null;
+    if(p && !p.moved && ptr.size === 0 && performance.now() - p.t < 600 && e.button !== 2) clickTile(pick(e.clientX, e.clientY));
+  };
+  const onWheel = e => { e.preventDefault(); want.d = Math.max(lim.dMin, Math.min(lim.dMax, want.d * Math.exp(e.deltaY * .0012))); };
+  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('pointerleave', () => { if(!ptr.size){ hoverTile(null); } });
+  canvas.addEventListener('wheel', onWheel, {passive: false}); canvas.addEventListener('contextmenu', e => e.preventDefault());
+  const keys = new Set();
+  const onKey = e => {
+    if(!root.isConnected || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '') || $('#modal')) return;
+    const k = e.key.toLowerCase();
+    if(e.type === 'keyup'){ keys.delete(k); return; }
+    if(k === 'escape'){ if(G.mode) setMode(null); else select(null); return; }
+    if(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'z', 'q', 's', 'd', 'w', 'a', 'e', 'r', '+', '-'].includes(k)){ keys.add(k); e.preventDefault(); }
+  };
+  window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
+  function keyPan(dt){
+    if(!keys.size) return; const v = 520 * dt;
+    if(keys.has('arrowup') || keys.has('z') || keys.has('w')) pan(0, v); if(keys.has('arrowdown') || keys.has('s')) pan(0, -v);
+    if(keys.has('arrowleft') || keys.has('q') || keys.has('a')) pan(v, 0); if(keys.has('arrowright') || keys.has('d')) pan(-v, 0);
+    if(keys.has('e')) want.yaw -= dt * 1.4; if(keys.has('r')) want.yaw += dt * 1.4;
+    if(keys.has('+')) want.d = Math.max(lim.dMin, want.d * (1 - dt * 1.5)); if(keys.has('-')) want.d = Math.min(lim.dMax, want.d * (1 + dt * 1.5));
+  }
+  function hoverTile(t, e){
+    G.hover = t; ringAt(hoverRing, t && t !== G.sel ? t : null);
+    canvas.style.cursor = t ? (G.mode ? 'crosshair' : 'pointer') : 'grab';
+    if(!t || !e || t.terrain === 'eau' && !G.mode){ tip.hidden = true; return; }
+    const r = root.getBoundingClientRect(), who = t.owner ? esc(pseudo(t.owner) || '?') : (t.u.s ? 'Bandits' : 'Libre');
+    tip.innerHTML = `<b>${t.b ? esc(C().buildings[t.b].name) : CQ_TERRAIN[t.terrain]}</b>${t.b ? '' : t.dep ? ' · ' + CQ_DEP[t.dep] : ''}<br><span style="color:${t.owner ? color(t.owner) : '#c9b089'}">${who}</span>${(t.u.s || t.u.c || t.u.a) ? ' · ' + ['s', 'c', 'a'].filter(k => t.u[k]).map(k => t.u[k] + ' ' + C().units[k].name.toLowerCase()).join(', ') : ''}${G.mode && G.mode.from ? `<br><small>${dist(G.mode.from, t)} case${dist(G.mode.from, t) > 1 ? 's' : ''}</small>` : ''}`;
+    tip.style.transform = `translate(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 14}px)`; tip.hidden = false;
+  }
+
+  /* ---------- interface ---------- */
+  const hud = document.createElement('div'); hud.className = 'cq-hud';
+  hud.innerHTML = `<div class="cq-top"><div class="cq-res" id="cqres"></div><div class="grow"></div>
+      <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="players" title="Joueurs">${ic('users')}<span>Joueurs</span></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button></div></div>
+    <div class="cq-alert" id="cqalert" hidden></div>
+    <div class="cq-modebar" id="cqmode" hidden></div>
+    <div class="cq-side" id="cqside" hidden></div>
+    <div class="cq-panel" id="cqpanel" hidden></div>
+    <div class="cq-queue" id="cqqueue" hidden></div>
+    <div class="cq-join" id="cqjoin" hidden></div>
+    <div class="cq-off" id="cqoff" hidden>Connexion perdue, nouvelle tentative…</div>`;
+  root.append(hud);
+  const $h = s => hud.querySelector(s);
+  let side = null;
+  hud.querySelectorAll('.cq-tb').forEach(b => b.onclick = () => {
+    const t = b.dataset.t;
+    if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 9); select(h); } else flyTo({x: 0, z: 0}, G.radius * 1.4); return; }
+    side = side === t ? null : t; drawSide();
+    if(t === 'log'){ $h('.cq-dot').hidden = true; }
+  });
+  function liveRes(){
+    if(!G.me) return null;
+    const hrs = Math.min(48, (Date.now() - G.meAt) / 3600000), o = {};
+    for(const k in CQ_RES){ const v = +G.me.res[k] || 0; o[k] = v >= G.me.cap ? v : Math.min(G.me.cap, v + (+G.me.rates[k] || 0) * hrs); }
+    return o;
+  }
+  function drawRes(){
+    const el = $h('#cqres'); if(!G.me){ el.innerHTML = ''; return; }
+    const r = liveRes();
+    el.innerHTML = Object.keys(CQ_RES).map(k => `<div class="cq-rc ${r[k] >= G.me.cap ? 'full' : ''}" title="${CQ_RES[k][0]} : ${fmt(Math.floor(r[k]))} / ${fmt(G.me.cap)}">${cqResIc(k, 18)}<b>${fmt(Math.floor(r[k]))}</b><small>+${fmt(G.me.rates[k] || 0)}/h</small></div>`).join('')
+      + (G.me.shield && new Date(G.me.shield).getTime() > now() ? `<div class="cq-rc sh" title="Protection : personne ne peut t'attaquer">${ic('shield')}<b>${cqDur((new Date(G.me.shield).getTime() - now()) / 1000)}</b><small>protégé</small></div>` : '');
+  }
+  function drawSide(){
+    const el = $h('#cqside'); el.hidden = !side;
+    hud.querySelectorAll('.cq-tb').forEach(b => b.classList.toggle('on', b.dataset.t === side));
+    if(!side) return;
+    if(side === 'players'){
+      const ps = Object.entries(G.players).sort((a, b) => b[1].tiles - a[1].tiles);
+      el.innerHTML = `<h4>Joueurs <small>${ps.length}</small></h4><div class="cq-list">${ps.map(([id, p], i) => `<button class="cq-pl ${G.me && id === G.me.id ? 'me' : ''}" data-hq="${p.hq}"><span class="n">${i + 1}</span><i style="background:${p.color}"></i><b>${esc(p.pseudo)}</b>${p.shield ? ic('shield') : ''}<span class="grow"></span><small>${p.tiles} case${p.tiles > 1 ? 's' : ''}</small></button>`).join('') || '<p class="muted">Personne n\'a encore débarqué.</p>'}</div>`;
+      el.querySelectorAll('[data-hq]').forEach(b => b.onclick = () => { const h = G.tiles.get(key(...b.dataset.hq.split(',').map(Number))); if(h){ flyTo(h, 9); select(h); } });
+    } else {
+      el.innerHTML = `<h4>Journal</h4><div class="cq-list">${G.events.map(e => `<button class="cq-ev k-${e.k} ${e.me ? 'me' : ''}" ${e.q != null ? `data-q="${e.q}" data-r="${e.r}"` : ''}><span>${esc(e.txt)}</span><small>${relTime(e.at)}</small></button>`).join('') || '<p class="muted">Rien pour l\'instant.</p>'}</div>`;
+      el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t, 8); select(t); } });
+    }
+  }
+  const relTime = at => { const s = Math.max(0, (now() - new Date(at).getTime()) / 1000); return s < 60 ? 'à l\'instant' : s < 3600 ? `il y a ${Math.floor(s / 60)} min` : s < 86400 ? `il y a ${Math.floor(s / 3600)} h` : new Date(at).toLocaleDateString('fr-FR'); };
+
+  function defense(t){
+    const c = C(), u = t.u || {};
+    const base = (u.s || 0) * c.units.s.def + (u.c || 0) * c.units.c.def + (t.b === 'qg' ? +c.buildings.qg.def : t.b && t.owner ? 3 * t.lvl : 0);
+    let m = 1 + (t.terrain === 'montagne' ? .5 : t.terrain === 'foret' ? .25 : 0) + (t.b === 'tour' ? .6 * t.lvl : 0);
+    if(t.owner){ let best = 0; for(const n of neigh(t)) if(n.b === 'tour' && n.owner === t.owner) best = Math.max(best, .15 * n.lvl); m += best; }
+    return base * m;
+  }
+  const attackOf = u => ['s', 'c', 'a'].reduce((a, k) => a + (u[k] || 0) * C().units[k].atk, 0);
+  function waterOnPath(f, t){
+    const d = dist(f, t);
+    for(let i = 1; i < d; i++){ const [q, r] = hexRound(f.q + (t.q - f.q) * i / d + 1e-6, f.r + (t.r - f.r) * i / d + 1e-6), x = G.tiles.get(key(q, r)); if(x && x.terrain === 'eau') return true; }
+    return false;
+  }
+  const unitRange = k => C().units[k].range;
+
+  function select(t){
+    G.sel = t; ringAt(selRing, t); if(t) ringAt(hoverRing, null);
+    drawPanel(true);
+  }
+  function clickTile(t){
+    if(G.mode && G.mode.from){
+      if(!t) return;
+      if(t === G.mode.from){ setMode(null); return; }
+      const f = G.mode.from; setMode(null); sendDialog(t, [f]); return;
+    }
+    select(t && (t.terrain !== 'eau' || t === G.sel) ? t : null);
+    if(t && t.terrain !== 'eau' && S.sound) tone(880, .03, 'sine', .02);
+  }
+  function setMode(m){
+    G.mode = m; const el = $h('#cqmode');
+    if(!m){ el.hidden = true; showRange(null); drawPanel(true); return; }
+    const f = m.from, types = ['s', 'c', 'a'].filter(k => f.u[k] > 0), maxR = Math.max(...types.map(unitRange));
+    el.innerHTML = `<span>Choisis la case d'arrivée (jusqu'à ${maxR} cases). Une case ennemie sera attaquée.</span><button class="btn ghost sm" data-x>Annuler</button>`; el.hidden = false;
+    el.querySelector('[data-x]').onclick = () => setMode(null);
+    const L = [];
+    for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > maxR) continue;
+      const groundOk = t.terrain !== 'eau' && types.some(k => k !== 'a' && d <= unitRange(k)) && !waterOnPath(f, t), airOk = f.u.a > 0 && d <= unitRange('a');
+      if(!groundOk && !(airOk && t.terrain !== 'eau' && (t.owner !== G.me.id))) continue;
+      L.push([t, t.owner === G.me.id ? '#5fd38d' : t.owner || (t.u.s || 0) > 0 ? '#ff5f57' : '#f1c75b']); }
+    showRange(L); $h('#cqpanel').hidden = true;
+  }
+
+  function drawPanel(force){
+    const el = $h('#cqpanel'), t = G.sel;
+    if(!t || G.mode){ el.hidden = true; G.panelKey = ''; return; }
+    const sig = JSON.stringify([t.owner, t.b, t.lvl, t.u, G.me && G.me.res, G.train.filter(x => x.q === t.q && x.r === t.r).length, G.players[t.owner] && G.players[t.owner].shield]);
+    if(!force && sig === G.panelKey) return; G.panelKey = sig;
+    const c = C(), me = G.me, own = mine(t), res = liveRes() || {}, b = t.b && c.buildings[t.b];
+    const who = t.owner ? `<i style="background:${color(t.owner)}"></i><b>${esc(pseudo(t.owner) || '?')}</b>${G.players[t.owner] && G.players[t.owner].shield ? `<span class="cq-tag">${ic('shield')}Protégé</span>` : ''}`
+      : (t.u.s ? '<i style="background:#9a7a55"></i><b>Camp de bandits</b>' : '<i class="free"></i><b>Terre libre</b>');
+    let h = `<div class="cq-ph"><div class="cq-pi">${cqSvg(CQ_BIC[t.b] || '<path d="M10 2l7 4v8l-7 4-7-4V6z"/>', 22)}</div><div class="grow"><small>${CQ_TERRAIN[t.terrain]}${t.dep ? ' · ' + CQ_DEP[t.dep] : ''}${t.terrain === 'montagne' ? ' · défense +50 %' : t.terrain === 'foret' ? ' · défense +25 %' : ''}</small>
+      <h3>${b ? esc(b.name) + (t.b !== 'qg' ? ` <span class="cq-lv">niv. ${t.lvl}</span>` : '') : CQ_TERRAIN[t.terrain]}</h3></div><button class="cq-x" data-x aria-label="Fermer">${ic('x')}</button></div>
+      <div class="cq-own">${who}</div>`;
+    if(t.terrain !== 'eau') h += `<div class="cq-gar">${cqUnits(t.u)}<span class="grow"></span><span class="cq-def" title="Force de défense de la case">${ic('shield')}${fmt(Math.round(defense(t)))}</span></div>`;
+    if(b && b.prod){ const lv = Math.min(3, Math.max(1, t.lvl)) - 1; h += `<p class="cq-note">${Object.entries(b.prod).map(([k, v]) => `${cqResIc(k, 13)} +${fmt(v[lv])} ${CQ_RES[k][0].toLowerCase()} par heure`).join(' · ')}</p>`; }
+    if(b && !own) h += `<p class="cq-note muted">${CQ_DESC[t.b] || ''}</p>`;
+    if(own && me){
+      if(t.b){
+        if(t.b !== 'qg'){
+          const n = t.lvl === 1 ? 2 : 4;
+          h += `<div class="cq-acts">${t.lvl < 3 ? `<button class="btn brass sm" data-up ${cqCan(b.cost, n, res) ? '' : 'disabled'}>Améliorer · ${cqCost(b.cost, n, res)}</button>` : '<span class="cq-tag">Niveau maximum</span>'}<button class="btn ghost sm" data-dem>Démolir</button></div>`;
+        }
+        const ut = Object.entries(c.units).find(([, u]) => u.from === t.b);
+        if(ut){ const [uk, u] = ut, max = Math.max(0, Math.min(200, ...Object.entries(u.cost).map(([k, v]) => Math.floor((res[k] || 0) / v))));
+          h += `<div class="cq-train"><div class="cq-tr-h">${cqSvg(CQ_UNIT_IC[uk], 18)}<b>Former des ${u.name.toLowerCase()}</b><small>attaque ${u.atk} · défense ${u.def} · portée ${u.range}</small></div>
+            <div class="cq-tr-r"><input type="range" min="1" max="${Math.max(1, max)}" value="${Math.max(1, Math.min(max, 10))}" data-n ${max ? '' : 'disabled'}><b data-nv>${Math.max(1, Math.min(max, 10))}</b></div>
+            <div class="cq-tr-f"><span data-cost></span><button class="btn brass sm" data-train ${max ? '' : 'disabled'}>Former</button></div></div>`;
+          const q = G.train.filter(x => x.q === t.q && x.r === t.r);
+          if(q.length) h += `<div class="cq-tq">${q.map(x => `<div>${cqSvg(CQ_UNIT_IC[x.u], 13)}${x.n} ${c.units[x.u].name.toLowerCase()}<span class="grow"></span><b data-at="${x.at}"></b></div>`).join('')}</div>`;
+        }
+        if(t.b === 'comptoir') h += `<button class="btn brass sm cq-wide" data-ex>${cqSvg(CQ_BIC.comptoir, 15)}Ouvrir le comptoir de change</button>`;
+      } else if(t.terrain !== 'eau'){
+        const hasComptoir = G.list.some(x => x.owner === me.id && x.b === 'comptoir');
+        h += `<div class="cq-bh">Construire ici</div><div class="cq-builds">${CQ_ORDER.map(k => { const bb = c.buildings[k]; if(!bb) return '';
+          const why = bb.needs && t.dep !== bb.needs ? (bb.needs === 'fer' ? 'Il faut du fer' : 'Il faut du pétrole') : k === 'comptoir' && hasComptoir ? 'Tu en as déjà un' : '';
+          return `<button class="cq-b" data-b="${k}" ${why || !cqCan(bb.cost, 1, res) ? 'disabled' : ''} title="${esc(CQ_DESC[k])}"><span class="cq-bi">${cqSvg(CQ_BIC[k], 20)}</span><b>${esc(bb.name)}</b><small>${why ? esc(why) : cqCost(bb.cost, 1, res)}</small></button>`; }).join('')}</div>`;
+      }
+      if((t.u.s || 0) + (t.u.c || 0) + (t.u.a || 0) > 0) h += `<button class="btn sm cq-wide cq-send" data-send>${ic('target')}Envoyer des troupes</button>`;
+    } else if(me && t.terrain !== 'eau' && !own){
+      const src = sourcesFor(t);
+      h += src.length ? `<button class="btn sm cq-wide cq-atk" data-atk>${ic('target')}${t.owner || t.u.s ? 'Attaquer cette case' : 'Prendre cette case'}</button>` : `<p class="cq-note muted">Aucune de tes troupes n'est à portée de cette case.</p>`;
+    }
+    el.innerHTML = h; el.hidden = false;
+    el.querySelector('[data-x]').onclick = () => select(null);
+    const act = async (fn, args, ok) => { try{ await rpc(fn, {p_token: S.token, ...args}); if(ok) toast(ok); if(S.sound) sfx.coin(); await refresh(); }catch(e){ toast(e.message, 'err'); } };
+    const qs = s => el.querySelector(s);
+    if(qs('[data-up]')) qs('[data-up]').onclick = () => act('casino_cq_upgrade', {p_q: t.q, p_r: t.r}, 'Bâtiment amélioré');
+    if(qs('[data-dem]')) qs('[data-dem]').onclick = async () => { if(await confirmBox('Démolir ce bâtiment ?', 'Rien n\'est remboursé.')) act('casino_cq_demolish', {p_q: t.q, p_r: t.r}, 'Bâtiment démoli'); };
+    el.querySelectorAll('[data-b]').forEach(bt => bt.onclick = () => act('casino_cq_build', {p_q: t.q, p_r: t.r, p_building: bt.dataset.b}, c.buildings[bt.dataset.b].name + ' construit' + (bt.dataset.b === 'raffinerie' || bt.dataset.b === 'tour' || bt.dataset.b === 'usine' || bt.dataset.b === 'caserne' ? 'e' : '')));
+    if(qs('[data-n]')){
+      const ut = Object.entries(c.units).find(([, u]) => u.from === t.b), [uk, u] = ut, inp = qs('[data-n]');
+      const upd = () => { const n = +inp.value; qs('[data-nv]').textContent = n; qs('[data-cost]').innerHTML = cqCost(u.cost, n, res) + `<span class="cq-c">${ic('clock')}${cqDur(n * u.train / t.lvl / c.speed)}</span>`; };
+      inp.oninput = upd; upd();
+      qs('[data-train]').onclick = () => act('casino_cq_train', {p_q: t.q, p_r: t.r, p_unit: uk, p_n: +inp.value}, 'Formation lancée');
+    }
+    if(qs('[data-ex]')) qs('[data-ex]').onclick = () => exchangeDialog(t);
+    if(qs('[data-send]')) qs('[data-send]').onclick = () => setMode({from: t});
+    if(qs('[data-atk]')) qs('[data-atk]').onclick = () => sendDialog(t, sourcesFor(t));
+    tickPanel();
+  }
+  function tickPanel(){ $h('#cqpanel').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
+  const confirmBox = (title, text) => new Promise(res => {
+    const m = modal(`<div class="mbox"><h3>${esc(title)}</h3><p class="muted" style="margin-bottom:16px">${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-n>Annuler</button><button class="btn redc" data-y>Confirmer</button></div></div>`);
+    m.querySelector('[data-n]').onclick = () => { closeModal(); res(false); }; m.querySelector('[data-y]').onclick = () => { closeModal(); res(true); };
+  });
+  function sourcesFor(t){
+    if(!G.me) return [];
+    return G.list.filter(f => f.owner === G.me.id && f !== t && ['s', 'c', 'a'].some(k => f.u[k] > 0 && dist(f, t) <= unitRange(k) && (k === 'a' || (t.terrain !== 'eau' && !waterOnPath(f, t)))))
+      .map(f => [f, ['s', 'c', 'a'].reduce((a, k) => a + (f.u[k] > 0 && dist(f, t) <= unitRange(k) ? f.u[k] * C().units[k].atk : 0), 0)])
+      .sort((a, b) => b[1] - a[1] || dist(a[0], t) - dist(b[0], t)).map(x => x[0]);
+  }
+  function sendDialog(t, srcs){
+    if(!srcs.length) return toast('Aucune de tes troupes n\'est à portée.', 'err');
+    let f = srcs[0];
+    const c = C(), m = modal(`<div class="mbox cq-send-m"></div>`), box = m.querySelector('.mbox');
+    const draw = () => {
+      const d = dist(f, t), water = waterOnPath(f, t) || t.terrain === 'eau', own = mine(t), shielded = t.owner && !own && G.players[t.owner] && G.players[t.owner].shield;
+      const rows = ['s', 'c', 'a'].filter(k => f.u[k] > 0).map(k => { const u = c.units[k], why = d > u.range ? `trop loin (portée ${u.range})` : k !== 'a' && water ? 'la mer bloque le chemin' : '';
+        return `<div class="cq-sr ${why ? 'off' : ''}">${cqSvg(CQ_UNIT_IC[k], 18)}<b>${u.name}</b><input type="range" min="0" max="${f.u[k]}" value="${why ? 0 : f.u[k]}" data-k="${k}" ${why ? 'disabled' : ''}><span class="v" data-v="${k}"></span>${why ? `<small>${why}</small>` : ''}</div>`; }).join('');
+      box.innerHTML = `<h3>${own ? 'Déplacer des troupes' : t.owner || t.u.s ? 'Attaquer' : 'Prendre la case'}</h3>
+        ${srcs.length > 1 ? `<label class="field"><span>Depuis</span><select class="inp" data-src>${srcs.map((s, i) => `<option value="${i}" ${s === f ? 'selected' : ''}>${s.b ? esc(c.buildings[s.b].name) : CQ_TERRAIN[s.terrain]} (${s.q}, ${s.r}) · ${dist(s, t)} case${dist(s, t) > 1 ? 's' : ''}</option>`).join('')}</select></label>` : ''}
+        <div class="cq-sto"><span>${f.b ? esc(c.buildings[f.b].name) : CQ_TERRAIN[f.terrain]}</span>${ic('target')}<span>${t.b ? esc(c.buildings[t.b].name) : CQ_TERRAIN[t.terrain]}${t.owner && !own ? ` de <b style="color:${color(t.owner)}">${esc(pseudo(t.owner))}</b>` : ''}</span></div>
+        ${rows}<div class="cq-pred" data-pred></div>
+        <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-n>Annuler</button><button class="btn brass" data-go ${shielded ? 'disabled' : ''}>Envoyer</button></div>`;
+      const pred = () => {
+        const u = {}; box.querySelectorAll('[data-k]').forEach(i => { u[i.dataset.k] = +i.value; box.querySelector(`[data-v=${i.dataset.k}]`).textContent = i.value; });
+        const n = (u.s || 0) + (u.c || 0) + (u.a || 0), spd = Math.max(...['s', 'c', 'a'].filter(k => u[k] > 0).map(k => c.units[k].speed), 0), eta = d * spd / c.speed;
+        let p = n ? `${ic('clock')}Arrivée dans <b>${cqDur(eta)}</b>` : 'Choisis des troupes.';
+        if(n && shielded) p = `${ic('shield')}Ce joueur est encore protégé : impossible de l'attaquer pour l'instant.`;
+        else if(n && !own && (t.owner || t.u.s)){
+          const air = !u.s && !u.c, a = attackOf(u), df = defense(t);
+          if(air) p += ` · <span class="cq-ok">Raid aérien</span> : les avions abîment la garnison puis rentrent, sans prendre la case.`;
+          else { const k = a / Math.max(.01, df); p += ` · Attaque <b>${fmt(Math.round(a))}</b> contre défense <b>${fmt(Math.round(df))}</b> : ${k * .9 > 1 ? '<span class="cq-ok">victoire probable</span>' : k * 1.1 < 1 ? '<span class="cq-bad">défaite probable</span>' : '<span class="cq-mid">combat serré</span>'}`;
+            if(t.b === 'qg') p += `. Un QG ne se prend pas : en cas de victoire, tu pilles 25 % de ses ressources.`; }
+          if(G.me.shield && new Date(G.me.shield).getTime() > now() && t.owner) p += `<br><small>Attaquer un joueur te fait perdre ta protection.</small>`;
+        }
+        box.querySelector('[data-pred]').innerHTML = p; box.querySelector('[data-go]').disabled = !n || shielded;
+        return u;
+      };
+      box.querySelectorAll('[data-k]').forEach(i => i.oninput = pred); pred();
+      if(box.querySelector('[data-src]')) box.querySelector('[data-src]').onchange = e => { f = srcs[+e.target.value]; draw(); };
+      box.querySelector('[data-n]').onclick = closeModal;
+      box.querySelector('[data-go]').onclick = async () => {
+        const u = pred(); Object.keys(u).forEach(k => { if(!u[k]) delete u[k]; });
+        try{ await rpc('casino_cq_send', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_units: u}); closeModal(); toast(own ? 'Troupes en route' : 'Attaque lancée'); if(S.sound){ tone(330, .08, 'square', .03); tone(440, .1, 'square', .03, .08); } await refresh(); }
+        catch(e){ toast(e.message, 'err'); }
+      };
+    };
+    draw();
+  }
+  function exchangeDialog(t){
+    const c = C(), ex = c.exchange, lvl = t.lvl, cap = ex.cap * lvl;
+    let dir = 'vendre', rk = 'or';
+    const m = modal(`<div class="mbox cq-ex"></div>`), box = m.querySelector('.mbox');
+    const draw = () => {
+      const res = liveRes(), left = Math.max(0, cap - (G.me.exch || 0)), rate = dir === 'vendre' ? ex.sell[rk] : ex.buy[rk];
+      const max = dir === 'vendre' ? Math.min(Math.floor(res[rk]), left * rate) : Math.min(S.me.coins, Math.ceil(Math.max(0, G.me.cap - res[rk]) / rate));
+      box.innerHTML = `<h3>${cqSvg(CQ_BIC.comptoir, 20)} Comptoir de change</h3>
+        <div class="seg cq-seg"><button class="${dir === 'vendre' ? 'on' : ''}" data-d="vendre">Ressources → jetons</button><button class="${dir === 'acheter' ? 'on' : ''}" data-d="acheter">Jetons → ressources</button></div>
+        <div class="cq-exr">${Object.keys(CQ_RES).map(k => `<button class="cq-exb ${k === rk ? 'on' : ''}" data-r="${k}">${cqResIc(k, 20)}<b>${CQ_RES[k][0]}</b><small>${dir === 'vendre' ? `${ex.sell[k]} = 1 jeton` : `1 jeton = ${ex.buy[k]}`}</small><small>stock ${fmt(Math.floor(res[k]))}</small></button>`).join('')}</div>
+        ${dir === 'vendre' ? `<p class="cq-note">Aujourd'hui : <b>${fmt(G.me.exch || 0)}</b> / ${fmt(cap)} jetons échangés${lvl < 3 ? ' (améliore le comptoir pour monter le plafond)' : ''}.</p>` : `<p class="cq-note">Tu as <b>${fmt(S.me.coins)}</b> jetons. Ton stock est limité à ${fmt(G.me.cap)} par ressource.</p>`}
+        <div class="cq-tr-r"><input type="range" min="0" max="${Math.max(0, max)}" step="${dir === 'vendre' ? rate : 1}" value="${Math.max(0, max)}" data-a ${max > 0 ? '' : 'disabled'}><b data-av></b></div>
+        <p class="cq-exs" data-sum></p>
+        <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-n>Fermer</button><button class="btn brass" data-go>Échanger</button></div>`;
+      const inp = box.querySelector('[data-a]');
+      const upd = () => { const a = +inp.value; box.querySelector('[data-av]').textContent = fmt(a);
+        const s = dir === 'vendre' ? `${cqResIc(rk, 15)} ${fmt(a)} ${CQ_RES[rk][0].toLowerCase()} → <span class="chip"></span> <b>${fmt(Math.floor(a / rate))}</b> jetons` : `<span class="chip"></span> ${fmt(a)} jetons → ${cqResIc(rk, 15)} <b>${fmt(a * rate)}</b> ${CQ_RES[rk][0].toLowerCase()}`;
+        box.querySelector('[data-sum]').innerHTML = max > 0 ? s : dir === 'vendre' ? (left ? 'Pas assez de cette ressource.' : 'Plafond du jour atteint : reviens demain.') : 'Pas assez de jetons, ou ton stock est plein.';
+        box.querySelector('[data-go]').disabled = !(dir === 'vendre' ? a >= rate : a >= 1); };
+      inp.oninput = upd; upd();
+      box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dir = b.dataset.d; draw(); });
+      box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rk = b.dataset.r; draw(); });
+      box.querySelector('[data-n]').onclick = closeModal;
+      box.querySelector('[data-go]').onclick = async () => {
+        try{ const r = await rpc('casino_cq_exchange', {p_token: S.token, p_dir: dir, p_res: rk, p_amount: +inp.value});
+          S.me.coins = r.coins; setCoins(r.coins); toast(dir === 'vendre' ? `+${fmt(r.jetons)} jetons` : `+${fmt(r.bought)} ${CQ_RES[rk][0].toLowerCase()}`); if(S.sound) sfx.win();
+          await refresh(); if($('#modal')) draw(); }
+        catch(e){ toast(e.message, 'err'); }
+      };
+    };
+    draw();
+  }
+  function drawJoin(){
+    const el = $h('#cqjoin');
+    if(G.me){ el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<div class="cq-jc"><div class="eyebrow">Saison ${G.season}</div><h2>Débarque sur l'<em>Archipel</em></h2>
+      <p>${Object.keys(G.players).length ? `${Object.keys(G.players).length} joueur${Object.keys(G.players).length > 1 ? 's sont' : ' est'} déjà sur la carte.` : 'Personne n\'est encore arrivé : à toi d\'ouvrir la partie.'}</p>
+      <ul><li>${cqSvg(CQ_BIC.qg, 16)}Un quartier général et 12 soldats</li><li>${cqResIc('or', 16)}300 or, 100 acier et 50 pétrole pour commencer</li><li>${ic('shield')}${C().shield_hours} h de protection contre les attaques</li></ul>
+      <button class="btn brass" data-join>Débarquer</button></div>`;
+    el.querySelector('[data-join]').onclick = async () => {
+      try{ const r = await rpc('casino_cq_join', {p_token: S.token}); if(S.sound) sfx.big(); await refresh(); const h = G.tiles.get(key(r.q, r.r)); if(h){ flyTo(h, 8); select(h); } }
+      catch(e){ toast(e.message, 'err'); }
+    };
+  }
+  function drawQueue(){
+    const el = $h('#cqqueue');
+    if(!G.train.length){ el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = G.train.slice(0, 4).map(x => `<button data-q="${x.q}" data-r="${x.r}">${cqSvg(CQ_UNIT_IC[x.u], 13)}${x.n}<b data-at="${x.at}"></b></button>`).join('') + (G.train.length > 4 ? `<span>+${G.train.length - 4}</span>` : '');
+    el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t); select(t); } });
+  }
+  function drawAlert(){
+    const el = $h('#cqalert');
+    if(!G.me){ el.hidden = true; return; }
+    const inc = G.moves.filter(m => m.k === 'aller' && m.p !== G.me.id && mine(G.tiles.get(key(...m.t)))).sort((a, b) => new Date(a.a) - new Date(b.a));
+    if(!inc.length){ el.hidden = true; return; }
+    for(const m of inc) if(!G.alarm.has(m.id)){ G.alarm.add(m.id); if(S.sound){ tone(660, .12, 'square', .04); tone(520, .12, 'square', .04, .15); tone(660, .12, 'square', .04, .3); } }
+    const m = inc[0];
+    el.hidden = false;
+    el.innerHTML = `${ic('bolt')}<span><b>${esc(pseudo(m.p) || '?')}</b> attaque ta case avec ${['s', 'c', 'a'].filter(k => m.u[k]).map(k => m.u[k] + ' ' + C().units[k].name.toLowerCase()).join(', ')}</span><b class="cq-cd" data-at="${m.a}"></b>${inc.length > 1 ? `<small>+${inc.length - 1}</small>` : ''}`;
+    el.onclick = () => { const t = G.tiles.get(key(...m.t)); if(t){ flyTo(t, 8); select(t); } };
+  }
+
+  /* ---------- état serveur ---------- */
+  function apply(s, firstLoad){
+    G.off = new Date(s.now).getTime() - Date.now();
+    if(s.conf) G.conf = s.conf;
+    const oldColors = JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
+    G.players = s.players || {};
+    const colorsChanged = oldColors !== JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
+    G.me = s.me; G.meAt = Date.now(); G.moves = s.moves || []; G.train = s.train || [];
+    const dirty = [];
+    for(const a of s.tiles){
+      const [q, r, terrain, h, dep, owner, b, lvl, u] = a, k = key(q, r);
+      let t = G.tiles.get(k);
+      if(!t){ const [x, z] = P(q, r); t = {q, r, k, x, z, i: G.list.length}; G.tiles.set(k, t); G.list.push(t); }
+      Object.assign(t, {terrain, h: +h, dep, owner, b, lvl, u: u || {}}); dirty.push(t);
+    }
+    G.ver = s.ver;
+    if(firstLoad){ buildLand(); }
+    else if(dirty.length || colorsChanged){ (colorsChanged ? G.list : dirty).forEach(placeTile); land.instanceMatrix.needsUpdate = true; land.instanceColor.needsUpdate = true; }
+    if(firstLoad || dirty.length || colorsChanged){ buildBorders(); buildDecor(); buildGarrisons(); buildLabels(); (colorsChanged || firstLoad ? G.list : dirty).forEach(buildBuilding); }
+    syncMoves();
+    // événements : effets et sons pour les nouveaux
+    const evs = s.events || [], fresh = evs.filter(e => !G.seenEv.has(e.id));
+    fresh.forEach(e => G.seenEv.add(e.id));
+    if(!G.firstEv) for(const e of fresh.reverse()){
+      const t = e.q != null ? G.tiles.get(key(e.q, e.r)) : null;
+      if(t && ['capture', 'defense', 'pillage', 'raid'].includes(e.k)) boom(t, e.k !== 'raid');
+      if(e.me) toast(e.txt);
+      if(side !== 'log') $h('.cq-dot').hidden = false;
+    }
+    G.firstEv = false; G.events = evs;
+    if(G.sel) G.sel = G.tiles.get(G.sel.k) || null;
+    drawRes(); drawJoin(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide();
+    S.me.coins = G.me ? G.me.coins : S.me.coins; if(G.me) setCoins(G.me.coins, false);
+  }
+  let pollT = 0, polling = false, alive = true;
+  async function poll(){
+    if(!alive) return;
+    clearTimeout(pollT);
+    if(document.hidden){ pollT = setTimeout(poll, 3000); return; }
+    if(polling) return; polling = true;
+    try{
+      const s = await rpcRaw('casino_cq_state', {p_token: S.token, p_since: G.ver});
+      if(!alive) return;
+      $h('#cqoff').hidden = true;
+      if(s.season !== G.season){ dispose(); reload(); return; }
+      apply(s, false);
+    }catch(e){ if(alive) $h('#cqoff').hidden = false; }
+    finally{ polling = false; if(alive) pollT = setTimeout(poll, 2000); }
+  }
+  async function refresh(){ while(polling) await new Promise(r => setTimeout(r, 60)); await poll(); }
+
+  /* ---------- boucle ---------- */
+  const resize = () => { const w = root.clientWidth, h = root.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(root); resize();
+  let last = performance.now(), slow = 0;
+  const v3 = new THREE.Vector3();
+  function frame(tnow){
+    if(!alive) return;
+    if(!root.isConnected){ dispose(); return; }
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (tnow - last) / 1000), tm = tnow / 1000; last = tnow;
+    keyPan(dt); camUpdate();
+    // vagues
+    if(!RM){ const a = wG.attributes.position.array; for(let i = 0; i < a.length; i += 3){ const x = wBase[i], z = wBase[i + 2]; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
+    animMoves(); animFx(dt); animBuildings(dt, tm);
+    if(G.sel){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
+    if(decor.fire) decor.fire.material.color.setHSL(.08 + Math.sin(tm * 9) * .015, 1, .58 + Math.sin(tm * 13) * .06);
+    // étiquettes
+    const w = root.clientWidth, h = root.clientHeight, near = cam.d < 13;
+    for(const el of labs.values()){
+      const t = el._t, show = near || mine(t) || t === G.sel;
+      if(!show){ el.style.display = 'none'; continue; }
+      v3.set(t.x, Math.max(topY(t), 0) + (t.b ? .85 : .42), t.z).project(camera);
+      if(v3.z > 1 || Math.abs(v3.x) > 1.1 || Math.abs(v3.y) > 1.1){ el.style.display = 'none'; continue; }
+      el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
+    }
+    for(const o of moveObjs.values()){
+      const el = o.tag; if(!o.tag._p){ el.style.display = 'none'; continue; }
+      v3.copy(o.tag._p); v3.y += .38; v3.project(camera);
+      if(v3.z > 1){ el.style.display = 'none'; continue; }
+      el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
+      const i = el.querySelector('i'); if(i) i.textContent = cqDur(Math.max(0, o.tag._left));
+    }
+    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickPanel(); $h('#cqqueue').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); $h('#cqalert').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
+    renderer.render(scene, camera);
+  }
+  function dispose(){
+    if(!alive) return; alive = false; clearTimeout(pollT); ro.disconnect();
+    window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey);
+    scene.traverse(o => { if(o.isInstancedMesh) o.dispose(); if(o.isSprite || o.isLine) o.material.dispose(); });
+    GEOS.forEach(g => g.dispose()); MATS.forEach(m => m.dispose()); disposables.forEach(d => d.dispose && d.dispose()); vmat.dispose(); boxG.dispose();
+    renderer.dispose(); renderer.forceContextLoss();
+  }
+
+  // premier affichage
+  apply(first, true);
+  if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: G.radius * 1.6}); Object.assign(want, {tx: h.x, tz: h.z, d: 9}); } }
+  else { want.d = G.radius * 1.25; }
+  hoverTile(null);
+  requestAnimationFrame(frame);
+  pollT = setTimeout(poll, 2000);
+}
+
+/* ---------- admin ---------- */
+async function aConq(av){
+  av.innerHTML = SKEL;
+  let I; try{ I = await adminRpc('casino_admin_cq_info'); }catch(e){ av.innerHTML = `<div class="empty">${ic('ban')}<b>Indisponible</b>${esc(e.message)}</div>`; return; }
+  const C = I.conf, W = I.world, ex = C.exchange;
+  const num = (k, v, l, min, max, step = 1) => `<label class="field"><span>${l}</span><input class="inp" type="number" min="${min}" max="${max}" step="${step}" data-c="${k}" value="${v}"></label>`;
+  av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Conquête : l'Archipel</h2><p class="muted" style="margin-bottom:18px">Une carte partagée par toute la classe. Les joueurs construisent des usines qui produisent même hors connexion, forment des armées et s'attaquent en direct. Le comptoir de change transforme les ressources en jetons.</p>
+    <div class="bankgrid"><div class="panel"><h3>Monde</h3>
+        ${W ? `<p style="margin-bottom:14px">Saison <b>${W.season}</b> · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">Lancée le ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
+        <label class="field"><span>Taille de l'île (rayon, de 8 à 30)</span><input class="inp" type="number" min="8" max="30" id="cqrad" value="${W ? W.radius : 16}"></label>
+        <p class="muted" style="font-size:13px;margin-bottom:14px">Repère : 12 pour une dizaine de joueurs, 16 pour une classe de 25, 20 et plus pour plusieurs classes.</p>
+        <button class="btn ${W ? 'redc' : 'brass'}" id="cqnew">${W ? 'Lancer une nouvelle saison' : 'Créer le monde'}</button>
+        ${W ? '<p class="muted" style="font-size:13px;margin-top:10px">Une nouvelle saison efface la carte, les bâtiments, les troupes et les ressources de tout le monde. Les jetons déjà gagnés restent.</p>' : ''}</div>
+      <form class="panel" id="cqf"><h3>Règles</h3><label class="toggle" style="margin-bottom:14px"><input type="checkbox" data-c="enabled" ${C.enabled ? 'checked' : ''}>La conquête est ouverte</label>
+        <div class="frow">${num('speed', C.speed, 'Vitesse du jeu (×)', .25, 20, .25)}${num('shield_hours', C.shield_hours, 'Protection des nouveaux (h)', 0, 168)}</div>
+        ${num('storage', C.storage, 'Stock maximum par ressource (sans entrepôt)', 500, 1000000, 100)}
+        <h4 style="margin:6px 0 8px">Comptoir de change</h4>
+        ${num('cap', ex.cap, 'Plafond de jetons par jour (× niveau du comptoir)', 0, 100000, 10)}
+        <div class="frow">${num('sell.or', ex.sell.or, 'Or pour 1 jeton', 1, 10000)}${num('sell.acier', ex.sell.acier, 'Acier pour 1 jeton', 1, 10000)}${num('sell.petrole', ex.sell.petrole, 'Pétrole pour 1 jeton', 1, 10000)}</div>
+        <div class="frow">${num('buy.or', ex.buy.or, 'Or acheté par jeton', 1, 10000)}${num('buy.acier', ex.buy.acier, 'Acier par jeton', 1, 10000)}${num('buy.petrole', ex.buy.petrole, 'Pétrole par jeton', 1, 10000)}</div></form></div>
+    <button class="btn brass" id="cqsave" style="margin-top:-14px">Enregistrer les règles</button>`;
+  $('#cqnew', av).onclick = async () => {
+    const r = Math.round(+$('#cqrad', av).value || 16);
+    if(r < 8 || r > 30) return toast('Le rayon doit être entre 8 et 30.', 'err');
+    if(W && !confirm('Tout effacer et lancer une nouvelle saison ?')) return;
+    try{ await adminRpc('casino_admin_cq_new', {p_radius: r}); toast(W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  };
+  $('#cqsave', av).onclick = async () => {
+    const g = k => $(`[data-c="${k}"]`, av), n = k => +g(k).value;
+    const v = {enabled: g('enabled').checked, speed: Math.min(20, Math.max(.25, n('speed') || 1)), shield_hours: Math.min(168, Math.max(0, Math.round(n('shield_hours')))), storage: Math.max(500, Math.round(n('storage'))),
+      exchange: {cap: Math.max(0, Math.round(n('cap'))), sell: {}, buy: {}}};
+    for(const k of ['or', 'acier', 'petrole']){ v.exchange.sell[k] = Math.max(1, Math.round(n('sell.' + k))); v.exchange.buy[k] = Math.max(1, Math.round(n('buy.' + k))); }
+    try{ await adminRpc('casino_admin_set_options', {k: 'conquete', v}); toast('Règles enregistrées'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  };
+}
+
 async function pMini(main){
   const g = MINI.some(x => x[0] === subRoute()) ? subRoute() : 'sushi';
   main.innerHTML = `<div class="eyebrow">Hors casino</div><h1 class="page-title">Mini-<em>jeux</em></h1>
@@ -3689,7 +4758,7 @@ async function loadAdmin(){
   S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['roue','spark','Roue du jour'],['mini','pad','Mini-jeux et garde-robe'],['joueurs','users','Joueurs'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['roue','spark','Roue du jour'],['mini','pad','Mini-jeux et garde-robe'],['conquete','globe','Conquête'],['joueurs','users','Joueurs'],['doublons','eye','Doubles comptes'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -3735,7 +4804,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -4202,7 +5271,7 @@ function aProposals(av){
 
 /* ---------- onglets et horaires (admin) ---------- */
 const DAYS = ['L','M','M','J','V','S','D'], DAYN = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
-const TABKEYS = [['caisses','Caisses'],['jeux','Jeux'],['minijeux','Mini-jeux'],['collection','Collection'],['marche','Marché'],['missions','Missions'],['banque','Banque'],['classement','Classement']];
+const TABKEYS = [['caisses','Caisses'],['jeux','Jeux'],['minijeux','Mini-jeux'],['conquete','Conquête'],['collection','Collection'],['marche','Marché'],['missions','Missions'],['banque','Banque'],['classement','Classement']];
 function schedText(sc){
   const w = (sc && sc.weekly) || [], p = (sc && sc.periods) || [];
   if(!w.length && !p.length) return 'Aucun créneau';
@@ -4358,6 +5427,38 @@ function aClaims(av){
 }
 
 /* ---------- joueurs ---------- */
+async function aAlts(av){
+  av.innerHTML = SKEL;
+  let D; try{ D = await adminRpc('casino_admin_alts'); }catch(e){ av.innerHTML = `<div class="empty">${ic('ban')}<b>Indisponible</b>${esc(e.message)}</div>`; return; }
+  const C = D.conf, when = t => new Date(t).toLocaleString('fr-FR', {dateStyle: 'short', timeStyle: 'short'});
+  const sus = D.devices.filter(d => !d.shared), shared = D.devices.filter(d => d.shared);
+  const ok = (a, b) => D.allowed.some(x => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+  const devHTML = d => `<div class="panel alt-dev ${d.shared ? 'shared' : ''}"><div class="alt-h"><b>${d.kind === 'pi' ? 'Appareil validé' : 'Navigateur'} ${d.name ? '« ' + esc(d.name) + ' »' : '<span class="muted">' + esc(d.dev.slice(0, 8)) + '…</span>'}</b>
+      <span class="grow"></span>${d.shared ? '<span class="alt-tag">Partagé : ne lie personne</span>' : `<span class="alt-tag red">${d.players.length} comptes</span>`}<small class="muted">vu le ${when(d.last)}</small></div>
+    <div class="alt-pl">${d.players.map(p => `<div><b>${esc(p.pseudo)}</b>${p.registered ? '<span class="alt-tag">créé ici</span>' : ''}${p.banned ? '<span class="alt-tag red">suspendu</span>' : ''}<span class="grow"></span><span class="muted">${fmt(p.coins)} jetons · ${when(p.last)}</span>
+      <button class="btn ghost sm" data-ban="${p.id}" data-b="${p.banned ? 0 : 1}">${p.banned ? 'Réactiver' : 'Suspendre'}</button></div>`).join('')}</div>
+    ${!d.shared && d.players.length === 2 ? `<button class="btn ghost sm" data-allow="${d.players[0].id},${d.players[1].id}" data-v="${ok(d.players[0].id, d.players[1].id) ? 0 : 1}">${ok(d.players[0].id, d.players[1].id) ? 'Retirer l\'autorisation' : 'Autoriser ce lien (pas un double compte)'}</button>` : ''}
+    ${d.players.some(p => p.registered) ? `<button class="btn ghost sm" data-free="${d.kind}|${d.dev}">Libérer l'appareil (permettre une nouvelle inscription)</button>` : ''}</div>`;
+  av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Doubles comptes</h2>
+    <p class="muted" style="margin-bottom:18px">Le site retient quels comptes passent par quel navigateur (et, sur le Pi, par quel appareil validé). Deux comptes vus sur le même appareil personnel sont « liés ». Un appareil utilisé par ${C.shared_after} comptes ou plus (ordinateur de la salle) est considéré comme partagé et ne lie personne.</p>
+    <form class="panel" id="altf" style="margin-bottom:18px"><h3>Règles</h3><label class="toggle" style="margin-bottom:12px"><input type="checkbox" data-a="enabled" ${C.enabled ? 'checked' : ''}>Anti double compte actif</label>
+      <label class="toggle" style="margin-bottom:12px"><input type="checkbox" data-a="one_daily" ${C.one_daily ? 'checked' : ''}>Un seul bonus du jour par appareil</label>
+      <label class="toggle" style="margin-bottom:14px"><input type="checkbox" data-a="block_transfers" ${C.block_transfers ? 'checked' : ''}>Bloquer le marché et les prêts entre comptes liés</label>
+      <div class="frow"><label class="field"><span>Comptes créés par appareil (0 = pas de limite)</span><input class="inp" type="number" min="0" max="50" data-a="max_accounts" value="${C.max_accounts}"></label>
+      <label class="field"><span>Appareil partagé à partir de (comptes)</span><input class="inp" type="number" min="2" max="100" data-a="shared_after" value="${C.shared_after}"></label></div>
+      <button class="btn brass" type="submit">Enregistrer</button></form>
+    <h3 style="margin-bottom:10px">Comptes liés <span class="muted">(${sus.length})</span></h3>
+    ${sus.length ? sus.map(devHTML).join('') : '<p class="muted" style="margin-bottom:18px">Aucun lien suspect pour l\'instant.</p>'}
+    ${D.allowed.length ? `<h3 style="margin:18px 0 10px">Liens autorisés</h3><div class="panel">${D.allowed.map(x => `<div class="alt-ok"><b>${esc(x.pa)}</b> et <b>${esc(x.pb)}</b><span class="grow"></span><button class="btn ghost sm" data-allow="${x.a},${x.b}" data-v="0">Retirer</button></div>`).join('')}</div>` : ''}
+    ${shared.length ? `<details style="margin-top:18px"><summary class="muted">Appareils partagés (${shared.length})</summary>${shared.map(devHTML).join('')}</details>` : ''}`;
+  $('#altf', av).onsubmit = async e => { e.preventDefault();
+    const g = k => $(`[data-a=${k}]`, av), v = {enabled: g('enabled').checked, one_daily: g('one_daily').checked, block_transfers: g('block_transfers').checked,
+      max_accounts: Math.max(0, Math.round(+g('max_accounts').value || 0)), shared_after: Math.max(2, Math.round(+g('shared_after').value || 4))};
+    try{ await adminRpc('casino_admin_set_options', {k: 'doublons', v}); toast('Règles enregistrées'); aAlts(av); }catch(err){ toast(err.message, 'err'); } };
+  $$('[data-allow]', av).forEach(b => b.onclick = async () => { const [a, c] = b.dataset.allow.split(','); try{ await adminRpc('casino_admin_alt_allow', {p_a: a, p_b: c, p_ok: b.dataset.v === '1'}); toast(b.dataset.v === '1' ? 'Lien autorisé' : 'Autorisation retirée'); aAlts(av); }catch(e){ toast(e.message, 'err'); } });
+  $$('[data-free]', av).forEach(b => b.onclick = async () => { const [k, d] = b.dataset.free.split('|'); try{ await adminRpc('casino_admin_alt_free', {p_kind: k, p_dev: d}); toast('Appareil libéré'); aAlts(av); }catch(e){ toast(e.message, 'err'); } });
+  $$('[data-ban]', av).forEach(b => b.onclick = async () => { try{ await adminRpc('casino_admin_set_player', {p_player: b.dataset.ban, p_banned: b.dataset.b === '1', p_pass: null}); toast(b.dataset.b === '1' ? 'Compte suspendu' : 'Compte réactivé'); aAlts(av); }catch(e){ toast(e.message, 'err'); } });
+}
 function aPlayers(av){
   const pl = S.ad.players;
   av.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:26px">Joueurs <span class="muted" style="font-weight:500">${pl.length}</span></h2><button class="btn brass sm" id="giveall">${ic('gift')}Donner à toute la classe</button></div>
@@ -4596,7 +5697,7 @@ function aSettings(av){
 (async function boot(){
   try{
     await Promise.all([loadCatalog(), loadConf()]);
-    if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); }catch(e){ S.token = null; ls('casino_token', null); } }
+    if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); noteDevice(); }catch(e){ S.token = null; ls('casino_token', null); } }
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
   if(S.me) setTimeout(() => showPatchNotes(), 900);

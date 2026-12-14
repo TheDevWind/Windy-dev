@@ -80,7 +80,7 @@ end $$;
 create or replace function casino_admin_set_options(p text, k text, v jsonb) returns void language plpgsql security definer set search_path to 'public' as $$
 begin
   perform casino_need_admin(p);
-  if k not in ('proposals','tabs','site','wheel','loans','wardrobe','minigames') then raise exception 'Réglage inconnu'; end if;
+  if k not in ('proposals','tabs','site','wheel','loans','wardrobe','minigames','conquete','doublons') then raise exception 'Réglage inconnu'; end if;
   if k = 'site' then perform casino_need_owner(p); end if;
   update casino_settings set options = jsonb_set(options, array[k], v) where id = 1;
 end $$;
