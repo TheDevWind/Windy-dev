@@ -56,7 +56,7 @@ create or replace function casino_pre_request() returns void language plpgsql st
 declare fn text := regexp_replace(coalesce(current_setting('request.path', true), ''), '^.*/rpc/', ''); tab text;
 begin
   tab := case
-    when fn = 'casino_open_case' then 'caisses'
+    when fn in ('casino_open_case','casino_wardrobe_open') then 'caisses'
     when fn in ('casino_slots','casino_flip','casino_blackjack','casino_roulette','casino_horses') or fn like 'casino\_table\_%'
       or ((fn like 'casino\_mines\_%' or fn like 'casino\_crash\_%') and fn not similar to '%(cashout|peek|state|pick)')
       or (fn like 'casino\_room%' and fn not in ('casino_room_state', 'casino_room_leave')) then 'jeux'

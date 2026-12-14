@@ -19,7 +19,7 @@ systemctl daemon-reload
 
 echo "3/4  Base de données (partie réseau, puis nouveautés v4)…"
 sudo -u postgres PGOPTIONS="-c client_min_messages=warning" psql -X -q -v ON_ERROR_STOP=1 -d casino -f db/pi.sql >/dev/null
-for f in db/v4/*.sql; do
+for f in db/v[0-9]*/*.sql; do
   sudo -u postgres PGOPTIONS="-c client_min_messages=warning" psql -X -q -v ON_ERROR_STOP=1 -d casino -f "$f" >/dev/null \
     || { echo "Erreur SQL dans $f : rien d'autre n'a été changé après ce fichier."; exit 1; }
 done
