@@ -48,7 +48,7 @@ create or replace function casino_tab_hidden(p_tab text) returns boolean languag
 
 create or replace function casino_tabs_state() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_object_agg(t, casino_tab_hidden(t))
-    from unnest(array['caisses','jeux','collection','marche','missions','classement','banque']) t $$;
+    from unnest(array['caisses','jeux','minijeux','collection','marche','missions','classement','banque']) t $$;
 
 -- Contrôle côté serveur : PostgREST appelle cette fonction avant chaque requête (db-pre-request).
 -- Un onglet masqué refuse ses actions, même si quelqu'un appelle l'API à la main.
@@ -60,6 +60,7 @@ begin
     when fn in ('casino_slots','casino_flip','casino_blackjack','casino_roulette','casino_horses') or fn like 'casino\_table\_%'
       or ((fn like 'casino\_mines\_%' or fn like 'casino\_crash\_%') and fn not similar to '%(cashout|peek|state|pick)')
       or (fn like 'casino\_room%' and fn not in ('casino_room_state', 'casino_room_leave')) then 'jeux'
+    when fn in ('casino_sushi_start','casino_sushi_end','casino_naval_start','casino_naval_fire') then 'minijeux'
     when fn in ('casino_sell','casino_proposal_submit') then 'collection'
     when fn like 'casino\_market\_%' then 'marche'
     when fn in ('casino_claim','casino_missions_for') then 'missions'

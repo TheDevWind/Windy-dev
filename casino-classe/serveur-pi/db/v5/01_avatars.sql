@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------- v5 / 1. Avatars
--- L'avatar est un buste dessiné par le site à partir de pièces : {bg, skin, face, eyes, brows, mouth, hair, hc, beard, top, tc, acc, extra}.
+-- L'avatar est un buste dessiné par le site à partir de pièces : {body, skin, face, eyes, ec, brows, mouth, cheeks, hair, hc, mask, acc, top, tc, bg, extra} (style anime).
 -- Les nombres sont des choix gratuits. Les textes sont des pièces spéciales : un cosmétique de type « avatar » dont le style vaut
 -- « emplacement:clé » (ex. « skin:metal »). Ils tombent des boosters comme les cadres et les badges (pack_rate, case_ids, daily_rate).
 alter table casino_players add column if not exists avatar jsonb;
@@ -9,7 +9,7 @@ alter table casino_cosmetics add constraint casino_cosmetics_kind_check check (k
 
 -- emplacements qui acceptent une pièce spéciale
 create or replace function casino_av_slot_ok(s text) returns boolean language sql immutable as $$
-  select s ~ '^(skin|eyes|hair|hc|top|acc|extra|bg):[a-z0-9]{1,20}$' $$;
+  select s ~ '^(skin|eyes|hair|hc|mask|top|acc|extra|bg):[a-z0-9]{1,20}$' $$;
 
 -- pièces livrées avec la mise à jour (l'admin règle ensuite leurs chances, leurs boosters et leur nom)
 insert into casino_cosmetics(kind, name, rarity, style, color, pack_rate, daily_rate)
@@ -20,7 +20,11 @@ select 'avatar', n, r, s, '#d6b67a', rate, 0 from (values
   ('hc:or', 'Cheveux dorés', 'rare', 1.5), ('top:ciel', 'Sweat BTS CIEL', 'rare', 1.5), ('top:croupier', 'Tenue de croupier', 'epique', .7),
   ('top:or', 'Veste en or', 'legendaire', .3), ('top:armure', 'Armure', 'mythique', .15), ('acc:vr', 'Casque de réalité virtuelle', 'epique', .7),
   ('acc:couronne', 'Couronne', 'legendaire', .3), ('extra:cornes', 'Cornes', 'epique', .7), ('extra:aureole', 'Auréole', 'legendaire', .3),
-  ('extra:aura', 'Aura', 'secrete', .04), ('bg:etoiles', 'Ciel étoilé', 'rare', 1.5), ('bg:jetons', 'Pluie de jetons', 'epique', .7), ('bg:circuit', 'Circuit', 'mythique', .15)
+  ('extra:aura', 'Aura', 'secrete', .04), ('bg:etoiles', 'Ciel étoilé', 'rare', 1.5), ('bg:jetons', 'Pluie de jetons', 'epique', .7), ('bg:circuit', 'Circuit', 'mythique', .15),
+  ('skin:bleu', 'Peau bleue', 'rare', 1.5), ('skin:vert', 'Peau verte', 'rare', 1.5), ('eyes:vide', 'Regard vide', 'mythique', .15),
+  ('eyes:hetero', 'Yeux vairons', 'epique', .7), ('hc:galaxie', 'Cheveux galaxie', 'prismatique', .08), ('mask:dragon', 'Masque de dragon', 'legendaire', .3),
+  ('mask:crane', 'Masque de crâne', 'epique', .7), ('mask:cyber', 'Masque cyber', 'mythique', .15), ('extra:ailes', 'Ailes', 'mythique', .15),
+  ('bg:sakura', 'Pétales de cerisier', 'legendaire', .3)
 ) v(s, n, r, rate)
 where not exists (select 1 from casino_cosmetics c where c.kind = 'avatar' and c.style = v.s);
 
@@ -58,7 +62,7 @@ declare pl casino_players := casino_player(p_token); k text; v jsonb; out jsonb 
 begin
   if p_avatar is null or jsonb_typeof(p_avatar) <> 'object' then raise exception 'Avatar invalide'; end if;
   for k, v in select * from jsonb_each(p_avatar) loop
-    continue when k not in ('bg','skin','face','eyes','brows','mouth','hair','hc','beard','top','tc','acc','extra');
+    continue when k not in ('body','skin','face','eyes','ec','brows','mouth','cheeks','hair','hc','mask','acc','top','tc','bg','extra');
     if jsonb_typeof(v) = 'number' then
       out := out || jsonb_build_object(k, greatest(0, least(40, floor((v #>> '{}')::numeric)::int)));
     elsif jsonb_typeof(v) = 'string' then
