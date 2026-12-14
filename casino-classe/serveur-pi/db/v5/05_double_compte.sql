@@ -266,7 +266,7 @@ begin
 end $$;
 
 -- droits
-revoke all on function casino_alt_conf(), casino_req_header(text), casino_req_ip(), casino_req_pi(), casino_dev_ok(text),
+revoke all on function casino_player(text), casino_alt_conf(), casino_req_header(text), casino_req_ip(), casino_req_pi(), casino_dev_ok(text),
   casino_seen_note(uuid, text, text, boolean), casino_alt_linked(uuid, uuid), casino_alt_guard(uuid, uuid), casino_daily_guard(uuid, text),
   casino_loans_alt_check(), casino_daily_alt_check() from public, anon, authenticated;
 revoke all on function casino_seen(text, text), casino_register(text, text, text, text), casino_login(text, text), casino_market_buy(text, bigint),

@@ -288,13 +288,13 @@ begin
       update casino_cq_tiles set owner = m.player_id, units = att,
         level = case when building is not null then greatest(1, level - 1) else 0 end where q = t.q and r = t.r;
       insert into casino_cq_events(kind, q, r, players, text) values ('capture', t.q, t.r, array_remove(array[m.player_id, foe], null),
-        format('%s a pris une case à %s%s.', who, casino_cq_pseudo(foe),
+        format('%s a pris une case %s%s.', who, case when foe is null then 'aux bandits' else 'à ' || casino_cq_pseudo(foe) end,
                case when t.building is not null then ' (' || (casino_cq_conf()->'buildings'->t.building->>'name') || ' compris)' else '' end));
     end if;
   else
     update casino_cq_tiles set units = casino_cq_keep(units, power(a / greatest(d, .01), 1.5)) where q = t.q and r = t.r;
     insert into casino_cq_events(kind, q, r, players, text) values ('defense', t.q, t.r, array_remove(array[m.player_id, foe], null),
-      format('%s a repoussé l''attaque de %s (%s).', casino_cq_pseudo(foe), who, casino_cq_units_txt(m.units)));
+      format('%s repoussé l''attaque de %s (%s).', case when foe is null then 'Les bandits ont' else casino_cq_pseudo(foe) || ' a' end, who, casino_cq_units_txt(m.units)));
   end if;
 end $$;
 

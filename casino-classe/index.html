@@ -1192,7 +1192,7 @@ main.cq-main{max-width:1680px;padding-top:26px;padding-bottom:26px}
 @media (max-width:760px){
   main.cq-main{padding:10px 0 0}
   .cq-head{padding:0 14px;margin-bottom:10px}.cq-head .eyebrow{display:none}.cq-head .page-title{font-size:30px}
-  .cq{height:calc(100dvh - 178px);min-height:420px;border-radius:0;border-left:0;border-right:0}
+  .cq{height:calc(100dvh - 196px);min-height:420px;border-radius:0;border-left:0;border-right:0}
   .cq-top{left:8px;right:8px;top:8px;flex-direction:column;gap:6px}
   .cq-res{gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
   .cq-rc{padding:5px 9px 5px 7px;gap:6px;flex:none}.cq-rc b{font-size:13.5px}.cq-rc small{font-size:10.5px}
@@ -3151,8 +3151,8 @@ function cqStart(root, THREE, first, reload){
   function drawPanel(force){
     const el = $h('#cqpanel'), t = G.sel;
     if(!t || G.mode){ el.hidden = true; G.panelKey = ''; return; }
-    const sig = JSON.stringify([t.owner, t.b, t.lvl, t.u, G.me && G.me.res, G.train.filter(x => x.q === t.q && x.r === t.r).length, G.players[t.owner] && G.players[t.owner].shield]);
-    if(!force && sig === G.panelKey) return; G.panelKey = sig;
+    const sig = JSON.stringify([t.owner, t.b, t.lvl, t.u, G.train.filter(x => x.q === t.q && x.r === t.r).length, G.players[t.owner] && G.players[t.owner].shield, G.list.filter(x => G.me && x.owner === G.me.id && x.b === 'comptoir').length]);
+    if(!force && (sig === G.panelKey || el.contains(document.activeElement) || el.matches(':hover'))) return; G.panelKey = sig;
     const c = C(), me = G.me, own = mine(t), res = liveRes() || {}, b = t.b && c.buildings[t.b];
     const who = t.owner ? `<i style="background:${color(t.owner)}"></i><b>${esc(pseudo(t.owner) || '?')}</b>${G.players[t.owner] && G.players[t.owner].shield ? `<span class="cq-tag">${ic('shield')}Protégé</span>` : ''}`
       : (t.u.s ? '<i style="background:#9a7a55"></i><b>Camp de bandits</b>' : '<i class="free"></i><b>Terre libre</b>');
@@ -3206,6 +3206,7 @@ function cqStart(root, THREE, first, reload){
     if(qs('[data-atk]')) qs('[data-atk]').onclick = () => sendDialog(t, sourcesFor(t));
     tickPanel();
   }
+  function tickTimers(){ hud.querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
   function tickPanel(){ $h('#cqpanel').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
   const confirmBox = (title, text) => new Promise(res => {
     const m = modal(`<div class="mbox"><h3>${esc(title)}</h3><p class="muted" style="margin-bottom:16px">${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-n>Annuler</button><button class="btn redc" data-y>Confirmer</button></div></div>`);
@@ -3351,7 +3352,7 @@ function cqStart(root, THREE, first, reload){
     }
     G.firstEv = false; G.events = evs;
     if(G.sel) G.sel = G.tiles.get(G.sel.k) || null;
-    drawRes(); drawJoin(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide();
+    drawRes(); drawJoin(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide(); tickTimers();
     S.me.coins = G.me ? G.me.coins : S.me.coins; if(G.me) setCoins(G.me.coins, false);
   }
   let pollT = 0, polling = false, alive = true;
@@ -3403,7 +3404,7 @@ function cqStart(root, THREE, first, reload){
       el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
       const i = el.querySelector('i'); if(i) i.textContent = cqDur(Math.max(0, o.tag._left));
     }
-    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickPanel(); $h('#cqqueue').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); $h('#cqalert').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
+    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickTimers(); }
     renderer.render(scene, camera);
   }
   function dispose(){
@@ -3415,6 +3416,7 @@ function cqStart(root, THREE, first, reload){
   }
 
   // premier affichage
+  root._cq = {G, select, sendDialog, sourcesFor, setMode, clickTile, flyTo, key};   // pour les tests automatiques
   apply(first, true);
   if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: G.radius * 1.6}); Object.assign(want, {tx: h.x, tz: h.z, d: 9}); } }
   else { want.d = G.radius * 1.25; }
@@ -4514,6 +4516,16 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.0', date: '2026-12-14', title: 'Construire et conquérir', items: [
+    ['globe', 'L\'Archipel', 'Une île en 3D partagée par toute la classe. Débarque avec ton quartier général, agrandis ton territoire et construis mines, aciéries et raffineries : elles produisent même quand tu n\'es pas là.'],
+    ['target', 'Guerres en direct', 'Soldats, chars et avions traversent la carte en temps réel. Le combat a lieu à l\'arrivée, même si l\'adversaire dort. Les avions survolent la mer pour bombarder.'],
+    ['coins', 'Le comptoir de change', 'Construis-le pour transformer tes ressources en jetons du casino (avec un plafond par jour), ou l\'inverse.'],
+    ['users', 'Ton avatar', 'Un personnage style anime à ton image : coupe, yeux, tenue, masques… Il apparaît partout sur le site.'],
+    ['box', 'La garde-robe', 'Ouvre-la pour gagner des pièces rares d\'avatar : yeux étoilés, ailes, masques de dragon…'],
+    ['pad', 'Mini-jeux', 'Sushi express et bataille navale : pas de mise, quelques parties par jour, des jetons à gagner.'],
+    ['img', 'Le créateur de cartes', 'Propose tes cartes avec le vrai créateur : image, duo, stats, animation et son. L\'admin valide.'],
+    ['shield', 'Un compte par personne', 'Les doubles comptes sont repérés : un seul bonus du jour par appareil, et pas d\'échange de jetons entre comptes liés.']
+  ]},
   {v: '4.0', date: '2026-12-11', title: 'La grosse mise à jour', items: [
     ['cards', 'Jeux à plusieurs', 'Couleurs et Grille : crée un salon, donne le code à tes amis, le gagnant rafle le pot.'],
     ['diamond', 'Mines et Crash', 'Deux nouveaux jeux solo : évite les mines, ou encaisse avant que la courbe tombe.'],
