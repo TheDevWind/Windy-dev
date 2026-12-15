@@ -13,6 +13,10 @@ sed -E "s#^const SB = '[^']*';#const SB = '';#" "$SRC" > /var/www/casino/index.h
 grep -q "^const SB = '';" /var/www/casino/index.html.new || { echo "Ligne « const SB » introuvable : rien publié."; rm -f /var/www/casino/index.html.new; exit 1; }
 mv /var/www/casino/index.html.new /var/www/casino/index.html
 chmod 644 /var/www/casino/index.html
+# appli installable : manifeste, service worker et icônes, à côté de index.html
+APPDIR="$(dirname "$SRC")"
+for f in manifest.webmanifest sw.js; do [ -f "$APPDIR/$f" ] && install -m 644 "$APPDIR/$f" /var/www/casino/$f; done
+if [ -d "$APPDIR/app" ]; then mkdir -p /var/www/casino/app; install -m 644 "$APPDIR"/app/* /var/www/casino/app/; fi
 # moteur 3D de la conquête (three.js), à côté de index.html
 VENDOR="$(dirname "$SRC")/vendor"
 if [ -d "$VENDOR" ]; then

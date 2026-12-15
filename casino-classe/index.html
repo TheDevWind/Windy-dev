@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casino">
 <title>Casino de la classe</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23d6b67a'/><text x='31' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%230a0a0b'>C</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,6 +376,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .stat b .chip{align-self:center}
 .progress{height:3px;background:var(--s3);border-radius:99px;overflow:hidden;margin-top:10px}
 .progress i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .8s var(--ease)}
+:root{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(255,255,255,.28)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .filters .pill{flex:none}
@@ -1178,6 +1189,11 @@ main.cq-main{max-width:1680px;padding-top:26px;padding-bottom:26px}
 .cq-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);animation:cqspin 1s linear infinite}
 @keyframes cqspin{to{transform:rotate(360deg)}}
 .cq-hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+body.cq-fs{overflow:hidden}
+body.cq-fs .cq{position:fixed;inset:0;z-index:90;height:100vh;height:100dvh;min-height:0;width:100vw;border-radius:0;border:0}
+body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))}
+.cq-install{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;display:flex;gap:10px;align-items:center;padding:10px 12px 10px 14px;border-radius:14px;background:rgba(20,20,23,.94);border:1px solid rgba(214,182,122,.45);box-shadow:0 16px 40px rgba(0,0,0,.5);font-size:14px;max-width:92vw}
+.cq-install img{width:34px;height:34px;border-radius:9px}
 .cq-hud>*{pointer-events:auto}
 .cq [hidden]{display:none!important}
 .cq-glass,.cq-rc,.cq-tb,.cq-side,.cq-panel,.cq-queue button,.cq-modebar,.cq-jc,.cq-tip{background:rgba(13,14,17,.8);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(0,0,0,.35)}
@@ -1396,6 +1412,22 @@ main.cq-main{max-width:1680px;padding-top:26px;padding-bottom:26px}
 <script>
 // dernières erreurs JavaScript, jointes aux tickets de bug
 const JSERR = [];
+// appli installable : Android et PC proposent « Installer », l'iPhone passe par « Partager → Sur l'écran d'accueil »
+const PWA = (() => {
+  let ev = null;
+  const standalone = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+  const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; dispatchEvent(new Event('pwa-change')); });
+  addEventListener('appinstalled', () => { ev = null; dispatchEvent(new Event('pwa-change')); if(typeof toast === 'function') toast('Le jeu est installé : tu le retrouves avec tes applis.'); });
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  return {
+    can: () => !standalone() && (!!ev || ios()),
+    async install(){
+      if(ev){ ev.prompt(); try{ await ev.userChoice; }catch(e){} ev = null; dispatchEvent(new Event('pwa-change')); return; }
+      if(ios()) modal(`<div class="mbox"><h3>Installer le jeu sur l'iPhone</h3><ol class="muted" style="margin:8px 0 18px 18px;display:grid;gap:8px"><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol><p class="muted" style="margin-bottom:16px">Le casino s'ouvrira alors en plein écran, comme une appli.</p><div class="row" style="justify-content:flex-end"><button class="btn brass" onclick="closeModal()">Compris</button></div></div>`);
+    }
+  };
+})();
 addEventListener('error', e => { JSERR.push({m: String(e.message || '').slice(0, 200), at: `${(e.filename || '').split('/').pop()}:${e.lineno || ''}`, t: new Date().toISOString().slice(11, 19)}); if(JSERR.length > 8) JSERR.shift(); });
 addEventListener('unhandledrejection', e => { const r = e.reason; JSERR.push({m: String(r && r.message || r).slice(0, 200), t: new Date().toISOString().slice(11, 19)}); if(JSERR.length > 8) JSERR.shift(); });
 'use strict';
@@ -1418,6 +1450,8 @@ const REPEAT = {once:'Une seule fois', daily:'Chaque jour', unlimited:'Illimité
 const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique:.4,secrete:.1};
 
 const I = {
+  expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
   pad:'<path d="M6 8h12a4 4 0 0 1 4 4v2.5a3.5 3.5 0 0 1-6.2 2.2L14.5 15h-5l-1.3 1.7A3.5 3.5 0 0 1 2 14.5V12a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r=".9" fill="currentColor" stroke="none"/>',
@@ -2419,7 +2453,7 @@ function render(){
         <a class="avlink" href="#profil" title="Mon profil" id="av"></a>
       </header>
       <main id="main"></main>
-      <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-tk-open>${ic('tag')}Idées et bugs<span class="badge hidden"></span></button><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
+      <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-tk-open>${ic('tag')}Idées et bugs<span class="badge hidden"></span></button><button data-pwa hidden>${ic('download')}Installer l'appli</button><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
       <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${NAV_SHORT[k] || l}</a>`).join('')}</nav></div>`;
     const snd = $('[data-snd]');
     const drawSnd = () => { snd.innerHTML = S.sound ? ic('vol') : ic('mute'); snd.title = S.sound ? 'Couper le son' : 'Activer le son'; };
@@ -2427,6 +2461,7 @@ function render(){
     $('#gift').onclick = claimDaily;
     $('[data-patch]').onclick = () => showPatchNotes(true);
     $('[data-tk-open]').onclick = () => openTickets(S.tkUnseen ? 'mine' : 'send'); tkBadge(); tkCheck();
+    { const b = $('[data-pwa]'), upd = () => { if(b.isConnected) b.hidden = !PWA.can(); }; upd(); addEventListener('pwa-change', upd); b.onclick = () => PWA.install(); }
     shownCoins = S.me.coins;
   }
   setCoins(S.me.coins, false);
@@ -2917,14 +2952,16 @@ function cqStart(root, THREE, first, reload){
   const G = {chat: [], offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
     moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
   const hash = (q, r, s = 0) => { const x = Math.sin(q * 127.1 + r * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); };
-  const P = (q, r) => [q + r / 2, r * SQ3 / 2];
+  // taille d'une case : 1,5 fois plus grande qu'avant, bâtiments et troupes gardent leur taille (plus de place, plus lisible)
+  const HS = 1.5, WR = G.radius * HS;
+  const P = (q, r) => [(q + r / 2) * HS, r * SQ3 / 2 * HS];
   const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : t.terrain === 'montagne' ? Math.min(.08 + (t.h - .34) * 2.1, .5 + Math.max(0, t.h - .6) * .7) : .08 + (t.h - .34) * 2.1;
   const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
   const neigh = t => DIRS.map(([dq, dr]) => G.tiles.get(key(t.q + dq, t.r + dr))).filter(Boolean);
   const dist = (a, b) => (Math.abs(a.q - b.q) + Math.abs(a.r - b.r) + Math.abs(a.q + a.r - b.q - b.r)) / 2;
   const hexRound = (fq, fr) => { const fs = -fq - fr; let q = Math.round(fq), r = Math.round(fr); const s = Math.round(fs);
     const dq = Math.abs(q - fq), dr = Math.abs(r - fr), ds = Math.abs(s - fs); if(dq > dr && dq > ds) q = -r - s; else if(dr > ds) r = -q - s; return [q, r]; };
-  const toAxial = (x, z) => { const r = z / (SQ3 / 2); return hexRound(x - r / 2, r); };
+  const toAxial = (x, z) => { x /= HS; const r = z / HS / (SQ3 / 2); return hexRound(x - r / 2, r); };
   const groundAt = (x, z) => { const [q, r] = toAxial(x, z), t = G.tiles.get(key(q, r)); return t ? Math.max(0, topY(t)) : 0; };
   const now = () => Date.now() + G.off;
   const color = id => id && G.players[id] ? G.players[id].color : '#8b6b4a';
@@ -2965,13 +3002,13 @@ function cqStart(root, THREE, first, reload){
   const bg = document.createElement('canvas'); bg.width = 4; bg.height = 256;
   { const g = bg.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#0a1620'); gr.addColorStop(.55, '#183847'); gr.addColorStop(1, '#2c5a66'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); }
   const bgTex = new THREE.CanvasTexture(bg); bgTex.colorSpace = THREE.SRGBColorSpace; scene.background = bgTex;
-  scene.fog = new THREE.Fog('#1d4250', G.radius * 1.6, G.radius * 3.6);
+  scene.fog = new THREE.Fog('#1d4250', WR * 1.6, WR * 3.6);
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 400);
   scene.add(new THREE.HemisphereLight('#cfe8ff', '#3a2f1c', 1.05));
   const sun = new THREE.DirectionalLight('#ffe0b3', 2.4);
-  sun.position.set(G.radius * .7, G.radius * 1.3, G.radius * .45); sun.castShadow = true;
+  sun.position.set(WR * .7, WR * 1.3, WR * .45); sun.castShadow = true;
   const sm = coarse ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
-  Object.assign(sun.shadow.camera, {left: -G.radius * 1.25, right: G.radius * 1.25, top: G.radius * 1.25, bottom: -G.radius * 1.25, near: 1, far: G.radius * 4});
+  Object.assign(sun.shadow.camera, {left: -WR * 1.25, right: WR * 1.25, top: WR * 1.25, bottom: -WR * 1.25, near: 1, far: WR * 4});
   sun.shadow.bias = -.0008; sun.shadow.normalBias = .02;
   scene.add(sun, sun.target);
 
@@ -2999,7 +3036,7 @@ function cqStart(root, THREE, first, reload){
 
   /* ---------- terrain ---------- */
   const TCOL = {eau: '#1d5a73', sable: '#dcc68c', plaine: '#86b45a', foret: '#4c8a3e', montagne: '#8b8274'};
-  const hexG = new THREE.CylinderGeometry(.545, .577, 1, 6); hexG.translate(0, -.5, 0);
+  const hexG = new THREE.CylinderGeometry(.545 * HS, .577 * HS, 1, 6); hexG.translate(0, -.5, 0);
   let land = null;
   const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   function tileColor(t){
@@ -3018,7 +3055,7 @@ function cqStart(root, THREE, first, reload){
     G.list.forEach(placeTile); land.instanceColor.needsUpdate = true; scene.add(land);
   }
   // mer animée et fond marin
-  const span = G.radius * 2 + 30;
+  const span = WR * 2 + 30;
   const wG = new THREE.PlaneGeometry(span * 1.4, span * 1.4, 90, 90); wG.rotateX(-Math.PI / 2);
   const wBase = Float32Array.from(wG.attributes.position.array);
   const water = new THREE.Mesh(wG, new THREE.MeshStandardMaterial({color: '#2f8fb8', transparent: true, opacity: .8, roughness: .22, metalness: .15, flatShading: true}));
@@ -3055,10 +3092,10 @@ function cqStart(root, THREE, first, reload){
     for(const t of G.list){
       if(t.terrain === 'eau') continue;
       const y = topY(t), free = !t.b, h1 = hash(t.q, t.r, 1), h2 = hash(t.q, t.r, 2);
-      const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
-      if(t.terrain === 'foret'){ const n = free ? 4 : 2; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
+      const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * HS * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
+      if(t.terrain === 'foret'){ const n = free ? 7 : 3; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
       else if(t.terrain === 'plaine' && h1 < .28 && !t.dep) L.tree.push({p: spot(0, .36), s: .8, ry: h2 * 6, c: '#5b9a45'});
-      if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: .66 + h1 * .24, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
+      if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: (.66 + h1 * .24) * HS, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
       if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6, ry: h2 * 6});
       if(t.dep && free){
         if(t.dep === 'or') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .16); p[1] += .05; L.gold.push({p, ry: k, s: .8 + k * .15}); }
@@ -3078,7 +3115,7 @@ function cqStart(root, THREE, first, reload){
   let rivMesh = null;
   function buildRivers(){
     if(rivMesh){ scene.remove(rivMesh); rivMesh.geometry.dispose(); rivMesh = null; }
-    const pos = [], W = .1;
+    const pos = [], W = .13;
     const quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d);
     const flat = (x1, z1, x2, z2, y) => { const dx = x2 - x1, dz = z2 - z1, l = Math.hypot(dx, dz) || 1, nx = -dz / l * W, nz = dx / l * W;
       quad([x1 + nx, y, z1 + nz], [x2 + nx, y, z2 + nz], [x2 - nx, y, z2 - nz], [x1 - nx, y, z1 - nz]); };
@@ -3105,14 +3142,14 @@ function cqStart(root, THREE, first, reload){
   let borders = null;
   function buildBorders(){
     if(borders){ scene.remove(borders); borders.geometry.dispose(); }
-    const pos = [], col = [], R = .577;
+    const pos = [], col = [], R = .577 * HS;
     for(const t of G.list){
       if(!t.owner) continue;
       const c = new THREE.Color(color(t.owner)), y = topY(t) + .012;
       DIRS.forEach(([dq, dr]) => {
         const n = G.tiles.get(key(t.q + dq, t.r + dr)); if(n && n.owner === t.owner) return;
         const [nx, nz] = P(dq, dr), ang = Math.atan2(nz, nx), a1 = ang - Math.PI / 6, a2 = ang + Math.PI / 6;
-        const A = [Math.cos(a1) * R, Math.sin(a1) * R], B = [Math.cos(a2) * R, Math.sin(a2) * R], k = .8;
+        const A = [Math.cos(a1) * R, Math.sin(a1) * R], B = [Math.cos(a2) * R, Math.sin(a2) * R], k = .87;
         const quad = [[A[0], A[1]], [B[0], B[1]], [B[0] * k, B[1] * k], [A[0], A[1]], [B[0] * k, B[1] * k], [A[0] * k, A[1] * k]];
         for(const [x, z] of quad){ pos.push(t.x + x, y, t.z + z); col.push(c.r, c.g, c.b); }
       });
@@ -3223,7 +3260,7 @@ function cqStart(root, THREE, first, reload){
     const g = new THREE.Group(), kind = t.bu && !t.lvl ? 'chantier' : t.b; BUILD[kind](g, color(t.owner));
     if(t.bu && t.lvl) scaffold(g);
     g.userData.sig = sig; g.userData.phase = hash(t.q, t.r) * 6;
-    const s = t.b === 'qg' ? 1 + .04 * t.lvl : t.b === 'merveille' ? 1.05 : t.b === 'camp' ? .9 + .08 * t.lvl : .82 + .07 * Math.min(5, t.lvl); g.scale.setScalar(s);
+    let s = t.b === 'qg' ? 1 + .04 * t.lvl : t.b === 'merveille' ? 1.05 : t.b === 'camp' ? .9 + .08 * t.lvl : .82 + .07 * Math.min(5, t.lvl); g.scale.setScalar(s *= 1.4);
     g.position.set(t.x, topY(t), t.z); g.rotation.y = (Math.floor(hash(t.q, t.r, 5) * 6)) * Math.PI / 3;
     if(t.b === 'port'){ const w = neigh(t).find(n => n.terrain === 'eau'); if(w) g.rotation.y = Math.atan2(w.x - t.x, w.z - t.z); }
     if(t.lvl >= 2 && !['merveille', 'camp'].includes(t.b) && kind === t.b){
@@ -3260,23 +3297,23 @@ function cqStart(root, THREE, first, reload){
     const L = {s: [], c: [], a: [], b: [], d: []};
     for(const t of G.list){
       if(t.terrain === 'eau') continue;
-      const y = topY(t), base = t.b ? .36 : .14, oc = t.owner ? color(t.owner) : '#9a7a55';
+      const y = topY(t), base = t.b ? .6 : .2, oc = t.owner ? color(t.owner) : '#9a7a55';
       // bateaux et navires amarrés dans l'eau, du côté de la mer (ou sur la rivière)
       const w = neigh(t).find(n => n.terrain === 'eau'), rv = !w && t.river;
       ['d', 'b'].forEach((k, j) => { const nb = Math.min(k === 'd' ? 3 : 4, figs((t.u || {})[k] || 0));
-        for(let i = 0; i < nb; i++){ const ox = w ? t.x + (w.x - t.x) * (.6 + j * .22) : t.x, oz = w ? t.z + (w.z - t.z) * (.6 + j * .22) : t.z, ang = w ? Math.atan2(-(w.z - t.z), w.x - t.x) : hash(t.q, t.r, 7) * 6, sd = (i - (nb - 1) / 2) * (k === 'd' ? .24 : .16);
-          L[k].push({p: [ox + Math.cos(ang + Math.PI / 2) * sd, w ? .01 : y + (rv ? .02 : 0), oz - Math.sin(ang + Math.PI / 2) * sd], ry: ang, c: oc, s: k === 'd' ? 1.6 : 1.3}); } });
+        for(let i = 0; i < nb; i++){ const ox = w ? t.x + (w.x - t.x) * (.6 + j * .22) : t.x, oz = w ? t.z + (w.z - t.z) * (.6 + j * .22) : t.z, ang = w ? Math.atan2(-(w.z - t.z), w.x - t.x) : hash(t.q, t.r, 7) * 6, sd = (i - (nb - 1) / 2) * (k === 'd' ? .32 : .21);
+          L[k].push({p: [ox + Math.cos(ang + Math.PI / 2) * sd, w ? .01 : y + (rv ? .02 : 0), oz - Math.sin(ang + Math.PI / 2) * sd], ry: ang, c: oc, s: k === 'd' ? 2.1 : 1.7}); } });
       // troupes à terre : une vraie formation par type (jusqu'à 6 soldats, 3 chars, 3 avions), devant le bâtiment
       const kinds = ['s', 'c', 'a'].filter(k => ((t.u || {})[k] || 0) > 0), a0 = hash(t.q, t.r, 40) * 6;
       kinds.forEach((k, i) => {
-        const n = t.u[k], a = a0 + i * 2.09, rr = base + (k === 's' ? .05 : .08), cx = t.x + Math.cos(a) * rr, cz = t.z + Math.sin(a) * rr;
+        const n = t.u[k], a = a0 + i * 2.09, rr = base + (k === 's' ? .07 : .1), cx = t.x + Math.cos(a) * rr, cz = t.z + Math.sin(a) * rr;
         const tx = -Math.sin(a), tz = Math.cos(a), ry = -a + Math.PI / 2;   // tangente : la formation s'étale le long du bord
-        const cnt = k === 's' ? Math.min(6, figs(n) + (n >= 3 ? 1 : 0)) : Math.min(3, figs(n)), sc = {s: 2.05, c: 1.75, a: 1.7}[k] * (1 + .08 * Math.min(3, Math.log10(Math.max(1, n))));
+        const cnt = k === 's' ? Math.min(6, figs(n) + (n >= 3 ? 1 : 0)) : Math.min(3, figs(n)), sc = {s: 2.7, c: 2.3, a: 2.2}[k] * (1 + .08 * Math.min(3, Math.log10(Math.max(1, n))));
         for(let j = 0; j < cnt; j++){
           let ox, oz;
-          if(k === 's'){ const row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(cnt / 2); const along = (col - (cols - 1) / 2) * .085, out = (row - .5) * .08;
+          if(k === 's'){ const row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(cnt / 2); const along = (col - (cols - 1) / 2) * .11, out = (row - .5) * .105;
             ox = tx * along + Math.cos(a) * out; oz = tz * along + Math.sin(a) * out; }
-          else { const along = (j - (cnt - 1) / 2) * (k === 'c' ? .2 : .22); ox = tx * along; oz = tz * along; }
+          else { const along = (j - (cnt - 1) / 2) * (k === 'c' ? .27 : .29); ox = tx * along; oz = tz * along; }
           L[k].push({p: [cx + ox, y + (k === 'a' ? .04 : 0), cz + oz], ry, c: oc, s: sc});
         }
       });
@@ -3304,7 +3341,7 @@ function cqStart(root, THREE, first, reload){
       g.children[2].position.y = .24;
       const cap = Cy(.036, .036, .02, '#1d1d1f', 0, .262, 0, 10); g.add(cap);
       const st = new THREE.Mesh(geo('gstar', () => new THREE.OctahedronGeometry(.05)), new THREE.MeshBasicMaterial({color: '#f1c75b'})); st.position.y = .4; g.add(st); g.userData.star = st;
-      g.scale.setScalar(1.5); g.position.set(t.x - .24, Math.max(topY(t), 0), t.z + .2);
+      g.scale.setScalar(1.9); g.position.set(t.x - .4, Math.max(topY(t), 0), t.z + .32);
       scene.add(g); gens.set(id, g);
     }
     for(const [id, g] of gens) if(!keep.has(id)){ scene.remove(g); gens.delete(id); }
@@ -3331,12 +3368,12 @@ function cqStart(root, THREE, first, reload){
   }
 
   /* ---------- sélection, survol, portée ---------- */
-  const ringG = new THREE.RingGeometry(.47, .57, 6, 1, Math.PI / 6).rotateX(-Math.PI / 2);
+  const ringG = new THREE.RingGeometry(.47 * HS, .57 * HS, 6, 1, Math.PI / 6).rotateX(-Math.PI / 2);
   const hoverRing = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: .45, toneMapped: false, depthTest: false}));
   const selRing = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({color: '#f1c75b', transparent: true, opacity: .95, toneMapped: false, depthTest: false}));
   hoverRing.renderOrder = selRing.renderOrder = 5; hoverRing.visible = selRing.visible = false; scene.add(hoverRing, selRing);
   disposables.push(ringG, hoverRing.material, selRing.material);
-  const capG = new THREE.CylinderGeometry(.5, .5, .02, 6); disposables.push(capG);
+  const capG = new THREE.CylinderGeometry(.5 * HS, .5 * HS, .02, 6); disposables.push(capG);
   const capMat = new THREE.MeshBasicMaterial({transparent: true, opacity: .38, toneMapped: false, depthWrite: false}); disposables.push(capMat);
   let rangeMesh = null;
   function showRange(list){
@@ -3368,7 +3405,7 @@ function cqStart(root, THREE, first, reload){
       else { if(mv.u.e) parts.push(['s', [0, 0, 0]]); for(let i = 0; i < Math.min(3, figs(mv.u.c || 0)); i++) parts.push(['c', [-.05 - i * .16, 0, (i % 2 ? .07 : -.07)]]); for(let i = 0; i < Math.min(5, figs(mv.u.s || 0)); i++) parts.push(['s', [.12 - i * .09, 0, (i % 2 ? .08 : -.08)]]);
         for(let i = 0; i < Math.min(3, figs(mv.u.b || 0)); i++) parts.push(['b', [-i * .3, 0, (i % 2 ? .12 : -.12) * (i ? 1 : 0)]]);
         for(let i = 0; i < Math.min(3, figs(mv.u.d || 0)); i++) parts.push(['d', [.3 - i * .36, 0, (i % 2 ? -.2 : .2)]]); }
-      for(const [k, o] of parts){ const m = unitMesh(k, oc); m.position.set(...o); m.scale.setScalar(k === 'a' ? 2.2 : k === 'b' ? 2.2 : k === 'd' ? 2.3 : k === 'c' ? 2 : 2); m.userData.k = k; grp.add(m); }
+      for(const [k, o] of parts){ const m = unitMesh(k, oc); m.position.set(...o); m.scale.setScalar((k === 'a' ? 2.2 : k === 'b' ? 2.2 : k === 'd' ? 2.3 : 2) * 1.3); m.userData.k = k; grp.add(m); }
       const tag = document.createElement('div'); tag.className = 'cq-lab mv' + (hostile && mine(t) ? ' foe' : ''); tag.style.setProperty('--oc', oc); labBox.append(tag);
       tag.innerHTML = CQ_UK.filter(k => mv.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k], 11)}${mv.u[k]}`).join(' ') + (mv.g ? ` ${ic('users')}` : '') + (mv.gen ? ` ${cqSvg(CQ_IC.gen, 11)}` : '') + (!mv.p ? ' Pillards' : '') + '<i></i>';
       scene.add(grp);
@@ -3475,8 +3512,8 @@ function cqStart(root, THREE, first, reload){
   }
 
   /* ---------- caméra ---------- */
-  const cam = {tx: 0, tz: 0, d: G.radius * 1.4, yaw: .5, phi: .95}, want = {...cam};
-  const lim = {dMin: 1.7, dMax: G.radius * 2.6};
+  const cam = {tx: 0, tz: 0, d: WR * 1.4, yaw: .5, phi: .95}, want = {...cam};
+  const lim = {dMin: 1.7, dMax: WR * 2.6};
   function camUpdate(){
     for(const k in cam) cam[k] += (want[k] - cam[k]) * .16;
     const sp = Math.sin(cam.phi), cp = Math.cos(cam.phi), gy = .25;
@@ -3484,7 +3521,7 @@ function cqStart(root, THREE, first, reload){
     if(shake > 0){ camera.position.x += (Math.random() - .5) * shake; camera.position.y += (Math.random() - .5) * shake; shake = Math.max(0, shake - .02); }
     camera.lookAt(cam.tx, gy, cam.tz);
   }
-  const clampT = () => { const m = G.radius * 1.05; want.tx = Math.max(-m, Math.min(m, want.tx)); want.tz = Math.max(-m, Math.min(m, want.tz)); };
+  const clampT = () => { const m = WR * 1.05; want.tx = Math.max(-m, Math.min(m, want.tx)); want.tz = Math.max(-m, Math.min(m, want.tz)); };
   function pan(dx, dy){
     const k = want.d * (1.9 / Math.max(300, root.clientHeight)), sy = Math.sin(want.yaw), cy = Math.cos(want.yaw);
     want.tx += (-dx * cy - dy * sy / Math.max(.45, Math.cos(want.phi * .6))) * k; want.tz += (dx * sy - dy * cy / Math.max(.45, Math.cos(want.phi * .6))) * k; clampT();
@@ -3529,6 +3566,7 @@ function cqStart(root, THREE, first, reload){
     if(e.type === 'keyup'){ keys.delete(k); return; }
     if(k === 'escape'){ if(G.mode) setMode(null); else select(null); return; }
     if(k === 'v' && e.type === 'keydown' && !e.repeat){ $h('[data-v=top]').click(); return; }
+    if(k === 'f' && e.type === 'keydown' && !e.repeat){ $h('[data-v=fs]').click(); return; }
     if(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'z', 'q', 's', 'd', 'w', 'a', 'e', 'r', '+', '-'].includes(k)){ keys.add(k); e.preventDefault(); }
   };
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
@@ -3552,7 +3590,7 @@ function cqStart(root, THREE, first, reload){
   const hud = document.createElement('div'); hud.className = 'cq-hud';
   hud.innerHTML = `<div class="cq-top"><div class="cq-res" id="cqres"></div><div class="grow"></div>
       <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="rank" title="Classement de la saison">${ic('trophy')}<span>Classement</span></button><button class="cq-tb" data-t="alliance" title="Alliance">${ic('users')}<span>Alliance</span><i class="cq-dot" data-dot="al" hidden></i></button><button class="cq-tb" data-t="chat" title="Chat d'alliance">${cqSvg(CQ_IC.chat, 16)}<span>Chat</span><i class="cq-dot" data-dot="chat" hidden></i></button><button class="cq-tb" data-t="tech" title="Recherche">${cqSvg(CQ_BIC.laboratoire, 16)}<span>Recherche</span><i class="cq-dot" data-dot="tech" hidden></i></button><button class="cq-tb" data-t="doc" title="Doctrine et spécialités des unités">${ic('star')}<span>Doctrine</span><i class="cq-dot" data-dot="doc" hidden></i></button><button class="cq-tb" data-t="quest" title="Objectifs du jour">${cqSvg(CQ_IC.quest, 16)}<span>Objectifs</span><i class="cq-dot" data-dot="quest" hidden></i></button><button class="cq-tb" data-t="trade" title="Commerce">${cqSvg(CQ_IC.trade, 16)}<span>Commerce</span></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button><button class="cq-tb" data-t="ticket" title="Signaler un bug ou proposer une idée">${ic('tag')}<span>Signaler</span></button></div></div>
-    <div class="cq-view"><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
+    <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
     <div class="cq-alert" id="cqalert" hidden></div>
     <div class="cq-modebar" id="cqmode" hidden></div>
     <div class="cq-side" id="cqside" hidden></div>
@@ -3570,11 +3608,30 @@ function cqStart(root, THREE, first, reload){
   const viewTop = on => { if(on === undefined) on = want.phi > .6; G.topView = on; want.phi = on ? .34 : .95; $h('[data-v=top]').classList.toggle('on', on); };
   $h('#cqlabm').textContent = LABM[labMode] || LABM.all;
   $h('[data-v=top]').onclick = () => viewTop();
+  // plein écran : toute la page passe en plein écran (les fenêtres restent visibles), la carte occupe l'écran
+  const fsOn = () => document.body.classList.contains('cq-fs');
+  const setFs = on => {
+    document.body.classList.toggle('cq-fs', on); $h('[data-v=fs]').classList.toggle('on', on);
+    $h('[data-v=fs] span').textContent = on ? 'Quitter' : 'Plein écran';
+    const de = document.documentElement;
+    if(on && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen({navigationUI: 'hide'}).catch(() => {});
+    if(!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if(on && screen.orientation && screen.orientation.lock && coarse) screen.orientation.lock('landscape').catch(() => {});
+    setTimeout(resize, 60);
+  };
+  const onFsChange = () => { if(!document.fullscreenElement && fsOn() && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) setFs(false); };
+  document.addEventListener('fullscreenchange', onFsChange);
+  $h('[data-v=fs]').onclick = () => setFs(!fsOn());
+  if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches && coarse) setTimeout(() => { document.body.classList.add('cq-fs'); $h('[data-v=fs]').classList.add('on'); $h('[data-v=fs] span').textContent = 'Quitter'; resize(); }, 0);
+  // installer comme une appli (Android, PC) ; sur iPhone : expliquer « Sur l'écran d'accueil »
+  const drawInstall = () => { $h('[data-v=install]').hidden = !(window.PWA && PWA.can()); };
+  drawInstall(); window.addEventListener('pwa-change', drawInstall);
+  $h('[data-v=install]').onclick = () => PWA.install();
   $h('[data-v=lab]').onclick = () => { labMode = {all: 'mine', mine: 'none', none: 'all'}[labMode] || 'all'; localStorage.setItem('casino_cq_lab', labMode); $h('#cqlabm').textContent = LABM[labMode]; };
   hud.querySelectorAll('.cq-tb[data-t]').forEach(b => b.onclick = () => {
     const t = b.dataset.t;
     if(t === 'ticket'){ openTickets('send', {area: 'conquete'}); return; }
-    if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 6); select(h); } else flyTo({x: 0, z: 0}, G.radius * 1.4); return; }
+    if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 6.2); select(h); } else flyTo({x: 0, z: 0}, WR * 1.4); return; }
     side = side === t ? null : t; $h('#cqside')._sig = ''; drawSide();
     if(t === 'log'){ $h('[data-t=log] .cq-dot').hidden = true; }
   });
@@ -4200,6 +4257,7 @@ function cqStart(root, THREE, first, reload){
   }
   function dispose(){
     if(!alive) return; alive = false; clearTimeout(pollT); ro.disconnect(); window.CQ_CTX = null;
+    document.body.classList.remove('cq-fs'); document.removeEventListener('fullscreenchange', onFsChange); window.removeEventListener('pwa-change', drawInstall); if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey);
     scene.traverse(o => { if(o.isInstancedMesh) o.dispose(); if(o.isSprite || o.isLine) o.material.dispose(); });
     GEOS.forEach(g => g.dispose()); MATS.forEach(m => m.dispose()); disposables.forEach(d => d.dispose && d.dispose()); vmat.dispose(); boxG.dispose();
@@ -4209,8 +4267,8 @@ function cqStart(root, THREE, first, reload){
   // premier affichage
   root._cq = {G, select, sendDialog, sourcesFor, setMode, clickTile, flyTo, key, launch};   // pour les tests automatiques
   apply(first, true);
-  if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: G.radius * 1.6}); Object.assign(want, {tx: h.x, tz: h.z, d: 6}); } }
-  else { want.d = G.radius * 1.25; }
+  if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: WR * 1.6}); Object.assign(want, {tx: h.x, tz: h.z, d: 6.2}); } }
+  else { want.d = WR * 1.25; }
   hoverTile(null);
   requestAnimationFrame(frame);
   pollT = setTimeout(poll, 2000);
@@ -5355,7 +5413,8 @@ const PATCHES = [
     ['star', 'Améliorations visibles', 'Chaque niveau gagné fait jaillir une gerbe dorée. Les bâtiments changent d\'aspect avec le niveau (socle, liseré doré, étoile au niveau 5) et les nouvelles troupes s\'affichent au-dessus de leur case.'],
     ['target', 'Navires de guerre et rivières', 'Le port forme des navires de guerre : ils bombardent les côtes et escortent les débarquements. Des rivières traversent maintenant les îles : on y navigue, on y pose des ports, et les bâtiments au bord produisent plus.'],
     ['shield', 'Spécialités et doctrine', 'Soldats plus forts en forêt et en montagne, chars en plaine. Choisis une doctrine (infanterie, blindés, aviation ou marine) dans le nouveau bouton « Doctrine ».'],
-    ['users', 'Une carte plus grande', 'La prochaine saison se jouera sur une carte bien plus vaste.']]},
+    ['users', 'Une carte plus grande', 'Des cases une fois et demie plus grandes, et la prochaine saison se jouera sur une carte bien plus vaste.'],
+    ['expand', 'Plein écran et appli', 'Bouton « Plein écran » dans la Conquête (touche F). Tu peux aussi installer le casino comme une appli sur ton téléphone ou ton PC : « Installer l\'appli » en bas de page.']]},
   {v: '5.3', date: '2026-12-15', title: 'Nouvelles pièces d\'avatar', items: [
     ['spark', 'Des pièces inédites', 'L\'admin peut maintenant créer ses propres pièces d\'avatar : lunettes, chapeaux, auras, fonds animés, couleurs de peau ou de cheveux, et même des images. Elles tombent dans les boosters et la garde-robe comme les autres.'],
     ['gift', 'Des cadeaux plus faciles', 'L\'admin peut offrir des jetons, une carte ou un objet à plusieurs joueurs d\'un coup. Ils s\'affichent à ta prochaine connexion.']]},
