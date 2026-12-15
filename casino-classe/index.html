@@ -141,11 +141,62 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
 .content{min-width:0;display:flex;flex-direction:column}
 .shell[data-kind=admin] .topbar .brand{display:none}
 .shell[data-kind=admin] main{padding-top:36px}
+/* admin : barre du haut, menu tiroir sur mobile, accueil, recherche rapide */
+.side-bg,.topbar .adm-menu{display:none}
+.topbar a.btn{text-decoration:none}
+.adm-crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);min-width:0;white-space:nowrap}
+.adm-crumb b{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis}.adm-crumb i{font-style:normal;opacity:.4}
+kbd{font:500 11px Geist,system-ui;padding:2px 6px;border-radius:5px;background:var(--s2);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.adm-k{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px 0 12px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:var(--mute);font-size:13.5px;min-width:220px;transition:.15s}
+.adm-k:hover{border-color:rgba(255,255,255,.16);color:var(--text)}.adm-k span{flex:1;text-align:left}.adm-k svg{width:16px;height:16px}
+.adm-k.big{height:46px;min-width:min(420px,100%);font-size:14.5px;padding:0 10px 0 16px}
+#arefresh.spin svg{animation:aspin .8s linear infinite}@keyframes aspin{to{transform:rotate(360deg)}}
+.av-in{animation:avin .18s ease-out}@keyframes avin{from{opacity:0;transform:translateY(4px)}}
+.ah-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.ah-head .eyebrow{margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-align:left;transition:.15s}
+.kpi:not([disabled]):hover{border-color:rgba(255,255,255,.16);transform:translateY(-1px)}
+.kpi span{font-size:12.5px;color:var(--mute)}.kpi b{font-size:30px;font-weight:600;letter-spacing:-.02em}.kpi small{font-size:12.5px;color:var(--dim)}
+.ah-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:start}
+.ah-grid .panel{padding:18px}.ah-grid h3{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:10px;font-family:Geist,system-ui}
+.ah-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:11px;text-align:left;transition:.15s}
+.ah-row:hover{background:var(--s2)}.ah-row b{display:block;font-weight:500;font-size:14px}.ah-row small{color:var(--mute);font-size:12.5px}
+.ah-row>svg{width:16px;height:16px;color:var(--dim)}
+.ah-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--s2);color:var(--brass2)}.ah-ic svg{width:17px;height:17px}
+.ah-n{min-width:28px;height:24px;padding:0 8px;border-radius:99px;background:#e5484d;color:#fff;font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.ah-ok{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 0;color:var(--mute);text-align:center}.ah-ok svg{width:26px;height:26px;color:#46a758}.ah-ok b{color:var(--text);font-weight:500}
+.ah-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ah-quick button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;background:var(--s2);border:1px solid var(--line);font-size:13.5px;text-align:left;transition:.15s}
+.ah-quick button:hover{border-color:rgba(255,255,255,.16);transform:translateY(-1px)}.ah-quick svg{width:16px;height:16px;color:var(--brass2)}
+.ah-pl{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:10px;font-size:14px;text-align:left}.ah-pl:hover{background:var(--s2)}.ah-pl>.muted{width:14px}
+.ah-tip{margin-top:20px;font-size:13px}
+.pal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;animation:avin .12s ease-out}
+.pal{width:min(640px,100%);max-height:70vh;display:flex;flex-direction:column;background:#141416;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.pal-in{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}.pal-in svg{width:18px;height:18px;color:var(--mute)}
+.pal-in input{flex:1;height:56px;background:none;border:0;outline:0;color:var(--text);font:400 16px Geist,system-ui}
+.pal-list{overflow-y:auto;padding:6px}
+.pal-g{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:10px 10px 4px}
+.pal-it{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:9px;text-align:left;font-size:14px}
+.pal-it>svg{width:16px;height:16px;color:var(--mute)}.pal-it small{color:var(--mute);margin-left:8px;font-size:12.5px}
+.pal-it.on{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}.pal-it.on>svg{color:var(--brass2)}
+.pal-alt{display:none;padding:4px;border-radius:6px;color:var(--mute)}.pal-alt svg{width:15px;height:15px;display:block}.pal-it.on .pal-alt{display:block}.pal-alt:hover{color:var(--brass2);background:var(--s1)}
+.pal-none{padding:26px;text-align:center;color:var(--mute)}
+.pal-foot{display:flex;gap:16px;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);flex-wrap:wrap}.pal-foot kbd{margin-right:3px}
+@media (max-width:1100px){.ah-grid{grid-template-columns:1fr 1fr}.ah-todo{grid-column:1/-1}}
 @media (max-width:900px){
   .shell[data-kind=admin]{grid-template-columns:1fr}
-  .side{display:none}
-  .shell[data-kind=admin] .topbar .brand{display:flex}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:120;transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .shell.nav-open .side{transform:none}
+  .shell.nav-open .side-bg{display:block;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5)}
+  .topbar .adm-menu{display:grid}
+  .shell[data-kind=admin] .topbar .brand{display:none}
+  .shell[data-kind=admin] main{padding-top:20px}
+  .adm-k{min-width:0;padding:0 10px}.adm-k span,.adm-k kbd,.adm-hide{display:none}
+  .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:24px}
+  .ah-grid{grid-template-columns:1fr}.ah-tip{display:none}.ah-head .adm-k.big{display:none}
+  .pal-bg{padding-top:8vh}.pal-foot{display:none}
 }
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.side{transition:none}}
 
 /* ---------- ui ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14.5px;line-height:1.1;transition:transform .12s,filter .15s,background .15s,border-color .15s,opacity .15s;white-space:nowrap;user-select:none}
@@ -1450,6 +1501,10 @@ const REPEAT = {once:'Une seule fois', daily:'Chaque jour', unlimited:'Illimité
 const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique:.4,secrete:.1};
 
 const I = {
+  home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',
   expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
@@ -1495,7 +1550,7 @@ const chip = '<span class="chip sm"></span>';
 
 const S = {
   token: ls('casino_token'), me: null, cat: {cards:[],cases:[]}, inv: {},
-  admin: ss('casino_admin'), ad: null, atab: 'cartes',
+  admin: ss('casino_admin'), ad: null, atab: null,
   sound: ls('casino_sound') !== 'off', bet: 50, side: 'pile', lbMode: 'coins', colFilter: 'all', busy: false
 };
 // identifiant de ce navigateur (anti double compte) : tiré une fois, gardé dans le stockage local et dans un cookie
@@ -2421,6 +2476,8 @@ let lastHash = '';
 window.addEventListener('hashchange', () => {
   // changer de jeu ne recrée pas toute la page si on y est déjà
   const prev = lastHash.split('/')[0]; lastHash = location.hash;
+  // navigation dans l'admin (retour, avance) : on change juste d'onglet, sans tout recharger
+  if(prev === '#admin' && route() === 'admin' && S.ad && $('#av')){ const t = subRoute(); if(t && t !== S.atab && tabs().some(x => x[0] === t)) aGo(t); return; }
   if(prev === location.hash.split('/')[0] && route() === 'jeux' && $('#main')) return pGames($('#main'));
   render();
 });
@@ -5463,6 +5520,8 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.4.1', date: '2026-12-15', title: 'De vraies rivières', items: [
+    ['globe', 'Rivières redessinées', 'Les rivières de la Conquête serpentent maintenant en courbes douces de leur source jusqu\'à la mer, dans un lit de terre, avec un courant qui coule et des rapides là où le terrain descend.']]},
   {v: '5.4', date: '2026-12-15', title: 'Marine, rivières et doctrines', items: [
     ['tag', 'Idées et bugs', 'Un nouveau bouton « Idées et bugs » en bas de page (et « Signaler » dans la Conquête) : décris un problème ou propose une idée, l\'admin te répond. Tu peux aussi voter pour les idées des autres.'],
     ['eye', 'Des troupes qu\'on voit', 'Les unités sont plus grandes et rangées en formation : des escouades de soldats, des colonnes de chars, des escadrilles d\'avions. Le zoom va aussi plus près.'],
@@ -5839,13 +5898,14 @@ async function loadAdmin(){
   S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes','Contenu'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges, cadres et avatars'],['missions','target','Missions'],
+const ATABS = [['accueil','home','Accueil'],['cartes','cards','Créateur de cartes','Contenu'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges, cadres et avatars'],['missions','target','Missions'],
   ['joueurs','users','Joueurs','Joueurs'],['offrir','gift','Offrir'],['valid','check','Validations'],['propositions','spark','Propositions'],['doublons','eye','Doubles comptes'],['tickets','tag','Idées et bugs'],
   ['prets','bank','Banque et prêts','Jeux et économie'],['roue','spark','Roue du jour'],['mini','pad','Mini-jeux et garde-robe'],['conquete','globe','Conquête'],['horaires','clock','Onglets et horaires'],
   ['equipe','shield','Équipe','Système'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
-const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
-function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
+const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.filter(t => t[0] === 'cartes') : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
+const aDefTab = () => isAdmin() ? 'accueil' : 'cartes';
+function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.adc = null; S.atab = null; ss('casino_admin', null); }
 
 function renderAdminShell(){
   const root = $('#root');
@@ -5855,16 +5915,22 @@ function renderAdminShell(){
       .catch(e => { toast(e.message, 'err'); adminOut(); renderAdminShell(); });
     return;
   }
-  if(S.who && !tabs().some(t => t[0] === S.atab)) S.atab = 'cartes';
+  if(S.who){ const h = subRoute(); if(h) S.atab = h; if(!tabs().some(t => t[0] === S.atab)) S.atab = aDefTab(); }
   root.innerHTML = `<div class="shell" data-kind="admin">
     <aside class="side">${brand('administration')}
-      <nav class="nav">${S.admin ? tabs().map(([k,i,l,h]) => `${h && tabs().length > 1 ? `<div class="nav-h">${h}</div>` : ''}<a href="#admin" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
+      <nav class="nav">${S.admin ? tabs().map(([k,i,l,h]) => `${h && tabs().length > 1 ? `<div class="nav-h">${h}</div>` : ''}<a href="#admin/${k}" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
       <div class="foot">${S.who ? `<small class="muted" style="padding:0 12px 6px;display:block">Connecté : ${esc(S.who.name)}${isAdmin() ? '' : ' (créateur)'}</small>` : ''}${S.admin ? `<button id="alo">${ic('out')}Quitter l'admin</button>` : ''}<a href="#caisses">${ic('left')}Retour au casino</a></div></aside>
-    <div class="content"><div class="topbar">${brand('admin')}<div class="grow"></div><a class="btn ghost sm" href="#caisses">${ic('left')}Casino</a></div>
+    <div class="side-bg" data-navx></div>
+    <div class="content"><div class="topbar">${S.admin ? `<button class="ibtn adm-menu" data-navo title="Menu">${ic('menu')}</button>` : ''}${brand('admin')}<div class="adm-crumb" id="acrumb"></div><div class="grow"></div>
+      ${S.admin ? `<button class="adm-k" data-pal title="Tout trouver (Ctrl K)">${ic('search')}<span>Rechercher</span><kbd>Ctrl K</kbd></button><button class="ibtn" id="arefresh" title="Recharger les données">${ic('refresh')}</button>` : ''}<a class="btn ghost sm" href="#caisses">${ic('left')}<span class="adm-hide">Casino</span></a></div>
       <main id="main"></main></div></div>`;
   const main = $('#main');
   if($('#alo')) $('#alo').onclick = () => { adminOut(); render(); };
-  $$('.nav [data-t]').forEach(a => a.onclick = e => { e.preventDefault(); S.atab = a.dataset.t; adminView(); });
+  const shell = $('.shell[data-kind=admin]'), navX = () => shell.classList.remove('nav-open');
+  $$('.nav [data-t]').forEach(a => a.onclick = e => { e.preventDefault(); navX(); aGo(a.dataset.t); });
+  $$('[data-navo]').forEach(b => b.onclick = () => shell.classList.add('nav-open')); $$('[data-navx]').forEach(b => b.onclick = navX);
+  if($('[data-pal]')) $('[data-pal]').onclick = aPalette;
+  if($('#arefresh')) $('#arefresh').onclick = async () => { const b = $('#arefresh'); b.classList.add('spin'); try{ await refreshAdmin(); toast('Données à jour'); }catch(e){ toast(e.message, 'err'); } b.classList.remove('spin'); };
   if(!S.admin){
     main.innerHTML = `<div style="max-width:420px;margin:8vh auto 0" class="panel"><h1 class="page-title" style="font-size:34px">Espace admin</h1><p class="page-sub" style="margin-bottom:20px">Entre ton code admin ou ton code de créateur de cartes.</p>
       <form id="adf"><input class="inp" name="c" type="password" required autocomplete="off" placeholder="Code admin ou créateur"><button class="btn brass block" style="margin-top:12px">Entrer</button></form></div>`;
@@ -5876,21 +5942,111 @@ function renderAdminShell(){
     return;
   }
   main.innerHTML = SKEL;
-  loadAdmin().then(adminView).catch(e => { toast(e.message, 'err'); if(/code/i.test(e.message)){ adminOut(); renderAdminShell(); } });
+  loadAdmin().then(() => { adminView(); adminCounts(); }).catch(e => { toast(e.message, 'err'); if(/code/i.test(e.message)){ adminOut(); renderAdminShell(); } });
 }
-async function refreshAdmin(){ await loadAdmin(); adminView(); loadCatalog().catch(() => {}); }
+async function refreshAdmin(){ await loadAdmin(); adminView(); adminCounts(); loadCatalog().catch(() => {}); }
+// aller sur un onglet de l'admin (garde l'URL à jour pour le rafraîchissement et le bouton retour)
+function aGo(t){ S.atab = t; adminView(); }
+// compteurs chargés en fond : tickets à traiter et comptes liés (badges du menu et accueil)
+async function adminCounts(){
+  if(!isAdmin()) return;
+  const [tk, al] = await Promise.all([adminRpc('casino_admin_tickets').catch(() => null), adminRpc('casino_admin_alts').catch(() => null)]);
+  S.adc = {tickets: tk ? tk.filter(t => ['ouvert', 'en_cours'].includes(t.status)).length : null, alts: al ? al.devices.filter(d => !d.shared).length : null, bugs: tk ? tk.filter(t => t.kind === 'bug' && ['ouvert', 'en_cours'].includes(t.status)).length : 0};
+  aBadges(); if(S.atab === 'accueil' && $('#av')) aHome($('#av'));
+}
+function aCount(k){
+  const ad = S.ad || {}, c = S.adc || {};
+  return {valid: (ad.claims || []).length, propositions: ((ad.props || {}).items || []).filter(x => x.status === 'pending').length, tickets: c.tickets || 0, doublons: c.alts || 0}[k] || 0;
+}
+function aBadges(){ for(const k of ['valid', 'propositions', 'tickets', 'doublons']){ const b = $(`[data-cl=${k}]`), n = aCount(k); if(b){ b.textContent = n; b.classList.toggle('hidden', !n); } } }
 
 function adminView(){
   const main = $('#main'), t = S.atab, ad = S.ad;
-  $$('.nav [data-t]').forEach(a => a.classList.toggle('on', a.dataset.t === t));
-  const nc = (ad.claims || []).length, b = $('[data-cl=valid]'); if(b){ b.textContent = nc; b.classList.toggle('hidden', !nc); }
-  const np = ad.props.items.filter(x => x.status === 'pending').length, bp = $('[data-cl=propositions]'); if(bp){ bp.textContent = np; bp.classList.toggle('hidden', !np); }
-  const tl = tabs();
-  main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
-  $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, offrir: aGive, tickets: aTickets, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  $$('.nav [data-t]').forEach(a => { a.classList.toggle('on', a.dataset.t === t); if(a.dataset.t === t) a.scrollIntoView({block: 'nearest'}); });
+  aBadges();
+  if(location.hash !== '#admin/' + t) history[route() === 'admin' && subRoute() ? 'pushState' : 'replaceState'](null, '', '#admin/' + t);
+  lastHash = location.hash;
+  const cur = ATABS.find(x => x[0] === t), grp = (() => { let g = ''; for(const x of ATABS){ if(x[3]) g = x[3]; if(x[0] === t) return x[0] === 'accueil' ? '' : g; } return ''; })();
+  if($('#acrumb')) $('#acrumb').innerHTML = cur ? `${grp ? `<span>${grp}</span><i>/</i>` : ''}<b>${cur[2]}</b>` : '';
+  document.title = (cur ? cur[2] + ' · ' : '') + 'Admin · Casino';
+  main.innerHTML = `<div id="av" class="av-in"></div>`;
+  ({accueil: aHome, cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, offrir: aGive, tickets: aTickets, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
+
+/* ---------- accueil de l'admin ---------- */
+function aHome(av){
+  const ad = S.ad, pl = ad.players || [], today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Paris'}), c = S.adc || {};
+  const act = pl.filter(p => (p.last_daily || '').slice(0, 10) === today).length, coins = pl.reduce((s, p) => s + (+p.coins || 0), 0);
+  const cards = ad.cards || [], h = new Date().getHours();
+  const todo = [['valid', 'check', 'Missions à valider', 'Des joueurs attendent leurs jetons.'], ['propositions', 'spark', 'Cartes proposées', 'À accepter ou refuser.'],
+    ['tickets', 'tag', 'Idées et bugs', c.bugs ? `Dont ${c.bugs} bug${c.bugs > 1 ? 's' : ''}.` : 'Retours des joueurs.'], ['doublons', 'eye', 'Comptes liés', 'Deux comptes sur le même appareil.']].map(x => [...x, aCount(x[0])]).filter(x => x[4]);
+  const kpi = (l, v, sub, t) => `<button class="kpi" ${t ? `data-go="${t}"` : 'disabled'}><span>${l}</span><b class="num">${v}</b><small>${sub}</small></button>`;
+  const rich = [...pl].filter(p => !p.banned).sort((a, b) => b.coins - a.coins).slice(0, 5);
+  const quick = [['offrir', 'gift', 'Offrir'], ['cartes', 'plus', 'Nouvelle carte', 'newcard'], ['missions', 'target', 'Missions'], ['conquete', 'globe', 'Conquête'], ['horaires', 'clock', 'Onglets et horaires'], ['reglages', 'cog', 'Réglages']].filter(q => tabs().some(t => t[0] === q[0]));
+  av.innerHTML = `<div class="ah-head"><div><p class="eyebrow">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1 class="page-title" style="font-size:40px">${h < 18 ? 'Bonjour' : 'Bonsoir'}, <em>${esc(S.who.name || 'admin')}</em></h1></div>
+      <button class="adm-k big" data-pal2>${ic('search')}<span>Chercher un joueur, une carte, un onglet…</span><kbd>Ctrl K</kbd></button></div>
+    <div class="kpis">${kpi('Joueurs', fmt(pl.length), `${act} venu${act > 1 ? 's' : ''} aujourd'hui`, 'joueurs')}${kpi('Jetons en circulation', fmt(coins), pl.length ? `${fmt(Math.round(coins / pl.length))} en moyenne` : '—', 'joueurs')}
+      ${kpi('Cartes', fmt(cards.length), `${cards.filter(x => x.active !== false).length} actives`, 'cartes')}${kpi('Boosters', fmt((ad.cases || []).length), `${(ad.cases || []).filter(x => x.active !== false).length} en vente`, 'caisses')}</div>
+    <div class="ah-grid">
+      <section class="panel ah-todo"><h3>À traiter</h3>${todo.length ? todo.map(([k, i, l, d, n]) => `<button class="ah-row" data-go="${k}"><span class="ah-ic">${ic(i)}</span><span class="grow"><b>${l}</b><small>${d}</small></span><span class="ah-n num">${n}</span>${ic('arrow')}</button>`).join('')
+        : `<div class="ah-ok">${ic('check')}<b>Tout est à jour</b><small>${S.adc ? 'Aucune demande en attente.' : 'Vérification des tickets…'}</small></div>`}</section>
+      <section class="panel"><h3>Raccourcis</h3><div class="ah-quick">${quick.map(([k, i, l, x]) => `<button data-go="${k}" ${x ? `data-x="${x}"` : ''}>${ic(i)}<span>${l}</span></button>`).join('')}</div></section>
+      <section class="panel"><h3>Les plus riches</h3>${rich.length ? rich.map((p, i) => `<button class="ah-pl" data-pl="${esc(p.pseudo)}"><span class="muted num">${i + 1}</span>${avHTML(p.pseudo, null, 28)}<b class="grow">${esc(p.pseudo)}</b><span class="num">${fmt(p.coins)}</span></button>`).join('') : '<p class="muted">Aucun joueur pour l\'instant.</p>'}</section>
+    </div>
+    <p class="muted ah-tip">Astuce : <kbd>Ctrl K</kbd> ou <kbd>/</kbd> ouvre la recherche partout dans l'admin, <kbd>Échap</kbd> la ferme.</p>`;
+  if(!S.adAvs) adminAvatars().then(() => { if(S.atab === 'accueil') avPaint(); }); else avPaint();
+  $$('[data-go]', av).forEach(b => b.onclick = () => { if(b.dataset.x === 'newcard'){ newDraft(); } aGo(b.dataset.go); });
+  $$('[data-pl]', av).forEach(b => b.onclick = () => { S.plq = b.dataset.pl; aGo('joueurs'); });
+  $('[data-pal2]', av).onclick = aPalette;
+}
+
+/* ---------- recherche rapide (Ctrl K) ---------- */
+function aPalette(){
+  if(!S.ad || $('.pal-bg')) return;
+  const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const items = [
+    ...tabs().map(([k, i, l]) => ({g: 'Aller à', i, l, run: () => aGo(k)})),
+    ...(isAdmin() ? [{g: 'Actions', i: 'gift', l: 'Offrir des jetons à toute la classe', run: () => goGive({to: (S.ad.players || []).filter(p => !p.banned).map(p => p.id), what: 'coins'})},
+      {g: 'Actions', i: 'plus', l: 'Nouvelle carte', run: () => { newDraft(); aGo('cartes'); }},
+      {g: 'Actions', i: 'refresh', l: 'Recharger les données', run: () => refreshAdmin().then(() => toast('Données à jour'))}] : [{g: 'Actions', i: 'plus', l: 'Nouvelle carte', run: () => { newDraft(); aGo('cartes'); }}]),
+    ...(S.ad.players || []).map(p => ({g: 'Joueurs', av: p.pseudo, l: p.pseudo, sub: fmt(p.coins) + ' jetons' + (p.banned ? ' · suspendu' : ''), run: () => { S.plq = p.pseudo; aGo('joueurs'); }, alt: () => goGive({to: [p.id]})})),
+    ...(S.ad.cards || []).map(c => ({g: 'Cartes', i: 'cards', l: c.name, sub: `${(RAR[c.rarity] || {}).l || ''} · ${c.prof || ''}`, run: () => { editDraft(c); aGo('cartes'); }})),
+    ...(S.ad.missions || []).map(m => ({g: 'Missions', i: 'target', l: m.title, sub: `+${fmt(m.reward)}`, run: () => aGo('missions')}))];
+  items.forEach(x => x.k = norm(x.l + ' ' + (x.sub || '') + ' ' + x.g));
+  const bg = document.createElement('div'); bg.className = 'pal-bg';
+  bg.innerHTML = `<div class="pal" role="dialog" aria-label="Recherche rapide"><div class="pal-in">${ic('search')}<input placeholder="Joueur, carte, mission ou onglet…" autocomplete="off" spellcheck="false"><kbd>Échap</kbd></div><div class="pal-list"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> choisir</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>Maj</kbd>+<kbd>Entrée</kbd> offrir au joueur</span></div></div>`;
+  document.body.appendChild(bg);
+  const inp = $('input', bg), list = $('.pal-list', bg); let shown = [], sel = 0;
+  const close = () => { bg.remove(); document.removeEventListener('keydown', key, true); };
+  const draw = () => {
+    const q = norm(inp.value).trim().split(/\s+/).filter(Boolean);
+    shown = q.length ? items.filter(x => q.every(w => x.k.includes(w))).slice(0, 40) : items.filter(x => x.g !== 'Cartes' && x.g !== 'Missions' && x.g !== 'Joueurs').concat(items.filter(x => x.g === 'Joueurs').slice(0, 5));
+    sel = Math.min(sel, Math.max(0, shown.length - 1)); let g = '';
+    list.innerHTML = shown.length ? shown.map((x, i) => `${x.g !== g ? `<div class="pal-g">${g = x.g}</div>` : ''}<button class="pal-it ${i === sel ? 'on' : ''}" data-i="${i}">${x.av ? avHTML(x.av, null, 22) : ic(x.i)}<span class="grow">${esc(x.l)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${x.alt ? `<span class="pal-alt" data-alt="${i}" title="Offrir">${ic('gift')}</span>` : ''}</button>`).join('')
+      : `<div class="pal-none">Rien ne correspond à « ${esc(inp.value)} ».</div>`;
+    if(S.adAvs) avPaint();
+    const on = $('.pal-it.on', list); if(on) on.scrollIntoView({block: 'nearest'});
+  };
+  const go = (i, alt) => { const x = shown[i]; if(!x) return; close(); (alt && x.alt ? x.alt : x.run)(); };
+  const key = e => {
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+    else if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % Math.max(1, shown.length); draw(); }
+    else if(e.key === 'Enter'){ e.preventDefault(); go(sel, e.shiftKey); }
+  };
+  document.addEventListener('keydown', key, true);
+  inp.oninput = () => { sel = 0; draw(); };
+  list.onclick = e => { const a = e.target.closest('[data-alt]'); if(a) return go(+a.dataset.alt, true); const b = e.target.closest('[data-i]'); if(b) go(+b.dataset.i); };
+  list.onmousemove = e => { const b = e.target.closest('[data-i]'); if(b && +b.dataset.i !== sel){ sel = +b.dataset.i; $$('.pal-it', list).forEach(x => x.classList.toggle('on', +x.dataset.i === sel)); } };
+  bg.onmousedown = e => { if(e.target === bg) close(); };
+  draw(); inp.focus();
+}
+document.addEventListener('keydown', e => {
+  if(route() !== 'admin' || !S.ad) return;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+  if(((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !$('#modal'))){ e.preventDefault(); aPalette(); }
+});
 
 /* ---------- gabarits de stats ---------- */
 // total des stats visé par rareté (pour 3 stats) ; modifiable dans Admin → Réglages
