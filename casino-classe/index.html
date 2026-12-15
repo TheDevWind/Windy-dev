@@ -98,7 +98,7 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
 
 /* ---------- shell admin ---------- */
 .shell[data-kind=admin]{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 12px;background:var(--bg2);border-right:1px solid var(--line)}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 12px;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--line)}
 .side .brand{padding:4px 10px 24px}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px;transition:.15s}
 .nav a:hover{color:var(--text);background:var(--s1)}
@@ -1039,6 +1039,84 @@ html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion
 .cosrev h3{font-size:34px;margin-bottom:6px}
 .cosrev .row{justify-content:center;margin-top:20px}
 .cosprev{display:flex;align-items:center;gap:18px;padding:16px;border:1px dashed var(--line2);border-radius:14px;margin-bottom:16px}
+.cosprev{flex-wrap:wrap}
+.aitem.sel{box-shadow:inset 0 0 0 1px var(--gold)}
+.nav-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);opacity:.7;padding:14px 12px 4px}
+@media (min-width:901px){.shell[data-kind=admin] .admin-tabs{display:none}}
+@media (max-width:900px){.shell[data-kind=admin] .admin-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.shell[data-kind=admin] .admin-tabs .pill{white-space:nowrap}}
+/* créateur de pièces d'avatar */
+.pz{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;background:var(--bg2)}
+.pz-h{font-weight:600;font-size:13.5px;margin:4px 0 10px}
+.pz-h:not(:first-child){margin-top:16px}
+.pz-slots{display:flex;flex-wrap:wrap;gap:6px}
+.pz-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.pz-tpl button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:12px;color:var(--mute);transition:.15s}
+.pz-tpl button:hover{color:var(--text);border-color:var(--line2)}
+.pz-tpl button.on{color:var(--text);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.pz-col{display:flex;gap:10px;align-items:center}
+.pz-col input[type=color]{width:52px;height:42px;padding:3px;flex:none}
+.pz-sw{display:flex;flex-wrap:wrap;gap:5px}
+.pz-sw button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.pz-sw button:hover{transform:scale(1.15)}
+.pz-drop{display:flex;align-items:center;gap:14px;padding:14px;border:1px dashed var(--line2);border-radius:12px;cursor:pointer;margin:12px 0 4px;transition:.15s}
+.pz-drop:hover,.pz-drop.over{border-color:var(--gold);background:var(--s1)}
+.pz-drop img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#2a2a2e 0 25%,#1d1d21 0 50%) 0 0/12px 12px}
+.pz-drop>.i{width:28px;height:28px;color:var(--mute)}
+.pz-drop small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.pz-rngs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.pz-rng{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;color:var(--mute)}
+.pz-rng input{grid-column:1/-1;accent-color:var(--gold)}
+.pz-rng b{grid-row:1;grid-column:2;color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.pz-more summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+/* offrir */
+.gv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.gv-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.gv-h h2{font-size:24px}
+.gv-h .muted{margin-left:auto;font-size:13px}
+.gv-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-size:13px;font-weight:600}
+.gv-search{position:relative;min-width:180px}
+.gv-search .i{position:absolute;z-index:1;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mute);pointer-events:none}
+.gv-search .inp{padding-left:36px;height:38px}
+.gv-pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px}
+.gv-p{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--s1);border:1px solid var(--line);text-align:left;transition:.15s;position:relative}
+.gv-p:hover{border-color:var(--line2)}
+.gv-p span{min-width:0}
+.gv-p b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-p small{color:var(--mute);font-size:12px}
+.gv-p i{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+.gv-p i .i{width:12px;height:12px;opacity:0}
+.gv-p.on{border-color:var(--gold);background:var(--s2)}
+.gv-p.on i{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.gv-p.on i .i{opacity:1}
+.gv-p.ban{opacity:.5}
+.gv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px;max-height:520px;overflow:auto;padding:4px}
+.gv-c{border-radius:14px;padding:4px;border:2px solid transparent;transition:.15s;display:flex;justify-content:center}
+.gv-c:hover{border-color:var(--line2)}
+.gv-c.on{border-color:var(--gold)}
+.gv-c .card{--w:min(100%,118px)}
+.gv-what .card{--w:84px}
+.gv-cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:520px;overflow:auto;padding:2px}
+.gv-o{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:12px;background:var(--s1);border:1px solid var(--line);text-align:center;transition:.15s}
+.gv-o b{font-size:13px;font-weight:600}
+.gv-o small{color:var(--mute);font-size:11.5px}
+.gv-o:hover{border-color:var(--line2)}
+.gv-o.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.gv-o.off{opacity:.6}
+.gv-amt{font-size:28px;height:58px;font-weight:600}
+.gv-sum{margin-top:20px}
+.gv-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gv-what{display:flex;align-items:center;gap:12px}
+.gv-big{display:inline-flex;align-items:center;gap:8px;font-size:30px;font-weight:600;color:var(--gold)}
+.gv-big.neg{color:#e5484d}
+.gv-who{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
+.gv-stack{display:flex}
+.gv-stack>*{margin-left:-8px;box-shadow:0 0 0 2px var(--bg2);border-radius:50%}
+.gv-stack>*:first-child{margin-left:0}
+.gv-row .btn{min-width:220px;height:50px}
+.gv .seg button,#comode button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.gv .seg .i,#comode .i{width:16px;height:16px}
+.gv-p i{font-style:normal}
+@media (max-width:900px){.gv{grid-template-columns:1fr}.pz-rngs{grid-template-columns:1fr}.gv-row .btn{width:100%}}
 .nlock{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:20px;border-color:rgba(231,102,36,.5)}
 .nlock h2{font-size:24px;margin-bottom:6px}
 .nreq,.nal{display:grid;gap:8px}
@@ -1304,6 +1382,7 @@ const REPEAT = {once:'Une seule fois', daily:'Chaque jour', unlimited:'Illimité
 const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique:.4,secrete:.1};
 
 const I = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
   pad:'<path d="M6 8h12a4 4 0 0 1 4 4v2.5a3.5 3.5 0 0 1-6.2 2.2L14.5 15h-5l-1.3 1.7A3.5 3.5 0 0 1 2 14.5V12a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r=".9" fill="currentColor" stroke="none"/>',
   box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
@@ -1783,6 +1862,33 @@ const AV_SPECIAL = {
   'extra:cornes': ['extra', 'Cornes', 'epique'], 'extra:aureole': ['extra', 'Auréole', 'legendaire'], 'extra:aura': ['extra', 'Aura', 'secrete'], 'extra:ailes': ['extra', 'Ailes', 'mythique'],
   'bg:etoiles': ['bg', 'Ciel étoilé', 'rare'], 'bg:jetons': ['bg', 'Pluie de jetons', 'epique'], 'bg:circuit': ['bg', 'Circuit', 'mythique'], 'bg:sakura': ['bg', 'Pétales de cerisier', 'legendaire']
 };
+// pièces créées par l'admin (Admin → Badges, cadres et avatars) : 'slot:c…' → {name, rarity, def}
+const AV_CUSTOM = {};
+function avSetPieces(list){ for(const k in AV_CUSTOM) if(!k.includes('__')) delete AV_CUSTOM[k]; (list || []).forEach(x => { if(x && x.def && x.style) AV_CUSTOM[x.style] = x; }); }
+const AV_DRAFT = '__draft'; // clé de l'aperçu dans l'éditeur admin (jamais enregistrée)
+const avPieceKeys = () => [...Object.keys(AV_SPECIAL), ...Object.keys(AV_CUSTOM).filter(k => !k.includes('__'))];
+const AV_HEX = /^#[0-9a-f]{6}$/i, AV_IMG = /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/;
+// position naturelle de chaque gabarit posé sur l'avatar
+const AV_TPL_POS = {lunettes: [50, 47], chapeau: [50, 14], bandeau: [50, 27], casque: [50, 30], bandana: [50, 60], loup: [50, 47], aureole: [50, 5], cornes: [50, 10], particules: [50, 50], image: [50, 50]};
+// dessin d'un gabarit posé (centré sur 0,0) ; c1 / c2 déjà vérifiées
+function avOverlay(d, c1, c2, id){
+  const t = d.tpl, sx = n => n.toFixed(1);
+  let g = '';
+  if(t === 'lunettes') g = `<g fill="${c2}" fill-opacity=".45" stroke="${c1}" stroke-width="1.6"><rect x="-18" y="-5.5" width="15" height="11" rx="3.5"/><rect x="3" y="-5.5" width="15" height="11" rx="3.5"/></g><path d="M-3 -1.5H3M-18 -2L-22 -4M18 -2L22 -4" stroke="${c1}" stroke-width="1.6" fill="none"/><path d="M-15 -3l4 0M6 -3l4 0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>`;
+  if(t === 'chapeau') g = `<rect x="-14" y="-17" width="28" height="23" rx="2" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><rect x="-14" y="0" width="28" height="4" fill="${c2}"/><rect x="-24" y="5" width="48" height="5" rx="2.5" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width=".8"/>`;
+  if(t === 'bandeau') g = `<path d="M-23 6C-16 -8 16 -8 23 6" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/><path d="M20 3l7 -7l2 9z M20 3l9 3l-6 6z" fill="${c2}"/>`;
+  if(t === 'casque') g = `<path d="M-25 15C-25 -15 25 -15 25 15Z" fill="${c1}" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><path d="M-13 -8C-6 -12 6 -12 13 -8" stroke="rgba(255,255,255,.5)" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="-26" y="11" width="52" height="5.5" rx="2.7" fill="${c2}"/>`;
+  if(t === 'bandana') g = `<path d="M-19 -9Q0 -12 19 -9L17 0L0 14L-17 0Z" fill="${c1}"/>` + [[-10, -4], [0, -2], [10, -4], [-5, 3], [5, 3], [0, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="${c2}"/>`).join('');
+  if(t === 'loup') g = `<path d="M-20 -1C-20 -9 -10 -9 -5 -5Q0 -3 5 -5C10 -9 20 -9 20 -1C20 5 12 7 6 3Q0 0 -6 3C-12 7 -20 5 -20 -1Z" fill="${c1}" stroke="${c2}" stroke-width="1"/><ellipse cx="-9.5" cy="0" rx="4" ry="2.6" fill="#120c0a"/><ellipse cx="9.5" cy="0" rx="4" ry="2.6" fill="#120c0a"/>`;
+  if(t === 'aureole') g = `<g><ellipse rx="15" ry="4" fill="none" stroke="${c2}" stroke-width="6" stroke-opacity=".3"/><ellipse rx="15" ry="4" fill="none" stroke="${c1}" stroke-width="3"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2s" repeatCount="indefinite"/></g>`;
+  if(t === 'cornes') g = `<path d="M-16 12C-22 6 -23 -4 -20 -10C-18 -2 -14 4 -10 7Z M16 12C22 6 23 -4 20 -10C18 -2 14 4 10 7Z" fill="${c1}" stroke="${c2}" stroke-width="1"/>`;
+  if(t === 'particules') g = Array.from({length: 9}, (_, i) => { const a = i / 9 * Math.PI * 2, r = 34 + (i % 3) * 5;
+    return `<path transform="translate(${sx(Math.cos(a) * r)} ${sx(Math.sin(a) * r)}) scale(${.8 + i % 3 * .3})" d="M0 -3L.8 -.8L3 0L.8 .8L0 3L-.8 .8L-3 0L-.8 -.8Z" fill="${i % 2 ? c2 : c1}"><animate attributeName="opacity" values="1;.15;1" dur="${1.4 + i % 4 * .35}s" repeatCount="indefinite"/></path>`; }).join('');
+  if(t === 'image' && AV_IMG.test(d.img || '')) g = `<image href="${d.img}" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid meet"/>`;
+  if(!g) return '';
+  const [px, py] = AV_TPL_POS[t] || [50, 50], n = (v, a) => Number.isFinite(+v) ? +v : a;
+  return `<g transform="translate(${n(d.x, px)} ${n(d.y, py)}) rotate(${n(d.r, 0)}) scale(${n(d.s, 100) / 100})">${g}</g>`;
+}
 function avR(n){ return Math.floor(Math.random() * n); }
 const avRand = () => { const body = avR(2), fem = body === 1;
   return {body, skin: avR(10), face: fem ? avR(3) : avR(4), eyes: avR(13), ec: avR(AVC.eye.length), brows: avR(5), mouth: avR(14), cheeks: Math.random() < .5 ? 0 : 1 + avR(8),
@@ -1794,6 +1900,10 @@ const avShade = (h, k) => { if(typeof h !== 'string' || !/^#[0-9a-f]{6}$/i.test(
   const f = c => Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k)).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); };
 function avatarSVG(a){
   a = a || {};
+  // pièces créées par l'admin : on remplace par la forme de base et on garde leur dessin à part
+  const cu = {};
+  for(const s of ['skin', 'eyes', 'hair', 'hc', 'mask', 'top', 'acc', 'extra', 'bg']){ const v = a[s], x = typeof v === 'string' && AV_CUSTOM[s + ':' + v]; if(x && x.def) cu[s] = x.def; }
+  if(cu.hair || cu.eyes || cu.top){ a = {...a}; ['hair', 'eyes', 'top'].forEach(s => { if(cu[s]) a[s] = +cu[s].base || 0; }); }
   const id = 'av' + (++avN), sp = slot => typeof a[slot] === 'string' && AV_SPECIAL[slot + ':' + a[slot]] ? a[slot] : null;
   const num = (slot, n) => { const v = +a[slot]; return Number.isInteger(v) && v >= 0 && v < n ? v : 0; };
   const defs = [], L = []; // L : calques dans l'ordre
@@ -1807,17 +1917,28 @@ function avatarSVG(a){
   if(skinS === 'ombre'){ skin = '#1b1726'; shade = 'rgba(160,120,255,.25)'; }
   if(skinS === 'bleu') skin = '#8fb8f0';
   if(skinS === 'vert') skin = '#9ad6a0';
+  const cc = (d, k) => AV_HEX.test(d[k] || '') ? d[k] : k === 'c1' ? '#d6b67a' : '#8e5cd8';
+  const paint = (k, d) => { const c1 = cc(d, 'c1'), c2 = cc(d, 'c2');
+    if(d.tpl === 'degrade') return grad(k, `<stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>`, 0, 1);
+    if(d.tpl === 'anime') return grad(k, `<stop offset="0" stop-color="${c1}"><animate attributeName="stop-color" values="${c1};${c2};${c1}" dur="3s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="${c2}"><animate attributeName="stop-color" values="${c2};${c1};${c2}" dur="3s" repeatCount="indefinite"/></stop>`);
+    if(d.tpl === 'brillant') return grad(k, `<stop offset="0" stop-color="${avShade(c1, .6)}"/><stop offset=".45" stop-color="${c1}"/><stop offset=".7" stop-color="${avShade(c1, .35)}"/><stop offset="1" stop-color="${avShade(c1, -.4)}"/>`);
+    return c1; };
+  if(cu.skin) skin = paint('cs', cu.skin);
   if(robot) skin = grad('r', '<stop offset="0" stop-color="#dfe5ea"/><stop offset="1" stop-color="#8a96a3"/>', 0, 1);
   const hcS = sp('hc');
   let hc = AVC.hair[num('hc', AVC.hair.length)];
   if(hcS === 'or') hc = grad('g', '<stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e0b04f"/><stop offset="1" stop-color="#a8731f"/>');
   if(hcS === 'arc') hc = grad('a', '<stop offset="0" stop-color="#ff5f6d"/><stop offset=".25" stop-color="#ffc371"/><stop offset=".5" stop-color="#7cf08f"/><stop offset=".75" stop-color="#5fb4ff"/><stop offset="1" stop-color="#c27dff"/>', 1, 0, '<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="3s" repeatCount="indefinite"/>');
   if(hcS === 'galaxie') hc = grad('x', '<stop offset="0" stop-color="#1f1250"/><stop offset=".4" stop-color="#5b2a9e"/><stop offset=".7" stop-color="#2a4fb8"/><stop offset="1" stop-color="#0d0a2a"/>');
+  if(cu.hc) hc = paint('ch', cu.hc);
+  if(cu.hair) hc = paint('cH', cu.hair);
   const hcFlat = hc;
   if(typeof hc === 'string' && hc.startsWith('#')){ defs.push(`<linearGradient id="${id}hg" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="80"><stop offset="0" stop-color="${avShade(hc, .22)}"/><stop offset=".45" stop-color="${hc}"/><stop offset="1" stop-color="${avShade(hc, -.28)}"/></linearGradient>`); hc = `url(#${id}hg)`; }
   const hline = typeof hcFlat === 'string' && hcFlat.startsWith('#') ? avShade(hcFlat, -.5) : 'rgba(0,0,0,.35)';
   const hfin = arr => arr.map(x => x.split(`fill="${hc}"`).join(`fill="${hc}" stroke="${hline}" stroke-width=".7" stroke-linejoin="round"`));
-  const ec = AVC.eye[num('ec', AVC.eye.length)], tc = AVC.top[num('tc', AVC.top.length)];
+  let ec = AVC.eye[num('ec', AVC.eye.length)], tc = AVC.top[num('tc', AVC.top.length)];
+  if(cu.eyes) ec = paint('ce', cu.eyes);
+  if(cu.top) tc = paint('ct', cu.top);
   const ink = skinS === 'ombre' ? '#d9c8ff' : '#2a1d1a';
   // ---------- fond
   const bgS = sp('bg');
@@ -1826,7 +1947,16 @@ function avatarSVG(a){
   if(bgS === 'jetons') L.push(`<rect width="100" height="100" fill="#2a2213"/>` + [[12,0],[30,1.2],[70,.4],[86,1.8],[52,2.4]].map(([x, d]) => `<g><circle cx="${x}" cy="-8" r="4.5" fill="#d6b67a" stroke="#8a6a2e" stroke-width="1"/><animateTransform attributeName="transform" type="translate" values="0 0;0 118" dur="3s" begin="${d}s" repeatCount="indefinite"/></g>`).join(''));
   if(bgS === 'circuit') L.push(`<rect width="100" height="100" fill="#0c1f1a"/><g stroke="#1f6b55" stroke-width="1.6" fill="none"><path d="M0 20H22V40H40M100 26H76V8M0 70H16V90M100 64H84V88H66M30 0V12H52"/></g><g fill="#5ef2c0">${[[40,40],[76,8],[16,90],[66,88],[52,12]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.2"><animate attributeName="opacity" values=".2;1;.2" dur="2s" begin="${i * .4}s" repeatCount="indefinite"/></circle>`).join('')}</g>`);
   if(bgS === 'sakura') L.push(`<rect width="100" height="100" fill="#f7d9e3"/>` + [[10,0],[34,1.4],[62,.6],[84,2],[48,2.8],[22,3.4]].map(([x, d]) => `<g><path d="M0 0C2 -3 5 -2 4 1C3 4 -1 3 0 0Z" fill="#f28bb4" transform="translate(${x} -6)"/><animateTransform attributeName="transform" type="translate" values="0 0;8 112" dur="4.5s" begin="${d}s" repeatCount="indefinite"/></g>`).join(''));
+  if(cu.bg){ const d = cu.bg, c1 = cc(d, 'c1'), c2 = cc(d, 'c2');
+    if(d.tpl === 'particules') L.push(`<rect width="100" height="100" fill="${c1}"/>` + [[12,0],[30,1.1],[48,2.3],[66,.5],[84,1.7],[22,2.9],[76,3.4]].map(([x, dl], i) => `<circle cx="${x}" cy="108" r="${1.2 + i % 3 * .7}" fill="${c2}"><animate attributeName="cy" values="108;-8" dur="${3.4 + i % 3}s" begin="${dl}s" repeatCount="indefinite"/></circle>`).join(''));
+    else if(d.tpl === 'rayons') L.push(`<rect width="100" height="100" fill="${c1}"/><g opacity=".35" fill="${c2}">${Array.from({length: 8}, (_, i) => `<path d="M50 50L${(50 + Math.cos(i * .785) * 90).toFixed(1)} ${(50 + Math.sin(i * .785) * 90).toFixed(1)}L${(50 + Math.cos(i * .785 + .3) * 90).toFixed(1)} ${(50 + Math.sin(i * .785 + .3) * 90).toFixed(1)}Z"/>`).join('')}<animateTransform attributeName="transform" type="rotate" values="0 50 50;45 50 50" dur="8s" repeatCount="indefinite"/></g>`);
+    else if(d.tpl === 'image') L.push(`<rect width="100" height="100" fill="${c1}"/>` + (AV_IMG.test(d.img || '') ? `<image href="${d.img}" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>` : ''));
+    else L.push(`<rect width="100" height="100" fill="${paint('cb', d)}"/>`);
+  }
   const BG_END = L.length;
+  // pièces posées (masque, accessoire, effet) créées par l'admin : derrière ou devant l'avatar
+  const ovFront = [];
+  for(const s of ['extra', 'acc', 'mask']) if(cu[s]){ const o = avOverlay(cu[s], cc(cu[s], 'c1'), cc(cu[s], 'c2'), id); if(cu[s].back) L.push(o); else ovFront.push(o); }
   // ---------- aura et ailes (derrière tout)
   const ex = sp('extra');
   if(ex === 'aura'){ defs.push(`<radialGradient id="${id}u"><stop offset=".55" stop-color="#b98cff" stop-opacity="0"/><stop offset=".75" stop-color="#b98cff" stop-opacity=".55"/><stop offset="1" stop-color="#b98cff" stop-opacity="0"/></radialGradient>`);
@@ -2058,6 +2188,7 @@ function avatarSVG(a){
   if(accS === 'couronne') L.push(`<path d="M34 20L36 4L43 12L50 0L57 12L64 4L66 20Z" fill="#e8c35a" stroke="#9a7420" stroke-width="1.2" stroke-linejoin="round"/><circle cx="50" cy="14" r="2.4" fill="#e5484d"/><circle cx="41" cy="16" r="1.6" fill="#3a6fd8"/><circle cx="59" cy="16" r="1.6" fill="#2f9a7a"/><path d="M38 6l1.5 2" stroke="#fff" stroke-width="1.4"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>`);
   // ---------- extras devant
   if(ex === 'cornes') L.push(`<path d="M34 22C28 16 27 6 30 0C32 8 36 14 40 17Z M66 22C72 16 73 6 70 0C68 8 64 14 60 17Z" fill="#c0392f" stroke="#7a1f2b" stroke-width="1"/>`);
+  L.push(...ovFront.reverse());
   if(ex === 'aureole') L.push(`<ellipse cx="50" cy="5" rx="15" ry="4" fill="none" stroke="#ffe27a" stroke-width="3"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2s" repeatCount="indefinite"/></ellipse>`);
   return `<svg class="avsvg" viewBox="0 0 100 100" aria-hidden="true"><defs>${defs.join('')}<clipPath id="${id}c"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#${id}c)">${L.slice(0, BG_END).join('')}<g transform="translate(50 60) scale(1.13) translate(-50 -60)">${L.slice(BG_END).join('')}</g></g></svg>`;
 }
@@ -2227,7 +2358,7 @@ const brand = sub => `<a class="brand" href="#caisses"><span class="brand-mark">
 // onglets masqués par l'admin (à la main ou par le calendrier)
 const tabHidden = k => !!(S.conf && S.conf.tabs && S.conf.tabs[k]);
 const navList = () => NAV.filter(([k]) => !tabHidden(k));
-async function loadConf(){ try{ S.conf = await rpc('casino_config'); }catch(e){ S.conf = S.conf || {tabs: {}}; } }
+async function loadConf(){ try{ S.conf = await rpc('casino_config'); avSetPieces(S.conf.avpieces); }catch(e){ S.conf = S.conf || {tabs: {}}; } }
 function tabClosed(main, k){
   const n = NAV.find(x => x[0] === k);
   main.innerHTML = `<div class="tabclosed"><div class="ic">${ic('clock')}</div><h1 class="page-title" style="font-size:40px">${n ? esc(n[2]) : 'Cet onglet'} : <em>fermé</em></h1>
@@ -2426,7 +2557,7 @@ function pCases(main){
     ${perm.length ? `<div class="cases">${perm.map(caseHTML).join('')}</div>` : groups.length ? '' : `<div class="empty">${ic('box')}<b>Aucun booster</b>L'admin n'a pas encore mis de booster en vente.</div>`}`;
   const W = S.conf && S.conf.wardrobe;
   if(W && W.enabled){
-    const picks = Object.keys(AV_SPECIAL).sort(() => Math.random() - .5).slice(0, 3);
+    const picks = avPieceKeys().sort(() => Math.random() - .5).slice(0, 3);
     const left = (S.cos && S.cos.items || []).filter(x => x.kind === 'avatar' && !x.owned && x.live !== false).length;
     main.insertAdjacentHTML('beforeend', `<h2 class="subhead">Garde-robe</h2><div class="cases"><article class="case" style="--cc:#8e5cd8">
       <div class="case-stage"><span class="case-tag">Pièces d'avatar${S.cos ? ' · ' + left + ' à trouver' : ''}</span><span class="case-price num"><span class="chip sm"></span>${fmt(W.price)}</span>
@@ -5068,6 +5199,9 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.3', date: '2026-12-15', title: 'Nouvelles pièces d\'avatar', items: [
+    ['spark', 'Des pièces inédites', 'L\'admin peut maintenant créer ses propres pièces d\'avatar : lunettes, chapeaux, auras, fonds animés, couleurs de peau ou de cheveux, et même des images. Elles tombent dans les boosters et la garde-robe comme les autres.'],
+    ['gift', 'Des cadeaux plus faciles', 'L\'admin peut offrir des jetons, une carte ou un objet à plusieurs joueurs d\'un coup. Ils s\'affichent à ta prochaine connexion.']]},
   {v: '5.2', date: '2026-12-15', title: 'Des saisons de deux semaines', items: [
     ['clock', 'Un rythme plus long', 'Une saison dure deux semaines. Construire et améliorer prend du temps (un chantier à la fois), les bâtiments montent jusqu\'au niveau 5 et jamais au-dessus de ton QG.'],
     ['spark', 'Recherche', 'Huit technologies à faire monter : production, attaque, défense, vitesse, formation, construction, renseignement et stockage.'],
@@ -5338,7 +5472,10 @@ async function loadAdmin(){
   S.ad = ad; S.ad.props = props || {reward: 200, items: []}; S.ad.opt = opt;
 }
 const isAdmin = () => S.who && S.who.role === 'admin';
-const ATABS = [['cartes','cards','Créateur de cartes'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges et cadres'],['missions','target','Missions'],['valid','check','Validations'],['propositions','spark','Propositions'],['horaires','clock','Onglets et horaires'],['prets','bank','Banque et prêts'],['roue','spark','Roue du jour'],['mini','pad','Mini-jeux et garde-robe'],['conquete','globe','Conquête'],['joueurs','users','Joueurs'],['doublons','eye','Doubles comptes'],['equipe','shield','Équipe'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
+const ATABS = [['cartes','cards','Créateur de cartes','Contenu'],['caisses','box','Caisses'],['saisons','snow','Saisons'],['objets','crown','Badges, cadres et avatars'],['missions','target','Missions'],
+  ['joueurs','users','Joueurs','Joueurs'],['offrir','gift','Offrir'],['valid','check','Validations'],['propositions','spark','Propositions'],['doublons','eye','Doubles comptes'],
+  ['prets','bank','Banque et prêts','Jeux et économie'],['roue','spark','Roue du jour'],['mini','pad','Mini-jeux et garde-robe'],['conquete','globe','Conquête'],['horaires','clock','Onglets et horaires'],
+  ['equipe','shield','Équipe','Système'],['reseau','wifi','Réseau'],['reglages','cog','Réglages']];
 // un créateur ne voit que le créateur de cartes ; l'onglet Équipe est réservé au code admin principal
 const tabs = () => !S.who ? [] : !isAdmin() ? ATABS.slice(0, 1) : ATABS.filter(t => (t[0] !== 'equipe' || S.who.owner) && (t[0] !== 'reseau' || (S.who.owner && ON_PI)));
 function adminOut(){ S.admin = null; S.who = null; S.ad = null; S.atab = 'cartes'; ss('casino_admin', null); }
@@ -5354,7 +5491,7 @@ function renderAdminShell(){
   if(S.who && !tabs().some(t => t[0] === S.atab)) S.atab = 'cartes';
   root.innerHTML = `<div class="shell" data-kind="admin">
     <aside class="side">${brand('administration')}
-      <nav class="nav">${S.admin ? tabs().map(([k,i,l]) => `<a href="#admin" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
+      <nav class="nav">${S.admin ? tabs().map(([k,i,l,h]) => `${h && tabs().length > 1 ? `<div class="nav-h">${h}</div>` : ''}<a href="#admin" data-t="${k}">${ic(i)}${l}<span class="badge hidden" data-cl="${k}"></span></a>`).join('') : ''}</nav>
       <div class="foot">${S.who ? `<small class="muted" style="padding:0 12px 6px;display:block">Connecté : ${esc(S.who.name)}${isAdmin() ? '' : ' (créateur)'}</small>` : ''}${S.admin ? `<button id="alo">${ic('out')}Quitter l'admin</button>` : ''}<a href="#caisses">${ic('left')}Retour au casino</a></div></aside>
     <div class="content"><div class="topbar">${brand('admin')}<div class="grow"></div><a class="btn ghost sm" href="#caisses">${ic('left')}Casino</a></div>
       <main id="main"></main></div></div>`;
@@ -5384,7 +5521,7 @@ function adminView(){
   const tl = tabs();
   main.innerHTML = `${tl.length > 1 ? `<div class="filters admin-tabs" style="margin-bottom:24px">${tl.map(([k,,l]) => `<button class="pill ${t === k ? 'on' : ''}" data-at="${k}">${l}${k === 'valid' && nc ? ` <span class="badge">${nc}</span>` : ''}${k === 'propositions' && np ? ` <span class="badge">${np}</span>` : ''}</button>`).join('')}</div>` : ''}<div id="av"></div>`;
   $$('[data-at]', main).forEach(x => x.onclick = () => { S.atab = x.dataset.at; adminView(); });
-  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
+  ({cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, offrir: aGive, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
 }
 
@@ -5712,61 +5849,251 @@ function aSeasons(av, edit){
 }
 
 /* ---------- badges et cadres (admin) ---------- */
+const AV_SLOTS = {acc: 'Accessoire', mask: 'Masque', extra: 'Effet', bg: 'Fond', top: 'Tenue', hair: 'Coupe', hc: 'Couleur des cheveux', eyes: 'Yeux', skin: 'Peau'};
+const AV_TPLS = {
+  color: [['uni', 'Couleur unie'], ['degrade', 'Dégradé'], ['anime', 'Dégradé animé'], ['brillant', 'Métal brillant']],
+  bg: [['uni', 'Couleur unie'], ['degrade', 'Dégradé'], ['anime', 'Dégradé animé'], ['particules', 'Bulles'], ['rayons', 'Rayons'], ['image', 'Image importée']],
+  over: [['lunettes', 'Lunettes'], ['chapeau', 'Haut-de-forme'], ['bandeau', 'Bandeau'], ['casque', 'Casque'], ['bandana', 'Bandana'], ['loup', 'Loup de bal'], ['aureole', 'Auréole'], ['cornes', 'Cornes'], ['particules', 'Étincelles'], ['image', 'Image importée']]};
+const avSlotKind = s => s === 'bg' ? 'bg' : ['mask', 'acc', 'extra'].includes(s) ? 'over' : 'color';
+const AV_SWATCH = ['#d6b67a', '#f4f1ea', '#1b1a20', '#a9adba', '#e5484d', '#e8742c', '#ffd84a', '#2fa36b', '#3fc6d8', '#3f6fd1', '#8e5cd8', '#f28bb4'];
+const AV_SAMPLE = {body: 1, skin: 4, face: 1, eyes: 4, ec: 3, brows: 1, mouth: 1, cheeks: 1, hair: 7, hc: 5, mask: 0, acc: 0, top: 3, tc: 8, bg: 9, extra: 0};
+// image importée → data URL WebP carrée de 256 px au plus (assez léger pour être envoyé à tous les joueurs)
+function imgToData(file){
+  return new Promise((res, rej) => {
+    if(!/^image\//.test(file.type)) return rej(new Error('Ce fichier n\'est pas une image'));
+    const r = new FileReader(); r.onerror = () => rej(new Error('Lecture impossible'));
+    r.onload = () => { const im = new Image(); im.onerror = () => rej(new Error('Image illisible'));
+      im.onload = () => {
+        for(const [max, q] of [[256, .9], [200, .8], [160, .7], [128, .6]]){
+          const k = Math.min(1, max / Math.max(im.naturalWidth || max, im.naturalHeight || max)), w = Math.max(1, Math.round((im.naturalWidth || max) * k)), h = Math.max(1, Math.round((im.naturalHeight || max) * k));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+          let u = cv.toDataURL('image/webp', q); if(!u.startsWith('data:image/webp')) u = cv.toDataURL('image/png');
+          if(u.length < 150000) return res(u);
+        }
+        rej(new Error('Image trop lourde, même réduite'));
+      };
+      im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
+function dlJSON(name, obj){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const fileSlug = s => (s || 'piece').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'piece';
+
 async function aCosmetics(av, edit){
-  if(!S.ad.cosmetics){ av.innerHTML = SKEL; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); }catch(e){ return toast(e.message, 'err'); } }
+  if(!S.ad.cosFull){ av.innerHTML = SKEL; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); S.ad.cosFull = true; }catch(e){ return toast(e.message, 'err'); } }
   const list = S.ad.cosmetics, cases = S.ad.cases || [];
+  list.forEach(c => { if(c.kind === 'avatar' && c.def) AV_CUSTOM[c.style] = c; });
   const x = edit || {id: null, kind: 'cadre', name: '', description: '', rarity: 'legendaire', style: 'or', color: '#d6b67a', pack_rate: 0.5, case_ids: [], daily_rate: 0, starts_at: null, ends_at: null, active: true};
   const opts = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(Array.isArray(l) ? l[1] : l)}</option>`).join('');
+  // pièce créée : emplacement + dessin (brouillon tant qu'on n'enregistre pas)
+  let mode = x.kind === 'avatar' && x.def ? 'custom' : 'game';
+  let slot = x.def ? x.style.split(':')[0] : 'acc';
+  let dr = x.def ? {...x.def} : {tpl: 'lunettes', c1: '#d6b67a', c2: '#8e5cd8', x: 50, y: 47, s: 100, r: 0, back: false, base: 0};
+  const filt = S.cosF || 'all';
+  const shown = list.filter(c => filt === 'all' || c.kind === filt);
   av.innerHTML = `<div class="creator eq">
     <form class="panel" id="cof"><h2 style="font-size:30px;margin-bottom:6px">${x.id ? 'Modifier l\'objet' : 'Nouvel objet de profil'}</h2>
-      <p class="muted" style="margin-bottom:18px">Un badge s'affiche à côté du pseudo, un cadre autour de l'avatar, une pièce d'avatar se porte sur le perso du joueur, dans le profil et le classement. Chaque joueur ne peut l'obtenir qu'une fois. Garde des chances très basses : 0,5 % par booster, c'est environ un booster sur 200.</p>
+      <p class="muted" style="margin-bottom:18px">Un badge s'affiche à côté du pseudo, un cadre autour de l'avatar, une pièce d'avatar se porte sur le perso du joueur. Tu peux prendre une pièce du jeu ou <b>créer la tienne</b> à partir d'un gabarit ou d'une image. Chaque joueur ne peut l'obtenir qu'une fois.</p>
       <div class="cosprev" id="copv"></div>
       <div class="two"><label class="field"><span>Type</span><select class="inp" name="kind">${opts({cadre: 'Cadre d\'avatar', badge: 'Badge', avatar: 'Pièce d\'avatar'}, x.kind)}</select></label>
         <label class="field"><span>Rareté</span><select class="inp" name="rarity">${COS_RAR.map(r => `<option value="${r}" ${r === x.rarity ? 'selected' : ''}>${RAR[r].l}</option>`).join('')}</select></label></div>
+      <div class="seg hidden" id="comode" style="margin-bottom:14px"><button type="button" data-cm="game">Pièce du jeu</button><button type="button" data-cm="custom">${ic('spark')}Créer ma pièce</button></div>
+      <div id="pz"></div>
       <label class="field"><span>Nom</span><input class="inp" name="name" required maxlength="40" value="${esc(x.name)}" placeholder="Cadre de Noël"></label>
       <label class="field"><span>Phrase (facultatif)</span><input class="inp" name="description" maxlength="140" value="${esc(x.description || '')}" placeholder="Seuls les plus chanceux l'ont eu."></label>
-      <div class="two"><label class="field"><span>Apparence</span><select class="inp" name="style" id="costy"></select></label>
-        <label class="field"><span>Couleur</span><input class="inp" name="color" type="color" value="${esc(x.color)}" style="height:46px;padding:4px"></label></div>
+      <div class="two" id="costyrow"><label class="field"><span>Apparence</span><select class="inp" name="style" id="costy"></select></label>
+        <label class="field" id="cocol"><span>Couleur</span><input class="inp" name="color" type="color" value="${esc(x.color)}" style="height:46px;padding:4px"></label></div>
+      <details class="pz-more" ${x.id ? '' : 'open'}><summary>Comment l'obtenir</summary>
+      <p class="muted" style="font-size:13px;margin:8px 0 12px">Garde des chances très basses : 0,5 % par booster, c'est environ un booster sur 200. Mets 0 aux deux pour un objet qu'on ne peut recevoir qu'en cadeau.</p>
       <div class="two"><label class="field"><span>Chance par booster ouvert (%)</span><input class="inp num" name="pack_rate" type="number" min="0" max="100" step="0.01" value="${+x.pack_rate}"></label>
         <label class="field"><span>Chance au bonus du jour (%)</span><input class="inp num" name="daily_rate" type="number" min="0" max="100" step="0.01" value="${+x.daily_rate}"></label></div>
       <label class="field"><span>Boosters concernés (aucun coché = tous)</span><div class="filters" style="flex-wrap:wrap">${cases.map(c => `<label class="pill"><input type="checkbox" name="case" value="${c.id}" ${(x.case_ids || []).includes(c.id) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('') || '<span class="muted">Aucun booster</span>'}</div></label>
       <p class="muted" style="font-size:13px;margin:-4px 0 12px">Événement : l'objet ne peut tomber qu'entre ces deux dates. Laisse vide pour qu'il tombe toute l'année.</p>
       <div class="two"><label class="field"><span>Début de l'événement</span><input class="inp" name="starts_at" type="datetime-local" value="${x.starts_at ? localInput(x.starts_at) : ''}"></label>
-        <label class="field"><span>Fin de l'événement</span><input class="inp" name="ends_at" type="datetime-local" value="${x.ends_at ? localInput(x.ends_at) : ''}"></label></div>
-      <label class="row" style="gap:10px;margin-bottom:16px"><input type="checkbox" name="active" ${x.active ? 'checked' : ''}> Actif (décoché : ne tombe plus et disparaît des objets à gagner, mais ceux qui l'ont le gardent)</label>
-      <div class="row"><button class="btn brass">${x.id ? 'Enregistrer' : 'Créer l\'objet'}</button>${x.id ? `<button type="button" class="btn ghost" id="conew">${ic('plus')}Nouveau</button><button type="button" class="btn ghost" id="cogive">${ic('gift')}Offrir à un joueur</button><button type="button" class="btn danger" id="codel">Supprimer</button>` : ''}</div>
+        <label class="field"><span>Fin de l'événement</span><input class="inp" name="ends_at" type="datetime-local" value="${x.ends_at ? localInput(x.ends_at) : ''}"></label></div></details>
+      <label class="row" style="gap:10px;margin:14px 0 16px"><input type="checkbox" name="active" ${x.active ? 'checked' : ''}> Actif (décoché : ne tombe plus, mais ceux qui l'ont le gardent)</label>
+      <div class="row" style="flex-wrap:wrap"><button class="btn brass">${x.id ? 'Enregistrer' : 'Créer l\'objet'}</button>${x.id ? `<button type="button" class="btn ghost" id="cogive">${ic('gift')}Offrir</button><button type="button" class="btn ghost" id="conew">${ic('plus')}Nouveau</button><button type="button" class="btn danger" id="codel">Supprimer</button>` : ''}</div>
     </form>
-    <div><h2 style="font-size:30px;margin-bottom:14px">Objets <span class="muted" style="font-weight:500">${list.length}</span></h2>
-      <div class="alist">${list.map(c => `<div class="aitem" style="${c.active ? '' : 'opacity:.55'}">${c.kind === 'badge' ? badgeHTML(c, 'lg') : c.kind === 'avatar' ? avHTML('', null, 46, avWith(c, AV_DEFAULT)) : avHTML('A', c, 46)}
-        <div class="t"><b>${esc(c.name)}</b><small>${cosKind(c)} ${RAR[c.rarity] ? RAR[c.rarity].l.toLowerCase() : ''} · ${esc(cosSource(c))} · ${c.holders} joueur${c.holders > 1 ? 's' : ''}</small></div>
-        <button class="btn ghost sm" data-e="${c.id}">Modifier</button></div>`).join('') || '<div class="empty"><b>Aucun objet</b>Crée le premier cadre ou badge à gauche.</div>'}</div></div></div>`;
-  const f = $('#cof', av), sty = $('#costy', av);
-  const fillStyles = () => { const k = f.kind.value, cur = sty.value || x.style; sty.innerHTML = opts(k === 'badge' ? BADGE_ICONS : k === 'avatar' ? Object.fromEntries(Object.entries(AV_SPECIAL).map(([id, v]) => [id, v[1]])) : FRAME_STYLES, cur); if(!sty.value) sty.selectedIndex = 0; };
-  const prev = () => { const it = {kind: f.kind.value, style: sty.value, color: f.color.value, rarity: f.rarity.value, name: f.name.value || 'Aperçu'};
-    $('#copv', av).innerHTML = `${it.kind === 'badge' ? badgeHTML(it, 'lg') + badgeHTML(it) : it.kind === 'avatar' ? avHTML('', null, 72, avWith(it, AV_DEFAULT)) + avHTML('', null, 32, avWith(it, AV_DEFAULT)) : avHTML('A', it, 72) + avHTML('A', it, 32)}<span class="muted">Aperçu dans le profil et dans le classement</span>`; };
-  fillStyles(); prev();
-  f.kind.onchange = () => { fillStyles(); prev(); };
-  f.oninput = prev;
+    <div><div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px"><h2 style="font-size:30px">Objets <span class="muted" style="font-weight:500">${list.length}</span></h2>
+        <label class="btn ghost sm" title="Importer une pièce exportée (.json)">${ic('plus')}Importer une pièce<input type="file" accept=".json,application/json" id="coimp" hidden></label></div>
+      <div class="filters" style="margin-bottom:12px">${[['all', 'Tout'], ['avatar', 'Pièces d\'avatar'], ['cadre', 'Cadres'], ['badge', 'Badges']].map(([k, l]) => `<button class="pill ${filt === k ? 'on' : ''}" data-cf="${k}">${l} · ${k === 'all' ? list.length : list.filter(c => c.kind === k).length}</button>`).join('')}</div>
+      <div class="alist">${shown.map(c => `<div class="aitem ${x.id === c.id ? 'sel' : ''}" style="${c.active ? '' : 'opacity:.55'}">${c.kind === 'badge' ? badgeHTML(c, 'lg') : c.kind === 'avatar' ? avHTML('', null, 46, avWith(c, AV_DEFAULT)) : avHTML('A', c, 46)}
+        <div class="t"><b>${esc(c.name)}${c.def ? ' <span class="pill" style="padding:1px 8px;font-size:11px">créée</span>' : ''}</b><small>${cosKind(c)} ${RAR[c.rarity] ? RAR[c.rarity].l.toLowerCase() : ''} · ${esc(cosSource(c))} · ${c.holders} joueur${c.holders > 1 ? 's' : ''}</small></div>
+        <button class="ibtn" data-g="${c.id}" title="Offrir">${ic('gift')}</button><button class="btn ghost sm" data-e="${c.id}">Modifier</button></div>`).join('') || '<div class="empty"><b>Aucun objet</b>Crée le premier à gauche.</div>'}</div></div></div>`;
+  const f = $('#cof', av), sty = $('#costy', av), pz = $('#pz', av);
+  const fillStyles = () => { const k = f.kind.value, cur = sty.value || x.style; sty.innerHTML = opts(k === 'badge' ? BADGE_ICONS : k === 'avatar' ? Object.fromEntries(Object.entries(AV_SPECIAL).map(([id, v]) => [id, `${AV_SLOTS[v[0]] || v[0]} · ${v[1]}`])) : FRAME_STYLES, cur); if(!sty.value) sty.selectedIndex = 0; };
+  const draftKey = () => slot + ':' + AV_DRAFT;
+  const custom = () => f.kind.value === 'avatar' && mode === 'custom';
+  const tryOn = (base, t) => { const d = t ? {...dr, ...t} : dr, k = t ? `${slot}:${t.tpl}__t` : draftKey(); AV_CUSTOM[k] = {def: d}; return {...base, [slot]: k.split(':')[1]}; };
+  const prev = () => {
+    const it = {kind: f.kind.value, style: sty.value, color: f.color.value, rarity: f.rarity.value, name: f.name.value || 'Aperçu'};
+    $('#copv', av).innerHTML = custom() ? `${avHTML('', null, 104, tryOn(AV_DEFAULT))}${avHTML('', null, 104, tryOn(AV_SAMPLE))}${avHTML('', null, 36, tryOn(AV_DEFAULT))}<span class="muted">Aperçu sur deux persos et en petit (classement)</span>`
+      : `${it.kind === 'badge' ? badgeHTML(it, 'lg') + badgeHTML(it) : it.kind === 'avatar' ? avHTML('', null, 72, avWith(it, AV_DEFAULT)) + avHTML('', null, 32, avWith(it, AV_DEFAULT)) : avHTML('A', it, 72) + avHTML('A', it, 32)}<span class="muted">Aperçu dans le profil et dans le classement</span>`; };
+  const setTpl = t => { dr.tpl = t; const p = AV_TPL_POS[t]; if(avSlotKind(slot) === 'over' && p){ dr.x = p[0]; dr.y = p[1]; dr.s = 100; dr.r = 0; } };
+  const pzHTML = () => {
+    const k = avSlotKind(slot), tpls = AV_TPLS[k], base = {hair: AVF.hair, eyes: AVF.eyes, top: AVF.top}[slot];
+    const col = (key, label) => `<div class="field"><span>${label}</span><div class="pz-col"><input type="color" class="inp" data-pc="${key}" value="${esc(dr[key] || '#d6b67a')}"><div class="pz-sw">${AV_SWATCH.map(c => `<button type="button" data-sw="${key}:${c}" style="background:${c}" title="${c}"></button>`).join('')}</div></div></div>`;
+    const rng = (key, label, min, max, unit = '') => `<label class="pz-rng"><span>${label}</span><input type="range" min="${min}" max="${max}" step="1" data-pr="${key}" value="${+dr[key] || 0}"><b data-pv="${key}">${Math.round(+dr[key] || 0)}${unit}</b></label>`;
+    return `<div class="pz">
+      <div class="pz-h">1. Où se porte la pièce</div>
+      <div class="pz-slots">${Object.entries(AV_SLOTS).map(([s, l]) => `<button type="button" class="pill ${s === slot ? 'on' : ''}" data-ps="${s}">${l}</button>`).join('')}</div>
+      <div class="pz-h">2. Gabarit</div>
+      <div class="pz-tpl">${tpls.map(([t, l]) => `<button type="button" class="${dr.tpl === t ? 'on' : ''}" data-pt="${t}">${avHTML('', null, 58, tryOn(AV_DEFAULT, {tpl: t, ...(k === 'over' && AV_TPL_POS[t] ? {x: AV_TPL_POS[t][0], y: AV_TPL_POS[t][1], s: 100, r: 0} : {}), img: t === 'image' ? dr.img : undefined}))}<span>${l}</span></button>`).join('')}</div>
+      ${base ? `<label class="field"><span>Forme de base</span><select class="inp" data-pb>${base.map((n, i) => `<option value="${i}" ${+dr.base === i ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : ''}
+      ${dr.tpl === 'image' ? `<label class="pz-drop" id="pzdrop">${dr.img ? `<img src="${dr.img}" alt="">` : ic('image')}<span><b>${dr.img ? 'Changer l\'image' : 'Importer une image'}</b><small>PNG, WebP, JPEG ou SVG. Fond transparent conseillé. Elle sera réduite à 256 px.</small></span><input type="file" accept="image/*" hidden id="pzimg"></label>` : ''}
+      <div class="pz-h">3. Couleurs</div>
+      <div class="two">${col('c1', dr.tpl === 'image' ? 'Couleur de fond' : 'Couleur principale')}${['uni', 'brillant'].includes(dr.tpl) && k !== 'over' ? '' : col('c2', 'Couleur secondaire')}</div>
+      ${k === 'over' ? `<div class="pz-h">4. Position</div><div class="pz-rngs">${rng('x', 'Gauche ↔ droite', -10, 110)}${rng('y', 'Haut ↕ bas', -10, 110)}${rng('s', 'Taille', 10, 300, ' %')}${rng('r', 'Rotation', -180, 180, '°')}</div>
+        <label class="row" style="gap:10px;margin:6px 0 4px"><input type="checkbox" data-pk ${dr.back ? 'checked' : ''}> Derrière le perso (comme des ailes ou une aura)</label>` : ''}
+      <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn ghost sm" id="pzexp">Exporter la pièce (.json)</button></div>
+    </div>`; };
+  const bindPz = () => {
+    $$('[data-ps]', pz).forEach(b => b.onclick = () => { slot = b.dataset.ps; const ok = AV_TPLS[avSlotKind(slot)].map(t => t[0]); if(!ok.includes(dr.tpl)) setTpl(ok[0]); else setTpl(dr.tpl); drawPz(); });
+    $$('[data-pt]', pz).forEach(b => b.onclick = () => { setTpl(b.dataset.pt); drawPz(); if(dr.tpl === 'image' && !dr.img) $('#pzimg', pz).click(); });
+    $$('[data-pc]', pz).forEach(i => { i.oninput = () => { dr[i.dataset.pc] = i.value; prev(); }; i.onchange = drawPz; });
+    $$('[data-sw]', pz).forEach(b => b.onclick = () => { const [k, c] = b.dataset.sw.split(':'); dr[k] = c; drawPz(); });
+    $$('[data-pr]', pz).forEach(i => i.oninput = () => { dr[i.dataset.pr] = +i.value; $(`[data-pv=${i.dataset.pr}]`, pz).textContent = i.value + ({s: ' %', r: '°'}[i.dataset.pr] || ''); prev(); });
+    if($('[data-pb]', pz)) $('[data-pb]', pz).onchange = e => { dr.base = +e.target.value; drawPz(); };
+    if($('[data-pk]', pz)) $('[data-pk]', pz).onchange = e => { dr.back = e.target.checked; prev(); };
+    const img = $('#pzimg', pz);
+    const take = async file => { try{ dr.img = await imgToData(file); toast(`Image importée (${Math.round(dr.img.length * .75 / 1024)} ko)`); drawPz(); }catch(err){ toast(err.message, 'err'); } };
+    if(img){ img.onchange = () => img.files[0] && take(img.files[0]);
+      const z = $('#pzdrop', pz); z.ondragover = e => { e.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over');
+      z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); const fl = e.dataTransfer.files[0]; if(fl) take(fl); }; }
+    $('#pzexp', pz).onclick = () => dlJSON(`piece-${fileSlug(f.name.value)}.json`, {type: 'casino-piece', v: 1, name: f.name.value, description: f.description.value, rarity: f.rarity.value, slot, def: dr});
+  };
+  const drawPz = () => { const on = custom(); $('#comode', av).classList.toggle('hidden', f.kind.value !== 'avatar');
+    $$('[data-cm]', av).forEach(b => b.classList.toggle('on', b.dataset.cm === mode));
+    $('#costyrow', av).classList.toggle('hidden', on); $('#cocol', av).classList.toggle('hidden', f.kind.value === 'avatar');
+    pz.innerHTML = on ? pzHTML() : ''; if(on) bindPz(); prev(); };
+  fillStyles(); drawPz();
+  $$('[data-cm]', av).forEach(b => b.onclick = () => { mode = b.dataset.cm; drawPz(); });
+  f.kind.onchange = () => { fillStyles(); drawPz(); };
+  f.oninput = e => { if(!e.target.closest('#pz')) prev(); };
   f.onsubmit = async e => {
     e.preventDefault(); const fd = new FormData(f);
     const iso = v => v ? new Date(v).toISOString() : null;
-    const d = {id: x.id, kind: fd.get('kind'), name: fd.get('name'), description: fd.get('description'), rarity: fd.get('rarity'), style: fd.get('style'), color: fd.get('color'),
+    if(custom() && dr.tpl === 'image' && !dr.img) return toast('Importe une image pour ce gabarit.', 'err');
+    const d = {id: x.id, kind: fd.get('kind'), name: fd.get('name'), description: fd.get('description'), rarity: fd.get('rarity'), style: custom() ? null : fd.get('style'), color: fd.get('color') || '#d6b67a',
       pack_rate: fd.get('pack_rate'), daily_rate: fd.get('daily_rate'), case_ids: fd.getAll('case'), starts_at: iso(fd.get('starts_at')), ends_at: iso(fd.get('ends_at')), active: fd.get('active') === 'on'};
-    try{ const id = await adminRpc('casino_admin_save_cosmetic', {d}); toast('Objet enregistré'); S.ad.cosmetics = null; await aCosmetics(av); aCosmetics(av, S.ad.cosmetics.find(c => c.id === id)); }
+    if(custom()){ d.slot = slot; d.def = dr; }
+    try{ const id = await adminRpc('casino_admin_save_cosmetic', {d}); toast('Objet enregistré'); S.ad.cosFull = false; loadConf(); await aCosmetics(av); aCosmetics(av, S.ad.cosmetics.find(c => c.id === id)); }
     catch(err){ toast(err.message, 'err'); }
   };
-  $$('[data-e]', av).forEach(b => b.onclick = () => aCosmetics(av, list.find(c => c.id === b.dataset.e)));
+  $$('[data-e]', av).forEach(b => b.onclick = () => { aCosmetics(av, list.find(c => c.id === b.dataset.e)); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  $$('[data-g]', av).forEach(b => b.onclick = () => goGive({what: 'cos', cos: b.dataset.g}));
+  $$('[data-cf]', av).forEach(b => b.onclick = () => { S.cosF = b.dataset.cf; aCosmetics(av, edit); });
+  $('#coimp', av).onchange = async e => {
+    const fl = e.target.files[0]; if(!fl) return;
+    try{ const j = JSON.parse(await fl.text());
+      if(!j || j.type !== 'casino-piece' || !AV_SLOTS[j.slot] || !j.def) throw new Error('Ce fichier n\'est pas une pièce d\'avatar exportée');
+      aCosmetics(av, {id: null, kind: 'avatar', name: String(j.name || '').slice(0, 40), description: String(j.description || '').slice(0, 140), rarity: COS_RAR.includes(j.rarity) ? j.rarity : 'legendaire',
+        style: j.slot + ':import', def: j.def, color: '#d6b67a', pack_rate: 0, case_ids: [], daily_rate: 0, active: true});
+      toast('Pièce importée : vérifie-la puis clique sur « Créer l\'objet ».');
+    }catch(err){ toast(err.message || 'Fichier illisible', 'err'); }
+  };
   if($('#conew', av)) $('#conew', av).onclick = () => aCosmetics(av);
-  if($('#cogive', av)) $('#cogive', av).onclick = async () => {
-    const r = await ask(`Offrir « ${x.name} »`, [{type: 'select', name: 'pl', label: 'Joueur', options: (S.ad.players || []).map(p => ({v: p.id, l: p.pseudo}))}], 'Offrir');
-    if(!r) return;
-    try{ await adminRpc('casino_admin_give_cosmetic', {p_player: r.pl, p_id: x.id}); toast('Objet offert. Le joueur le découvrira à sa prochaine connexion.'); S.ad.cosmetics = null; await aCosmetics(av); aCosmetics(av, S.ad.cosmetics.find(c => c.id === x.id)); }
-    catch(err){ toast(err.message, 'err'); }
-  };
+  if($('#cogive', av)) $('#cogive', av).onclick = () => goGive({what: 'cos', cos: x.id});
   if($('#codel', av)) $('#codel', av).onclick = async () => {
     if(!await ask('Supprimer cet objet ?', [{type: 'info', label: `« ${esc(x.name)} » sera retiré à tous les joueurs qui l'ont (${x.holders}). Pour seulement arrêter les tirages, décoche « Actif ».`}], 'Supprimer', true)) return;
-    try{ await adminRpc('casino_admin_delete_cosmetic', {p_id: x.id}); toast('Objet supprimé'); S.ad.cosmetics = null; aCosmetics(av); }catch(err){ toast(err.message, 'err'); }
+    try{ await adminRpc('casino_admin_delete_cosmetic', {p_id: x.id}); delete AV_CUSTOM[x.style]; toast('Objet supprimé'); S.ad.cosFull = false; loadConf(); aCosmetics(av); }catch(err){ toast(err.message, 'err'); }
   };
+}
+
+/* ---------- offrir (admin) : jetons, carte ou objet à un ou plusieurs joueurs, avec aperçu ---------- */
+function goGive(pre){ const g = S.give || {}; S.give = {...g, ...pre, to: pre.to ? new Set(pre.to) : g.to || new Set()}; S.atab = 'offrir'; adminView(); }
+async function adminAvatars(){
+  if(S.adAvs && Date.now() - S.adAvs < 60000) return;
+  try{ const r = await adminRpc('casino_admin_avatars'); Object.entries(r || {}).forEach(([p, v]) => S.avs[p] = v); S.adAvs = Date.now(); }catch(e){}
+}
+async function aGive(av){
+  const g = S.give = S.give || {};
+  g.to = g.to || new Set(); g.what = g.what || 'coins'; if(g.amount == null) g.amount = 100; if(g.reason == null) g.reason = 'Cadeau de l\'admin';
+  g.q = g.q || ''; g.cq = g.cq || ''; g.cr = g.cr || '';
+  if(!S.ad.cosFull){ av.innerHTML = SKEL; try{ S.ad.cosmetics = await adminRpc('casino_admin_cosmetics'); S.ad.cosFull = true; S.ad.cosmetics.forEach(c => { if(c.kind === 'avatar' && c.def) AV_CUSTOM[c.style] = c; }); }catch(e){ S.ad.cosmetics = []; } }
+  await adminAvatars();
+  const pl = S.ad.players || [], cards = S.ad.cards || [], cos = S.ad.cosmetics || [];
+  [...g.to].forEach(id => { if(!pl.some(p => p.id === id)) g.to.delete(id); });
+  av.innerHTML = `<div class="eyebrow">Cadeaux</div><h1 class="page-title" style="font-size:36px">Offrir <em>quelque chose</em></h1>
+    <p class="page-sub" style="margin-bottom:22px">Choisis un ou plusieurs joueurs, puis ce que tu leur offres : des jetons, une carte ou un objet de profil. Ils le verront à leur prochaine connexion.</p>
+    <div class="gv">
+      <section class="panel"><div class="gv-h"><span class="gv-n">1</span><h2>À qui ?</h2><span class="muted" id="gvcount"></span></div>
+        <div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap"><div class="gv-search grow">${ic('search')}<input class="inp" id="gvq" placeholder="Chercher un joueur" value="${esc(g.q)}"></div>
+          <button class="btn ghost sm" id="gvall">Toute la classe</button><button class="btn ghost sm" id="gvnone">Aucun</button></div>
+        <div class="gv-pl" id="gvpl"></div></section>
+      <section class="panel"><div class="gv-h"><span class="gv-n">2</span><h2>Quoi ?</h2></div>
+        <div class="seg" style="margin-bottom:16px">${[['coins', 'coins', 'Jetons'], ['card', 'cards', 'Une carte'], ['cos', 'crown', 'Un objet']].map(([k, i, l]) => `<button type="button" data-gw="${k}" class="${g.what === k ? 'on' : ''}">${ic(i)}${l}</button>`).join('')}</div>
+        <div id="gvwhat"></div></section>
+    </div>
+    <section class="panel gv-sum"><div class="gv-h"><span class="gv-n">3</span><h2>Vérifie et offre</h2></div><div id="gvsum"></div></section>`;
+  const drawPl = () => {
+    const q = g.q.trim().toLowerCase(), list = pl.filter(p => !q || p.pseudo.toLowerCase().includes(q));
+    $('#gvpl', av).innerHTML = list.map(p => `<button type="button" class="gv-p ${g.to.has(p.id) ? 'on' : ''} ${p.banned ? 'ban' : ''}" data-gp="${p.id}">${avHTML(p.pseudo, null, 44)}<span><b>${esc(p.pseudo)}</b><small class="num">${fmt(p.coins)} jetons · ${p.uniq} cartes</small></span><i>${ic('check')}</i></button>`).join('')
+      || `<div class="empty" style="grid-column:1/-1"><b>${pl.length ? 'Aucun joueur trouvé' : 'Aucun joueur inscrit'}</b></div>`;
+    $('#gvcount', av).textContent = g.to.size ? `${g.to.size} sélectionné${g.to.size > 1 ? 's' : ''}` : '';
+    $$('[data-gp]', av).forEach(b => b.onclick = () => { const id = b.dataset.gp; g.to.has(id) ? g.to.delete(id) : g.to.add(id); b.classList.toggle('on'); $('#gvcount', av).textContent = g.to.size ? `${g.to.size} sélectionné${g.to.size > 1 ? 's' : ''}` : ''; drawSum(); });
+  };
+  const thing = () => g.what === 'card' ? cards.find(c => c.id === g.card) : g.what === 'cos' ? cos.find(c => c.id === g.cos) : null;
+  const drawWhat = () => {
+    const w = $('#gvwhat', av);
+    if(g.what === 'coins'){
+      w.innerHTML = `<label class="field"><span>Jetons par joueur (négatif pour retirer)</span><input class="inp num gv-amt" id="gva" type="number" step="1" value="${+g.amount}"></label>
+        <div class="filters" style="margin:-4px 0 14px;flex-wrap:wrap">${[50, 100, 250, 500, 1000, 5000, -100].map(n => `<button type="button" class="pill ${+g.amount === n ? 'on' : ''}" data-ga="${n}">${n > 0 ? '+' : ''}${fmt(n)}</button>`).join('')}</div>
+        <label class="field"><span>Raison, visible dans leur historique</span><input class="inp" id="gvr" maxlength="80" value="${esc(g.reason)}"></label>`;
+      $('#gva', w).oninput = e => { g.amount = Math.trunc(+e.target.value || 0); $$('[data-ga]', w).forEach(b => b.classList.toggle('on', +b.dataset.ga === g.amount)); drawSum(); };
+      $$('[data-ga]', w).forEach(b => b.onclick = () => { g.amount = +b.dataset.ga; drawWhat(); drawSum(); });
+      $('#gvr', w).oninput = e => { g.reason = e.target.value; };
+    } else if(g.what === 'card'){
+      const q = g.cq.trim().toLowerCase(), list = cards.filter(c => (!g.cr || c.rarity === g.cr) && (!q || (c.name + ' ' + (c.prof || '') + ' ' + (c.prof2 || '')).toLowerCase().includes(q)));
+      w.innerHTML = cards.length ? `<div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><div class="gv-search grow">${ic('search')}<input class="inp" id="gvcq" placeholder="Nom ou prof" value="${esc(g.cq)}"></div></div>
+        <div class="filters" style="margin-bottom:12px;flex-wrap:wrap"><button type="button" class="pill ${g.cr ? '' : 'on'}" data-gr="">Toutes</button>${Object.keys(RAR).map(r => `<button type="button" class="pill ${g.cr === r ? 'on' : ''}" data-gr="${r}">${RAR[r].l}</button>`).join('')}</div>
+        <div class="gv-cards">${list.map(c => `<button type="button" class="gv-c ${g.card === c.id ? 'on' : ''}" data-gc="${c.id}" >${cardHTML(c)}</button>`).join('') || '<div class="empty"><b>Aucune carte</b></div>'}</div>`
+        : `<div class="empty">${ic('cards')}<b>Aucune carte</b>Crée d'abord des cartes dans le créateur.</div>`;
+      if(!cards.length) return;
+      const cq = $('#gvcq', w); cq.oninput = () => { g.cq = cq.value; const pos = cq.selectionStart; drawWhat(); const n = $('#gvcq', av); n.focus(); n.setSelectionRange(pos, pos); };
+      $$('[data-gr]', w).forEach(b => b.onclick = () => { g.cr = b.dataset.gr; drawWhat(); });
+      $$('[data-gc]', w).forEach(b => b.onclick = () => { g.card = b.dataset.gc; $$('[data-gc]', w).forEach(x => x.classList.toggle('on', x === b)); drawSum(); });
+    } else {
+      w.innerHTML = cos.length ? `<div class="gv-cos">${cos.map(c => `<button type="button" class="gv-o ${g.cos === c.id ? 'on' : ''} ${c.active ? '' : 'off'}" data-go="${c.id}">${c.kind === 'badge' ? badgeHTML(c, 'lg') : c.kind === 'avatar' ? avHTML('', null, 56, avWith(c, AV_DEFAULT)) : avHTML('A', c, 56)}<b>${esc(c.name)}</b><small>${cosKind(c)} · ${RAR[c.rarity] ? RAR[c.rarity].l.toLowerCase() : ''}</small></button>`).join('')}</div>`
+        : `<div class="empty">${ic('crown')}<b>Aucun objet</b>Crée des badges, cadres ou pièces d'avatar dans « Badges, cadres et avatars ».</div>`;
+      $$('[data-go]', w).forEach(b => b.onclick = () => { g.cos = b.dataset.go; $$('[data-go]', w).forEach(x => x.classList.toggle('on', x === b)); drawSum(); });
+    }
+  };
+  const drawSum = () => {
+    const n = g.to.size, t = thing(), names = pl.filter(p => g.to.has(p.id)).map(p => p.pseudo);
+    let what = '', ok = n > 0;
+    if(g.what === 'coins'){ what = `<span class="gv-big num ${g.amount < 0 ? 'neg' : ''}"><span class="chip"></span>${g.amount > 0 ? '+' : ''}${fmt(g.amount)}</span><span>jetons chacun</span>`; ok = ok && g.amount !== 0; }
+    else if(g.what === 'card'){ what = t ? `<div>${cardHTML(t)}</div><span><b>${esc(t.name)}</b><br><small class="muted">${RAR[t.rarity].l}</small></span>` : '<span class="muted">Choisis une carte au-dessus.</span>'; ok = ok && !!t; }
+    else { what = t ? `${t.kind === 'badge' ? badgeHTML(t, 'lg') : t.kind === 'avatar' ? avHTML('', null, 64, avWith(t, AV_DEFAULT)) : avHTML('A', t, 64)}<span><b>${esc(t.name)}</b><br><small class="muted">${cosKind(t)}. Ceux qui l'ont déjà ne le reçoivent pas deux fois.</small></span>` : '<span class="muted">Choisis un objet au-dessus.</span>'; ok = ok && !!t; }
+    $('#gvsum', av).innerHTML = `<div class="gv-row"><div class="gv-what">${what}</div><div class="gv-who">${n ? `<div class="gv-stack">${names.slice(0, 6).map(p => avHTML(p, null, 30)).join('')}</div><span>${n === pl.length && n > 1 ? 'Toute la classe' : esc(names.slice(0, 3).join(', ')) + (n > 3 ? ` et ${n - 3} autre${n - 3 > 1 ? 's' : ''}` : '')}</span>` : '<span class="muted">Aucun joueur choisi.</span>'}</div>
+      <button class="btn brass" id="gvgo" ${ok ? '' : 'disabled'}>${ic('gift')}${g.what === 'coins' && g.amount < 0 ? 'Retirer' : 'Offrir'}${n ? ` à ${n} joueur${n > 1 ? 's' : ''}` : ''}</button></div>`;
+    $('#gvgo', av).onclick = send;
+  };
+  const send = async () => {
+    const ids = [...g.to], t = thing(), b = $('#gvgo', av);
+    const label = g.what === 'coins' ? `${g.amount > 0 ? '+' : ''}${fmt(g.amount)} jetons` : `« ${t.name} »`;
+    if((ids.length > 5 || (g.what === 'coins' && (g.amount < 0 || g.amount >= 5000))) && !await ask('Confirmer le cadeau', [{type: 'info', label: `${g.what === 'coins' && g.amount < 0 ? 'Retirer' : 'Offrir'} <b>${esc(label)}</b> à <b>${ids.length} joueur${ids.length > 1 ? 's' : ''}</b> ?`}], 'Confirmer')) return;
+    b.disabled = true; let done = 0, fail = 0;
+    try{
+      if(g.what === 'coins' && ids.length === pl.length && ids.length > 1){ await adminRpc('casino_admin_give', {p_player: null, p_amount: g.amount, p_reason: g.reason || 'Cadeau de l\'admin'}); done = ids.length; }
+      else for(const id of ids){
+        b.innerHTML = `${ic('gift')}${done + fail + 1} / ${ids.length}…`;
+        try{
+          if(g.what === 'coins') await adminRpc('casino_admin_give', {p_player: id, p_amount: g.amount, p_reason: g.reason || 'Cadeau de l\'admin'});
+          else if(g.what === 'card') await adminRpc('casino_admin_give_card', {p_player: id, p_card: t.id});
+          else await adminRpc('casino_admin_give_cosmetic', {p_player: id, p_id: t.id});
+          done++;
+        }catch(e){ fail++; if(fail === 1) toast(e.message, 'err'); }
+      }
+    }catch(e){ toast(e.message, 'err'); }
+    if(done){ toast(`${label} : ${done} joueur${done > 1 ? 's' : ''}${fail ? `, ${fail} échec${fail > 1 ? 's' : ''}` : ''}`); sfx.coin(); }
+    S.ad.cosFull = false; await refreshAdmin();
+  };
+  $('#gvq', av).oninput = e => { g.q = e.target.value; drawPl(); };
+  $('#gvall', av).onclick = () => { pl.forEach(p => { if(!p.banned) g.to.add(p.id); }); drawPl(); drawSum(); };
+  $('#gvnone', av).onclick = () => { g.to.clear(); drawPl(); drawSum(); };
+  $$('[data-gw]', av).forEach(b => b.onclick = () => { g.what = b.dataset.gw; $$('[data-gw]', av).forEach(x => x.classList.toggle('on', x === b)); drawWhat(); drawSum(); });
+  drawPl(); drawWhat(); drawSum();
 }
 
 /* ---------- missions (admin) ---------- */
@@ -6040,17 +6367,17 @@ async function aAlts(av){
   $$('[data-ban]', av).forEach(b => b.onclick = async () => { try{ await adminRpc('casino_admin_set_player', {p_player: b.dataset.ban, p_banned: b.dataset.b === '1', p_pass: null}); toast(b.dataset.b === '1' ? 'Compte suspendu' : 'Compte réactivé'); aAlts(av); }catch(e){ toast(e.message, 'err'); } });
 }
 function aPlayers(av){
-  const pl = S.ad.players;
-  av.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:26px">Joueurs <span class="muted" style="font-weight:500">${pl.length}</span></h2><button class="btn brass sm" id="giveall">${ic('gift')}Donner à toute la classe</button></div>
+  const all = S.ad.players, q = (S.plq || '').trim().toLowerCase(), pl = all.filter(p => !q || p.pseudo.toLowerCase().includes(q));
+  if(!S.adAvs) adminAvatars().then(() => { if(S.atab === 'joueurs') avPaint(); });
+  av.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap"><h2 style="font-size:26px">Joueurs <span class="muted" style="font-weight:500">${all.length}</span></h2>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><div class="gv-search">${ic('search')}<input class="inp" id="plq" placeholder="Chercher un joueur" value="${esc(S.plq || '')}"></div><button class="btn brass sm" id="giveall">${ic('gift')}Offrir à toute la classe</button></div></div>
     ${pl.length ? `<div class="tablewrap"><table class="pl"><thead><tr><th>Pseudo</th><th>Jetons</th><th>Cartes</th><th>Dernier bonus</th><th style="text-align:right">Actions</th></tr></thead><tbody>
-    ${pl.map(p => `<tr class="${p.banned ? 'ban' : ''}"><td><b>${esc(p.pseudo)}</b>${p.banned ? ' <span class="pill" style="padding:2px 8px;font-size:12px">suspendu</span>' : ''}</td><td class="num">${fmt(p.coins)}</td><td class="num">${p.uniq} diff. / ${p.cards}</td><td class="muted">${p.last_daily ? new Date(p.last_daily).toLocaleDateString('fr-FR') : '—'}</td>
-      <td style="text-align:right;white-space:nowrap"><button class="ibtn" data-a="coins" data-id="${p.id}" title="Ajouter ou retirer des jetons">${ic('coins')}</button> <button class="ibtn" data-a="card" data-id="${p.id}" title="Donner une carte">${ic('cards')}</button> <button class="ibtn" data-a="pass" data-id="${p.id}" title="Nouveau mot de passe">${ic('key')}</button> <button class="ibtn" data-a="ban" data-id="${p.id}" title="${p.banned ? 'Réactiver' : 'Suspendre'}">${p.banned ? ic('undo') : ic('ban')}</button> <button class="ibtn dg" data-a="del" data-id="${p.id}" title="Supprimer">${ic('trash')}</button></td></tr>`).join('')}
+    ${pl.map(p => `<tr class="${p.banned ? 'ban' : ''}"><td><span class="row" style="gap:10px;flex-wrap:nowrap">${avHTML(p.pseudo, null, 30)}<b>${esc(p.pseudo)}</b></span>${p.banned ? ' <span class="pill" style="padding:2px 8px;font-size:12px">suspendu</span>' : ''}</td><td class="num">${fmt(p.coins)}</td><td class="num">${p.uniq} diff. / ${p.cards}</td><td class="muted">${p.last_daily ? new Date(p.last_daily).toLocaleDateString('fr-FR') : '—'}</td>
+      <td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-gift="${p.id}" title="Offrir des jetons, une carte ou un objet">${ic('gift')}Offrir</button> <button class="ibtn" data-a="coins" data-id="${p.id}" title="Ajouter ou retirer des jetons">${ic('coins')}</button> <button class="ibtn" data-a="pass" data-id="${p.id}" title="Nouveau mot de passe">${ic('key')}</button> <button class="ibtn" data-a="ban" data-id="${p.id}" title="${p.banned ? 'Réactiver' : 'Suspendre'}">${p.banned ? ic('undo') : ic('ban')}</button> <button class="ibtn dg" data-a="del" data-id="${p.id}" title="Supprimer">${ic('trash')}</button></td></tr>`).join('')}
     </tbody></table></div>` : `<div class="empty">${ic('users')}<b>Aucun joueur inscrit</b>Donne le code de classe à tes camarades pour qu'ils créent leur compte.</div>`}`;
-  $('#giveall', av).onclick = async () => {
-    const r = await ask('Donner à toute la classe', [{name:'amount', label:'Jetons par joueur (négatif pour retirer)', type:'number', value:100, req:true},{name:'reason', label:'Raison, visible dans leur historique', value:'Cadeau de l\'admin'}]);
-    if(!r) return;
-    try{ const n = await adminRpc('casino_admin_give', {p_player: null, p_amount: +r.amount, p_reason: r.reason}); toast(`${n} joueur(s) crédité(s)`); await refreshAdmin(); }catch(e){ toast(e.message, 'err'); }
-  };
+  $('#giveall', av).onclick = () => goGive({to: all.filter(p => !p.banned).map(p => p.id)});
+  $$('[data-gift]', av).forEach(b => b.onclick = () => goGive({to: [b.dataset.gift]}));
+  const qi = $('#plq', av); qi.oninput = () => { S.plq = qi.value; const pos = qi.selectionStart; aPlayers(av); const n = $('#plq', av); n.focus(); n.setSelectionRange(pos, pos); };
   $$('[data-a]', av).forEach(b => b.onclick = async () => {
     const p = pl.find(x => x.id === b.dataset.id), a = b.dataset.a;
     try{
