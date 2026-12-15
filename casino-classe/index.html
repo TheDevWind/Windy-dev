@@ -434,7 +434,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .sb-time i.low{background:#e5484d}
 .sb-top b{font-size:18px;min-width:70px;text-align:right}
 .sb-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 4px;border-bottom:10px solid #6b4426;box-shadow:0 10px 0 -4px #4a2e19}
-.sb-seat{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:222px;justify-content:flex-end;transition:opacity .4s,transform .4s}
+.sb-seat{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:222px;justify-content:flex-end;transition:opacity .28s,transform .28s}
 .sb-seat.empty{opacity:0}
 .sb-seat.happy{transform:translateY(-12px);opacity:0}.sb-seat.angry{transform:translateX(30px);opacity:0}
 .sb-bub{background:#f6f1e6;color:#2a1d1a;border-radius:16px;padding:8px 10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;min-width:120px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -1732,7 +1732,8 @@ const AVF = {
   mouth: ['Sourire', 'Rire', 'Chat', 'Canine', 'En coin', 'Moue', 'Oh', 'Neutre', 'Dents', 'Langue', 'Triste', 'Cri', 'Gêné', 'Fier'],
   cheeks: ['Rien', 'Rougeurs', 'Rougeurs fortes', 'Taches de rousseur', 'Pansement', 'Cicatrice', 'Moustaches de chat', 'Grain de beauté', 'Étoile'],
   hair: ['Pointes', 'Décoiffé', 'Raie de côté', 'Au bol', 'Undercut', 'Mi-long', 'Long raide', 'Long ondulé', 'Couettes', 'Queue haute', 'Carré',
-         'Princesse', 'Chignon', 'Deux chignons', 'Tresse', 'Pixie', 'Coupe loup', 'Plaqué', 'Afro', 'Bouclé', 'Crête', 'Mèche rebelle', 'Long et mèche', 'Rasé', 'Chauve'],
+         'Princesse', 'Chignon', 'Deux chignons', 'Tresse', 'Pixie', 'Coupe loup', 'Plaqué', 'Afro', 'Bouclé', 'Crête', 'Mèche rebelle', 'Long et mèche', 'Rasé', 'Chauve',
+         'Dégradé', 'Banane', 'Coupe militaire', 'Frange droite', 'Raie au milieu', 'Mulet', 'Locks', 'Chignon homme', 'Tresses plaquées', 'Brosse', 'Ondulé court', 'Long homme'],
   mask: ['Aucun', 'Masque blanc', 'Masque ninja', 'Renard sur le côté', 'Masque de renard', 'Oni sur le côté', 'Cache-œil', 'Loup de bal', 'Masque à gaz', 'Bandana', 'Visière', 'Masque de chat'],
   acc: ['Aucun', 'Oreilles de chat', 'Oreilles de lapin', 'Casque audio', 'Lunettes rondes', 'Lunettes', 'Lunettes de soleil', 'Barrette', 'Fleur', 'Nœud', 'Bandeau', 'Bonnet', 'Casquette'],
   top: ['Sweat', 'Uniforme marin', 'Col officier', 'T-shirt', 'Chemise et cravate', 'Veste ouverte', 'Kimono', 'Col roulé', 'Débardeur', 'Pull', 'Blouson', 'Combinaison tech'],
@@ -1754,9 +1755,12 @@ const AV_SPECIAL = {
 function avR(n){ return Math.floor(Math.random() * n); }
 const avRand = () => { const body = avR(2), fem = body === 1;
   return {body, skin: avR(10), face: fem ? avR(3) : avR(4), eyes: avR(13), ec: avR(AVC.eye.length), brows: avR(5), mouth: avR(14), cheeks: Math.random() < .5 ? 0 : 1 + avR(8),
-    hair: fem ? [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22][avR(12)] : [0, 1, 2, 3, 4, 16, 17, 18, 19, 20, 21, 23][avR(12)], hc: avR(AVC.hair.length),
+    hair: fem ? [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22][avR(12)] : [0, 1, 2, 3, 4, 16, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36][avR(24)], hc: avR(AVC.hair.length),
     mask: Math.random() < .8 ? 0 : 1 + avR(11), acc: Math.random() < .55 ? 0 : 1 + avR(12), top: avR(12), tc: avR(AVC.top.length), bg: avR(AVC.bg.length), extra: 0}; };
 let avN = 0;
+// éclaircit (k > 0) ou fonce (k < 0) une couleur #rrggbb
+const avShade = (h, k) => { if(typeof h !== 'string' || !/^#[0-9a-f]{6}$/i.test(h)) return h; const n = parseInt(h.slice(1), 16);
+  const f = c => Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k)).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); };
 function avatarSVG(a){
   a = a || {};
   const id = 'av' + (++avN), sp = slot => typeof a[slot] === 'string' && AV_SPECIAL[slot + ':' + a[slot]] ? a[slot] : null;
@@ -1778,6 +1782,10 @@ function avatarSVG(a){
   if(hcS === 'or') hc = grad('g', '<stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e0b04f"/><stop offset="1" stop-color="#a8731f"/>');
   if(hcS === 'arc') hc = grad('a', '<stop offset="0" stop-color="#ff5f6d"/><stop offset=".25" stop-color="#ffc371"/><stop offset=".5" stop-color="#7cf08f"/><stop offset=".75" stop-color="#5fb4ff"/><stop offset="1" stop-color="#c27dff"/>', 1, 0, '<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="3s" repeatCount="indefinite"/>');
   if(hcS === 'galaxie') hc = grad('x', '<stop offset="0" stop-color="#1f1250"/><stop offset=".4" stop-color="#5b2a9e"/><stop offset=".7" stop-color="#2a4fb8"/><stop offset="1" stop-color="#0d0a2a"/>');
+  const hcFlat = hc;
+  if(typeof hc === 'string' && hc.startsWith('#')){ defs.push(`<linearGradient id="${id}hg" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="80"><stop offset="0" stop-color="${avShade(hc, .22)}"/><stop offset=".45" stop-color="${hc}"/><stop offset="1" stop-color="${avShade(hc, -.28)}"/></linearGradient>`); hc = `url(#${id}hg)`; }
+  const hline = typeof hcFlat === 'string' && hcFlat.startsWith('#') ? avShade(hcFlat, -.5) : 'rgba(0,0,0,.35)';
+  const hfin = arr => arr.map(x => x.split(`fill="${hc}"`).join(`fill="${hc}" stroke="${hline}" stroke-width=".7" stroke-linejoin="round"`));
   const ec = AVC.eye[num('ec', AVC.eye.length)], tc = AVC.top[num('tc', AVC.top.length)];
   const ink = skinS === 'ombre' ? '#d9c8ff' : '#2a1d1a';
   // ---------- fond
@@ -1787,13 +1795,14 @@ function avatarSVG(a){
   if(bgS === 'jetons') L.push(`<rect width="100" height="100" fill="#2a2213"/>` + [[12,0],[30,1.2],[70,.4],[86,1.8],[52,2.4]].map(([x, d]) => `<g><circle cx="${x}" cy="-8" r="4.5" fill="#d6b67a" stroke="#8a6a2e" stroke-width="1"/><animateTransform attributeName="transform" type="translate" values="0 0;0 118" dur="3s" begin="${d}s" repeatCount="indefinite"/></g>`).join(''));
   if(bgS === 'circuit') L.push(`<rect width="100" height="100" fill="#0c1f1a"/><g stroke="#1f6b55" stroke-width="1.6" fill="none"><path d="M0 20H22V40H40M100 26H76V8M0 70H16V90M100 64H84V88H66M30 0V12H52"/></g><g fill="#5ef2c0">${[[40,40],[76,8],[16,90],[66,88],[52,12]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.2"><animate attributeName="opacity" values=".2;1;.2" dur="2s" begin="${i * .4}s" repeatCount="indefinite"/></circle>`).join('')}</g>`);
   if(bgS === 'sakura') L.push(`<rect width="100" height="100" fill="#f7d9e3"/>` + [[10,0],[34,1.4],[62,.6],[84,2],[48,2.8],[22,3.4]].map(([x, d]) => `<g><path d="M0 0C2 -3 5 -2 4 1C3 4 -1 3 0 0Z" fill="#f28bb4" transform="translate(${x} -6)"/><animateTransform attributeName="transform" type="translate" values="0 0;8 112" dur="4.5s" begin="${d}s" repeatCount="indefinite"/></g>`).join(''));
+  const BG_END = L.length;
   // ---------- aura et ailes (derrière tout)
   const ex = sp('extra');
   if(ex === 'aura'){ defs.push(`<radialGradient id="${id}u"><stop offset=".55" stop-color="#b98cff" stop-opacity="0"/><stop offset=".75" stop-color="#b98cff" stop-opacity=".55"/><stop offset="1" stop-color="#b98cff" stop-opacity="0"/></radialGradient>`);
     L.push(`<circle cx="50" cy="52" r="46" fill="url(#${id}u)"><animate attributeName="r" values="42;48;42" dur="2.4s" repeatCount="indefinite"/></circle>`); }
   if(ex === 'ailes') L.push(`<g fill="#f4f1ea" stroke="#c9c4b8" stroke-width=".8"><path d="M30 76C12 70 2 52 4 34C10 46 18 50 26 52C18 56 22 66 30 70Z"/><path d="M70 76C88 70 98 52 96 34C90 46 82 50 74 52C82 56 78 66 70 70Z"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.6s" repeatCount="indefinite"/></g>`);
   // ---------- cheveux (arrière)
-  const hairS = sp('hair'), hair = hairS ? -1 : num('hair', 25);
+  const hairS = sp('hair'), hair = hairS ? -1 : num('hair', 37);
   const HB = {
     5: 'M27 46C24 20 38 9 50 9S76 20 73 46C75 56 74 64 70 70C64 66 60 64 58 60H42C40 64 36 66 30 70C26 64 25 56 27 46Z',
     6: 'M27 46C24 20 38 9 50 9S76 20 73 46L77 100H23Z',
@@ -1801,17 +1810,21 @@ function avatarSVG(a){
     10: 'M27 46C24 20 38 9 50 9S76 20 73 46C74 54 74 60 72 66H28C26 60 26 54 27 46Z',
     11: 'M27 46C24 20 38 9 50 9S76 20 73 46L76 100H24Z',
     16: 'M27 46C24 20 38 9 50 9S76 20 73 46C76 56 72 60 76 66L68 64L70 70L62 64L58 62H42L38 64L30 70L32 64L24 66C28 60 24 56 27 46Z',
-    18: 'M50 2C80 2 90 24 86 48C84 60 78 62 72 58H28C22 62 16 60 14 48C10 24 20 2 50 2Z',
+    30: 'M29 44C27 56 29 66 33 74C40 78 60 78 67 74C71 66 73 56 71 44Z',
+    36: 'M28 46C25 20 38 9 50 9S75 20 72 46C74 56 72 64 74 74C66 78 34 78 26 74C28 64 26 56 28 46Z',
     22: 'M27 46C24 20 38 9 50 9S76 20 73 46C76 62 72 80 76 100H24C28 80 24 62 27 46Z',
     14: 'M27 46C24 20 38 9 50 9S76 20 73 46C74 54 72 58 70 60H30C28 58 26 54 27 46Z',
     9: 'M66 18C84 20 90 40 84 62C80 74 84 84 80 92C76 80 74 70 74 58C74 44 72 32 64 24Z'
   };
   const hairBack = [];
   if(HB[hair]) hairBack.push(`<path d="${HB[hair]}" fill="${hc}"/>`);
+  if(hair === 18) hairBack.push(`<ellipse cx="50" cy="32" rx="31" ry="27" fill="${hc}"/>` + Array.from({length: 15}, (_, i) => { const t = Math.PI * (.92 + i * 1.16 / 14); return `<circle cx="${(50 + Math.cos(t) * 31).toFixed(1)}" cy="${(32 + Math.sin(t) * 27).toFixed(1)}" r="8.5" fill='${hc}'/>`; }).join('') + `<circle cx="21" cy="47" r="8" fill='${hc}'/><circle cx="79" cy="47" r="8" fill='${hc}'/>`);
+  if(hair === 31) hairBack.push([24, 29, 34, 66, 71, 76].map((x, i) => `<path d="M${x} ${30 + i % 3 * 2}C${x - 2} 48 ${x + 2} 62 ${x + (x < 50 ? -1 : 1)} ${74 - i % 2 * 6}" fill="none" stroke="${hc}" stroke-width="5.6" stroke-linecap="round"/>`).join(''));
+  if(hair === 32) hairBack.push(`<circle cx="50" cy="9" r="7.5" fill="${hc}"/><path d="M44 12Q50 15 56 12" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/>`);
   if(hair === 8) hairBack.push(`<path d="M28 30C14 34 10 54 14 74C16 84 12 92 16 98C22 88 26 76 26 62C26 50 28 40 32 34Z M72 30C86 34 90 54 86 74C84 84 88 92 84 98C78 88 74 76 74 62C74 50 72 40 68 34Z" fill="${hc}"/>`);
   if(hair === 14) hairBack.push(`<path d="M66 54C72 62 70 70 66 76C70 80 68 88 64 92C66 96 64 100 62 100" fill="none" stroke="${hc}" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1"><path d="M64 64l5 3M63 72l5 3M63 80l5 3M62 88l4 3"/></g>`);
   if(hairS === 'feu') hairBack.push(`<path d="M28 46C22 30 30 10 38 4C38 14 44 14 46 2C52 12 56 6 58 0C62 12 70 10 70 4C78 14 80 30 72 46Z" fill="#ff7a1a"><animate attributeName="d" dur=".9s" repeatCount="indefinite" values="M28 46C22 30 30 10 38 4C38 14 44 14 46 2C52 12 56 6 58 0C62 12 70 10 70 4C78 14 80 30 72 46Z;M28 46C20 32 28 12 36 8C40 16 44 10 48 4C50 14 58 10 60 2C62 14 72 12 72 8C80 18 80 32 72 46Z;M28 46C22 30 30 10 38 4C38 14 44 14 46 2C52 12 56 6 58 0C62 12 70 10 70 4C78 14 80 30 72 46Z"/></path><path d="M32 44C28 32 34 18 40 14C42 20 46 20 48 12C52 20 56 16 58 10C60 18 66 18 66 14C72 22 72 34 68 44Z" fill="#ffd23f"><animate attributeName="d" dur=".7s" repeatCount="indefinite" values="M32 44C28 32 34 18 40 14C42 20 46 20 48 12C52 20 56 16 58 10C60 18 66 18 66 14C72 22 72 34 68 44Z;M32 44C26 32 32 20 38 18C42 22 46 16 50 10C52 18 58 14 60 12C62 20 68 20 68 18C72 26 72 36 68 44Z;M32 44C28 32 34 18 40 14C42 20 46 20 48 12C52 20 56 16 58 10C60 18 66 18 66 14C72 22 72 34 68 44Z"/></path>`);
-  L.push(...hairBack);
+  L.push(...hfin(hairBack));
   // ---------- corps et vêtement
   const topS = sp('top'), top = topS ? -1 : num('top', 12);
   const sh = fem ? 'M14 100C14 85 30 78 50 78S86 85 86 100Z' : 'M6 100C6 83 24 76 50 76S94 83 94 100Z';
@@ -1844,7 +1857,9 @@ function avatarSVG(a){
                 'M30 41C30 21 40 14 50 14S70 21 70 41C70 56 62 68 50 68S30 56 30 41Z',
                 'M31 40C31 21 40 14 50 14S69 21 69 40C69 52 67 60 60 66C56 69 53 70 50 70S44 69 40 66C33 60 31 52 31 40Z'];
   if(robot) L.push(`<rect x="30" y="16" width="40" height="52" rx="10" fill="${skin}" stroke="#5f6874" stroke-width="1.5"/><path d="M50 16V7" stroke="#5f6874" stroke-width="2"/><circle cx="50" cy="6" r="3" fill="#e5484d"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><rect x="26" y="36" width="4" height="14" rx="1.5" fill="#5f6874"/><rect x="70" y="36" width="4" height="14" rx="1.5" fill="#5f6874"/>`);
-  else L.push(`<ellipse cx="30.5" cy="46" rx="3.2" ry="5" fill="${skin}"/><ellipse cx="69.5" cy="46" rx="3.2" ry="5" fill="${skin}"/><path d="${FACE[face]}" fill="${skin}"/>`);
+  else { const fl = skinS === 'ombre' ? 'rgba(185,140,255,.5)' : 'rgba(110,55,35,.38)';
+    L.push(`<g stroke="${fl}" stroke-width=".7"><ellipse cx="30.5" cy="46" rx="3.2" ry="5" fill="${skin}"/><ellipse cx="69.5" cy="46" rx="3.2" ry="5" fill="${skin}"/><path d="${FACE[face]}" fill="${skin}"/></g>`,
+      `<path d="M33 52C35 61 42 68 50 69C58 68 65 61 67 52C64 60 58 65 50 66C42 65 36 60 33 52Z" fill="${shade}"/>`); }
   if(skinS === 'ombre') L.push(`<path d="${FACE[face]}" fill="none" stroke="#b98cff" stroke-width="1.4"><animate attributeName="stroke-opacity" values=".2;.9;.2" dur="2s" repeatCount="indefinite"/></path>`);
   // ---------- joues
   const cheeks = robot ? 0 : num('cheeks', 9);
@@ -1863,7 +1878,7 @@ function avatarSVG(a){
     <ellipse cx="0" cy=".4" rx="${o.rx || 4.2}" ry="${o.ry || 5.4}" fill="${col}"/><ellipse cx="0" cy="-2.2" rx="${o.rx || 4.2}" ry="2.6" fill="#000" opacity=".28"/>
     ${o.pupil === false ? '' : o.slit ? `<ellipse cx="0" cy=".6" rx=".9" ry="4.4" fill="#120c0a"/>` : `<ellipse cx="0" cy="1" rx="${o.prx || 1.9}" ry="${o.pry || 2.7}" fill="#120c0a"/>`}
     ${o.hl === false ? '' : `<circle cx="-1.7" cy="-1.9" r="${o.big ? 2 : 1.5}" fill="#fff"/><circle cx="1.8" cy="2.4" r=".8" fill="#fff"/>`}${o.sparkle ? '<circle cx="2" cy="-2.4" r=".7" fill="#fff"/><circle cx="-2.4" cy="2" r=".55" fill="#fff"/>' : ''}`;
-  const lid = (d = 'M-7 -.4Q0 -8 7.2 -1.6', w = 2.2) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const lid = (d = 'M-7 -.4Q0 -8 7.2 -1.6', w = 1.9) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/>`;
   const E = [
     () => iris(ec) + lid() + lash,
     () => iris(ec, {big: true, sparkle: true}) + lid() + lash,
@@ -1890,7 +1905,7 @@ function avatarSVG(a){
     hetero: null
   };
   const EYE_Y = 47, ex1 = 40.5, ex2x = 59.5;
-  const put = (x, flip, g) => `<g transform="translate(${x} ${EYE_Y}) scale(${flip ? -1.16 : 1.16} 1.16)">${g}</g>`;
+  const put = (x, flip, g) => `<g transform="translate(${x} ${EYE_Y}) scale(${flip ? -1.04 : 1.04} 1.04)">${g}</g>`;
   if(robot && !eyeS) L.push(`<rect x="34" y="42" width="32" height="10" rx="5" fill="#1d2630"/><circle cx="42" cy="47" r="3" fill="#5ef2c0"><animate attributeName="opacity" values="1;.4;1" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="58" cy="47" r="3" fill="#5ef2c0"><animate attributeName="opacity" values="1;.4;1" dur="2.2s" repeatCount="indefinite"/></circle>`);
   else if(eyeS === 'hetero') L.push(put(ex1, true, iris(AVC.eye[3]) + lid() + lash), put(ex2x, false, iris(AVC.eye[9]) + lid() + lash));
   else if(eyeS) L.push(put(ex1, true, ex2[eyeS]()), put(ex2x, false, ex2[eyeS]()));
@@ -1898,7 +1913,7 @@ function avatarSVG(a){
   else L.push(put(ex1, true, E[eyes]()), put(ex2x, false, E[eyes]()));
   if(eyeS === 'laser') L.push(`<g stroke="#ff3b3b" stroke-width="2.2" stroke-linecap="round"><path d="M40.5 47L10 100M59.5 47L90 100"><animate attributeName="opacity" values="0;.9;0;0" dur="2.6s" repeatCount="indefinite"/></path></g>`);
   // ---------- sourcils
-  const brows = robot ? 5 : num('brows', 6), bcol = typeof hc === 'string' && hc.startsWith('#') ? hc : '#3a2a22';
+  const brows = robot ? 5 : num('brows', 6), bcol = typeof hcFlat === 'string' && hcFlat.startsWith('#') ? avShade(hcFlat, -.15) : '#3a2a22';
   const B = [['M-5 1Q0 -1 5 .6', 1.3], ['M-5 1.6Q0 -2.4 5 .4', 1.3], ['M-5 -1L5 1.8', 1.6], ['M-5 1.8L5 -1', 1.3], ['M-5 1Q0 -1.4 5 .8', 2.6]][brows];
   if(B) L.push(`<g stroke="${bcol}" stroke-width="${B[1]}" fill="none" stroke-linecap="round"><path transform="translate(40.5 37) scale(-1 1)" d="${B[0]}"/><path transform="translate(59.5 37)" d="${B[0]}"/></g>`);
   // ---------- nez et bouche
@@ -1932,7 +1947,8 @@ function avatarSVG(a){
     pts.forEach(([x, y], i) => { const nx = i + 1 < pts.length ? (x + pts[i + 1][0]) / 2 : 31; d += `Q${(px + x) / 2 + 1} ${root} ${x} ${y}Q${(x + nx) / 2} ${root + 2} ${nx} ${root + (i + 1 < pts.length ? 0 : 3)}`; px = nx; });
     return d + 'C30 36 29 40 28 46Z'; };
   const side = (l, r, len = 62) => `<path d="M29 34C25 44 26 ${len - 8} 29 ${len}C31 ${len - 10} 32 46 33 38Z" fill="${hc}"/>`.repeat(l ? 1 : 0) + `<path d="M71 34C75 44 74 ${len - 8} 71 ${len}C69 ${len - 10} 68 46 67 38Z" fill="${hc}"/>`.repeat(r ? 1 : 0);
-  const shine = `<path d="M36 22Q50 14 64 22" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2.2" stroke-linecap="round"/>`;
+  const shine = `<path d="M38 21Q47 15 57 17" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.6" stroke-linecap="round"/><path d="M60 18.5Q62 19.2 63.5 20.5" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.3" stroke-linecap="round"/>`;
+  const strands = (d, o = .3) => `<path d="${d}" fill="none" stroke="${hline}" stroke-opacity="${o}" stroke-width=".8" stroke-linecap="round"/>`;
   const H = [];
   if(hair === 0) H.push(`<path d="M26 40L20 30L28 28L24 16L34 20L34 8L42 14L48 2L54 12L62 4L64 16L74 12L72 24L80 26L74 34L76 42C72 30 62 26 50 26S28 30 26 40Z" fill="${hc}"/>`, `<path d="${bangs([[34, 40], [40, 44], [47, 38], [53, 42], [60, 38], [66, 42]], 28)}" fill="${hc}"/>`);
   if(hair === 1) H.push(`<path d="M27 40L22 34L28 30L26 22L34 22L36 12L44 16L50 8L56 16L64 12L66 22L74 22L72 30L78 34L73 40C70 30 62 26 50 26S30 30 27 40Z" fill="${hc}"/>`, `<path d="${bangs([[33, 42], [38, 36], [44, 46], [51, 38], [57, 45], [63, 37], [68, 43]], 29)}" fill="${hc}"/>`);
@@ -1952,15 +1968,27 @@ function avatarSVG(a){
   if(hair === 15) H.push(`<path d="M28 44C26 18 40 8 50 8S74 18 72 44C70 36 66 30 60 28C56 34 50 38 42 44C40 40 38 36 38 32C34 34 30 38 28 44Z" fill="${hc}"/>`, side(0, 1, 52));
   if(hair === 16) H.push(`<path d="M24 44L22 34L28 32L26 22L34 22L36 10L44 16L50 6L56 16L64 10L66 22L74 22L72 32L78 34L76 44C72 32 62 28 50 28S28 32 24 44Z" fill="${hc}"/>`, `<path d="${bangs([[33, 44], [39, 38], [45, 46], [52, 39], [58, 46], [64, 38], [68, 44]], 29)}" fill="${hc}"/>`, side(1, 1, 60));
   if(hair === 17) H.push(`<path d="M29 40C27 20 38 9 50 9S73 20 71 40C68 30 64 24 58 22C52 20 44 20 40 22C34 26 31 32 29 40Z" fill="${hc}"/><path d="M38 18Q50 12 62 18M36 24Q50 18 64 24" stroke="rgba(255,255,255,.28)" stroke-width="1.4" fill="none"/>`);
-  if(hair === 18) H.push(`<path d="M24 42C22 30 30 22 40 22C46 24 54 24 60 22C70 22 78 30 76 42C70 34 62 30 50 30S30 34 24 42Z" fill="${hc}"/>`);
+  if(hair === 18) H.push(`<path d="M28 40C26 18 40 8 50 8S74 18 72 40C68 33 60 30 50 30S32 33 28 40Z" fill='${hc}'/>` + [[31, 34], [37, 29], [44, 27], [50, 27], [56, 27], [63, 29], [69, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill='${hc}'/>`).join(''));
+  if(hair === 25) H.push(`<path d="M31 35C30 19 40 11 50 11S70 19 69 35C66 29 60 25 50 25S34 29 31 35Z" fill="${hc}"/>`, `<path d="M30.5 34C29.5 39 30 43 31 46L33.2 45C32.6 41 32.8 37 33.5 33Z M69.5 34C70.5 39 70 43 69 46L66.8 45C67.4 41 67.2 37 66.5 33Z" fill="${hc}" opacity=".45"/>`, strands('M38 18Q46 14 54 15M40 22Q50 18 60 20', .35));
+  if(hair === 26) H.push(`<path d="M30 42C29 27 33 19 39 17C43 6 60 1 69 9C73 13 71 19 67 21C70 26 71 33 70 42C67 34 62 29 56 29C50 26 42 27 36 31C33 34 31 38 30 42Z" fill="${hc}"/>`, strands('M44 13Q54 6 64 10M42 18Q54 11 66 16M46 22Q56 17 64 21', .35));
+  if(hair === 27) H.push(`<path d="M30 37C30 21 40 13 50 13S70 21 70 37C67 31 59 27 50 27S33 31 30 37Z" fill="${hc}"/>` + Array.from({length: 18}, (_, i) => `<circle cx="${33 + (i % 6) * 6.8}" cy="${17 + Math.floor(i / 6) * 4 + (i % 2)}" r=".55" fill="${hline}" opacity=".45"/>`).join(''));
+  if(hair === 28) H.push(`<path d="M29 42C27 20 39 10 50 10S73 20 71 42C70 38 69 36 68 34H32C31 36 30 38 29 42Z" fill="${hc}"/>`, strands('M34 34l1.4-5M39 34l1.2-6M44 34l1.2-6M49 34l1.2-6M54 34l1.2-6M59 34l1.2-6M64 34l1.2-5', .45));
+  if(hair === 29 || hair === 36) H.push(`<path d="M28 46C26 18 40 8 50 8S74 18 72 46C70 38 66 31 59 29C55 29 51.5 31.5 50 35C48.5 31.5 45 29 41 29C34 31 30 38 28 46Z" fill="${hc}"/>`, strands('M50 34C48 26 44 20 38 17M50 34C52 26 56 20 62 17', .45));
+  if(hair === 36) H.push(side(1, 1, 66));
+  if(hair === 30) H.push(`<path d="M30 40C29 22 39 12 50 12S71 22 70 40C68 33 63 29 58 30L56 34L52 30L48 35L45 30L41 34L39 30C35 31 32 35 30 40Z" fill="${hc}"/>`, side(1, 1, 52));
+  if(hair === 31) H.push(`<path d="M29 40C28 21 39 11 50 11S72 21 71 40C68 32 61 28 50 28S32 32 29 40Z" fill="${hc}"/>` + [[36, 29, 40], [43, 27, 37], [57, 27, 37], [64, 29, 40]].map(([x, y, e]) => `<path d="M${x} ${y}V${e}" stroke="${hc}" stroke-width="4.6" stroke-linecap="round"/>`).join(''), strands('M35 18V26M41 14V25M47 12V24M53 12V24M59 14V25M65 18V26', .4));
+  if(hair === 32) H.push(`<path d="M29 40C27 20 38 11 50 11S73 20 71 40C68 33 63 29 56 28C50 27 44 27 40 28C34 30 31 34 29 40Z" fill="${hc}"/>`, strands('M36 30Q48 14 62 18M40 28Q50 18 64 24M34 34Q44 22 52 20', .4));
+  if(hair === 33) H.push(`<path d="M30 38C30 20 40 12 50 12S70 20 70 38C67 31 59 27 50 27S33 31 30 38Z" fill="${hc}"/>`, strands('M35 32Q36 20 42 13M42 28Q43 18 47 12M50 27V12M58 28Q57 18 53 12M65 32Q64 20 58 13', .6));
+  if(hair === 34) H.push(`<path d="M30 39C29 31 30 24 32 18L33 9L37 13L39 5L43 10L46 3L49 9L52 3L55 9L58 4L61 11L65 7L67 17C70 23 71 31 70 39C66 32 58 28 50 28S34 32 30 39Z" fill="${hc}"/>`, strands('M40 20V12M46 20V9M52 20V9M58 20V12', .35));
+  if(hair === 35) H.push(`<path d="M29 41C27 20 39 10 50 10S73 20 71 41C68 33 61 28 50 28S32 33 29 41Z" fill="${hc}"/>`, strands('M33 30Q37 27 41 30T49 30T57 30T65 30M35 23Q39 20 43 23T51 23T59 23T66 24M39 16Q43 13 47 16T55 16T62 17', .5));
   if(hair === 19) H.push(`<path d="M28 44C26 18 40 8 50 8S74 18 72 44C70 34 62 28 50 28S30 34 28 44Z" fill="${hc}"/>` + [[31, 34], [37, 28], [44, 25], [51, 24], [58, 25], [64, 28], [69, 34], [34, 20], [42, 14], [50, 11], [58, 14], [66, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.4" fill="${hc}"/>`).join(''));
   if(hair === 20) H.push(`<path d="M42 30C40 16 44 4 50 0C56 4 60 16 58 30C54 26 46 26 42 30Z" fill="${hc}"/><path d="M31 38C32 30 36 26 42 26M69 38C68 30 64 26 58 26" stroke="${hc}" stroke-width="1.6" opacity=".45" fill="none"/>`);
   if(hair === 21 || hair === 22) H.push(`<path d="M50 10C48 2 54 -2 58 2C54 2 52 6 52 10Z" fill="${hc}"/>`);
   if(hair === 21) H.push(`<path d="${bangs([[34, 38], [41, 41], [48, 36], [55, 40], [62, 36], [67, 39]], 28)}" fill="${hc}"/>`);
   if(hair === 23) H.push(`<path d="M30 38C30 22 40 15 50 15S70 22 70 38C66 30 58 26 50 26S34 30 30 38Z" fill="${hc}" opacity=".85"/>`);
-  if(H.length && ![17, 18, 23].includes(hair)) H.push(shine);
+  if(H.length && ![17, 18, 23, 27, 31, 33].includes(hair)) H.push(shine);
   if(hairS === 'feu') H.push(`<path d="${bangs([[34, 40], [41, 44], [48, 38], [55, 43], [62, 39], [67, 43]], 29)}" fill="#ff9a2a"/>`);
-  L.push(...H);
+  L.push(...hfin(H));
   // ---------- masques
   const maskS = sp('mask'), mask = maskS ? -1 : num('mask', 12);
   if(mask === 1) L.push(`<path d="M37 53Q50 50 63 53L62 63Q50 70 38 63Z" fill="#f4f6f8" stroke="#cfd6de" stroke-width=".8"/><path d="M39 57H61M40 60.5H60" stroke="#cfd6de" stroke-width=".7"/><path d="M37 54L31 48M63 54L69 48" stroke="#e8ecf0" stroke-width=".9"/>`);
@@ -2000,7 +2028,7 @@ function avatarSVG(a){
   // ---------- extras devant
   if(ex === 'cornes') L.push(`<path d="M34 22C28 16 27 6 30 0C32 8 36 14 40 17Z M66 22C72 16 73 6 70 0C68 8 64 14 60 17Z" fill="#c0392f" stroke="#7a1f2b" stroke-width="1"/>`);
   if(ex === 'aureole') L.push(`<ellipse cx="50" cy="5" rx="15" ry="4" fill="none" stroke="#ffe27a" stroke-width="3"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2s" repeatCount="indefinite"/></ellipse>`);
-  return `<svg class="avsvg" viewBox="0 0 100 100" aria-hidden="true"><defs>${defs.join('')}<clipPath id="${id}c"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#${id}c)">${L.join('')}</g></svg>`;
+  return `<svg class="avsvg" viewBox="0 0 100 100" aria-hidden="true"><defs>${defs.join('')}<clipPath id="${id}c"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#${id}c)">${L.slice(0, BG_END).join('')}<g transform="translate(50 60) scale(1.13) translate(-50 -60)">${L.slice(BG_END).join('')}</g></g></svg>`;
 }
 
 // avatars des autres joueurs : chargés par paquets puis posés à la place de l'initiale
@@ -3823,7 +3851,7 @@ function gSushi(el){
   const leave = (i, happy) => {
     const n = seats[i];
     seat[i] = null; n.classList.add(happy ? 'happy' : 'angry');
-    setTimeout(() => { if(!seat[i]){ drawSeat(i); setTimeout(() => { if(!seat[i] && G && !ending) arrive(i); }, 700); } }, 600);
+    setTimeout(() => { if(!seat[i]){ drawSeat(i); if(G && !ending) arrive(i); } }, 340);
   };
   const tick = () => {
     if(!el.isConnected){ clearInterval(timer); return; }
@@ -3852,7 +3880,7 @@ function gSushi(el){
     S.mini.left.sushi = G.left; miniLeft();
     over.hidden = true; plate = []; seat = [null, null, null]; next = 0; served = []; score = 0; ending = false;
     $('#sbs', el).textContent = '0 plat'; drawPlate(); seats.forEach((_, i) => drawSeat(i));
-    t0 = performance.now(); arrive(0); setTimeout(() => G && !ending && arrive(1), 1400); setTimeout(() => G && !ending && arrive(2), 2800);
+    t0 = performance.now(); arrive(0); setTimeout(() => G && !ending && !seat[1] && arrive(1), 500); setTimeout(() => G && !ending && !seat[2] && arrive(2), 1000);
     clearInterval(timer); timer = setInterval(tick, 100);
   }
   async function finish(){
