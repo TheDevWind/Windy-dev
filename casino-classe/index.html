@@ -3094,7 +3094,7 @@ function cqStart(root, THREE, first, reload){
       if(t.terrain === 'eau') continue;
       const y = topY(t), free = !t.b, h1 = hash(t.q, t.r, 1), h2 = hash(t.q, t.r, 2);
       const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * HS * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
-      if(t.terrain === 'foret'){ const n = free ? 7 : 3; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
+      if(t.terrain === 'foret'){ const n = t.river ? 4 : free ? 7 : 3; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, t.river ? .52 : free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
       else if(t.terrain === 'plaine' && h1 < .28 && !t.dep) L.tree.push({p: spot(0, .36), s: .8, ry: h2 * 6, c: '#5b9a45'});
       if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: (.66 + h1 * .24) * HS, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
       if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6, ry: h2 * 6});
@@ -3110,33 +3110,75 @@ function cqStart(root, THREE, first, reload){
     for(const k in L) inst(k, L[k], k === 'tree');
   }
 
-  /* ---------- rivières ---------- */
-  const rivMat = new THREE.MeshStandardMaterial({color: '#3d9ed0', roughness: .2, metalness: .15, emissive: '#0d3f5c', emissiveIntensity: .55, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3});
-  disposables.push(rivMat);
-  let rivMesh = null;
+  /* ---------- rivières ----------
+     Chaque rivière est tracée comme une courbe douce (spline) de sa source à la mer : lit de terre plus large dessous,
+     eau qui s'élargit vers l'aval, petites pentes (rapides) au lieu de marches, texture qui coule. */
+  const rivC = document.createElement('canvas'); rivC.width = 64; rivC.height = 256;
+  { const g = rivC.getContext('2d'), gr = g.createLinearGradient(0, 0, 64, 0);
+    gr.addColorStop(0, '#2a6f93'); gr.addColorStop(.22, '#3f93bd'); gr.addColorStop(.5, '#5cb2d6'); gr.addColorStop(.78, '#3f93bd'); gr.addColorStop(1, '#2a6f93');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+    for(let i = 0; i < 26; i++){ const x = 10 + hash(i, 3) * 44, y = hash(i, 7) * 256, l = 10 + hash(i, 9) * 26; g.strokeStyle = `rgba(230,248,255,${.12 + hash(i, 5) * .22})`; g.lineWidth = 1 + hash(i, 11) * 1.5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (hash(i, 13) - .5) * 6, y + l / 2, x, y + l); g.stroke(); } }
+  const rivTex = new THREE.CanvasTexture(rivC); rivTex.colorSpace = THREE.SRGBColorSpace; rivTex.wrapS = rivTex.wrapT = THREE.RepeatWrapping;
+  const rivMat = new THREE.MeshStandardMaterial({map: rivTex, roughness: .18, metalness: .08, transparent: true, opacity: .96, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
+  const bankMat = new THREE.MeshStandardMaterial({color: '#6d6447', roughness: .95, flatShading: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
+  disposables.push(rivTex, rivMat, bankMat);
+  let rivMesh = null, bankMesh = null;
   function buildRivers(){
-    if(rivMesh){ scene.remove(rivMesh); rivMesh.geometry.dispose(); rivMesh = null; }
-    const pos = [], W = .13;
-    const quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d);
-    const flat = (x1, z1, x2, z2, y) => { const dx = x2 - x1, dz = z2 - z1, l = Math.hypot(dx, dz) || 1, nx = -dz / l * W, nz = dx / l * W;
-      quad([x1 + nx, y, z1 + nz], [x2 + nx, y, z2 + nz], [x2 - nx, y, z2 - nz], [x1 - nx, y, z1 - nz]); };
-    const fall = (x, z, dx, dz, y1, y2) => { const l = Math.hypot(dx, dz) || 1, nx = -dz / l * W, nz = dx / l * W; quad([x + nx, y1, z + nz], [x - nx, y1, z - nz], [x - nx, y2, z - nz], [x + nx, y2, z + nz]); };
-    const disc = (x, z, y) => { for(let i = 0; i < 6; i++){ const a1 = i / 6 * Math.PI * 2, a2 = (i + 1) / 6 * Math.PI * 2; pos.push(x, y, z, x + Math.cos(a2) * W * 1.15, y, z + Math.sin(a2) * W * 1.15, x + Math.cos(a1) * W * 1.15, y, z + Math.sin(a1) * W * 1.15); } };
-    for(const t of G.list){
-      if(!t.river || t.terrain === 'eau') continue;
-      const y = topY(t) + .016; disc(t.x, t.z, y);
-      for(const n of neigh(t)){
-        if(!(n.river || n.terrain === 'eau')) continue;
-        if(n.river && n.terrain !== 'eau' && n.k < t.k) continue;   // chaque liaison une seule fois
-        const mx = (t.x + n.x) / 2, mz = (t.z + n.z) / 2, yn = n.terrain === 'eau' ? -.02 : topY(n) + .016;
-        flat(t.x, t.z, mx, mz, y);
-        if(n.terrain !== 'eau') flat(mx, mz, n.x, n.z, yn); else flat(mx, mz, mx + (n.x - t.x) * .2, mz + (n.z - t.z) * .2, yn);
-        if(Math.abs(y - yn) > .01) fall(mx, mz, n.x - t.x, n.z - t.z, y, yn);
-      }
-    }
-    if(!pos.length) return;
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-    rivMesh = new THREE.Mesh(g, rivMat); rivMesh.receiveShadow = true; rivMesh.renderOrder = 1; scene.add(rivMesh);
+    for(const m of [rivMesh, bankMesh]) if(m){ scene.remove(m); m.geometry.dispose(); }
+    rivMesh = bankMesh = null;
+    const isR = t => !!(t && t.river && t.terrain !== 'eau'), R = G.list.filter(isR); if(!R.length) return;
+    // distance jusqu'à la mer en suivant la rivière, puis la case en aval de chacune
+    const dd = new Map(), qq = [];
+    for(const t of R) if(neigh(t).some(n => n.terrain === 'eau')){ dd.set(t, 0); qq.push(t); }
+    for(let i = 0; i < qq.length; i++){ const t = qq[i]; for(const n of neigh(t)) if(isR(n) && !dd.has(n)){ dd.set(n, dd.get(t) + 1); qq.push(n); } }
+    const down = new Map(), ups = new Map(), flow = new Map();
+    for(const t of R){ if(!dd.has(t)) continue;
+      const d = dd.get(t) === 0 ? neigh(t).filter(n => n.terrain === 'eau').sort((a, b) => a.h - b.h)[0] : neigh(t).filter(n => isR(n) && dd.get(n) === dd.get(t) - 1).sort((a, b) => a.h - b.h)[0];
+      down.set(t, d); if(isR(d)) ups.set(d, (ups.get(d) || 0) + 1); }
+    for(const t of [...dd.keys()].sort((a, b) => dd.get(b) - dd.get(a))){ flow.set(t, (flow.get(t) || 0) + 1); const d = down.get(t); if(isR(d)) flow.set(d, (flow.get(d) || 0) + flow.get(t)); }
+    const W = [], B = [], drawn = new Set();
+    const surf = (x, z) => { const [q, r] = toAxial(x, z), t = G.tiles.get(key(q, r)); return !t || t.terrain === 'eau' ? -.035 : topY(t); };
+    const strip = (out, P, wd, uv, dy) => {
+      for(let i = 0; i < P.length - 1; i++){
+        const a = P[i], b = P[i + 1], wa = wd[i], wb = wd[i + 1];
+        const L = (p, w, s) => [p.x + p.nx * w * s, p.y + dy, p.z + p.nz * w * s];
+        const A1 = L(a, wa, -1), A2 = L(a, wa, 1), B1 = L(b, wb, -1), B2 = L(b, wb, 1);
+        out.push([A1, B2, B1, A1, A2, B2], uv ? [[0, a.v], [1, b.v], [0, b.v], [0, a.v], [1, a.v], [1, b.v]] : null);
+      } };
+    const chain = src => {
+      const ts = []; let t = src;
+      while(t){ ts.push(t); if(!isR(t)) break; if(drawn.has(t) && t !== src) break; drawn.add(t); t = down.get(t); }
+      if(ts.length < 2) return;
+      // points de contrôle : centres des cases, légèrement décalés pour que la rivière serpente ; l'embouchure entre dans la mer
+      const cp = ts.map((c, i) => { const last = i === ts.length - 1, sea = last && c.terrain === 'eau', p = ts[i - 1] || c;
+        if(sea){ return new THREE.Vector3(p.x + (c.x - p.x) * .62, 0, p.z + (c.z - p.z) * .62); }
+        const n = ts[i + 1] || c, dx = n.x - p.x, dz = n.z - p.z, l = Math.hypot(dx, dz) || 1, m = i && !last ? (hash(c.q, c.r, 61) - .5) * .34 * HS : 0;
+        return new THREE.Vector3(c.x - dz / l * m, 0, c.z + dx / l * m); });
+      // courbe de Catmull-Rom (12 points par case)
+      const P = [], at = i => cp[Math.max(0, Math.min(cp.length - 1, i))];
+      for(let i = 0; i < cp.length - 1; i++) for(let k = 0; k < 12 || (i === cp.length - 2 && k === 12); k++){ const u = k / 12, u2 = u * u, u3 = u2 * u, p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+        const f = (a, b, c, d) => .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (3 * b - a - 3 * c + d) * u3);
+        P.push(new THREE.Vector3(f(p0.x, p1.x, p2.x, p3.x), 0, f(p0.z, p1.z, p2.z, p3.z))); }
+      // hauteur : celle de la case sous le point, puis des rampes douces côté bas (jamais de marche verticale)
+      const ys = P.map(p => surf(p.x, p.z)), drop = .022;
+      for(let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] - drop);
+      for(let i = ys.length - 2; i >= 0; i--) ys[i] = Math.max(ys[i], ys[i + 1] - drop);
+      let v = 0; const wd = [], bw = [];
+      P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1;
+        p.nx = -dz / l; p.nz = dx / l; p.y = ys[i] + .022; if(i) v += P[i].distanceTo(P[i - 1]) / (.7 * HS); p.v = v;
+        const ti = ts[Math.min(ts.length - 1, Math.round(i / 12))], f = flow.get(ti) || flow.get(ts[ts.length - 2]) || 1;
+        const w = Math.min(.21, .075 + .03 * Math.sqrt(f)) * HS * Math.min(1, .45 + i / 14); wd.push(w); bw.push(w + .045 * HS); });
+      strip(W, P, wd, true, 0); strip(B, P, bw, false, -.008);
+      // flancs du lit jusqu'au sol, pour que les rapides ne flottent pas au-dessus d'une case plus basse
+      for(const sd of [-1, 1]) for(let i = 0; i < P.length - 1; i++){ const a = P[i], b = P[i + 1], ea = [a.x + a.nx * bw[i] * sd, a.z + a.nz * bw[i] * sd], eb = [b.x + b.nx * bw[i + 1] * sd, b.z + b.nz * bw[i + 1] * sd];
+        const ga = surf(...ea) - .01, gb = surf(...eb) - .01, ta = a.y - .008, tb = b.y - .008; if(ta - ga < .015 && tb - gb < .015) continue;
+        B.push([[ea[0], ta, ea[1]], [eb[0], gb, eb[1]], [eb[0], tb, eb[1]], [ea[0], ta, ea[1]], [ea[0], ga, ea[1]], [eb[0], gb, eb[1]]], null); }
+    };
+    for(const s of R.filter(t => dd.has(t) && !ups.get(t)).sort((a, b) => dd.get(b) - dd.get(a))) chain(s);
+    const mk = (L, mat, uv) => { const pos = [], uvs = []; for(let i = 0; i < L.length; i += 2){ for(const p of L[i]) pos.push(...p); if(uv) for(const u of L[i + 1]) uvs.push(...u); }
+      if(!pos.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); if(uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m); return m; };
+    bankMesh = mk(B, bankMat, false); rivMesh = mk(W, rivMat, true); if(rivMesh) rivMesh.renderOrder = 1;
   }
 
   /* ---------- frontières ---------- */
@@ -4218,6 +4260,7 @@ function cqStart(root, THREE, first, reload){
     // vagues
     if(!RM){ const a = wG.attributes.position.array; for(let i = 0; i < a.length; i += 3){ const x = wBase[i], z = wBase[i + 2]; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
     animMoves(); animFx(dt); animBuildings(dt, tm); animMissiles(dt);
+    if(!RM) rivTex.offset.y -= dt * .35;
     for(const g of gens.values()){ const st = g.userData.star; st.rotation.y = tm * 2; st.position.y = .4 + Math.sin(tm * 2.4) * .03; }
     if(G.sel){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
     if(decor.fire) decor.fire.material.color.setHSL(.08 + Math.sin(tm * 9) * .015, 1, .58 + Math.sin(tm * 13) * .06);
