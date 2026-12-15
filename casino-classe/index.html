@@ -1450,6 +1450,7 @@ const REPEAT = {once:'Une seule fois', daily:'Chaque jour', unlimited:'Illimité
 const DEFW = {commune:60,rare:25,epique:10,legendaire:3.5,mythique:1,prismatique:.4,secrete:.1};
 
 const I = {
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',
   expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/>',
@@ -2949,7 +2950,7 @@ function cqHelp(){
 
 function cqStart(root, THREE, first, reload){
   const SQ3 = Math.sqrt(3), key = (q, r) => q + ',' + r;
-  const G = {chat: [], offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
+  const G = {chat: [], offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, started: first.started_at, test: !!first.test, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
     moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
   const hash = (q, r, s = 0) => { const x = Math.sin(q * 127.1 + r * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); };
   // taille d'une case : 1,5 fois plus grande qu'avant, bâtiments et troupes gardent leur taille (plus de place, plus lisible)
@@ -3646,6 +3647,7 @@ function cqStart(root, THREE, first, reload){
     const r = liveRes();
     el.innerHTML = Object.keys(CQ_RES).map(k => `<div class="cq-rc ${r[k] >= G.me.cap ? 'full' : ''}" title="${CQ_RES[k][0]} : ${fmt(Math.floor(r[k]))} / ${fmt(G.me.cap)}">${cqResIc(k, 18)}<b>${fmt(Math.floor(r[k]))}</b><small>+${fmt(G.me.rates[k] || 0)}/h</small></div>`).join('')
       + (G.me.shield && new Date(G.me.shield).getTime() > now() ? `<div class="cq-rc sh" title="Protection : personne ne peut t'attaquer">${ic('shield')}<b>${cqDur((new Date(G.me.shield).getTime() - now()) / 1000)}</b><small>protégé</small></div>` : '')
+      + (G.test ? `<div class="cq-rc se" title="Saison d'essai : pas de récompenses, elle ne compte pas">${ic('flask')}<b>Test</b><small>saison d'essai</small></div>` : '')
       + (G.ends && !G.finished ? `<div class="cq-rc se" title="Fin de la saison : classement et récompenses">${ic('trophy')}<b>${cqDur((new Date(G.ends).getTime() - now()) / 1000)}</b><small>fin de saison</small></div>` : '');
   }
   function drawSide(){
@@ -3655,7 +3657,7 @@ function cqStart(root, THREE, first, reload){
     if(side === 'rank'){
       const ps = Object.entries(G.players).sort((a, b) => b[1].score - a[1].score || b[1].tiles - a[1].tiles), rw = C().rewards || [], sc = C().score;
       const wt = G.list.find(x => x.b === 'merveille'), W = G.wonder || [];
-      el.innerHTML = `<h4>Classement <small>saison ${G.season}</small></h4>
+      el.innerHTML = `<h4>Classement <small>${G.test ? 'saison de test' : 'saison ' + G.season}</small></h4>${G.test ? '<p class="cq-note muted">Saison de test : elle ne compte pas et ne rapporte aucun jeton.</p>' : ''}
         ${wt ? `<button class="cq-wonder" data-q="${wt.q}" data-r="${wt.r}">${cqSvg(CQ_IC.wonder, 22)}<span class="grow"><b>Merveille</b><small>${wt.owner ? `Tenue par <b style="color:${color(wt.owner)}">${esc(pseudo(wt.owner) || '?')}</b>${tagOf(wt.owner) ? ' [' + esc(tagOf(wt.owner)) + ']' : ''} · ${C().wonder.pts_h} pts par heure` : 'Personne ne la tient encore : elle est gardée par une grosse armée.'}</small>
           ${W.length ? `<small>Temps de garde : ${W.slice(0, 3).map(x => `${esc(x.name)} ${cqDur(x.secs)}`).join(' · ')}</small>` : ''}</span></button>` : ''}
         <p class="cq-season">${G.finished ? `${ic('trophy')}Saison terminée` : G.ends ? `${ic('clock')}Fin dans <b data-at="${G.ends}"></b>` : `${ic('clock')}Pas encore de date de fin`}</p>
@@ -4136,7 +4138,7 @@ function cqStart(root, THREE, first, reload){
     G.players = s.players || {};
     const colorsChanged = oldColors !== JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
     G.me = s.me; G.meAt = Date.now(); G.moves = s.moves || []; G.train = s.train || [];
-    G.alliances = s.alliances || {}; G.ends = s.ends_at; G.results = s.results; G.chat = s.chat || []; G.offers = s.offers || []; G.wonder = s.wonder || [];
+    G.alliances = s.alliances || {}; G.test = !!s.test; G.ends = s.ends_at; G.results = s.results; G.chat = s.chat || []; G.offers = s.offers || []; G.wonder = s.wonder || [];
     if(s.finished && !G.finished && G.mode) setMode(null);
     G.finished = !!s.finished;
     const dirty = [];
@@ -4195,7 +4197,7 @@ function cqStart(root, THREE, first, reload){
       const s = await rpcRaw('casino_cq_state', {p_token: S.token, p_since: G.ver});
       if(!alive) return;
       $h('#cqoff').hidden = true;
-      if(s.season !== G.season){ dispose(); reload(); return; }
+      if(s.season !== G.season || (s.started_at && G.started && s.started_at !== G.started)){ dispose(); reload(); return; }
       apply(s, false);
     }catch(e){ if(alive) $h('#cqoff').hidden = false; }
     finally{ polling = false; if(alive) pollT = setTimeout(poll, 2000); }
@@ -4282,14 +4284,18 @@ async function aConq(av){
   const num = (k, v, l, min, max, step = 1) => `<label class="field"><span>${l}</span><input class="inp" type="number" min="${min}" max="${max}" step="${step}" data-c="${k}" value="${v}"></label>`;
   av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Conquête : l'Archipel</h2><p class="muted" style="margin-bottom:18px">Une carte partagée par toute la classe. Les joueurs construisent des usines qui produisent même hors connexion, forment des armées et s'attaquent en direct. Le comptoir de change transforme les ressources en jetons.</p>
     <div class="bankgrid"><div class="panel"><h3>Monde</h3>
-        ${W ? `<p style="margin-bottom:14px">Saison <b>${W.season}</b> · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">Lancée le ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
+        ${W ? `<p style="margin-bottom:14px">${W.test ? '<b>Saison de test</b>' : `Saison <b>${W.season}</b>`} · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">Lancée le ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
         <label class="field"><span>Taille du monde (rayon, de 8 à 45 ; 28 à 36 pour une classe entière)</span><input class="inp" type="number" min="8" max="45" id="cqrad" value="${W ? Math.max(W.radius, 28) : 28}"></label>
         <p class="muted" style="font-size:13px;margin-bottom:14px">Repère : 12 pour une dizaine de joueurs, 16 pour une classe de 25, 20 et plus pour plusieurs classes.</p>
-        <label class="field"><span>Fin de la saison (facultatif : sinon dans ${C.season_days || 14} jours)</span><input class="inp" type="datetime-local" id="cqend"></label>
+        <label class="field"><span>Fin de la saison (facultatif : sinon dans ${C.season_days || 14} jours, ou jamais pour une saison de test)</span><input class="inp" type="datetime-local" id="cqend"></label>
+        <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="cqtest">Saison de test</label>
+        <p class="muted" style="font-size:13px;margin-bottom:14px">Pour essayer la carte ou les règles : aucune récompense, rien dans l'historique, et la prochaine vraie saison garde son numéro.</p>
         <button class="btn ${W ? 'redc' : 'brass'}" id="cqnew">${W ? 'Lancer une nouvelle saison' : 'Créer le monde'}</button>
         ${W ? '<p class="muted" style="font-size:13px;margin-top:10px">Une nouvelle saison efface la carte, les bâtiments, les troupes, les alliances et les ressources de tout le monde. Si la saison en cours n\'est pas terminée, elle se termine d\'abord : classement et récompenses. Les jetons déjà gagnés restent.</p>' : ''}</div>
-      ${W ? `<div class="panel"><h3>Saison ${W.season} ${W.finished ? '<span class="cq-tag">terminée</span>' : ''}</h3>
-        ${W.finished ? '<p class="muted" style="margin-bottom:12px">Les récompenses ont été versées. Lance une nouvelle saison pour rouvrir le jeu.</p>' : `<p style="margin-bottom:12px">${W.ends_at ? `Fin prévue le <b>${new Date(W.ends_at).toLocaleString('fr-FR')}</b>` : 'Pas de date de fin : la saison dure jusqu\'à ce que tu la termines.'}</p>
+      ${W ? `<div class="panel"><h3>${W.test ? 'Saison de test' : 'Saison ' + W.season} ${W.finished ? '<span class="cq-tag">terminée</span>' : ''}${W.test ? ' <span class="tagl gold">test</span>' : ''}</h3>
+        <p class="muted" style="font-size:13px;margin-bottom:12px">${W.test ? 'Elle ne compte pas : pas de récompenses, pas d\'historique.' : 'Vraie saison : classement et récompenses à la fin.'} <button class="btn ghost sm" id="cqtoggle" style="margin-left:6px">${W.test ? 'En faire une vraie saison' : 'Passer en saison de test'}</button></p>
+        ${W.finished ? `<p class="muted" style="margin-bottom:12px">${W.test ? 'Cette saison de test est finie.' : 'Les récompenses ont été versées.'} Tu peux la rouvrir telle quelle (même carte, mêmes joueurs) ou lancer une nouvelle saison.</p>
+        <div class="frow" style="align-items:end"><label class="field"><span>Nouvelle date de fin (vide : pas de fin)</span><input class="inp" type="datetime-local" id="cqreend"></label><button class="btn brass" id="cqreopen" style="margin-bottom:14px">Rouvrir la saison</button></div>` : `<p style="margin-bottom:12px">${W.ends_at ? `Fin prévue le <b>${new Date(W.ends_at).toLocaleString('fr-FR')}</b>` : 'Pas de date de fin : la saison dure jusqu\'à ce que tu la termines.'}</p>
         <div class="frow" style="align-items:end"><label class="field"><span>Changer la date de fin</span><input class="inp" type="datetime-local" id="cqdate"></label><button class="btn ghost" id="cqdatego" style="margin-bottom:14px">Enregistrer</button></div>
         <button class="btn redc" id="cqendnow">Terminer la saison maintenant</button>`}
         <h4 style="margin:18px 0 8px">Classement</h4>
@@ -4324,15 +4330,22 @@ async function aConq(av){
     load();
   };
   $('#cqnew', av).onclick = async () => {
-    const r = Math.round(+$('#cqrad', av).value || 16);
-    if(r < 8 || r > 30) return toast('Le rayon doit être entre 8 et 30.', 'err');
-    if(W && !confirm('Tout effacer et lancer une nouvelle saison ?')) return;
+    const r = Math.round(+$('#cqrad', av).value || 28), test = $('#cqtest', av).checked;
+    if(r < 8 || r > 45) return toast('Le rayon doit être entre 8 et 45.', 'err');
+    if(W && !confirm(test ? 'Tout effacer et lancer une saison de test ?' : 'Tout effacer et lancer une nouvelle saison ?')) return;
     const e = $('#cqend', av).value;
-    try{ await adminRpc('casino_admin_cq_new', {p_radius: r, p_ends_at: e ? new Date(e).toISOString() : null}); toast(W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+    try{ await adminRpc('casino_admin_cq_new', {p_radius: r, p_ends_at: e ? new Date(e).toISOString() : null, p_test: test}); toast(test ? 'Saison de test lancée' : W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  };
+  $('#cqtoggle', av) && ($('#cqtoggle', av).onclick = async () => {
+    try{ await adminRpc('casino_admin_cq_season', {p_action: W.test ? 'real' : 'test'}); toast(W.test ? 'C\'est maintenant une vraie saison' : 'C\'est maintenant une saison de test'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  });
+  if($('#cqreopen', av)) $('#cqreopen', av).onclick = async () => {
+    const e = $('#cqreend', av).value;
+    try{ await adminRpc('casino_admin_cq_season', {p_action: 'reopen', p_ends_at: e ? new Date(e).toISOString() : null}); toast('Saison rouverte'); aConq(av); }catch(e){ toast(e.message, 'err'); }
   };
   if($('#cqendnow', av)) $('#cqendnow', av).onclick = async () => {
-    if(!confirm('Terminer la saison maintenant ? Le classement est figé et les récompenses sont versées.')) return;
-    try{ await adminRpc('casino_admin_cq_season', {p_action: 'end'}); toast('Saison terminée, récompenses versées'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+    if(!confirm(W.test ? 'Terminer la saison de test maintenant ? (aucune récompense)' : 'Terminer la saison maintenant ? Le classement est figé et les récompenses sont versées.')) return;
+    try{ await adminRpc('casino_admin_cq_season', {p_action: 'end'}); toast(W.test ? 'Saison de test terminée' : 'Saison terminée, récompenses versées'); aConq(av); }catch(e){ toast(e.message, 'err'); }
   };
   if($('#cqdatego', av)) $('#cqdatego', av).onclick = async () => {
     const e = $('#cqdate', av).value;

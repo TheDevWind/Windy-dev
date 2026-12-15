@@ -7,6 +7,10 @@
 alter table casino_cq_tiles add column if not exists river boolean not null default false;
 alter table casino_cq_players add column if not exists doctrine text;
 alter table casino_cq_players add column if not exists doctrine_at timestamptz;
+-- saisons de test : pas de récompenses, pas d'historique, le numéro de saison n'avance pas
+alter table casino_cq_world add column if not exists test boolean not null default false;
+-- les saisons terminées sans aucun joueur ne comptent pas
+delete from casino_cq_seasons where results is null or results = '[]'::jsonb;
 
 create or replace function casino_cq_conf() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select c || jsonb_build_object('speed', least(20, greatest(0.25, coalesce((c->>'speed')::numeric, 1))),
@@ -515,7 +519,7 @@ begin
                        where t.units <> '{}'), '{}');
   end if;
   return jsonb_build_object(
-    'now', now(), 'ver', v, 'season', w.season, 'radius', w.radius,
+    'now', now(), 'ver', v, 'season', w.season, 'test', w.test, 'radius', w.radius,
     'ends_at', w.ends_at, 'finished', w.finished, 'started_at', w.started_at,
     'results', case when w.finished then (select results from casino_cq_seasons where season = w.season) end,
     'conf', case when coalesce(p_since, 0) = 0 then casino_cq_conf() - 'enabled' end,
@@ -562,17 +566,92 @@ begin
             'intel', coalesce((select jsonb_agg(jsonb_build_array(q, r, until)) from casino_cq_intel where player_id = pl.id and until > now()), '[]')) end);
 end $$;
 
-create or replace function casino_admin_cq_new(p text, p_radius int, p_ends_at timestamptz default null) returns void language plpgsql security definer set search_path to 'public' as $$
+drop function if exists casino_admin_cq_new(text, int, timestamptz);
+create or replace function casino_admin_cq_new(p text, p_radius int, p_ends_at timestamptz default null, p_test boolean default false) returns void language plpgsql security definer set search_path to 'public' as $$
+declare w casino_cq_world;
 begin
   perform casino_need_admin(p);
   if p_radius < 8 or p_radius > 45 then raise exception 'Taille du monde : entre 8 et 45'; end if;
   if p_ends_at is not null and p_ends_at <= now() then raise exception 'La date de fin doit être dans le futur'; end if;
   perform casino_cq_tick();
   if exists (select 1 from casino_cq_world where not finished) and exists (select 1 from casino_cq_players) then perform casino_cq_finish(); end if;
+  -- saison de test : pas de date de fin par défaut
   perform casino_cq_generate(p_radius, floor(random() * 100000)::int,
-                             coalesce(p_ends_at, now() + make_interval(days => coalesce((casino_cq_conf()->>'season_days')::int, 14))));
+                             case when p_test then p_ends_at else coalesce(p_ends_at, now() + make_interval(days => coalesce((casino_cq_conf()->>'season_days')::int, 14))) end);
+  -- numéro : le suivant des saisons qui ont vraiment compté
+  update casino_cq_world set test = coalesce(p_test, false), season = coalesce((select max(season) from casino_cq_seasons), 0) + 1 where id = 1;
 end $$;
+
+-- saison en cours ou terminée :
+--   'end' la termine (récompenses, sauf en test), 'date' change la date de fin (null = pas de fin),
+--   'reopen' rouvre une saison terminée (même carte, mêmes joueurs), 'test' / 'real' la passe en test ou en vraie saison
+create or replace function casino_admin_cq_season(p text, p_action text, p_ends_at timestamptz default null) returns jsonb language plpgsql security definer set search_path to 'public' as $$
+declare w casino_cq_world;
+begin
+  perform casino_need_admin(p);
+  select * into w from casino_cq_world where id = 1;
+  if w.id is null then raise exception 'Aucun monde'; end if;
+  if p_ends_at is not null and p_ends_at <= now() then raise exception 'La date de fin doit être dans le futur'; end if;
+  if p_action = 'reopen' then
+    if not w.finished then raise exception 'La saison n''est pas terminée'; end if;
+    delete from casino_cq_seasons where season = w.season and w.test;
+    update casino_cq_world set finished = false, ends_at = p_ends_at, wonder_at = now() where id = 1;
+    insert into casino_cq_events(kind, players, text) values ('info', '{}', 'La saison reprend !');
+    return jsonb_build_object('reopened', true);
+  elsif p_action in ('test', 'real') then
+    update casino_cq_world set test = (p_action = 'test') where id = 1;
+    return jsonb_build_object('test', p_action = 'test');
+  end if;
+  if w.finished then raise exception 'La saison est déjà terminée'; end if;
+  if p_action = 'end' then
+    perform casino_cq_tick();
+    return casino_cq_finish();
+  elsif p_action = 'date' then
+    update casino_cq_world set ends_at = p_ends_at where id = 1;
+    return jsonb_build_object('ends_at', p_ends_at);
+  end if;
+  raise exception 'Action inconnue';
+end $$;
+
+create or replace function casino_cq_finish() returns jsonb language plpgsql security definer set search_path to 'public' as $$
+declare w casino_cq_world; c jsonb := casino_cq_conf(); res jsonb := '[]'; x record; i int := 0; gift int; wb casino_cq_wonder; keepers uuid[] := '{}'; wname text;
+begin
+  select * into w from casino_cq_world where id = 1 for update;
+  if w.id is null or w.finished then return null; end if;
+  select * into wb from casino_cq_wonder order by secs desc limit 1;
+  if wb.holder is not null and wb.secs > 0 then
+    keepers := array(select player_id from casino_cq_players where (wb.alliance_id is not null and alliance_id = wb.alliance_id) or player_id = wb.player_id);
+    update casino_cq_players set wonder_pts = wonder_pts + coalesce((c->'wonder'->>'bonus_score')::numeric, 600) where player_id = any(keepers);
+    wname := coalesce((select 'l''alliance ' || name from casino_cq_alliances where id = wb.alliance_id), casino_cq_pseudo(wb.player_id));
+  end if;
+  for x in select s.*, p.pseudo from casino_cq_scores() s join casino_players p on p.id = s.player_id order by s.score desc, s.tiles desc, p.pseudo loop
+    i := i + 1;
+    gift := coalesce((c->'rewards'->>(i - 1))::int, 0) + coalesce((c->>'participation')::int, 0)
+            + case when x.player_id = any(keepers) then coalesce((c->'wonder'->>'bonus_jetons')::int, 0) else 0 end;
+    if w.test then gift := 0; end if;   -- saison de test : aucun jeton
+    if gift > 0 then perform casino_add(x.player_id, gift, 'conquete', format('Conquête : fin de la saison %s (%s%s)', w.season, i, case when i = 1 then 'er' else 'e' end)); end if;
+    res := res || jsonb_build_object('rank', i, 'id', x.player_id, 'pseudo', x.pseudo, 'score', x.score, 'tiles', x.tiles, 'wins', x.wins, 'reward', gift,
+                                     'wonder', x.player_id = any(keepers));
+  end loop;
+  update casino_cq_world set finished = true, ends_at = least(coalesce(ends_at, now()), now()) where id = 1;
+  -- une saison de test, ou une saison où personne n'a joué, ne compte pas : pas d'historique, son numéro resservira
+  if not w.test and jsonb_array_length(res) > 0 then
+    insert into casino_cq_seasons(season, ended_at, results) values (w.season, now(), res)
+      on conflict (season) do update set ended_at = excluded.ended_at, results = excluded.results;
+  end if;
+  delete from casino_cq_moves where not done; delete from casino_cq_train where not done; delete from casino_cq_invites; delete from casino_cq_offers;
+  update casino_cq_tiles set build_until = null, build_to = null where build_until is not null;
+  update casino_cq_players set research_tech = null, research_until = null where research_until is not null;
+  insert into casino_cq_events(kind, players, text) values ('info', '{}',
+    format('Fin de la %s ! %s%s', case when w.test then 'saison de test' else 'saison ' || w.season end, coalesce('Victoire de ' || (res->0->>'pseudo') || '.', 'Personne n''a joué.'),
+           case when wname is not null then ' La merveille revient à ' || wname || '.' else '' end));
+  return res;
+end $$;
+
 
 revoke all on function casino_cq_fight(jsonb, text, text, uuid), casino_cq_speed(uuid, text), casino_cq_boatcap(uuid) from public, anon, authenticated;
 revoke all on function casino_cq_doctrine(text, text) from public;
+revoke all on function casino_admin_cq_new(text, int, timestamptz, boolean), casino_admin_cq_season(text, text, timestamptz) from public;
+grant execute on function casino_admin_cq_new(text, int, timestamptz, boolean), casino_admin_cq_season(text, text, timestamptz) to anon, authenticated;
+revoke all on function casino_cq_finish() from public, anon, authenticated;
 grant execute on function casino_cq_doctrine(text, text) to anon, authenticated;
