@@ -1166,6 +1166,10 @@ main.cq-main{max-width:1680px;padding-top:26px;padding-bottom:26px}
 .cq-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .cq-lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:3px;padding:2px 6px 2px 5px;border-radius:7px;background:rgba(10,11,14,.78);border:1px solid color-mix(in srgb,var(--oc) 70%,transparent);border-left:3px solid var(--oc);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#f3f1ea;white-space:nowrap;will-change:transform}
 .cq-lab svg{opacity:.85}.cq-lab.me{background:rgba(26,22,14,.85)}
+.cq-lab{font-size:12px;gap:7px;padding:3px 7px 3px 6px}.cq-lab span{display:inline-flex;align-items:center;gap:2px}
+.cq-view{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:3;pointer-events:auto}
+.cq-view .cq-tb.on{background:rgba(214,182,122,.22);border-color:rgba(214,182,122,.6);color:#f3e2bd}
+@media (max-width:700px){.cq-view{right:10px;bottom:auto;top:auto}.cq-view .cq-tb span{display:none}}
 .cq-lab.mv{background:color-mix(in srgb,var(--oc) 35%,rgba(10,11,14,.85))}
 .cq-lab.mv i{font-style:normal;font-weight:500;opacity:.8;margin-left:4px}
 .cq-lab.foe{border-color:#ff5f57;box-shadow:0 0 10px rgba(255,95,87,.6)}
@@ -2700,7 +2704,7 @@ function cqStart(root, THREE, first, reload){
     moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
   const hash = (q, r, s = 0) => { const x = Math.sin(q * 127.1 + r * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); };
   const P = (q, r) => [q + r / 2, r * SQ3 / 2];
-  const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : .08 + (t.h - .34) * 2.1;
+  const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : t.terrain === 'montagne' ? Math.min(.08 + (t.h - .34) * 2.1, .5 + Math.max(0, t.h - .6) * .7) : .08 + (t.h - .34) * 2.1;
   const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
   const neigh = t => DIRS.map(([dq, dr]) => G.tiles.get(key(t.q + dq, t.r + dr))).filter(Boolean);
   const dist = (a, b) => (Math.abs(a.q - b.q) + Math.abs(a.r - b.r) + Math.abs(a.q + a.r - b.q - b.r)) / 2;
@@ -2824,7 +2828,7 @@ function cqStart(root, THREE, first, reload){
       const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
       if(t.terrain === 'foret'){ const n = free ? 4 : 2; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
       else if(t.terrain === 'plaine' && h1 < .28 && !t.dep) L.tree.push({p: spot(0, .36), s: .8, ry: h2 * 6, c: '#5b9a45'});
-      if(t.terrain === 'montagne'){ if(free && !t.dep) L.peak.push({p: [t.x, y, t.z], s: .7 + h1 * .3, sy: .6 + h2 * .6, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
+      if(t.terrain === 'montagne'){ if(free && !t.dep) L.peak.push({p: [t.x, y, t.z], s: .66 + h1 * .24, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
       if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6, ry: h2 * 6});
       if(t.dep && free){
         if(t.dep === 'or') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .16); p[1] += .05; L.gold.push({p, ry: k, s: .8 + k * .15}); }
@@ -2970,20 +2974,17 @@ function cqStart(root, THREE, first, reload){
         for(let i = 0; i < nb; i++){ const ox = w ? t.x + (w.x - t.x) * .62 : t.x, oz = w ? t.z + (w.z - t.z) * .62 : t.z, ang = w ? Math.atan2(-(w.z - t.z), w.x - t.x) : 0, sd = (i - (nb - 1) / 2) * .14;
           L.b.push({p: [ox + Math.cos(ang + Math.PI / 2) * sd, w ? .01 : y, oz - Math.sin(ang + Math.PI / 2) * sd], ry: ang, c: oc}); }
       }
-      let slot = 0;
-      for(const k of ['c', 's', 'a']){
-        const n = figs((t.u || {})[k] || 0) - (k === 's' ? 0 : Math.max(0, figs((t.u || {})[k] || 0) - 3));
-        for(let i = 0; i < n; i++, slot++){
-          const a = slot * 1.05 + hash(t.q, t.r, 40) * 6, rr = base + (slot % 2) * .07;
-          L[k].push({p: [t.x + Math.cos(a) * rr, y, t.z + Math.sin(a) * rr], ry: -a + Math.PI / 2, c: oc});
-        }
-      }
+      const kinds = ['s', 'c', 'a'].filter(k => ((t.u || {})[k] || 0) > 0), a0 = hash(t.q, t.r, 40) * 6;
+      kinds.forEach((k, i) => {
+        const n = t.u[k], a = a0 + i * 2.09, rr = base + .06;
+        L[k].push({p: [t.x + Math.cos(a) * rr, y, t.z + Math.sin(a) * rr], ry: -a + Math.PI / 2, c: oc, s: {s: 1.7, c: 1.35, a: 1.45}[k] * (1 + .2 * Math.min(3, Math.log10(n)))});
+      });
     }
     for(const k of CQ_UK){
       if(garr[k]){ scene.remove(garr[k]); garr[k].dispose(); garr[k] = null; }
       if(!L[k].length) continue;
       const m = new THREE.InstancedMesh(UG[k], vmat, L[k].length); m.castShadow = true;
-      L[k].forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry); tmpS.setScalar(k === 'a' ? 1.3 : k === 'b' ? 1.25 : 1.15); tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); m.setColorAt(i, tmpC.set(it.c)); });
+      L[k].forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry); tmpS.setScalar(it.s || (k === 'b' ? 1.25 : 1.15)); tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); m.setColorAt(i, tmpC.set(it.c)); });
       scene.add(garr[k] = m);
     }
   }
@@ -2991,6 +2992,7 @@ function cqStart(root, THREE, first, reload){
   /* ---------- étiquettes (nombre de troupes) ---------- */
   const labBox = document.createElement('div'); labBox.className = 'cq-labs'; root.append(labBox);
   const labs = new Map();
+  let labMode = localStorage.getItem('casino_cq_lab') || 'all', hudTop = 60;
   function buildLabels(){
     const keep = new Set();
     for(const t of G.list){
@@ -2999,8 +3001,10 @@ function cqStart(root, THREE, first, reload){
       let el = labs.get(t.k); if(!el){ el = document.createElement('div'); el.className = 'cq-lab'; labBox.append(el); labs.set(t.k, el); }
       el.style.setProperty('--oc', t.owner ? color(t.owner) : '#9a7a55');
       el.classList.toggle('me', mine(t));
-      el.innerHTML = CQ_UK.filter(k => t.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k], 11)}${t.u[k] >= 1000 ? (t.u[k] / 1000).toFixed(1) + 'k' : t.u[k]}`).join(' ');
-      el._t = t;
+      const kk = v => v >= 1000 ? (v / 1000).toFixed(1).replace('.0', '') + 'k' : v;
+      el._full = CQ_UK.filter(k => t.u[k] > 0).map(k => `<span>${cqSvg(CQ_UNIT_IC[k], 13)}${kk(t.u[k])}</span>`).join('');
+      el._tot = `<span>${cqSvg(CQ_UNIT_IC.s, 12)}${kk(n)}</span>`;
+      el._t = t; el._mode = null;
     }
     for(const [k, el] of labs) if(!keep.has(k)){ el.remove(); labs.delete(k); }
   }
@@ -3183,6 +3187,7 @@ function cqStart(root, THREE, first, reload){
     const k = e.key.toLowerCase();
     if(e.type === 'keyup'){ keys.delete(k); return; }
     if(k === 'escape'){ if(G.mode) setMode(null); else select(null); return; }
+    if(k === 'v' && e.type === 'keydown' && !e.repeat){ $h('[data-v=top]').click(); return; }
     if(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'z', 'q', 's', 'd', 'w', 'a', 'e', 'r', '+', '-'].includes(k)){ keys.add(k); e.preventDefault(); }
   };
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
@@ -3206,6 +3211,7 @@ function cqStart(root, THREE, first, reload){
   const hud = document.createElement('div'); hud.className = 'cq-hud';
   hud.innerHTML = `<div class="cq-top"><div class="cq-res" id="cqres"></div><div class="grow"></div>
       <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="rank" title="Classement de la saison">${ic('trophy')}<span>Classement</span></button><button class="cq-tb" data-t="alliance" title="Alliance">${ic('users')}<span>Alliance</span><i class="cq-dot" data-dot="al" hidden></i></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button></div></div>
+    <div class="cq-view"><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
     <div class="cq-alert" id="cqalert" hidden></div>
     <div class="cq-modebar" id="cqmode" hidden></div>
     <div class="cq-side" id="cqside" hidden></div>
@@ -3217,7 +3223,12 @@ function cqStart(root, THREE, first, reload){
   root.append(hud);
   const $h = s => hud.querySelector(s);
   let side = null;
-  hud.querySelectorAll('.cq-tb').forEach(b => b.onclick = () => {
+  const LABM = {all: 'Troupes : toutes', mine: 'Troupes : les miennes', none: 'Troupes : masquées'};
+  const viewTop = on => { if(on === undefined) on = want.phi > .6; G.topView = on; want.phi = on ? .34 : .95; $h('[data-v=top]').classList.toggle('on', on); };
+  $h('#cqlabm').textContent = LABM[labMode] || LABM.all;
+  $h('[data-v=top]').onclick = () => viewTop();
+  $h('[data-v=lab]').onclick = () => { labMode = {all: 'mine', mine: 'none', none: 'all'}[labMode] || 'all'; localStorage.setItem('casino_cq_lab', labMode); $h('#cqlabm').textContent = LABM[labMode]; };
+  hud.querySelectorAll('.cq-tb[data-t]').forEach(b => b.onclick = () => {
     const t = b.dataset.t;
     if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 9); select(h); } else flyTo({x: 0, z: 0}, G.radius * 1.4); return; }
     side = side === t ? null : t; drawSide();
@@ -3653,13 +3664,23 @@ function cqStart(root, THREE, first, reload){
     if(G.sel){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
     if(decor.fire) decor.fire.material.color.setHSL(.08 + Math.sin(tm * 9) * .015, 1, .58 + Math.sin(tm * 13) * .06);
     // étiquettes
-    const w = root.clientWidth, h = root.clientHeight, near = cam.d < 13;
+    const w = root.clientWidth, h = root.clientHeight, far = cam.d >= 12, cand = [];
     for(const el of labs.values()){
-      const t = el._t, show = near || mine(t) || t === G.sel;
-      if(!show){ el.style.display = 'none'; continue; }
+      const t = el._t;
+      if((labMode === 'mine' && !mine(t) && t !== G.sel) || labMode === 'none' && t !== G.sel){ el.style.display = 'none'; continue; }
       v3.set(t.x, Math.max(topY(t), 0) + (t.b ? .85 : .42), t.z).project(camera);
-      if(v3.z > 1 || Math.abs(v3.x) > 1.1 || Math.abs(v3.y) > 1.1){ el.style.display = 'none'; continue; }
-      el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
+      if(v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05){ el.style.display = 'none'; continue; }
+      const md = far && t !== G.sel ? 'tot' : 'full';
+      if(el._mode !== md){ el._mode = md; el.innerHTML = md === 'tot' ? el._tot : el._full; el._w = 0; }
+      cand.push({el, x: (v3.x + 1) / 2 * w, y: (1 - v3.y) / 2 * h, z: v3.z, p: t === G.sel ? 0 : mine(t) ? 1 : t.owner ? 2 : 3});
+    }
+    cand.sort((a, b) => a.p - b.p || a.z - b.z);
+    const placed = [];
+    for(const c of cand){
+      const el = c.el; if(!el._w){ el.style.display = ''; el._w = el.offsetWidth; el._h = el.offsetHeight; }
+      const r = {l: c.x - el._w / 2 - 3, r: c.x + el._w / 2 + 3, t: c.y - el._h - 2, b: c.y + 2};
+      if(r.t < hudTop || (c.p > 0 && placed.some(o => r.l < o.r && r.r > o.l && r.t < o.b && r.b > o.t))){ el.style.display = 'none'; continue; }
+      placed.push(r); el.style.display = ''; el.style.transform = `translate(${c.x}px, ${c.y}px) translate(-50%, -100%)`;
     }
     for(const o of moveObjs.values()){
       const el = o.tag; if(!o.tag._p){ el.style.display = 'none'; continue; }
@@ -3668,7 +3689,7 @@ function cqStart(root, THREE, first, reload){
       el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
       const i = el.querySelector('i'); if(i) i.textContent = cqDur(Math.max(0, o.tag._left));
     }
-    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickTimers(); }
+    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickTimers(); hudTop = ($h('.cq-top') || {}).offsetHeight + 12 || 60; }
     renderer.render(scene, camera);
   }
   function dispose(){
