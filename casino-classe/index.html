@@ -1280,6 +1280,8 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .cq-ann[hidden]{display:none}
 .cq:has(.cq-join:not([hidden])) .cq-mm{display:none}.cq-ann svg{width:18px;height:18px;color:var(--gold);flex:none}.cq-ann span{flex:1;min-width:0}.cq-ann .x{background:none;border:0;color:var(--dim);cursor:pointer;padding:4px;display:flex}
 @media (max-width:760px){.cq-ann{font-size:13px;margin-top:8px;width:calc(100% - 20px)}}
+.cq-gfx{display:grid;gap:8px}.cq-gfx button{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:inherit;font-size:13px;cursor:pointer}
+.cq-gfx button b{color:var(--text);font-size:14.5px;font-weight:600}.cq-gfx button small{color:var(--dim);font-weight:400}.cq-gfx button.on{border-color:var(--gold);background:rgba(214,182,122,.08)}
 .cq-srcs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cq-srcs button{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:inherit;font-size:13px;cursor:pointer}
 .cq-srcs button.on{border-color:var(--gold);color:var(--txt);background:rgba(214,182,122,.08)}.cq-srcs button i{font-style:normal;font-size:11.5px;padding:1px 6px;border-radius:6px;background:rgba(95,211,141,.16);color:#8fe3b0}
 .cq-mm canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
@@ -3046,6 +3048,7 @@ function cqHelp(){
       <li><b>Chantiers.</b> Construire et améliorer prend du temps : deux chantiers à la fois (trois avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG.</li>
       <li><b>Recherche.</b> Huit technologies (production, attaque, défense, vitesse, stockage…) qui montent jusqu'au niveau 5. Une recherche à la fois ; le laboratoire les accélère.</li>
       <li><b>Exploration.</b> Au début, toute la carte est sous les nuages sauf les environs de ton QG. Chaque case que tu prends découvre les cases à 2 cases autour (plus avec la recherche Renseignement), et ce qui est découvert le reste. Tes alliés partagent ce qu'ils voient.</li>
+      <li><b>Graphismes.</b> Si la carte rame, le bouton « Graphismes » passe en mode économie ; « Original » garde tous les effets.</li>
       <li><b>Brouillard.</b> Sur les cases découvertes, tu ne vois les troupes que près de tes cases et de celles de ton alliance (et ce qu'espionnent tes alliés). Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h.</li>
       <li><b>Pillards et trésors.</b> Des camps de pillards apparaissent sur la carte et attaquent parfois les cases proches ; détruis-les pour leur butin. Des trésors et des épaves sont à ramasser en envoyant une troupe dessus.</li>
       <li><b>Merveille.</b> Au centre de la carte, très bien gardée. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus.</li>
@@ -3123,9 +3126,15 @@ function cqStart(root, THREE, first, reload){
   const canvas = document.createElement('canvas'); canvas.className = 'cq-cv';
   root.innerHTML = ''; root.append(canvas);
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: !coarse || devicePixelRatio < 2, powerPreference: 'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.75 : 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  // graphismes : 'auto' (économie sur les petits appareils, ou si ça rame), 'eco' (léger) ou 'hd' (rendu d'origine)
+  const GFX = ['eco', 'hd'].includes(ls('casino_cq_gfx')) ? ls('casino_cq_gfx') : 'auto';
+  const weak = coarse || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const ECO = GFX === 'eco' || (GFX === 'auto' && (weak || ls('casino_cq_gfx_slow') === '1'));
+  // en économie : éclairage simple (Lambert), sans ombres, image en définition 1, moins de décor, 30 images/s au plus, presque rien quand rien ne bouge
+  const SMat = o => { if(!ECO) return new THREE.MeshStandardMaterial(o); const p = {...o}; delete p.roughness; delete p.metalness; return new THREE.MeshLambertMaterial(p); };
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: !ECO && (!coarse || devicePixelRatio < 2), powerPreference: ECO ? 'default' : 'high-performance'});
+  renderer.setPixelRatio(ECO ? Math.min(devicePixelRatio, 1) : Math.min(devicePixelRatio, coarse ? 1.75 : 2));
+  renderer.shadowMap.enabled = !ECO; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -3136,7 +3145,7 @@ function cqStart(root, THREE, first, reload){
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 900);
   scene.add(new THREE.HemisphereLight('#cfe8ff', '#3a2f1c', 1.05));
   const sun = new THREE.DirectionalLight('#ffe0b3', 2.4);
-  sun.castShadow = true;
+  sun.castShadow = !ECO;
   const sm = coarse ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
   // l'ombre ne couvre que la zone regardée (taille selon le zoom) : nette même sur une carte immense
   let shE = 0;
@@ -3148,7 +3157,7 @@ function cqStart(root, THREE, first, reload){
 
   // matériaux et géométries partagés
   const MATS = new Map(), GEOS = new Map(), disposables = [bgTex];
-  const mat = (c, o = {}) => { const k = c + JSON.stringify(o); if(!MATS.has(k)) MATS.set(k, new THREE.MeshStandardMaterial({color: c, roughness: .75, metalness: 0, flatShading: true, ...o})); return MATS.get(k); };
+  const mat = (c, o = {}) => { const k = c + JSON.stringify(o); if(!MATS.has(k)) MATS.set(k, SMat({color: c, roughness: .75, metalness: 0, flatShading: true, ...o})); return MATS.get(k); };
   const geo = (k, f) => { if(!GEOS.has(k)) GEOS.set(k, f()); return GEOS.get(k); };
   const boxG = geo('box', () => new THREE.BoxGeometry(1, 1, 1));
   const cylG = (rt, rb, h, s = 8) => geo(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, s));
@@ -3166,13 +3175,13 @@ function cqStart(root, THREE, first, reload){
     out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
     return out;
   }
-  const vmat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .7, flatShading: true});
+  const vmat = SMat({vertexColors: true, roughness: .7, flatShading: true});
 
   /* ---------- terrain ---------- */
   const TCOL = {eau: '#1d5a73', sable: '#dcc68c', plaine: '#86b45a', foret: '#4c8a3e', montagne: '#8b8274', sommet: '#26242b', nuage: '#e4e9ee'};
   const hexG = new THREE.CylinderGeometry(.545 * HS, .577 * HS, 1, 6); hexG.translate(0, -.5, 0);
   // la carte est découpée en blocs de 20 × 20 cases : chaque bloc est un InstancedMesh, Three.js ne dessine que ceux qui sont à l'écran
-  const CH = 20, chunks = new Map(), landMat = new THREE.MeshStandardMaterial({roughness: .9, flatShading: true});
+  const CH = 20, chunks = new Map(), landMat = SMat({roughness: .9, flatShading: true});
   let land = null;
   const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   function tileColor(t){
@@ -3195,12 +3204,12 @@ function cqStart(root, THREE, first, reload){
   }
   const flushLand = () => { for(const c of chunks.values()) if(c.dirty){ c.dirty = false; c.m.instanceMatrix.needsUpdate = true; c.m.instanceColor.needsUpdate = true; } };
   // mer animée et fond marin
-  const span = WR * 2 + 30, wSz = Math.min(span * 1.4, 240), wSeg = wSz / 90;
-  const wG = new THREE.PlaneGeometry(wSz, wSz, 90, 90); wG.rotateX(-Math.PI / 2);
+  const span = WR * 2 + 30, wSz = Math.min(span * 1.4, 240), WSN = ECO ? 24 : 90, wSeg = wSz / WSN;
+  const wG = new THREE.PlaneGeometry(wSz, wSz, WSN, WSN); wG.rotateX(-Math.PI / 2);
   const wBase = Float32Array.from(wG.attributes.position.array);
-  const water = new THREE.Mesh(wG, new THREE.MeshStandardMaterial({color: '#2f8fb8', transparent: true, opacity: .8, roughness: .22, metalness: .15, flatShading: true}));
+  const water = new THREE.Mesh(wG, SMat({color: '#2f8fb8', transparent: true, opacity: .8, roughness: .22, metalness: .15, flatShading: true}));
   water.receiveShadow = true; scene.add(water);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(span * 1.6, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#103446', roughness: 1}));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(span * 1.6, 64).rotateX(-Math.PI / 2), SMat({color: '#103446', roughness: 1}));
   floor.position.y = -1.7; scene.add(floor);
   disposables.push(wG, water.material, floor.geometry, floor.material, hexG);
 
@@ -3223,7 +3232,7 @@ function cqStart(root, THREE, first, reload){
       [new THREE.BoxGeometry(.168, .02, .02).translate(0, .06, .05), '#f1c75b'], [new THREE.BoxGeometry(.03, .04, .012).translate(0, .07, .054), '#f1c75b']])
   };
   Object.values(DEC).forEach(g => disposables.push(g));
-  const cloudMat = new THREE.MeshStandardMaterial({vertexColors: true, color: '#f3f6f9', roughness: 1, transparent: true, opacity: .95, depthWrite: false, flatShading: false});
+  const cloudMat = SMat({vertexColors: true, color: '#f3f6f9', roughness: 1, transparent: true, opacity: .95, depthWrite: false, flatShading: false});
   disposables.push(cloudMat);
   const decMats = {spire: vmat, cloud: cloudMat, tree: vmat, peak: vmat, rock: mat('#7d776d'), gold: mat('#f1c75b', {metalness: .6, roughness: .3, emissive: '#5a3c00'}), iron: mat('#7f93ad', {metalness: .5, roughness: .35}),
     oil: vmat, tent: vmat, fire: new THREE.MeshBasicMaterial({color: '#ffab3d'}), chest: vmat};
@@ -3242,7 +3251,7 @@ function cqStart(root, THREE, first, reload){
     for(const c of chunks.values()){ const t0 = c.tiles[0], cr = Math.floor(t0.r / CH); if(cr < c0 || cr > c1) continue; for(const t of c.tiles) if(isNear(t)) out.push(t); }
     return out; };
   function updNear(force){
-    const R = Math.max(22, Math.min(cam.d * 2.1 + 14, WR * 1.3 + 10)), moved = Math.hypot(cam.tx - near.x, cam.tz - near.z);
+    const R = ECO ? Math.max(14, Math.min(cam.d * 1.5 + 9, WR * 1.3 + 10)) : Math.max(22, Math.min(cam.d * 2.1 + 14, WR * 1.3 + 10)), moved = Math.hypot(cam.tx - near.x, cam.tz - near.z);
     if(!force && moved < near.R * .28 && Math.abs(R - near.R) < near.R * .22) return;
     if(!force && performance.now() - near.at < 160) return;
     near.x = cam.tx; near.z = cam.tz; near.R = R; near.at = performance.now();
@@ -3254,11 +3263,11 @@ function cqStart(root, THREE, first, reload){
     for(const t of NT || nearTiles()){
       const y = topY(t), free = !t.b, h1 = hash(t.q, t.r, 1), h2 = hash(t.q, t.r, 2);
       // nuages au-dessus de ce qu'on ne voit pas (brouillard de guerre)
-      if(t.unk){ if(hash(t.q, t.r, 77) < .55) L.cloud.push({p: [t.x + (h1 - .5) * HS * .4, y + .18 + h2 * .25, t.z + (h2 - .5) * HS * .4], s: (1.05 + hash(t.q, t.r, 78) * .5) * ZS, ry: h1 * 6}); continue; }
+      if(t.unk){ if(hash(t.q, t.r, 77) < (ECO ? .2 : .55)) L.cloud.push({p: [t.x + (h1 - .5) * HS * .4, y + .18 + h2 * .25, t.z + (h2 - .5) * HS * .4], s: (1.05 + hash(t.q, t.r, 78) * .5) * ZS, ry: h1 * 6}); continue; }
       if(t.terrain === 'eau') continue;
       const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * HS * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
       if(t.terrain === 'sommet'){ L.spire.push({p: [t.x, y - .05, t.z], s: (.95 + h1 * .3) * ZS, sy: .85 + h2 * .5, ry: h1 * 6}); continue; }
-      if(t.terrain === 'foret'){ const n = t.river ? 5 : free ? 10 : 4; for(let k = 0; k < n; k++){ const g = (.75 + hash(t.q, t.r, 30 + k) * .5) * 1.15; L.tree.push({p: spot(k, t.river ? .52 : free ? .36 : .42), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
+      if(t.terrain === 'foret'){ const n = ECO ? (t.river ? 2 : free ? 4 : 2) : t.river ? 5 : free ? 10 : 4; for(let k = 0; k < n; k++){ const g = (.75 + hash(t.q, t.r, 30 + k) * .5) * 1.15; L.tree.push({p: spot(k, t.river ? .52 : free ? .36 : .42), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
       else if(t.terrain === 'plaine' && h1 < .28 && !t.dep && !t.road) L.tree.push({p: spot(0, .4), s: .95, ry: h2 * 6, c: '#5b9a45'});
       if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: (.66 + h1 * .24) * HS, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6, s: ZS}, {p: spot(1, .38), ry: h2 * 6, s: .7 * ZS}); }
       if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6 * ZS, ry: h2 * 6});
@@ -3282,8 +3291,8 @@ function cqStart(root, THREE, first, reload){
     g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
     for(let i = 0; i < 26; i++){ const x = 10 + hash(i, 3) * 44, y = hash(i, 7) * 256, l = 10 + hash(i, 9) * 26; g.strokeStyle = `rgba(230,248,255,${.12 + hash(i, 5) * .22})`; g.lineWidth = 1 + hash(i, 11) * 1.5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (hash(i, 13) - .5) * 6, y + l / 2, x, y + l); g.stroke(); } }
   const rivTex = new THREE.CanvasTexture(rivC); rivTex.colorSpace = THREE.SRGBColorSpace; rivTex.wrapS = rivTex.wrapT = THREE.RepeatWrapping;
-  const rivMat = new THREE.MeshStandardMaterial({map: rivTex, roughness: .18, metalness: .08, transparent: true, opacity: .96, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
-  const bankMat = new THREE.MeshStandardMaterial({color: '#6d6447', roughness: .95, flatShading: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
+  const rivMat = SMat({map: rivTex, roughness: .18, metalness: .08, transparent: true, opacity: .96, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
+  const bankMat = SMat({color: '#6d6447', roughness: .95, flatShading: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
   disposables.push(rivTex, rivMat, bankMat);
   let rivMesh = null, bankMesh = null;
   function buildRivers(){
@@ -3367,7 +3376,7 @@ function cqStart(root, THREE, first, reload){
   disposables.push(bordMat);
 
   /* ---------- routes ---------- */
-  const roadMat = new THREE.MeshStandardMaterial({color: '#8d7650', roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
+  const roadMat = SMat({color: '#8d7650', roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
   const roadMid = new THREE.MeshBasicMaterial({color: '#e8dcbf', side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
   disposables.push(roadMat, roadMid);
   let roads = null, roadSig = '';
@@ -3654,7 +3663,7 @@ function cqStart(root, THREE, first, reload){
 
   /* ---------- troupes en marche ---------- */
   const moveObjs = new Map();
-  const unitMesh = (k, c) => { const m = new THREE.Mesh(UG[k], new THREE.MeshStandardMaterial({vertexColors: true, color: c, roughness: .6, flatShading: true})); m.castShadow = true; return m; };
+  const unitMesh = (k, c) => { const m = new THREE.Mesh(UG[k], SMat({vertexColors: true, color: c, roughness: .6, flatShading: true})); m.castShadow = true; return m; };
   function syncMoves(){
     const keep = new Set();
     for(const mv of G.moves){
@@ -3864,7 +3873,7 @@ function cqStart(root, THREE, first, reload){
   const hud = document.createElement('div'); hud.className = 'cq-hud';
   hud.innerHTML = `<div class="cq-top"><div class="cq-res" id="cqres"></div><div class="grow"></div>
       <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="rank" title="Classement de la saison">${ic('trophy')}<span>Classement</span></button><button class="cq-tb" data-t="alliance" title="Alliance">${ic('users')}<span>Alliance</span><i class="cq-dot" data-dot="al" hidden></i></button><button class="cq-tb" data-t="chat" title="Chat (général et alliance)">${cqSvg(CQ_IC.chat, 16)}<span>Chat</span><i class="cq-dot" data-dot="chat" hidden></i></button><button class="cq-tb" data-t="tech" title="Recherche">${cqSvg(CQ_BIC.laboratoire, 16)}<span>Recherche</span><i class="cq-dot" data-dot="tech" hidden></i></button><button class="cq-tb" data-t="doc" title="Doctrine et spécialités des unités">${ic('star')}<span>Doctrine</span><i class="cq-dot" data-dot="doc" hidden></i></button><button class="cq-tb" data-t="quest" title="Objectifs du jour">${cqSvg(CQ_IC.quest, 16)}<span>Objectifs</span><i class="cq-dot" data-dot="quest" hidden></i></button><button class="cq-tb" data-t="trade" title="Commerce">${cqSvg(CQ_IC.trade, 16)}<span>Commerce</span></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button><button class="cq-tb" data-t="ticket" title="Signaler un bug ou proposer une idée">${ic('tag')}<span>Signaler</span></button></div></div>
-    <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="mm" title="Mini-carte (touche M)">${cqSvg('<path d="M2 4.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 2.5v13M13 4.5v13" stroke="currentColor" stroke-width="1.4"/>', 16)}<span>Carte</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
+    <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="mm" title="Mini-carte (touche M)">${cqSvg('<path d="M2 4.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 2.5v13M13 4.5v13" stroke="currentColor" stroke-width="1.4"/>', 16)}<span>Carte</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="gfx" title="Graphismes : économie (plus fluide) ou d'origine">${ic('bolt')}<span>${GFX === 'hd' ? 'Original' : GFX === 'eco' ? 'Économie' : 'Auto · ' + (ECO ? 'éco' : 'original')}</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
     <div class="cq-alert" id="cqalert" hidden></div>
     <div class="cq-cedes" id="cqcede" hidden></div>
     <div class="cq-cedes cq-open" id="cqopen" hidden></div>
@@ -3941,6 +3950,18 @@ function cqStart(root, THREE, first, reload){
   { let drag = false; const go = e => { const r = mmCv.getBoundingClientRect(), {m, sc} = mmMap(); want.tx = (e.clientX - r.left) / r.width * MMS / sc - m; want.tz = (e.clientY - r.top) / r.height * MMS / sc - m; clampT(); };
     mmCv.addEventListener('pointerdown', e => { drag = true; mmCv.setPointerCapture(e.pointerId); go(e); if(want.d > 30 * ZS) want.d = 14 * ZS; });
     mmCv.addEventListener('pointermove', e => { if(drag) go(e); }); mmCv.addEventListener('pointerup', () => { drag = false; }); }
+  $h('[data-v=gfx]').onclick = () => {
+    const m = modal(`<div class="mbox"><h3>Graphismes de la carte</h3>
+      <div class="cq-gfx">${[['auto', 'Automatique', 'Économie sur les téléphones et petits PC, ou dès que la carte rame. Sinon, graphismes d\'origine.'],
+        ['eco', 'Économie', 'Plus fluide et moins gourmand en batterie : pas d\'ombres, éclairage simple, moins d\'arbres et de nuages, mer immobile, image moins fine.'],
+        ['hd', 'Original', 'Tous les effets : ombres, reflets, vagues, forêts denses. Pour les ordinateurs récents.']].map(([k, t, d]) =>
+        `<button class="${GFX === k ? 'on' : ''}" data-g="${k}"><b>${t}${k === 'auto' ? ` <small>(${weak || ls('casino_cq_gfx_slow') === '1' ? 'ici : économie' : 'ici : original'})</small>` : ''}</b><span>${d}</span></button>`).join('')}</div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-n>Fermer</button></div></div>`);
+    m.querySelector('[data-n]').onclick = closeModal;
+    m.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = b.dataset.g; closeModal(); if(g === GFX) return;
+      if(g === 'auto') ls('casino_cq_gfx', null); else ls('casino_cq_gfx', g); ls('casino_cq_gfx_slow', null);
+      toast(g === 'eco' ? 'Graphismes économie' : g === 'hd' ? 'Graphismes d\'origine' : 'Graphismes automatiques'); dispose(); reload(); });
+  };
   $h('[data-v=mm]').onclick = () => { mmOn = !mmOn; localStorage.setItem('casino_cq_mm', mmOn ? '1' : '0'); drawMini(); };
   function liveRes(){
     if(!G.me) return null;
@@ -4597,6 +4618,7 @@ function cqStart(root, THREE, first, reload){
 
   /* ---------- état serveur ---------- */
   function apply(s, firstLoad){
+    kickAt = performance.now();
     G.off = new Date(s.now).getTime() - Date.now();
     if(s.conf) G.conf = s.conf;
     const oldColors = JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
@@ -4696,26 +4718,44 @@ function cqStart(root, THREE, first, reload){
   /* ---------- boucle ---------- */
   const resize = () => { const w = root.clientWidth, h = root.clientHeight; if(!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(resize); ro.observe(root); resize();
-  let last = performance.now(), slow = 0;
+  let last = performance.now(), slow = 0, lastDraw = 0, kickAt = 0;
+  const kick = () => { kickAt = performance.now(); };
+  for(const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart']) canvas.addEventListener(ev, kick, {passive: true});
+  window.addEventListener('keydown', kick);
+  // mode auto : si l'image tombe sous 22 par seconde pendant quelques secondes, on passe en économie
+  let fpsN = 0, fpsT0 = 0, fpsDone = false;
+  function watchFps(tnow){
+    if(fpsDone || document.hidden) return;
+    if(!fpsT0){ fpsT0 = tnow + 2500; return; }
+    if(tnow < fpsT0) return;
+    fpsN++;
+    if(tnow - fpsT0 > 5000){ fpsDone = true; const fps = fpsN * 1000 / (tnow - fpsT0);
+      if(fps < 22){ ls('casino_cq_gfx_slow', '1'); toast('La carte passe en graphismes économie pour être plus fluide. Bouton « Graphismes » pour changer.'); dispose(); reload(); } }
+  }
   const v3 = new THREE.Vector3();
   function frame(tnow){
     if(!alive) return;
     if(!root.isConnected){ dispose(); return; }
     requestAnimationFrame(frame);
+    if(ECO){ let mv = 0; for(const k in want) mv += Math.abs(cam[k] - want[k]);
+      const act = mv > .002 || keys.size || moveObjs.size || floats.length || parts.length || flying.length || tnow - kickAt < 600;
+      if(tnow - lastDraw < (act ? 31 : 220)) return; lastDraw = tnow; }
     const dt = Math.min(.05, (tnow - last) / 1000), tm = tnow / 1000; last = tnow;
+    if(GFX === 'auto' && !ECO) watchFps(tnow);
     keyPan(dt); camUpdate(); sunFollow();
     { const o = Math.max(0, Math.min(.95, (cam.d - 2) / 4)); cloudMat.opacity = o; cloudMat.visible = o > .03; }
     // le brouillard (et la limite d'affichage) suivent le zoom : on ne dessine que ce qu'on peut voir
-    scene.fog.near = Math.max(cam.d * 1.25, 18); scene.fog.far = Math.max(cam.d * 3.1, 60) + 10;
+    if(ECO){ scene.fog.near = Math.max(cam.d * 1.1, 14); scene.fog.far = Math.max(cam.d * 2.5, 45) + 8; }
+    else { scene.fog.near = Math.max(cam.d * 1.25, 18); scene.fog.far = Math.max(cam.d * 3.1, 60) + 10; }
     if(Math.abs(camera.far - scene.fog.far * 1.05) > 1){ camera.far = scene.fog.far * 1.05; camera.updateProjectionMatrix(); }
     updNear(false);
     // vagues
     water.position.x = Math.round(cam.tx / wSeg) * wSeg; water.position.z = Math.round(cam.tz / wSeg) * wSeg;
-    if(!RM){ const a = wG.attributes.position.array, ox = water.position.x, oz = water.position.z; for(let i = 0; i < a.length; i += 3){ const x = wBase[i] + ox, z = wBase[i + 2] + oz; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
+    if(!RM && !ECO){ const a = wG.attributes.position.array, ox = water.position.x, oz = water.position.z; for(let i = 0; i < a.length; i += 3){ const x = wBase[i] + ox, z = wBase[i + 2] + oz; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
     animMoves(); animFx(dt); animBuildings(dt, tm); animMissiles(dt);
     if(!RM) rivTex.offset.y -= dt * .35;
     for(const g of gens.values()){ const st = g.userData.star; st.rotation.y = tm * 2; st.position.y = .4 + Math.sin(tm * 2.4) * .03; }
-    if(G.sel){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
+    if(G.sel && !ECO){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
     if(decor.fire) decor.fire.material.color.setHSL(.08 + Math.sin(tm * 9) * .015, 1, .58 + Math.sin(tm * 13) * .06);
     // étiquettes
     const w = root.clientWidth, h = root.clientHeight, far = cam.d >= 12 * ZS, cand = [], LR = cam.d * 2.2 + 6;
@@ -5933,6 +5973,9 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.6.1', date: '2026-12-16', title: 'Carte plus fluide sur téléphone et petit PC', items: [
+    ['bolt', 'Graphismes économie', 'Sur téléphone et sur les petits ordinateurs, la carte passe toute seule en graphismes économie : pas d\'ombres, éclairage simple, moins d\'arbres et de nuages, mer immobile et 30 images par seconde au plus. Elle ne redessine presque plus rien quand rien ne bouge, ce qui économise la batterie.'],
+    ['spark', 'Garder les graphismes d\'origine', 'Le bouton « Graphismes » de la carte permet de choisir : Automatique, Économie ou Original (tous les effets). Si la carte rame en Automatique, elle passe d\'elle-même en économie.']]},
   {v: '5.6', date: '2026-12-16', title: 'Départ groupé et attaques combinées', items: [
     ['target', 'Ton QG où tu veux', 'Au début d\'une saison, tu choisis toi-même ta case de départ sur la carte (plaine, forêt ou plage, à 5 cases au moins des autres). Le bouton « Au hasard » existe toujours.'],
     ['clock', 'Tout le monde part en même temps', 'L\'ouverture de chaque saison est annoncée à l\'avance sur tout le site. Jusque-là, chacun place son QG et peut le déplacer ; la production et la protection démarrent pour tous à l\'ouverture.'],
