@@ -8,6 +8,16 @@
 alter table casino_cq_world add column if not exists opens_at timestamptz;
 alter table casino_cq_world add column if not exists opened boolean not null default true;
 
+-- exploration : cases déjà vues par chaque joueur (elles restent découvertes, comme dans Polytopia)
+create table if not exists casino_cq_explored (
+  player_id uuid not null references casino_players(id) on delete cascade,
+  q int not null, r int not null,
+  ver bigint not null default 0,                  -- version de la découverte : renvoyée une fois au joueur
+  primary key (player_id, q, r)
+);
+create index if not exists casino_cq_explored_ver on casino_cq_explored(player_id, ver);
+alter table casino_cq_explored enable row level security;
+
 -- une seule fois : les alliances passent à 3 membres au maximum (l'admin peut changer ensuite)
 update casino_settings
    set options = coalesce(options, '{}') || jsonb_build_object('conquete', coalesce(options->'conquete', '{}') || '{"alliance_max": 3, "v56": true}')
@@ -141,6 +151,7 @@ begin
   if p_ends_at is not null and p_ends_at <= st then raise exception 'La date de fin doit être après l''ouverture'; end if;
   perform casino_cq_tick();
   if exists (select 1 from casino_cq_world where not finished) and exists (select 1 from casino_cq_players) then perform casino_cq_finish(); end if;
+  delete from casino_cq_explored;
   perform casino_cq_generate(p_radius, floor(random() * 100000)::int,
                              case when p_test then p_ends_at else coalesce(p_ends_at, st + make_interval(days => coalesce((casino_cq_conf()->>'season_days')::int, 14))) end);
   s := coalesce((select max(season) from casino_cq_seasons), 0) + 1;

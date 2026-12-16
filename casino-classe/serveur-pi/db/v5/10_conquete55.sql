@@ -787,44 +787,7 @@ create or replace function casino_cq_palette() returns text[] language sql immut
   select array['#e5484d','#3f6fd1','#8e5cd8','#ff8a1f','#d6338a','#ffd23f','#ff6fb5','#5b5bff','#b0124a','#b48cff',
                '#a020f0','#1e3a8a','#ff3d00','#e879f9','#60a5fa','#f2f2f2','#c026d3','#7f1d1d','#0047ab','#ffb703'] $$;
 
-create or replace function casino_cq_join(p_token text) returns jsonb language plpgsql security definer set search_path to 'public' as $$
-declare pl casino_players := casino_cq_need(p_token); t casino_cq_tiles; col text; q0 int; q1 int; r0 int; r1 int;
-begin
-  if exists (select 1 from casino_cq_players where player_id = pl.id) then raise exception 'Tu es déjà sur la carte'; end if;
-  select coalesce(min(hq_q) - 16, -20), coalesce(max(hq_q) + 16, 20), coalesce(min(hq_r) - 16, -20), coalesce(max(hq_r) + 16, 20)
-    into q0, q1, r0, r1 from casino_cq_players;
-  -- candidats : autour des QG existants (ou du centre pour le premier), puis n'importe où
-  select x.* into t from casino_cq_tiles x
-   where x.terrain in ('plaine', 'foret', 'sable') and x.owner is null and x.units = '{}' and x.building is null
-     and x.q between q0 and q1 and x.r between r0 and r1
-     and (exists (select 1 from casino_cq_players h where x.q between h.hq_q - 16 and h.hq_q + 16 and x.r between h.hq_r - 16 and h.hq_r + 16
-                    and casino_cq_dist(x.q, x.r, h.hq_q, h.hq_r) between 6 and 16)
-          or not exists (select 1 from casino_cq_players))
-     and not exists (select 1 from casino_cq_tiles y where y.owner is not null and y.q between x.q - 4 and x.q + 4 and y.r between x.r - 4 and x.r + 4
-                       and casino_cq_dist(x.q, x.r, y.q, y.r) <= 4)
-     and (select count(*) from casino_cq_tiles z where z.q between x.q - 1 and x.q + 1 and z.r between x.r - 1 and x.r + 1
-            and casino_cq_dist(x.q, x.r, z.q, z.r) = 1 and z.terrain not in ('eau', 'sommet')) >= 4
-   order by random() limit 1;
-  if t.q is null then
-    select x.* into t from (select * from casino_cq_tiles where terrain in ('plaine', 'foret', 'sable') and owner is null and units = '{}' and building is null
-                              order by random() limit 600) x
-     where not exists (select 1 from casino_cq_tiles y where y.owner is not null and y.q between x.q - 4 and x.q + 4 and y.r between x.r - 4 and x.r + 4
-                         and casino_cq_dist(x.q, x.r, y.q, y.r) <= 4)
-       and (select count(*) from casino_cq_tiles z where z.q between x.q - 1 and x.q + 1 and z.r between x.r - 1 and x.r + 1
-              and casino_cq_dist(x.q, x.r, z.q, z.r) = 1 and z.terrain not in ('eau', 'sommet')) >= 4
-     limit 1;
-  end if;
-  if t.q is null then raise exception 'Plus de place sur la carte : demande à un admin d''agrandir le monde'; end if;
-  select c into col from unnest(casino_cq_palette()) c where c not in (select color from casino_cq_players) order by random() limit 1;
-  insert into casino_cq_players(player_id, color, shield_until, hq_q, hq_r)
-    values (pl.id, coalesce(col, (casino_cq_palette())[1 + floor(random() * 20)::int]),
-            now() + make_interval(hours => (casino_cq_conf()->>'shield_hours')::int), t.q, t.r);
-  update casino_cq_tiles set owner = pl.id, building = 'qg', level = 1, units = '{"s":12}' where q = t.q and r = t.r;
-  update casino_cq_tiles set owner = pl.id where q between t.q - 1 and t.q + 1 and r between t.r - 1 and t.r + 1 and casino_cq_dist(q, r, t.q, t.r) = 1
-     and terrain not in ('eau', 'sommet') and owner is null and units = '{}';
-  insert into casino_cq_events(kind, q, r, players, text) values ('info', t.q, t.r, array[pl.id], pl.pseudo || ' débarque sur la carte.');
-  return jsonb_build_object('q', t.q, 'r', t.r);
-end $$;
+-- (remplacée dans 11_conquete56.sql)
 
 -- toutes les heures : camps de pillards et trésors (plus nombreux sur les grandes cartes), trésors expirés, raids des camps
 create or replace function casino_cq_spawn() returns void language plpgsql security definer set search_path to 'public' as $$
@@ -920,14 +883,22 @@ end $$;
 /* ------------------------------------------------------------------ état envoyé au joueur */
 create or replace function casino_cq_state(p_token text, p_since bigint default 0) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare pl casino_players := casino_cq_need(p_token, false); me casino_cq_players := casino_cq_collect(pl.id); w casino_cq_world; v bigint; fog boolean;
-        vis jsonb; seen jsonb; tl jsonb; mp jsonb;
+        vis jsonb; seen jsonb; tl jsonb; mp jsonb; nnew int; s0 bigint := coalesce(p_since, 0);
 begin
   select * into w from casino_cq_world;
-  v := (select last_value from casino_cq_ver);
-  fog := coalesce((casino_cq_conf()->>'fog')::boolean, true) and me.player_id is not null and not w.finished;
+  -- brouillard : seulement une fois la partie ouverte (pendant le placement, toute la carte est visible)
+  fog := coalesce((casino_cq_conf()->>'fog')::boolean, true) and me.player_id is not null and not w.finished and coalesce(w.opened, true);
   create temp table if not exists cq_vis(q int, r int) on commit drop;
   truncate cq_vis;
-  if fog then insert into cq_vis select * from casino_cq_vis(pl.id); end if;
+  if fog then
+    insert into cq_vis select * from casino_cq_vis(pl.id);
+    -- exploration (comme Polytopia) : ce qu'on a vu une fois reste découvert ; les nouvelles cases prennent une version neuve
+    insert into casino_cq_explored(player_id, q, r, ver) select pl.id, x.q, x.r, 0 from cq_vis x
+      join casino_cq_tiles t on t.q = x.q and t.r = x.r on conflict do nothing;
+    get diagnostics nnew = row_count;
+    if nnew > 0 then update casino_cq_explored set ver = nextval('casino_cq_ver') where player_id = pl.id and ver = 0; end if;
+  end if;
+  v := (select last_value from casino_cq_ver);
   -- premier chargement : le relief de toute la carte en chaînes compactes (1 caractère par case, ordre q puis r),
   -- puis seulement les cases « vivantes » ; ensuite, les cases modifiées depuis p_since
   if coalesce(p_since, 0) = 0 then
@@ -936,11 +907,19 @@ begin
                               'd', string_agg(case deposit when 'or' then 'o' when 'fer' then 'f' when 'petrole' then 'p' else '.' end, '' order by q, r),
                               'v', string_agg(case when river then '1' else '0' end, '' order by q, r))
       into mp from casino_cq_tiles;
+    if fog then                                   -- cases jamais découvertes : rien d'autre que « ? »
+      select jsonb_build_object('t', string_agg(case when e.q is null then '?' when terrain = 'eau' then 'e' when terrain = 'sable' then 's' when terrain = 'plaine' then 'p' when terrain = 'foret' then 'f' when terrain = 'montagne' then 'm' else 'x' end, '' order by t.q, t.r),
+                                'h', string_agg(case when e.q is null then '0' else substr('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', 1 + least(63, greatest(0, round((h - .2) / .016)::int)), 1) end, '' order by t.q, t.r),
+                                'd', string_agg(case when e.q is null then '.' when deposit = 'or' then 'o' when deposit = 'fer' then 'f' when deposit = 'petrole' then 'p' else '.' end, '' order by t.q, t.r),
+                                'v', string_agg(case when river and e.q is not null then '1' else '0' end, '' order by t.q, t.r))
+        into mp from casino_cq_tiles t left join casino_cq_explored e on e.player_id = pl.id and e.q = t.q and e.r = t.r;
+    end if;
   end if;
-  tl := coalesce((select jsonb_agg(jsonb_build_array(q, r, terrain, round(h::numeric, 3), deposit, owner, building, level,
+  tl := coalesce((select jsonb_agg(jsonb_build_array(t.q, t.r, terrain, round(h::numeric, 3), deposit, owner, building, level,
                                                       case when fog then null else units end, build_until, build_to, treasure, river, road))
-                    from casino_cq_tiles where ver > coalesce(p_since, 0)
-                     and (coalesce(p_since, 0) > 0 or owner is not null or building is not null or treasure is not null or road or (not fog and units <> '{}'))), '[]');
+                    from casino_cq_tiles t left join casino_cq_explored e on fog and e.player_id = pl.id and e.q = t.q and e.r = t.r
+                   where (not fog and t.ver > s0 and (s0 > 0 or owner is not null or building is not null or treasure is not null or road or units <> '{}'))
+                      or (fog and e.q is not null and ((t.ver > s0 and (s0 > 0 or owner is not null or building is not null or treasure is not null or road)) or (s0 > 0 and e.ver > s0)))), '[]');
   if fog then
     vis := coalesce((select jsonb_agg(z.x) from (select unnest(array[q, r]) x from cq_vis) z), '[]');
     seen := coalesce((select jsonb_object_agg(t.q || ',' || t.r, case when casino_cq_friend(t.owner, pl.id) then t.units else casino_cq_nostealth(t.units) end)
@@ -966,7 +945,9 @@ begin
     'events', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'at', at, 'k', kind, 'q', q, 'r', r, 'f', case when fq is not null then array[fq, fr] end,
                                                              'me', pl.id = any(players), 'txt', text) order by id desc)
                from (select * from casino_cq_events where not private or pl.id = any(players) order by id desc limit 40) e), '[]'),
-    'players', coalesce((select jsonb_object_agg(c.player_id, jsonb_build_object('pseudo', p.pseudo, 'color', c.color, 'hq', array[c.hq_q, c.hq_r],
+    'players', coalesce((select jsonb_object_agg(c.player_id, jsonb_build_object('pseudo', p.pseudo, 'color', c.color,
+                 'hq', case when not fog or casino_cq_friend(c.player_id, pl.id) or exists (select 1 from casino_cq_explored e where e.player_id = pl.id and e.q = c.hq_q and e.r = c.hq_r)
+                            then array[c.hq_q, c.hq_r] end,
                  'tiles', s.tiles, 'score', s.score, 'wins', s.wins, 'al', c.alliance_id, 'shield', c.shield_until > now(),
                  'gen', casino_cq_genlvl(c.gen_xp), 'gq', case when not fog or casino_cq_friend(c.player_id, pl.id) or exists (select 1 from cq_vis x where x.q = c.gen_q and x.r = c.gen_r)
                                                           then array[c.gen_q, c.gen_r] end))
@@ -1004,20 +985,7 @@ begin
             'gift', case when me.gift_day = casino_today() then me.gift_sent else '{}' end,
             'intel', coalesce((select jsonb_agg(jsonb_build_array(q, r, until)) from casino_cq_intel where player_id = pl.id and until > now()), '[]')) end);
 end $$;
-create or replace function casino_admin_cq_new(p text, p_radius int, p_ends_at timestamptz default null, p_test boolean default false) returns void language plpgsql security definer set search_path to 'public' as $$
-declare w casino_cq_world;
-begin
-  perform casino_need_admin(p);
-  if p_radius < 8 or p_radius > 150 then raise exception 'Taille du monde : entre 8 et 150'; end if;
-  if p_ends_at is not null and p_ends_at <= now() then raise exception 'La date de fin doit être dans le futur'; end if;
-  perform casino_cq_tick();
-  if exists (select 1 from casino_cq_world where not finished) and exists (select 1 from casino_cq_players) then perform casino_cq_finish(); end if;
-  -- saison de test : pas de date de fin par défaut
-  perform casino_cq_generate(p_radius, floor(random() * 100000)::int,
-                             case when p_test then p_ends_at else coalesce(p_ends_at, now() + make_interval(days => coalesce((casino_cq_conf()->>'season_days')::int, 14))) end);
-  -- numéro : le suivant des saisons qui ont vraiment compté
-  update casino_cq_world set test = coalesce(p_test, false), season = coalesce((select max(season) from casino_cq_seasons), 0) + 1 where id = 1;
-end $$;
+-- (remplacée dans 11_conquete56.sql)
 
 /* ------------------------------------------------------------------ saison en cours */
 -- couleurs proches du terrain (vert, gris, marron) : remplacées par une couleur vive de la palette
@@ -1041,9 +1009,9 @@ revoke all on function casino_cq_pick(jsonb, text[]), casino_cq_ncls(jsonb, text
   from public, anon, authenticated;
 revoke all on function casino_cq_war(text, text, uuid), casino_cq_cede(text, text, jsonb), casino_cq_road(text, int, int, boolean),
   casino_cq_chat_send(text, text, int, int, text), casino_cq_send(text, int, int, int, int, jsonb, bigint, boolean), casino_cq_train(text, int, int, text, int),
-  casino_cq_build(text, int, int, text), casino_cq_missile(text, int, int, int, int), casino_cq_join(text), casino_cq_state(text, bigint),
-  casino_admin_cq_chat(text, text, bigint), casino_admin_cq_new(text, int, timestamptz, boolean) from public;
+  casino_cq_build(text, int, int, text), casino_cq_missile(text, int, int, int, int), casino_cq_state(text, bigint),
+  casino_admin_cq_chat(text, text, bigint) from public;
 grant execute on function casino_cq_war(text, text, uuid), casino_cq_cede(text, text, jsonb), casino_cq_road(text, int, int, boolean),
   casino_cq_chat_send(text, text, int, int, text), casino_cq_send(text, int, int, int, int, jsonb, bigint, boolean), casino_cq_train(text, int, int, text, int),
-  casino_cq_build(text, int, int, text), casino_cq_missile(text, int, int, int, int), casino_cq_join(text), casino_cq_state(text, bigint),
-  casino_admin_cq_chat(text, text, bigint), casino_admin_cq_new(text, int, timestamptz, boolean) to anon, authenticated;
+  casino_cq_build(text, int, int, text), casino_cq_missile(text, int, int, int, int), casino_cq_state(text, bigint),
+  casino_admin_cq_chat(text, text, bigint) to anon, authenticated;
