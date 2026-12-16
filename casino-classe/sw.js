@@ -1,6 +1,6 @@
 // Service worker du casino : rend le site installable et garde une copie de la page pour démarrer vite.
 // Les appels à l'API (/rest/...) ne sont jamais mis en cache : jetons et parties restent toujours en direct.
-const CACHE = 'casino-v2';
+const CACHE = 'casino-v3';
 const SHELL = ['./', 'manifest.webmanifest', 'app/icon-192.png', 'app/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -2944,7 +2944,7 @@ const MINI = [
    et on anime les troupes entre leur départ et leur arrivée. Three.js est chargé à la demande depuis vendor/. */
 let THREE_P = null;
 function loadThree(){
-  if(!THREE_P) THREE_P = import('./vendor/three.min.js')
+  if(!THREE_P) THREE_P = import('./vendor/three.min.js?v=5.6.1')
     .catch(() => import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js'))
     .catch(e => { THREE_P = null; throw e; });
   return THREE_P;
@@ -3021,7 +3021,7 @@ async function pConq(main){
   catch(e){ return fail(/import|module|fetch dynamically/i.test(e.message) ? 'La 3D ne se charge pas' : 'Carte indisponible', /import|module|fetch dynamically/i.test(e.message) ? 'Ton navigateur n\'a pas pu charger le moteur 3D. Recharge la page.' : e.message); }
   if(!root.isConnected) return;
   try{ cqStart(root, THREE, st, () => pConq(main)); }
-  catch(e){ console.error(e); fail('La 3D ne démarre pas', 'Ton appareil ne prend peut-être pas en charge WebGL. Essaie un autre navigateur.'); }
+  catch(e){ console.error(e); fail('La 3D ne démarre pas', 'Ton appareil ne prend peut-être pas en charge WebGL. Recharge la page ou essaie un autre navigateur. (' + (e && e.message || e) + ')'); }
 }
 
 function cqHelp(){
@@ -3131,7 +3131,7 @@ function cqStart(root, THREE, first, reload){
   const weak = coarse || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const ECO = GFX === 'eco' || (GFX === 'auto' && (weak || ls('casino_cq_gfx_slow') === '1'));
   // en économie : éclairage simple (Lambert), sans ombres, image en définition 1, moins de décor, 30 images/s au plus, presque rien quand rien ne bouge
-  const SMat = o => { if(!ECO) return new THREE.MeshStandardMaterial(o); const p = {...o}; delete p.roughness; delete p.metalness; return new THREE.MeshLambertMaterial(p); };
+  const SMat = o => { if(!ECO) return new THREE.MeshStandardMaterial(o); const p = {...o}; delete p.roughness; delete p.metalness; return THREE.MeshLambertMaterial ? new THREE.MeshLambertMaterial(p) : new THREE.MeshStandardMaterial(o); };
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !ECO && (!coarse || devicePixelRatio < 2), powerPreference: ECO ? 'default' : 'high-performance'});
   renderer.setPixelRatio(ECO ? Math.min(devicePixelRatio, 1) : Math.min(devicePixelRatio, coarse ? 1.75 : 2));
   renderer.shadowMap.enabled = !ECO; renderer.shadowMap.type = THREE.PCFShadowMap;
