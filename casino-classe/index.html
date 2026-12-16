@@ -1261,7 +1261,19 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .cq-tb svg{width:16px;height:16px;flex:none}
 .cq-tb:hover,.cq-tb.on{background:rgba(40,40,46,.9);border-color:rgba(214,182,122,.45)}
 .cq-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ff5f57;box-shadow:0 0 0 2px #0d0e11}
-.cq-side{position:absolute;right:12px;top:58px;width:300px;max-height:calc(100% - 140px);display:flex;flex-direction:column;border-radius:16px;padding:14px 10px 10px;animation:cqin .2s var(--ease)}
+.cq-side{position:absolute;right:12px;top:58px;width:300px;max-height:calc(100% - 140px);display:flex;flex-direction:column;border-radius:16px;padding:14px 10px 10px;animation:cqin .2s var(--ease);overflow:hidden;z-index:4}
+.cq-side>*{flex:none}.cq-side>.cq-list{flex:1 1 auto;min-height:48px;overscroll-behavior:contain}
+.cq-wars{display:grid;gap:3px;margin:4px 0 8px}.cq-wars .cq-pl small b{font-variant-numeric:tabular-nums}
+.cq-war{color:#ff8f80;display:inline-flex;margin-left:4px}
+.cq-note.cq-warn{background:rgba(255,95,87,.08);border:1px solid rgba(255,95,87,.28);border-radius:10px;padding:8px 10px}.cq-note.cq-warn svg{color:#ff8f80}
+.cq-acts.cq-more{margin-top:8px;flex-wrap:wrap}.cq-acts.cq-more .btn svg{width:14px;height:14px}
+.cq-seg.cq-ut{flex-wrap:wrap}.cq-seg.cq-ut button.lk{opacity:.55}
+.cq-seg.cq-cht{margin:0 6px 8px}
+.cq-cedes{position:absolute;left:50%;top:104px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:12px;background:rgba(18,32,24,.92);border:1px solid rgba(95,211,141,.5);color:#d8f5e3;font-size:13px;max-width:calc(100% - 24px);z-index:3;flex-wrap:wrap}
+.cq-cedes svg{width:16px;height:16px;flex:none;color:#5fd38d}
+.cq-mm{position:absolute;left:12px;bottom:12px;width:180px;height:180px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.4);z-index:2;background:#123a4c}
+.cq-mm canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.cq-panel:not([hidden])~.cq-mm,.cq-mm:has(~.cq-panel:not([hidden])){display:none}
 .cq-side h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:0 6px 10px;display:flex;justify-content:space-between}
 .cq-list{overflow:auto;display:grid;gap:3px}
 .cq-pl,.cq-ev{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px;border-radius:10px;font-size:13.5px;transition:.12s}
@@ -1346,7 +1358,7 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .cq-lab{font-size:12px;gap:7px;padding:3px 7px 3px 6px}.cq-lab span{display:inline-flex;align-items:center;gap:2px}
 .cq-view{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:3;pointer-events:auto}
 .cq-view .cq-tb.on{background:rgba(214,182,122,.22);border-color:rgba(214,182,122,.6);color:#f3e2bd}
-@media (max-width:700px){.cq-view{right:10px;bottom:auto;top:auto}.cq-view .cq-tb span{display:none}}
+@media (max-width:700px){.cq-view{right:10px;bottom:12px;top:auto}.cq-view .cq-tb span{display:none}.cq:has(.cq-panel:not([hidden])) .cq-view{display:none}}
 .cq-lab.mv{background:color-mix(in srgb,var(--oc) 35%,rgba(10,11,14,.85))}
 .cq-lab.mv i{font-style:normal;font-weight:500;opacity:.8;margin-left:4px}
 .cq-lab.foe{border-color:#ff5f57;box-shadow:0 0 10px rgba(255,95,87,.6)}
@@ -1434,7 +1446,10 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
   .cq{height:calc(100dvh - 196px);min-height:420px;border-radius:0;border-left:0;border-right:0}
   .cq-top{left:8px;right:8px;top:8px;flex-direction:column;gap:6px}
   .cq-res{gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
-  .cq-rc{padding:5px 9px 5px 7px;gap:6px;flex:none}.cq-rc b{font-size:13.5px}.cq-rc small{font-size:10.5px}
+  .cq-rc{padding:3px 8px 3px 6px;gap:5px;flex:none;background:rgba(13,14,17,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:none;border-color:rgba(255,255,255,.06);border-radius:10px}
+  .cq-rc b{font-size:12.5px}.cq-rc small{display:none}.cq-rc svg{width:14px!important;height:14px!important}
+  .cq-mm{width:132px;height:132px;bottom:auto;top:96px;left:8px}
+  .cq-cedes{top:auto;bottom:64px}
   .cq-tools{align-self:flex-end;position:absolute;right:0;top:44px;flex-direction:column}
   .cq-tb{width:38px;padding:0;justify-content:center}.cq-tb span{display:none}
   .cq-side{left:8px;right:56px;width:auto;top:52px;max-height:calc(100% - 70px)}
@@ -2918,7 +2933,13 @@ const CQ_UNIT_IC = {s: '<circle cx="10" cy="5.6" r="3"/><path d="M4.5 18c0-4.4 2
   a: '<path d="M10 1.8c.9 0 1.4 1 1.4 2.4v3.6l6.3 3.3v2l-6.3-1.6v3.6l2 1.5v1.6L10 17.2l-3.4 1v-1.6l2-1.5v-3.6l-6.3 1.6v-2l6.3-3.3V4.2c0-1.4.5-2.4 1.4-2.4z"/>',
   b: '<path d="M1.5 12.5h17l-3.2 4.5H4.7z"/><path d="M9.2 2.5v9H3.5z"/><path d="M10.6 4.5l5.4 7h-5.4z"/>',
   e: '<circle cx="7" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 6.5L8 3h4l3 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-  d: '<path d="M1 12.5h18l-2.6 4.5H3.4z"/><path d="M5 9h8v3.5H5z"/><path d="M7.5 5.5h3V9h-3z"/><path d="M12.5 10.2h6" stroke="currentColor" stroke-width="1.4"/><path d="M9 2.5v3" stroke="currentColor" stroke-width="1.2"/>'};
+  d: '<path d="M1 12.5h18l-2.6 4.5H3.4z"/><path d="M5 9h8v3.5H5z"/><path d="M7.5 5.5h3V9h-3z"/><path d="M12.5 10.2h6" stroke="currentColor" stroke-width="1.4"/><path d="M9 2.5v3" stroke="currentColor" stroke-width="1.2"/>',
+  l: '<rect x="3.5" y="11.5" width="13" height="4.5" rx="2.2"/><rect x="6.5" y="8.2" width="6" height="3.3" rx="1"/><path d="M12.5 9.7H16.8" stroke="currentColor" stroke-width="1.3"/>',
+  h: '<rect x="1.5" y="10.5" width="17" height="6.2" rx="2.8"/><rect x="4" y="5.8" width="9.5" height="4.7" rx="1.3"/><path d="M13.5 7.2H19.2M13.5 9.1H19.2" stroke="currentColor" stroke-width="1.3"/>',
+  x: '<path d="M2 3.8h16v1.4H2z"/><path d="M9.3 5.2h1.4v2.2H9.3z"/><path d="M6.5 9.6c0-1.4 1.2-2.2 3-2.2h3c2.6 0 4 1.6 4 3.6s-1.4 3-4 3h-3c-1.8 0-3-1-3-2.2z"/><path d="M1.5 9.4h5.2v1.6H1.5z"/><path d="M1 7.6l1.4-.5 1 3.6-1.4.4z"/><path d="M8.5 14h1.4v2H8.5zM12.6 14H14v2h-1.4zM7 16h8.6v1.3H7z"/>',
+  f: '<path d="M10 1.2c.8 1.1 1.2 2.6 1.2 4.2v3.2l6.6 6.2v1.8l-6.6-2.3v2.2l2.1 1.6v1.3L10 18.6l-3.3.8v-1.3l2.1-1.6v-2.2l-6.6 2.3v-1.8l6.6-6.2V5.4c0-1.6.4-3.1 1.2-4.2z"/>',
+  u: '<path d="M2 12.6c0-1.6 1.7-2.7 4.2-2.7h8.2c2.2 0 3.6 1.1 3.6 2.7s-1.4 2.6-3.6 2.6H6.2C3.7 15.2 2 14.2 2 12.6z"/><path d="M8 6.4h3.6l.6 3.5H7.4z"/><path d="M9.6 3.4v3" stroke="currentColor" stroke-width="1.2"/>',
+  p: '<path d="M1 11.6h18l-2.2 5H3.2z"/><path d="M.5 9.8h19v1.8H.5z"/><path d="M13.2 5.2h3v4.6h-3z"/><path d="M14.2 2.8h1v2.4h-1z"/><path d="M3.5 8.4l2.6-.7.4 1.4H3.2zM7.8 8.4l2.6-.7.4 1.4H7.5z"/>'};
 const CQ_IC = {chat: '<path d="M3 4.5h14a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 17 15H8l-4.5 3v-3H3a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 3 4.5z"/>',
   quest: '<path d="M4 2.5h12v15l-6-3.5-6 3.5z"/><path d="M7 8.2l2 2 4-4" stroke="#0b0b0c" stroke-width="1.7" fill="none"/>',
   trade: '<path d="M3 7h11l-3-3M17 13H6l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2926,12 +2947,15 @@ const CQ_IC = {chat: '<path d="M3 4.5h14a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1
   pin: '<path d="M10 1.8a5.6 5.6 0 0 1 5.6 5.6c0 4.2-5.6 10.8-5.6 10.8S4.4 11.6 4.4 7.4A5.6 5.6 0 0 1 10 1.8z"/><circle cx="10" cy="7.4" r="2" fill="#0b0b0c"/>',
   chest: '<path d="M2.5 8.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3V10h-15z"/><path d="M2.5 11h15v5.5h-15z"/><rect x="8.6" y="9" width="2.8" height="3.6" rx=".8" fill="#0b0b0c"/>',
   camp: '<path d="M10 3l8 14H2z"/><path d="M10 9l3 8H7z" fill="#0b0b0c"/>',
+  war: '<path d="M3 2.5l8.2 8.2-1.4 1.4L1.6 3.9V2.5zM17 2.5v1.4l-5.1 5.1-1.4-1.4 5.1-5.1z"/><path d="M4.2 12.6l3.2 3.2-1.4 1.4-1.1-1.1-2.2 2.2-1.4-1.4 2.2-2.2-1.1-1.1zM15.8 12.6l1.4 1.4-1.1 1.1 2.2 2.2-1.4 1.4-2.2-2.2-1.1 1.1-1.4-1.4z"/><path d="M8.6 12.6l2.8-2.8 1.4 1.4-2.8 2.8z"/>',
+  road: '<path d="M7.5 2h2l-1 16h-5zM10.5 2h2l4 16h-5z"/><path d="M9.6 4h.8v2.5h-.8zM9.6 9h.8v2.5h-.8zM9.6 14h.8v2.5h-.8z"/>',
+  cede: '<path d="M2 11.5l4-3 3.5 1.2 3-.7 5.5 3.5-1.5 2-4.4-2.4-2.6.7L6 11.4 3.4 13.3z"/><path d="M6 6.5l3-2.3 4.6 1.3 4.4-1v2.2l-4.2 1-4.4-1.2-2.4 1.8z"/>',
   wonder: '<path d="M10 1.5l3 4H7z"/><path d="M5 6.5h10v2H5zM6 9.5h1.8v6H6zM9.1 9.5h1.8v6H9.1zM12.2 9.5H14v6h-1.8zM3.5 16.5h13v2h-13z"/>'};
 const cqSvg = (inner, s = 16, cls = '') => `<svg class="${cls}" viewBox="0 0 20 20" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${inner}</svg>`;
 const cqResIc = (k, s = 16) => cqSvg(CQ_RES[k][2], s);
-const CQ_TERRAIN = {eau: 'Mer', sable: 'Plage', plaine: 'Plaine', foret: 'Forêt', montagne: 'Montagne'};
+const CQ_TERRAIN = {eau: 'Mer', sable: 'Plage', plaine: 'Plaine', foret: 'Forêt', montagne: 'Montagne', sommet: 'Sommets infranchissables'};
 const CQ_DEP = {or: 'Filon d\'or', fer: 'Gisement de fer', petrole: 'Nappe de pétrole'};
-const CQ_DESC = {qg: 'Ton point de départ. On ne peut pas le prendre, seulement le piller.', mine: 'Produit de l\'or, même quand tu n\'es pas connecté.',
+const CQ_DESC = {qg: 'Point de départ d\'un joueur. On ne peut pas le prendre, seulement le piller.', mine: 'Produit de l\'or, même quand tu n\'es pas connecté.',
   acierie: 'Produit de l\'acier. Se construit sur un gisement de fer.', raffinerie: 'Produit du pétrole. Se construit sur une nappe de pétrole.',
   caserne: 'Forme des soldats et des éclaireurs (pour espionner).', usine: 'Fabrique des chars, lents mais très solides.', aerodrome: 'Forme des avions : rapides, ils survolent la mer.',
   tour: 'Renforce la défense de la case, et un peu celle des cases voisines.', dca: 'Abat les avions ennemis jusqu\'à 2 cases.',
@@ -2942,7 +2966,7 @@ const CQ_DESC = {qg: 'Ton point de départ. On ne peut pas le prendre, seulement
   missiles: 'Frappe une case jusqu\'à 10 cases de distance : 60 % de la garnison détruite et le bâtiment abîmé. Puis il faut attendre la recharge.'};
 const CQ_ORDER = ['mine', 'acierie', 'raffinerie', 'caserne', 'usine', 'aerodrome', 'tour', 'dca', 'entrepot', 'comptoir'];
 const CQ_RARE = ['port', 'laboratoire', 'forteresse', 'missiles'];
-const CQ_UK = ['s', 'c', 'a', 'd', 'b', 'e'];
+let CQ_UK = ['s', 'e', 'l', 'c', 'h', 'x', 'a', 'f', 'b', 'd', 'u', 'p'];   // remplacé par conf.order au chargement
 const CQ_BIC = {qg: '<path d="M3 18V8l2 1V5l2 1v3l3-2 3 2V6l2-1v4l2-1v10z"/>', mine: '<path d="M2 18l6-10 3 4 2-3 5 9z"/><circle cx="14" cy="5" r="2"/>',
   acierie: '<path d="M2 18V9l5 3V9l5 3V4h3v4h2v10z"/>', raffinerie: '<rect x="2" y="9" width="7" height="9" rx="2"/><rect x="11" y="11" width="6" height="7" rx="2"/><path d="M13 3h2v8h-2z"/>',
   caserne: '<path d="M2 10l8-6 8 6v8H2z"/><rect x="8" y="12" width="4" height="6" fill="#0b0b0c"/>', usine: '<path d="M2 18V8l4 3V8l4 3V8l4 3V4h3v14z"/>',
@@ -2981,8 +3005,12 @@ function cqHelp(){
     <p>Toute la classe partage la même carte. Tu débarques avec un <b>quartier général</b> et 12 soldats, puis tu agrandis ton territoire.</p>
     <ul>
       <li><b>Ressources.</b> Les mines, aciéries et raffineries produisent de l'or, de l'acier et du pétrole chaque heure, même quand tu n'es pas là (jusqu'à 48 h et dans la limite de ton stock). Les aciéries et raffineries se construisent sur un gisement.</li>
-      <li><b>Armée.</b> La caserne forme des soldats, l'usine des chars, l'aérodrome des avions. Les troupes au sol ne traversent la mer qu'en bateau ; les avions la survolent, mais ils ne prennent pas de case : ils bombardent la garnison puis rentrent.</li>
-      <li><b>Attaques en direct.</b> Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense.</li>
+      <li><b>Armée.</b> La caserne forme soldats et éclaireurs ; l'usine des chars légers, moyens et lourds ; l'aérodrome des hélicoptères, bombardiers et chasseurs ; le port des bateaux de transport, destroyers, sous-marins et porte-avions. Certaines unités demandent un bâtiment de niveau 2 ou 3.</li>
+      <li><b>Qui fait quoi.</b> Les troupes au sol et les hélicoptères prennent les cases. Les avions font des raids : ils frappent la garnison puis rentrent ; la DCA et les chasseurs ennemis (à 2 cases) les abattent. Les navires partent d'une côte ou d'une rivière. Les sous-marins sont invisibles pour l'ennemi.</li>
+      <li><b>Attaques en direct.</b> Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense. Vers tes propres cases, la portée est illimitée.</li>
+      <li><b>Guerre.</b> Pour attaquer un joueur, déclare-lui d'abord la guerre (sur sa case ou dans le classement) : les combats commencent quelques heures plus tard. La paix revient quand les deux la proposent. Les espions, eux, passent toujours.</li>
+      <li><b>Routes et sommets.</b> Entre deux cases qui ont une route, les troupes à pied vont bien plus vite. Les chaînes de sommets noirs ne se traversent pas à pied : contourne-les, prends la mer ou passe par les airs.</li>
+      <li><b>Cession.</b> Tu peux donner une de tes cases à un joueur qui a une case juste à côté : il doit accepter.</li>
       <li><b>Quartier général.</b> Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui.</li>
       <li><b>Comptoir de change.</b> C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons.</li>
       <li><b>Protection.</b> Les nouveaux arrivants sont protégés quelques heures. Attaquer quelqu'un fait perdre sa propre protection.</li>
@@ -2991,29 +3019,29 @@ function cqHelp(){
       <li><b>Marine et rivières.</b> Le port forme aussi des navires de guerre : ils bombardent les cases au bord de l'eau (la DCA ne les touche pas), escortent les débarquements (+20 %) et défendent les côtes. Les rivières se naviguent comme la mer, et les bâtiments posés dessus produisent plus.</li>
       <li><b>Spécialités et doctrine.</b> Les soldats sont plus forts en forêt et en montagne, les chars en plaine et sur la plage. Choisis une doctrine (infanterie, blindés, aviation ou marine) pour renforcer ton type d'unité préféré.</li>
       <li><b>Bâtiments rares.</b> Port, laboratoire (production +15 à 35 %), forteresse et base de missiles se paient aussi en jetons du casino.</li>
-      <li><b>Chantiers.</b> Construire et améliorer prend du temps : un chantier à la fois (deux avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG.</li>
+      <li><b>Chantiers.</b> Construire et améliorer prend du temps : deux chantiers à la fois (trois avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG.</li>
       <li><b>Recherche.</b> Huit technologies (production, attaque, défense, vitesse, stockage…) qui montent jusqu'au niveau 5. Une recherche à la fois ; le laboratoire les accélère.</li>
-      <li><b>Brouillard.</b> Tu ne vois les troupes que près de tes cases et de celles de ton alliance. Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h.</li>
+      <li><b>Brouillard.</b> Tu ne vois les troupes que près de tes cases et de celles de ton alliance (et ce qu'espionnent tes alliés) ; des nuages couvrent le reste. Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h.</li>
       <li><b>Pillards et trésors.</b> Des camps de pillards apparaissent sur la carte et attaquent parfois les cases proches ; détruis-les pour leur butin. Des trésors et des épaves sont à ramasser en envoyant une troupe dessus.</li>
       <li><b>Merveille.</b> Au centre de la carte, très bien gardée. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus.</li>
       <li><b>Général.</b> Ton général accompagne une attaque (+4 % d'attaque par niveau) ou défend la case où il se trouve. Il gagne de l'expérience à chaque combat.</li>
       <li><b>Objectifs du jour, chat et commerce.</b> Trois objectifs par jour pour des ressources. Un chat pour ton alliance, des dons entre alliés et des offres d'échange au comptoir.</li>
       <li><b>Saison.</b> Une saison dure environ deux semaines. Points pour chaque case, niveau de bâtiment, victoire, recherche et heure passée sur la merveille. À la fin, les meilleurs gagnent des jetons, et chaque participant reçoit un bonus.</li>
     </ul>
-    <p class="muted">Sur ordinateur : glisser pour déplacer, clic droit (ou Maj) pour tourner, molette pour zoomer, ZQSD ou les flèches pour bouger. Sur téléphone : un doigt pour déplacer, deux pour zoomer et tourner.</p>
+    <p class="muted">Sur ordinateur : glisser pour déplacer, clic droit (ou Maj) pour tourner, molette pour zoomer, ZQSD ou les flèches pour bouger, M pour la mini-carte. Sur téléphone : un doigt pour déplacer, deux pour zoomer et tourner.</p>
     <div class="row" style="justify-content:flex-end"><button class="btn brass" data-x>Compris</button></div></div>`);
   $('#modal [data-x]').onclick = closeModal;
 }
 
 function cqStart(root, THREE, first, reload){
   const SQ3 = Math.sqrt(3), key = (q, r) => q + ',' + r;
-  const G = {chat: [], offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, started: first.started_at, test: !!first.test, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
+  const G = {chat: [], gchat: [], wars: [], cedes: [], chan: null, own: [], uset: new Set(), V: new Set(), wonderT: null, offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, started: first.started_at, test: !!first.test, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
     moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
   const hash = (q, r, s = 0) => { const x = Math.sin(q * 127.1 + r * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); };
-  // taille d'une case : 1,5 fois plus grande qu'avant, bâtiments et troupes gardent leur taille (plus de place, plus lisible)
-  const HS = 1.5, WR = G.radius * HS;
+  // taille d'une case : 2 fois l'ancienne ; bâtiments et troupes grandissent avec (ZS), pour bien les voir
+  const HS = 2, ZS = HS / 1.5, WR = G.radius * HS;
   const P = (q, r) => [(q + r / 2) * HS, r * SQ3 / 2 * HS];
-  const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : t.terrain === 'montagne' ? Math.min(.08 + (t.h - .34) * 2.1, .5 + Math.max(0, t.h - .6) * .7) : .08 + (t.h - .34) * 2.1;
+  const topY = t => t.terrain === 'eau' ? -.34 : t.terrain === 'sable' ? .08 : t.terrain === 'sommet' ? .78 + Math.max(0, t.h - .9) * 1.4 : t.terrain === 'montagne' ? Math.min(.08 + (t.h - .34) * 2.1, .5 + Math.max(0, t.h - .6) * .7) : .08 + (t.h - .34) * 2.1;
   const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
   const neigh = t => DIRS.map(([dq, dr]) => G.tiles.get(key(t.q + dq, t.r + dr))).filter(Boolean);
   const dist = (a, b) => (Math.abs(a.q - b.q) + Math.abs(a.r - b.r) + Math.abs(a.q + a.r - b.q - b.r)) / 2;
@@ -3031,20 +3059,39 @@ function cqStart(root, THREE, first, reload){
     const A = G.players[a], Bp = G.players[b]; return !!(A && Bp && A.al && A.al === Bp.al); };
   const allyOf = t => !!(t && t.owner && G.me && !mine(t) && friend(t.owner));
   const coastal = t => !!t.river || neigh(t).some(n => n.terrain === 'eau' || n.river);
-  const boatCap = () => (G.me && G.me.boatcap) || C().units.b.cap;
+  // unités pilotées par la config : classe (sol, espion, helico, air, transport, mer), famille (inf, char), charge, portée…
+  const U = k => (C().units || {})[k] || {};
+  const cls = k => U(k).cls;
+  const UKS = () => CQ_UK.filter(k => C().units[k]);
+  const nCls = (u, cs) => UKS().reduce((a, k) => a + (cs.includes(cls(k)) ? (u && u[k]) || 0 : 0), 0);
+  const TK = () => UKS().find(k => cls(k) === 'transport') || 'b';
+  const SHIP = k => cls(k) === 'mer' || cls(k) === 'transport', FLY = k => cls(k) === 'air' || cls(k) === 'helico';
+  const uName = (k, n) => n === 1 && U(k).one ? U(k).one : (U(k).name || k).toLowerCase();
+  const uList = u => UKS().filter(k => u && u[k] > 0).map(k => u[k] + ' ' + uName(k, u[k])).join(', ');
+  const boatCap = () => (G.me && G.me.boatcap) || U(TK()).cap || 20;
   const doc = () => G.me && G.me.doctrine;
-  const docCost = k => doc() === 'infanterie' && k === 's' ? .8 : doc() === 'blindes' && k === 'c' ? .9 : 1;
-  const uSpeed = k => C().units[k].speed * ((k === 'b' || k === 'd') && doc() === 'marine' ? .75 : 1);
+  const docCost = k => doc() === 'infanterie' && U(k).fam === 'inf' ? .8 : doc() === 'blindes' && U(k).fam === 'char' ? .9 : 1;
+  const uSpeed = k => U(k).speed * (SHIP(k) && doc() === 'marine' ? .75 : 1);
   // force d'une unité selon le terrain du combat (spécialités) et la doctrine
-  const docMul = (k, own) => !own ? 1 : ({infanterie: {s: 1.15}, blindes: {c: 1.15}, aviation: {a: 1.2}, marine: {d: 1.2}}[doc()] || {})[k] || 1;
+  const docMul = (k, own) => { if(!own) return 1; const d = doc(), x = U(k);
+    return d === 'infanterie' && x.fam === 'inf' || d === 'blindes' && x.fam === 'char' ? 1.15 : d === 'aviation' && FLY(k) || d === 'marine' && x.cls === 'mer' ? 1.2 : 1; };
   const specMul = (k, what, terrain) => { const sp = C().specs && C().specs[k] && C().specs[k][what]; return (sp && sp[terrain]) || 1; };
-  const boatNeed = u => Math.ceil(((u.s || 0) * C().load.s + (u.c || 0) * C().load.c) / boatCap());
+  const loadOf = k => (C().load && C().load[k]) || U(k).load || 1;
+  const boatNeed = u => Math.ceil(UKS().reduce((a, k) => a + (cls(k) === 'sol' ? ((u && u[k]) || 0) * loadOf(k) : 0), 0) / boatCap());
+  const loadTxt = () => UKS().filter(k => cls(k) === 'sol' && loadOf(k) > 1).map(k => `${U(k).one || uName(k)} ${loadOf(k)}`).join(', ');
+  const hasU = t => { for(const k in t.u) if(t.u[k] > 0) return true; return false; };
+  // guerre : il faut la déclarer, puis attendre war_hours avant d'attaquer un joueur
+  const warH = () => Math.max(0, C().war_hours ?? 12) / (C().speed || 1);
+  const warOf = id => (G.wars || []).find(w => w.p === id);
+  const warReady = id => warH() <= 0 || !!(warOf(id) && new Date(warOf(id).ready).getTime() <= now());
+  const hTxt = h => String(Math.round(h * 10) / 10).replace('.', ',');
   const tagOf = id => { const p = G.players[id], a = p && p.al && G.alliances[p.al]; return a ? a.tag : ''; };
   const tech = k => (G.me && G.me.tech && G.me.tech[k]) || 0;
   const at5 = (a, l) => Array.isArray(a) ? a[Math.min(a.length, Math.max(1, l)) - 1] : +a || 0;
   const hidden = t => G.fog && !t.vis && !friend(t.owner);
   const genAt = t => Object.entries(G.players).find(([, p]) => p.gq && p.gq[0] === t.q && p.gq[1] === t.r);
-  const busy = () => G.me ? G.list.filter(x => x.owner === G.me.id && x.bu).length >= (G.me.builders || 1) : true;
+  const busy = () => G.me ? G.own.filter(x => x.bu).length >= (G.me.builders || 1) : true;
+  const busyTxt = () => (G.me && G.me.builders > 1) ? `Tes ${G.me.builders} chantiers sont occupés` : 'Un chantier est déjà en cours';
   const bTime = (k, lvl) => { const c = C(); return (c.buildings[k].time || 10) * 60 * at5(c.up_time, lvl) * (1 - .08 * tech('inge')) / c.speed; };
 
   /* ---------- scène ---------- */
@@ -3061,12 +3108,16 @@ function cqStart(root, THREE, first, reload){
   { const g = bg.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#0a1620'); gr.addColorStop(.55, '#183847'); gr.addColorStop(1, '#2c5a66'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); }
   const bgTex = new THREE.CanvasTexture(bg); bgTex.colorSpace = THREE.SRGBColorSpace; scene.background = bgTex;
   scene.fog = new THREE.Fog('#1d4250', WR * 1.6, WR * 3.6);
-  const camera = new THREE.PerspectiveCamera(42, 1, .1, 400);
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 900);
   scene.add(new THREE.HemisphereLight('#cfe8ff', '#3a2f1c', 1.05));
   const sun = new THREE.DirectionalLight('#ffe0b3', 2.4);
-  sun.position.set(WR * .7, WR * 1.3, WR * .45); sun.castShadow = true;
+  sun.castShadow = true;
   const sm = coarse ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
-  Object.assign(sun.shadow.camera, {left: -WR * 1.25, right: WR * 1.25, top: WR * 1.25, bottom: -WR * 1.25, near: 1, far: WR * 4});
+  // l'ombre ne couvre que la zone regardée (taille selon le zoom) : nette même sur une carte immense
+  let shE = 0;
+  const sunFollow = () => { const E = Math.max(10, Math.min(Math.max(WR * 1.25, 10), cam.d * 1.15 + 6)), snap = E / 40, x = Math.round(cam.tx / snap) * snap, z = Math.round(cam.tz / snap) * snap;
+    sun.position.set(x + E * .7, E * 1.3, z + E * .45); sun.target.position.set(x, 0, z);
+    if(Math.abs(E - shE) > shE * .04){ shE = E; Object.assign(sun.shadow.camera, {left: -E, right: E, top: E, bottom: -E, near: 1, far: E * 4}); sun.shadow.camera.updateProjectionMatrix(); } };
   sun.shadow.bias = -.0008; sun.shadow.normalBias = .02;
   scene.add(sun, sun.target);
 
@@ -3093,32 +3144,37 @@ function cqStart(root, THREE, first, reload){
   const vmat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .7, flatShading: true});
 
   /* ---------- terrain ---------- */
-  const TCOL = {eau: '#1d5a73', sable: '#dcc68c', plaine: '#86b45a', foret: '#4c8a3e', montagne: '#8b8274'};
+  const TCOL = {eau: '#1d5a73', sable: '#dcc68c', plaine: '#86b45a', foret: '#4c8a3e', montagne: '#8b8274', sommet: '#26242b'};
   const hexG = new THREE.CylinderGeometry(.545 * HS, .577 * HS, 1, 6); hexG.translate(0, -.5, 0);
+  // la carte est découpée en blocs de 20 × 20 cases : chaque bloc est un InstancedMesh, Three.js ne dessine que ceux qui sont à l'écran
+  const CH = 20, chunks = new Map(), landMat = new THREE.MeshStandardMaterial({roughness: .9, flatShading: true});
   let land = null;
   const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   function tileColor(t){
     tmpC.set(TCOL[t.terrain]); tmpC.offsetHSL((hash(t.q, t.r, 3) - .5) * .02, 0, (hash(t.q, t.r) - .5) * .07);
     if(t.owner) tmpC.lerp(new THREE.Color(color(t.owner)), .42);
+    else if(t.road) tmpC.lerp(new THREE.Color('#a08a64'), .25);
     if(G.fog && t.vis === false && t.terrain !== 'eau') tmpC.multiplyScalar(.56);
     return tmpC;
   }
   function placeTile(t){
     const y = topY(t); tmpV.set(t.x, y, t.z); tmpS.set(1, y + 1.6, 1); tmpM.compose(tmpV, tmpQ.identity(), tmpS);
-    land.setMatrixAt(t.i, tmpM); land.setColorAt(t.i, tileColor(t));
+    t.ch.m.setMatrixAt(t.ci, tmpM); t.ch.m.setColorAt(t.ci, tileColor(t)); t.ch.dirty = true;
   }
   function buildLand(){
-    land = new THREE.InstancedMesh(hexG, new THREE.MeshStandardMaterial({roughness: .9, flatShading: true}), G.list.length);
-    land.receiveShadow = true; land.castShadow = true;
-    G.list.forEach(placeTile); land.instanceColor.needsUpdate = true; scene.add(land);
+    for(const t of G.list){ const k = Math.floor(t.q / CH) + ',' + Math.floor(t.r / CH); let c = chunks.get(k); if(!c) chunks.set(k, c = {tiles: []}); t.ch = c; t.ci = c.tiles.length; c.tiles.push(t); }
+    for(const c of chunks.values()){ c.m = new THREE.InstancedMesh(hexG, landMat, c.tiles.length); c.m.receiveShadow = c.m.castShadow = true;
+      c.tiles.forEach(placeTile); c.m.instanceColor.needsUpdate = true; c.m.computeBoundingSphere(); c.dirty = false; scene.add(c.m); }
+    land = true;
   }
+  const flushLand = () => { for(const c of chunks.values()) if(c.dirty){ c.dirty = false; c.m.instanceMatrix.needsUpdate = true; c.m.instanceColor.needsUpdate = true; } };
   // mer animée et fond marin
-  const span = WR * 2 + 30;
-  const wG = new THREE.PlaneGeometry(span * 1.4, span * 1.4, 90, 90); wG.rotateX(-Math.PI / 2);
+  const span = WR * 2 + 30, wSz = Math.min(span * 1.4, 240), wSeg = wSz / 90;
+  const wG = new THREE.PlaneGeometry(wSz, wSz, 90, 90); wG.rotateX(-Math.PI / 2);
   const wBase = Float32Array.from(wG.attributes.position.array);
   const water = new THREE.Mesh(wG, new THREE.MeshStandardMaterial({color: '#2f8fb8', transparent: true, opacity: .8, roughness: .22, metalness: .15, flatShading: true}));
   water.receiveShadow = true; scene.add(water);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(span, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#103446', roughness: 1}));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(span * 1.6, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#103446', roughness: 1}));
   floor.position.y = -1.7; scene.add(floor);
   disposables.push(wG, water.material, floor.geometry, floor.material, hexG);
 
@@ -3131,38 +3187,62 @@ function cqStart(root, THREE, first, reload){
     oil: merge([[new THREE.CylinderGeometry(.2, .2, .012, 12).translate(0, .006, 0), '#15121c'], [new THREE.CylinderGeometry(.04, .04, .1, 8).translate(.12, .05, .06), '#7d2a22'], [new THREE.CylinderGeometry(.04, .04, .1, 8).translate(.04, .05, .14), '#7d2a22']]),
     tent: merge([[new THREE.ConeGeometry(.11, .17, 4).translate(0, .085, 0), '#c9b089'], [new THREE.BoxGeometry(.03, .06, .01).translate(0, .03, .06), '#3a2a1a']]),
     fire: new THREE.OctahedronGeometry(.04),
+    // sommets infranchissables : aiguilles de roche noire
+    spire: merge([[new THREE.ConeGeometry(.36, 1.25, 5).translate(0, .62, 0), '#232127'], [new THREE.ConeGeometry(.22, .82, 5).translate(.3, .41, .12), '#1b1a1f'],
+      [new THREE.ConeGeometry(.2, .7, 5).translate(-.26, .35, -.16), '#2d2a33'], [new THREE.ConeGeometry(.15, .5, 5).translate(.05, .25, -.33), '#1f1d24'], [new THREE.ConeGeometry(.1, .2, 5).translate(0, 1.15, 0), '#4a4552']]),
+    // nuages : quelques boules aplaties (au-dessus des zones qu'on ne voit pas)
+    cloud: merge([[new THREE.SphereGeometry(.42, 10, 6).scale(1, .55, 1), '#ffffff'], [new THREE.SphereGeometry(.32, 10, 6).scale(1, .55, 1).translate(.42, -.04, .1), '#ffffff'],
+      [new THREE.SphereGeometry(.3, 10, 6).scale(1, .55, 1).translate(-.4, -.05, -.06), '#ffffff'], [new THREE.SphereGeometry(.26, 10, 6).scale(1, .55, 1).translate(.08, .1, -.3), '#ffffff']]),
     chest: merge([[new THREE.BoxGeometry(.16, .08, .1).translate(0, .04, 0), '#7a4a22'], [new THREE.CylinderGeometry(.05, .05, .16, 8, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, .08, 0), '#8f5a2a'],
       [new THREE.BoxGeometry(.168, .02, .02).translate(0, .06, .05), '#f1c75b'], [new THREE.BoxGeometry(.03, .04, .012).translate(0, .07, .054), '#f1c75b']])
   };
   Object.values(DEC).forEach(g => disposables.push(g));
-  const decMats = {tree: vmat, peak: vmat, rock: mat('#7d776d'), gold: mat('#f1c75b', {metalness: .6, roughness: .3, emissive: '#5a3c00'}), iron: mat('#7f93ad', {metalness: .5, roughness: .35}),
+  const cloudMat = new THREE.MeshStandardMaterial({vertexColors: true, color: '#e9eef3', roughness: 1, transparent: true, opacity: .82, depthWrite: false, flatShading: false});
+  disposables.push(cloudMat);
+  const decMats = {spire: vmat, cloud: cloudMat, tree: vmat, peak: vmat, rock: mat('#7d776d'), gold: mat('#f1c75b', {metalness: .6, roughness: .3, emissive: '#5a3c00'}), iron: mat('#7f93ad', {metalness: .5, roughness: .35}),
     oil: vmat, tent: vmat, fire: new THREE.MeshBasicMaterial({color: '#ffab3d'}), chest: vmat};
   const decor = {};
   function inst(name, items, colorize){
     if(decor[name]){ scene.remove(decor[name]); decor[name].dispose(); }
     if(!items.length){ decor[name] = null; return; }
-    const m = new THREE.InstancedMesh(DEC[name], decMats[name], items.length); m.castShadow = name !== 'fire' && name !== 'oil'; m.receiveShadow = true;
+    const m = new THREE.InstancedMesh(DEC[name], decMats[name], items.length); m.castShadow = name !== 'fire' && name !== 'oil' && name !== 'cloud'; m.receiveShadow = name !== 'cloud'; if(name === 'cloud') m.renderOrder = 4;
     items.forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry || 0); tmpS.setScalar(it.s || 1); if(it.sy) tmpS.y = it.sy; tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); if(colorize) m.setColorAt(i, tmpC.set(it.c)); });
     scene.add(decor[name] = m);
   }
-  function buildDecor(){
-    const L = {tree: [], peak: [], rock: [], gold: [], iron: [], oil: [], tent: [], fire: [], chest: []};
-    for(const t of G.list){
-      if(t.terrain === 'eau') continue;
+  // zone « proche » de la caméra : décor, garnisons et bâtiments n'existent que là (une carte de rayon 150 a 68 000 cases)
+  const near = {x: 0, z: 0, R: 0, at: 0};
+  const isNear = t => Math.abs(t.x - near.x) < near.R && Math.abs(t.z - near.z) < near.R;
+  const nearTiles = () => { const out = [], c0 = Math.floor(toAxial(near.x - near.R, near.z - near.R)[1] / CH) - 1, c1 = Math.floor(toAxial(near.x + near.R, near.z + near.R)[1] / CH) + 1;
+    for(const c of chunks.values()){ const t0 = c.tiles[0], cr = Math.floor(t0.r / CH); if(cr < c0 || cr > c1) continue; for(const t of c.tiles) if(isNear(t)) out.push(t); }
+    return out; };
+  function updNear(force){
+    const R = Math.max(22, Math.min(cam.d * 2.1 + 14, WR * 1.3 + 10)), moved = Math.hypot(cam.tx - near.x, cam.tz - near.z);
+    if(!force && moved < near.R * .28 && Math.abs(R - near.R) < near.R * .22) return;
+    if(!force && performance.now() - near.at < 160) return;
+    near.x = cam.tx; near.z = cam.tz; near.R = R; near.at = performance.now();
+    const NT = nearTiles(); buildDecor(NT); buildGarrisons(NT);
+    for(const [k, g] of blds){ const t = G.tiles.get(k); g.visible = !!t && isNear(t); }
+  }
+  function buildDecor(NT){
+    const L = {tree: [], peak: [], rock: [], gold: [], iron: [], oil: [], tent: [], fire: [], chest: [], spire: [], cloud: []};
+    for(const t of NT || nearTiles()){
       const y = topY(t), free = !t.b, h1 = hash(t.q, t.r, 1), h2 = hash(t.q, t.r, 2);
+      // nuages au-dessus de ce qu'on ne voit pas (brouillard de guerre)
+      if(G.fog && t.vis === false && !friend(t.owner) && hash(t.q, t.r, 77) < .3) L.cloud.push({p: [t.x + (h1 - .5) * HS * .5, 2.6 + h2 * .6, t.z + (h2 - .5) * HS * .5], s: (.8 + hash(t.q, t.r, 78) * .45) * ZS, ry: h1 * 6});
+      if(t.terrain === 'eau') continue;
       const spot = (k, rad) => { const a = hash(t.q, t.r, 10 + k) * Math.PI * 2, d = rad * HS * (.55 + hash(t.q, t.r, 20 + k) * .45); return [t.x + Math.cos(a) * d, y, t.z + Math.sin(a) * d]; };
-      if(t.terrain === 'foret'){ const n = t.river ? 4 : free ? 7 : 3; for(let k = 0; k < n; k++){ const g = .75 + hash(t.q, t.r, 30 + k) * .5; L.tree.push({p: spot(k, t.river ? .52 : free ? .34 : .4), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
-      else if(t.terrain === 'plaine' && h1 < .28 && !t.dep) L.tree.push({p: spot(0, .36), s: .8, ry: h2 * 6, c: '#5b9a45'});
-      if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: (.66 + h1 * .24) * HS, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6}, {p: spot(1, .38), ry: h2 * 6, s: .7}); }
-      if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6, ry: h2 * 6});
+      if(t.terrain === 'sommet'){ L.spire.push({p: [t.x, y - .05, t.z], s: (.95 + h1 * .3) * ZS, sy: .85 + h2 * .5, ry: h1 * 6}); continue; }
+      if(t.terrain === 'foret'){ const n = t.river ? 5 : free ? 10 : 4; for(let k = 0; k < n; k++){ const g = (.75 + hash(t.q, t.r, 30 + k) * .5) * 1.15; L.tree.push({p: spot(k, t.river ? .52 : free ? .36 : .42), s: g, ry: h1 * 6, c: ['#3f7d35', '#4d8f3c', '#356b2f', '#5a9a44'][k % 4]}); } }
+      else if(t.terrain === 'plaine' && h1 < .28 && !t.dep && !t.road) L.tree.push({p: spot(0, .4), s: .95, ry: h2 * 6, c: '#5b9a45'});
+      if(t.terrain === 'montagne'){ if(free && !t.dep && !t.river) L.peak.push({p: [t.x, y, t.z], s: (.66 + h1 * .24) * HS, sy: .42 + h2 * .3, ry: h1 * 6}); else L.rock.push({p: spot(0, .38), ry: h1 * 6, s: ZS}, {p: spot(1, .38), ry: h2 * 6, s: .7 * ZS}); }
+      if(t.terrain === 'sable' && h1 < .3) L.rock.push({p: spot(2, .3), s: .6 * ZS, ry: h2 * 6});
       if(t.dep && free){
-        if(t.dep === 'or') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .16); p[1] += .05; L.gold.push({p, ry: k, s: .8 + k * .15}); }
-        if(t.dep === 'fer') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .17); p[1] += .06; L.iron.push({p, ry: k * 2, s: .8 + k * .2, sy: 1.6}); }
-        if(t.dep === 'petrole') L.oil.push({p: [t.x, y, t.z], ry: h1 * 6});
+        if(t.dep === 'or') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .16); p[1] += .05; L.gold.push({p, ry: k, s: (.8 + k * .15) * ZS}); }
+        if(t.dep === 'fer') for(let k = 0; k < 3; k++){ const p = spot(k + 3, .17); p[1] += .06; L.iron.push({p, ry: k * 2, s: (.8 + k * .2) * ZS, sy: 1.6 * ZS}); }
+        if(t.dep === 'petrole') L.oil.push({p: [t.x, y, t.z], ry: h1 * 6, s: ZS});
       }
-      const n = (t.u.s || 0) + (t.u.c || 0) + (t.u.a || 0);
-      if(t.tr) L.chest.push({p: spot(9, .2), ry: h1 * 6, s: 1.5});
-      if(!t.owner && !t.b && (n > 0 || (t.dep && t.vis === false))){ L.tent.push({p: spot(6, .3), ry: h1 * 3}, {p: spot(7, .3), ry: h2 * 3, s: .85}); const f = spot(8, .1); f[1] += .04; L.fire.push({p: f}); }
+      if(t.tr) L.chest.push({p: spot(9, .2), ry: h1 * 6, s: 1.5 * ZS});
+      if(!t.owner && !t.b && (hasU(t) || (t.dep && t.vis === false))){ L.tent.push({p: spot(6, .3), ry: h1 * 3, s: ZS}, {p: spot(7, .3), ry: h2 * 3, s: .85 * ZS}); const f = spot(8, .1); f[1] += .04; L.fire.push({p: f, s: ZS}); }
     }
     for(const k in L) inst(k, L[k], k === 'tree');
   }
@@ -3260,6 +3340,28 @@ function cqStart(root, THREE, first, reload){
   const bordMat = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2});
   disposables.push(bordMat);
 
+  /* ---------- routes ---------- */
+  const roadMat = new THREE.MeshStandardMaterial({color: '#8d7650', roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
+  const roadMid = new THREE.MeshBasicMaterial({color: '#e8dcbf', side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4});
+  disposables.push(roadMat, roadMid);
+  let roads = null, roadSig = '';
+  function buildRoads(){
+    const R = G.list.filter(t => t.road), sig = R.map(t => t.k).join(';'); if(sig === roadSig) return; roadSig = sig;
+    if(roads){ scene.remove(roads); roads.traverse(m => m.geometry && m.geometry.dispose()); roads = null; }
+    if(!R.length) return;
+    const pos = [], mid = [], W = .17 * HS, w2 = .018 * HS;
+    const seg = (a, b, wd, out, dy) => { const dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, nx = -dz / l * wd, nz = dx / l * wd;
+      out.push(a[0] - nx, a[1] + dy, a[2] - nz, b[0] + nx, b[1] + dy, b[2] + nz, b[0] - nx, b[1] + dy, b[2] - nz, a[0] - nx, a[1] + dy, a[2] - nz, a[0] + nx, a[1] + dy, a[2] + nz, b[0] + nx, b[1] + dy, b[2] + nz); };
+    for(const t of R){ const y = topY(t) + .02, c = [t.x, y, t.z]; let deg = 0;
+      for(const n of neigh(t)){ if(!n.road) continue; deg++; if(n.k < t.k) continue;
+        const m = [(t.x + n.x) / 2, (y + topY(n) + .02) / 2, (t.z + n.z) / 2], e = [n.x, topY(n) + .02, n.z];
+        seg(c, m, W, pos, 0); seg(m, e, W, pos, 0); seg(c, m, w2, mid, .004); seg(m, e, w2, mid, .004); }
+      // carrefour (ou route isolée) : une petite place
+      const r0 = deg === 1 ? W : W * 1.25; for(let i = 0; i < 6; i++){ const a1 = i / 6 * Math.PI * 2, a2 = (i + 1) / 6 * Math.PI * 2; pos.push(t.x, y, t.z, t.x + Math.cos(a2) * r0, y, t.z + Math.sin(a2) * r0, t.x + Math.cos(a1) * r0, y, t.z + Math.sin(a1) * r0); } }
+    const mk = (a, m) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.computeVertexNormals(); const o = new THREE.Mesh(g, m); o.receiveShadow = true; return o; };
+    roads = new THREE.Group(); roads.add(mk(pos, roadMat)); if(mid.length) roads.add(mk(mid, roadMid)); scene.add(roads);
+  }
+
   /* ---------- bâtiments ---------- */
   const B = (w, h, d, c, x = 0, y = 0, z = 0, o) => { const m = shade(new THREE.Mesh(boxG, mat(c, o))); m.scale.set(w, h, d); m.position.set(x, y + h / 2, z); return m; };
   const Cy = (rt, rb, h, c, x = 0, y = 0, z = 0, s = 8, o) => { const m = shade(new THREE.Mesh(cylG(rt, rb, h, s), mat(c, o))); m.position.set(x, y + h / 2, z); return m; };
@@ -3271,9 +3373,9 @@ function cqStart(root, THREE, first, reload){
       g.add(Co(.2, .18, oc, 0, .54, 0, 4));
       for(const [x, z] of [[-.26, -.26], [.26, -.26], [-.26, .26], [.26, .26]]){ g.add(Cy(.075, .085, .4, '#d3c8b2', x, .1, z), Co(.1, .13, oc, x, .5, z, 8)); }
       flag(g, oc, 0, .72, 0, .3); },
-    mine(g, oc){ g.add(Co(.32, .26, '#8a6c4b', 0, 0, -.05, 7), B(.16, .14, .04, '#1a120c', 0, 0, .17));
+    mine(g, oc){ g.add(Co(.32, .26, '#7a4c26', 0, 0, -.05, 7), B(.16, .14, .04, '#1a120c', 0, 0, .17));
       g.add(B(.025, .17, .025, '#6b4a2b', -.09, 0, .19), B(.025, .17, .025, '#6b4a2b', .09, 0, .19), B(.22, .03, .03, '#6b4a2b', 0, .16, .19));
-      g.add(B(.12, .06, .08, '#505760', .25, .02, .18), Co(.07, .07, '#f1c75b', .25, .08, .18, 6), B(.18, .012, .02, '#4a3a2a', .14, 0, .26)); flag(g, oc, -.22, .05, -.18, .3); },
+      g.add(B(.12, .06, .08, '#6e4424', .25, .02, .18), Co(.07, .07, '#f1c75b', .25, .08, .18, 6), B(.18, .012, .02, '#4a3a2a', .14, 0, .26)); flag(g, oc, -.22, .05, -.18, .3); },
     acierie(g, oc){ g.add(B(.5, .24, .34, '#6f7680'), B(.52, .04, .36, oc, 0, .24), Cy(.05, .065, .48, '#4a4f55', .15, 0, -.08), Cy(.045, .06, .38, '#4a4f55', -.12, 0, -.08));
       g.add(B(.3, .05, .01, '#ff8a3d', 0, .07, .172, {emissive: '#ff6a1d', emissiveIntensity: 1.2}));
       g.userData.smoke = [[.15, .5, -.08], [-.12, .4, -.08]]; },
@@ -3360,7 +3462,7 @@ function cqStart(root, THREE, first, reload){
     const g = new THREE.Group(), kind = t.bu && !t.lvl ? 'chantier' : t.b; BUILD[kind](g, color(t.owner));
     if(t.bu && t.lvl) scaffold(g);
     g.userData.sig = sig; g.userData.phase = hash(t.q, t.r) * 6;
-    let s = t.b === 'qg' ? 1 + .04 * t.lvl : t.b === 'merveille' ? 1.05 : t.b === 'camp' ? .9 + .08 * t.lvl : .82 + .07 * Math.min(5, t.lvl); g.scale.setScalar(s *= 1.4);
+    let s = t.b === 'qg' ? 1 + .04 * t.lvl : t.b === 'merveille' ? 1.05 : t.b === 'camp' ? .9 + .08 * t.lvl : .82 + .07 * Math.min(5, t.lvl); g.scale.setScalar(s *= 1.4 * ZS);
     g.position.set(t.x, topY(t), t.z); g.rotation.y = (Math.floor(hash(t.q, t.r, 5) * 6)) * Math.PI / 3;
     if(t.b === 'port'){ const w = neigh(t).find(n => n.terrain === 'eau'); if(w) g.rotation.y = Math.atan2(w.x - t.x, w.z - t.z); }
     if(t.lvl >= 2 && !['merveille', 'camp'].includes(t.b) && kind === t.b){
@@ -3370,7 +3472,7 @@ function cqStart(root, THREE, first, reload){
       if(t.lvl >= 4) for(const [x, z, w, d] of [[0, -.39, .8, .02], [0, .39, .8, .02], [-.39, 0, .02, .8], [.39, 0, .02, .8]]) g.add(B(w, .045, d, '#f1c75b', x, -.03, z, {metalness: .7, roughness: .25}));
       if(t.lvl >= 5){ const st = new THREE.Mesh(geo('lv5', () => new THREE.OctahedronGeometry(.075)), mat('#f1c75b', {metalness: .8, roughness: .2, emissive: '#7a5200', emissiveIntensity: .8})); st.position.y = 1.02; g.add(st); g.userData.crown = st; }
     }
-    g.userData.b = t.b; g.userData.lvl = t.lvl; g.userData.owner = t.owner; g.userData.s = s;
+    g.userData.b = t.b; g.userData.lvl = t.lvl; g.userData.owner = t.owner; g.userData.s = s; g.visible = !land || isNear(t);
     if(upFx){ g.userData.pop = 0; lvlFx(t, t.lvl); }
     scene.add(g); blds.set(t.k, g);
   }
@@ -3390,39 +3492,73 @@ function cqStart(root, THREE, first, reload){
       [new THREE.CylinderGeometry(.004, .004, .07, 4).translate(-.03, .17, 0), '#2b2b2b'], [new THREE.CylinderGeometry(.022, .024, .02, 8).translate(.07, .065, 0), '#7c838b'], [new THREE.CylinderGeometry(.005, .005, .07, 5).rotateZ(Math.PI / 2).translate(.105, .07, 0), '#2b2b2b'],
       [new THREE.CylinderGeometry(.018, .02, .018, 8).translate(-.1, .064, 0), '#7c838b'], [new THREE.CylinderGeometry(.004, .004, .05, 5).rotateZ(Math.PI / 2).translate(-.13, .067, 0), '#2b2b2b']])
   };
+  const W1 = '#ffffff', DK = '#2d2d2d';
+  // char léger : petit et bas ; char lourd : large, double canon
+  UG.l = merge([[new THREE.BoxGeometry(.11, .032, .07).translate(0, .03, 0), W1], [new THREE.BoxGeometry(.12, .03, .022).translate(0, .016, .037), DK], [new THREE.BoxGeometry(.12, .03, .022).translate(0, .016, -.037), DK],
+    [new THREE.CylinderGeometry(.022, .026, .026, 8).translate(-.005, .058, 0), W1], [new THREE.CylinderGeometry(.006, .006, .07, 6).rotateZ(Math.PI / 2).translate(.05, .06, 0), DK]]);
+  UG.h = merge([[new THREE.BoxGeometry(.16, .05, .11).translate(0, .042, 0), W1], [new THREE.BoxGeometry(.17, .045, .035).translate(0, .022, .058), DK], [new THREE.BoxGeometry(.17, .045, .035).translate(0, .022, -.058), DK],
+    [new THREE.BoxGeometry(.08, .04, .075).translate(-.015, .086, 0), W1], [new THREE.BoxGeometry(.03, .012, .05).translate(-.06, .072, 0), W1],
+    [new THREE.CylinderGeometry(.008, .008, .12, 6).rotateZ(Math.PI / 2).translate(.08, .09, .014), DK], [new THREE.CylinderGeometry(.008, .008, .12, 6).rotateZ(Math.PI / 2).translate(.08, .09, -.014), DK]]);
+  // hélicoptère : cabine, queue, rotor (en croix)
+  UG.x = merge([[new THREE.SphereGeometry(.04, 10, 8).scale(1.4, 1, 1).translate(.015, .1, 0), W1], [new THREE.CylinderGeometry(.008, .014, .12, 6).rotateZ(Math.PI / 2).translate(-.08, .108, 0), W1],
+    [new THREE.BoxGeometry(.006, .04, .03).translate(-.14, .12, 0), W1], [new THREE.SphereGeometry(.022, 8, 6).translate(.05, .105, 0), '#9fd3ff'],
+    [new THREE.BoxGeometry(.24, .004, .014).translate(.01, .155, 0), DK], [new THREE.BoxGeometry(.014, .004, .24).translate(.01, .155, 0), DK], [new THREE.CylinderGeometry(.005, .005, .02, 5).translate(.01, .145, 0), DK],
+    [new THREE.BoxGeometry(.11, .005, .006).translate(.01, .05, .03), DK], [new THREE.BoxGeometry(.11, .005, .006).translate(.01, .05, -.03), DK]]);
+  // chasseur : fin, ailes en delta, deux dérives
+  UG.f = merge([[new THREE.CylinderGeometry(.011, .015, .17, 8).rotateZ(Math.PI / 2).translate(0, .06, 0), W1], [new THREE.ConeGeometry(.011, .05, 8).rotateZ(-Math.PI / 2).translate(.11, .06, 0), W1],
+    [new THREE.CylinderGeometry(.075, .075, .005, 3).rotateY(Math.PI / 6).scale(1, 1, 1.15).translate(-.03, .058, 0), W1], [new THREE.BoxGeometry(.035, .035, .004).translate(-.07, .08, .018), W1],
+    [new THREE.BoxGeometry(.035, .035, .004).translate(-.07, .08, -.018), W1], [new THREE.SphereGeometry(.011, 6, 4).scale(1.6, 1, 1).translate(.045, .07, 0), '#9fd3ff']]);
+  // éclaireurs : une jeep
+  UG.e = merge([[new THREE.BoxGeometry(.1, .03, .06).translate(0, .035, 0), W1], [new THREE.BoxGeometry(.04, .025, .056).translate(-.015, .062, 0), '#efe9dc'],
+    ...[[.033, .03], [.033, -.03], [-.033, .03], [-.033, -.03]].map(([x, z]) => [new THREE.CylinderGeometry(.015, .015, .012, 8).rotateX(Math.PI / 2).translate(x, .016, z), DK]),
+    [new THREE.CylinderGeometry(.003, .003, .06, 4).translate(-.04, .08, .02), DK]]);
+  // sous-marin : long, bas, un kiosque
+  UG.u = merge([[new THREE.CapsuleGeometry(.032, .2, 4, 10).rotateZ(Math.PI / 2).scale(1, .75, 1).translate(0, .012, 0), W1], [new THREE.BoxGeometry(.05, .045, .022).translate(.02, .05, 0), W1],
+    [new THREE.BoxGeometry(.06, .004, .012).translate(.02, .06, 0), W1], [new THREE.CylinderGeometry(.003, .003, .05, 4).translate(.03, .09, 0), DK], [new THREE.BoxGeometry(.012, .04, .004).translate(-.15, .015, 0), DK]]);
+  // porte-avions : pont plat, îlot sur le côté, avions sur le pont
+  UG.p = merge([[new THREE.BoxGeometry(.4, .06, .11).translate(0, .03, 0), W1], [new THREE.ConeGeometry(.055, .09, 4).rotateY(Math.PI / 4).rotateZ(-Math.PI / 2).scale(1, .6, 1).translate(.24, .03, 0), W1],
+    [new THREE.BoxGeometry(.44, .01, .14).translate(0, .065, 0), '#4f565e'], [new THREE.BoxGeometry(.36, .002, .006).translate(0, .071, 0), '#e8e8e0'],
+    [new THREE.BoxGeometry(.06, .07, .03).translate(.06, .105, -.055), '#a9b0b8'], [new THREE.CylinderGeometry(.004, .004, .06, 4).translate(.06, .17, -.055), DK],
+    ...[-.12, -.05].map(x => [new THREE.CylinderGeometry(.03, .03, .003, 3).rotateY(Math.PI / 6).translate(x, .074, .02), '#dfe5ea'])]);
   Object.values(UG).forEach(g => disposables.push(g));
-  const garr = {s: null, c: null, a: null, b: null, d: null};
+  const garr = {};
   const figs = n => n <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.log2(n)));
-  function buildGarrisons(){
-    const L = {s: [], c: [], a: [], b: [], d: []};
-    for(const t of G.list){
-      if(t.terrain === 'eau') continue;
-      const y = topY(t), base = t.b ? .6 : .2, oc = t.owner ? color(t.owner) : '#9a7a55';
-      // bateaux et navires amarrés dans l'eau, du côté de la mer (ou sur la rivière)
-      const w = neigh(t).find(n => n.terrain === 'eau'), rv = !w && t.river;
-      ['d', 'b'].forEach((k, j) => { const nb = Math.min(k === 'd' ? 3 : 4, figs((t.u || {})[k] || 0));
-        for(let i = 0; i < nb; i++){ const ox = w ? t.x + (w.x - t.x) * (.6 + j * .22) : t.x, oz = w ? t.z + (w.z - t.z) * (.6 + j * .22) : t.z, ang = w ? Math.atan2(-(w.z - t.z), w.x - t.x) : hash(t.q, t.r, 7) * 6, sd = (i - (nb - 1) / 2) * (k === 'd' ? .32 : .21);
-          L[k].push({p: [ox + Math.cos(ang + Math.PI / 2) * sd, w ? .01 : y + (rv ? .02 : 0), oz - Math.sin(ang + Math.PI / 2) * sd], ry: ang, c: oc, s: k === 'd' ? 2.1 : 1.7}); } });
-      // troupes à terre : une vraie formation par type (jusqu'à 6 soldats, 3 chars, 3 avions), devant le bâtiment
-      const kinds = ['s', 'c', 'a'].filter(k => ((t.u || {})[k] || 0) > 0), a0 = hash(t.q, t.r, 40) * 6;
+  // taille des figurines par type (avant le facteur ZS)
+  const USC = {s: 2.7, e: 2.4, l: 2.3, c: 2.3, h: 2.3, x: 2.2, a: 2.2, f: 2.2, b: 1.7, d: 2.1, u: 2.1, p: 2.2};
+  function buildGarrisons(NT){
+    const L = {};
+    const push = (k, it) => (L[k] = L[k] || []).push(it);
+    for(const t of NT || nearTiles()){
+      if(t.terrain === 'eau' || !hasU(t)) continue;
+      const y = topY(t), base = (t.b ? .6 : .2) * ZS, oc = t.owner ? color(t.owner) : '#9a7a55', ks = UKS().filter(k => (t.u[k] || 0) > 0 && UG[k]);
+      // bateaux et navires amarrés dans l'eau, du côté de la mer (ou sur la rivière), en rangées
+      const w = neigh(t).find(n => n.terrain === 'eau'), rv = !w && t.river, ships = [];
+      ks.filter(SHIP).forEach(k => { const nb = Math.min(k === TK() ? 3 : 2, figs(t.u[k])); for(let i = 0; i < nb; i++) ships.push(k); });
+      ships.slice(0, 6).forEach((k, i) => { const row = Math.floor(i / 3), col = i % 3, cnt = Math.min(3, ships.length - row * 3);
+        const ang = w ? Math.atan2(-(w.z - t.z), w.x - t.x) : hash(t.q, t.r, 7) * 6, fx = w ? .62 + row * .24 : 0, sd = (col - (cnt - 1) / 2) * .3 * ZS;
+        const ox = w ? t.x + (w.x - t.x) * fx : t.x, oz = w ? t.z + (w.z - t.z) * fx : t.z;
+        push(k, {p: [ox + Math.cos(ang + Math.PI / 2) * sd, w ? (k === 'u' ? -.005 : .01) : y + (rv ? .02 : 0), oz - Math.sin(ang + Math.PI / 2) * sd], ry: ang, c: oc, s: (USC[k] || 2) * ZS}); });
+      // troupes à terre et appareils : une formation par type, réparties autour du bâtiment
+      const kinds = ks.filter(k => !SHIP(k)), a0 = hash(t.q, t.r, 40) * 6, step = Math.PI * 2 / Math.max(3, kinds.length);
       kinds.forEach((k, i) => {
-        const n = t.u[k], a = a0 + i * 2.09, rr = base + (k === 's' ? .07 : .1), cx = t.x + Math.cos(a) * rr, cz = t.z + Math.sin(a) * rr;
+        const n = t.u[k], inf = U(k).fam === 'inf', a = a0 + i * step, rr = base + (inf ? .07 : .1) * ZS, cx = t.x + Math.cos(a) * rr, cz = t.z + Math.sin(a) * rr;
         const tx = -Math.sin(a), tz = Math.cos(a), ry = -a + Math.PI / 2;   // tangente : la formation s'étale le long du bord
-        const cnt = k === 's' ? Math.min(6, figs(n) + (n >= 3 ? 1 : 0)) : Math.min(3, figs(n)), sc = {s: 2.7, c: 2.3, a: 2.2}[k] * (1 + .08 * Math.min(3, Math.log10(Math.max(1, n))));
+        const cnt = inf ? Math.min(6, figs(n) + (n >= 3 ? 1 : 0)) : Math.min(kinds.length > 4 ? 2 : 3, figs(n)), sc = (USC[k] || 2.2) * ZS * (1 + .08 * Math.min(3, Math.log10(Math.max(1, n))));
+        const lift = cls(k) === 'helico' ? .05 : cls(k) === 'air' ? .04 : 0;
         for(let j = 0; j < cnt; j++){
           let ox, oz;
-          if(k === 's'){ const row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(cnt / 2); const along = (col - (cols - 1) / 2) * .11, out = (row - .5) * .105;
+          if(inf){ const row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(cnt / 2); const along = (col - (cols - 1) / 2) * .11 * ZS, out = (row - .5) * .105 * ZS;
             ox = tx * along + Math.cos(a) * out; oz = tz * along + Math.sin(a) * out; }
-          else { const along = (j - (cnt - 1) / 2) * (k === 'c' ? .27 : .29); ox = tx * along; oz = tz * along; }
-          L[k].push({p: [cx + ox, y + (k === 'a' ? .04 : 0), cz + oz], ry, c: oc, s: sc});
+          else { const along = (j - (cnt - 1) / 2) * .27 * ZS; ox = tx * along; oz = tz * along; }
+          push(k, {p: [cx + ox, y + lift, cz + oz], ry, c: oc, s: sc});
         }
       });
     }
-    for(const k of ['s', 'c', 'a', 'b', 'd']){
+    for(const k of Object.keys(UG)){
       if(garr[k]){ scene.remove(garr[k]); garr[k].dispose(); garr[k] = null; }
-      if(!L[k].length) continue;
+      if(!L[k] || !L[k].length) continue;
       const m = new THREE.InstancedMesh(UG[k], vmat, L[k].length); m.castShadow = true;
-      L[k].forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry); tmpS.setScalar(it.s || (k === 'b' ? 1.25 : 1.15)); tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); m.setColorAt(i, tmpC.set(it.c)); });
+      L[k].forEach((it, i) => { tmpV.set(...it.p); tmpQ.setFromAxisAngle(UP, it.ry); tmpS.setScalar(it.s); tmpM.compose(tmpV, tmpQ, tmpS); m.setMatrixAt(i, tmpM); m.setColorAt(i, tmpC.set(it.c)); });
       scene.add(garr[k] = m);
     }
   }
@@ -3441,7 +3577,7 @@ function cqStart(root, THREE, first, reload){
       g.children[2].position.y = .24;
       const cap = Cy(.036, .036, .02, '#1d1d1f', 0, .262, 0, 10); g.add(cap);
       const st = new THREE.Mesh(geo('gstar', () => new THREE.OctahedronGeometry(.05)), new THREE.MeshBasicMaterial({color: '#f1c75b'})); st.position.y = .4; g.add(st); g.userData.star = st;
-      g.scale.setScalar(1.9); g.position.set(t.x - .4, Math.max(topY(t), 0), t.z + .32);
+      g.scale.setScalar(1.9 * ZS); g.position.set(t.x - .4 * ZS, Math.max(topY(t), 0), t.z + .32 * ZS);
       scene.add(g); gens.set(id, g);
     }
     for(const [id, g] of gens) if(!keep.has(id)){ scene.remove(g); gens.delete(id); }
@@ -3451,20 +3587,25 @@ function cqStart(root, THREE, first, reload){
   const labBox = document.createElement('div'); labBox.className = 'cq-labs'; root.append(labBox);
   const labs = new Map();
   let labMode = localStorage.getItem('casino_cq_lab') || 'all', hudTop = 60;
+  // les étiquettes ne sont créées (dans le DOM) que pour les cases proches de la caméra
+  const labData = new Map();
+  const kk = v => v >= 1000 ? (v / 1000).toFixed(1).replace('.0', '') + 'k' : v;
   function buildLabels(){
     const keep = new Set();
-    for(const t of G.list){
-      const n = CQ_UK.reduce((a, k) => a + (t.u[k] || 0), 0); if(!n) continue;
+    for(const t of G.uset){
+      const n = UKS().reduce((a, k) => a + (t.u[k] || 0), 0); if(!n) continue;
       keep.add(t.k);
-      let el = labs.get(t.k); if(!el){ el = document.createElement('div'); el.className = 'cq-lab'; labBox.append(el); labs.set(t.k, el); }
-      el.style.setProperty('--oc', t.owner ? color(t.owner) : '#9a7a55');
-      el.classList.toggle('me', mine(t));
-      const kk = v => v >= 1000 ? (v / 1000).toFixed(1).replace('.0', '') + 'k' : v;
-      el._full = CQ_UK.filter(k => t.u[k] > 0).map(k => `<span>${cqSvg(CQ_UNIT_IC[k], 13)}${kk(t.u[k])}</span>`).join('');
-      el._tot = `<span>${cqSvg(CQ_UNIT_IC.s, 12)}${kk(n)}</span>`;
-      el._t = t; el._mode = null;
+      const full = UKS().filter(k => t.u[k] > 0).map(k => `<span>${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 13)}${kk(t.u[k])}</span>`).join(''), tot = `<span>${cqSvg(CQ_UNIT_IC.s, 12)}${kk(n)}</span>`;
+      const d = labData.get(t.k); if(d && d.full === full && d.oc === color(t.owner)) { d.t = t; continue; }
+      labData.set(t.k, {t, full, tot, oc: t.owner ? color(t.owner) : '#9a7a55'});
+      const el = labs.get(t.k); if(el){ el._mode = null; el._new = true; }
     }
-    for(const [k, el] of labs) if(!keep.has(k)){ el.remove(); labs.delete(k); }
+    for(const k of [...labData.keys()]) if(!keep.has(k)){ labData.delete(k); const el = labs.get(k); if(el){ el.remove(); labs.delete(k); } }
+  }
+  function labEl(d){
+    let el = labs.get(d.t.k); if(!el){ el = document.createElement('div'); el.className = 'cq-lab'; labBox.append(el); labs.set(d.t.k, el); el._new = true; }
+    if(el._new){ el._new = false; el.style.setProperty('--oc', d.oc); el.classList.toggle('me', mine(d.t)); el._full = d.full; el._tot = d.tot; el._t = d.t; el._mode = null; }
+    return el;
   }
 
   /* ---------- sélection, survol, portée ---------- */
@@ -3493,23 +3634,24 @@ function cqStart(root, THREE, first, reload){
     for(const mv of G.moves){
       keep.add(mv.id); if(moveObjs.has(mv.id)) continue;
       const f = G.tiles.get(key(...mv.f)), t = G.tiles.get(key(...mv.t)); if(!f || !t) continue;
-      const air = !(mv.u.s || mv.u.c || mv.u.b || mv.u.e || mv.u.d), boat = mv.u.b > 0 || mv.u.d > 0, oc = color(mv.p), grp = new THREE.Group();
+      const ks = UKS().filter(k => mv.u[k] > 0), air = ks.length > 0 && ks.every(FLY), boat = ks.some(SHIP), oc = color(mv.p), grp = new THREE.Group();
       const hostile = t.owner && !friend(t.owner, mv.p) && mv.k === 'aller';
       const pts = [];
       for(let i = 0; i <= 24; i++){ const k = i / 24, x = f.x + (t.x - f.x) * k, z = f.z + (t.z - f.z) * k; pts.push(new THREE.Vector3(x, (air ? Math.max(topY(f), 0) + (Math.max(topY(t), 0) - Math.max(topY(f), 0)) * k + Math.sin(Math.PI * k) * 1.4 : groundAt(x, z)) + .06, z)); }
       const lg = new THREE.BufferGeometry().setFromPoints(pts);
       const line = new THREE.Line(lg, new THREE.LineDashedMaterial({color: hostile && mine(t) ? '#ff5a5a' : oc, dashSize: .14, gapSize: .09, transparent: true, opacity: .9, toneMapped: false}));
       line.computeLineDistances(); scene.add(line);
-      const parts = [];
-      if(air) for(let i = 0; i < Math.min(3, figs(mv.u.a)); i++) parts.push(['a', [i * -.14, i * .03, (i % 2 ? 1 : -1) * i * .08]]);
-      else { if(mv.u.e) parts.push(['s', [0, 0, 0]]); for(let i = 0; i < Math.min(3, figs(mv.u.c || 0)); i++) parts.push(['c', [-.05 - i * .16, 0, (i % 2 ? .07 : -.07)]]); for(let i = 0; i < Math.min(5, figs(mv.u.s || 0)); i++) parts.push(['s', [.12 - i * .09, 0, (i % 2 ? .08 : -.08)]]);
-        for(let i = 0; i < Math.min(3, figs(mv.u.b || 0)); i++) parts.push(['b', [-i * .3, 0, (i % 2 ? .12 : -.12) * (i ? 1 : 0)]]);
-        for(let i = 0; i < Math.min(3, figs(mv.u.d || 0)); i++) parts.push(['d', [.3 - i * .36, 0, (i % 2 ? -.2 : .2)]]); }
-      for(const [k, o] of parts){ const m = unitMesh(k, oc); m.position.set(...o); m.scale.setScalar((k === 'a' ? 2.2 : k === 'b' ? 2.2 : k === 'd' ? 2.3 : 2) * 1.3); m.userData.k = k; grp.add(m); }
+      const parts = []; let gx = .14, sx = .3;
+      for(const k of ks){ if(!UG[k]) continue; const n = Math.min(U(k).fam === 'inf' ? 5 : 3, figs(mv.u[k])), c = cls(k);
+        for(let i = 0; i < n; i++){
+          if(SHIP(k)){ parts.push([k, [sx, 0, (i % 2 ? -.2 : .2) * (i ? 1 : 0)]]); sx -= .34; }
+          else if(FLY(k)){ parts.push([k, [i * -.16, (air ? 0 : .3) + i * .03, (i % 2 ? 1 : -1) * i * .09]]); }
+          else { parts.push([k, [gx, 0, (i % 2 ? .08 : -.08)]]); gx -= U(k).fam === 'inf' ? .09 : .17; } } }
+      for(const [k, o] of parts){ const m = unitMesh(k, oc); m.position.set(...o.map(v => v * ZS)); m.scale.setScalar((USC[k] || 2.2) * .96 * ZS); m.userData.k = k; grp.add(m); }
       const tag = document.createElement('div'); tag.className = 'cq-lab mv' + (hostile && mine(t) ? ' foe' : ''); tag.style.setProperty('--oc', oc); labBox.append(tag);
-      tag.innerHTML = CQ_UK.filter(k => mv.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k], 11)}${mv.u[k]}`).join(' ') + (mv.g ? ` ${ic('users')}` : '') + (mv.gen ? ` ${cqSvg(CQ_IC.gen, 11)}` : '') + (!mv.p ? ' Pillards' : '') + '<i></i>';
+      tag.innerHTML = UKS().filter(k => mv.u[k] > 0).map(k => `${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 11)}${mv.u[k]}`).join(' ') + (mv.g ? ` ${ic('users')}` : '') + (mv.gen ? ` ${cqSvg(CQ_IC.gen, 11)}` : '') + (!mv.p ? ' Pillards' : '') + '<i></i>';
       scene.add(grp);
-      moveObjs.set(mv.id, {mv, grp, line, pts, tag, air, boat, ground: !!(mv.u.s || mv.u.c), f, t, d: new Date(mv.d).getTime(), a: new Date(mv.a).getTime()});
+      moveObjs.set(mv.id, {mv, grp, line, pts, tag, air, boat, ground: nCls(mv.u, ['sol', 'espion']) > 0, f, t, d: new Date(mv.d).getTime(), a: new Date(mv.a).getTime()});
     }
     for(const [id, o] of moveObjs) if(!keep.has(id)){
       scene.remove(o.grp, o.line); o.line.geometry.dispose(); o.line.material.dispose(); o.grp.traverse(m => m.material && m.material.dispose()); o.tag.remove(); moveObjs.delete(id);
@@ -3522,8 +3664,9 @@ function cqStart(root, THREE, first, reload){
       o.grp.position.copy(p);
       const dx = o.t.x - o.f.x, dz = o.t.z - o.f.z; o.grp.rotation.y = Math.atan2(-dz, dx);
       if(o.boat){ const [q, r] = toAxial(p.x, p.z), w = G.tiles.get(key(q, r)), sea = !w || w.terrain === 'eau';   // en mer : les bateaux ; à terre : les troupes
-        o.grp.children.forEach((m, j) => { const isB = m.userData.k === 'b' || m.userData.k === 'd'; m.visible = isB ? (sea || !o.ground || m.userData.k === 'd') : !sea; m.position.y = isB ? Math.sin(performance.now() / 300 + j) * .012 : Math.abs(Math.sin(performance.now() / 120 + j)) * .025; }); }
-      else if(!o.air) o.grp.children.forEach((m, j) => { m.position.y = Math.abs(Math.sin(performance.now() / 120 + j)) * .025; });
+        o.grp.children.forEach((m, j) => { const k = m.userData.k, isB = SHIP(k), fl = FLY(k); m.visible = fl || (isB ? (sea || !o.ground || cls(k) === 'mer') : !sea);
+          if(!fl) m.position.y = isB ? Math.sin(performance.now() / 300 + j) * .012 : Math.abs(Math.sin(performance.now() / 120 + j)) * .025; }); }
+      else if(!o.air) o.grp.children.forEach((m, j) => { if(!FLY(m.userData.k)) m.position.y = Math.abs(Math.sin(performance.now() / 120 + j)) * .025; });
       o.tag._p = p; o.tag._left = (o.a - n) / 1000;
     }
   }
@@ -3612,8 +3755,8 @@ function cqStart(root, THREE, first, reload){
   }
 
   /* ---------- caméra ---------- */
-  const cam = {tx: 0, tz: 0, d: WR * 1.4, yaw: .5, phi: .95}, want = {...cam};
-  const lim = {dMin: 1.7, dMax: WR * 2.6};
+  const cam = {tx: 0, tz: 0, d: Math.min(WR * 1.4, 60), yaw: .5, phi: .95}, want = {...cam};
+  const lim = {dMin: 1.7 * ZS, dMax: Math.min(WR * 2.6, 85)};
   function camUpdate(){
     for(const k in cam) cam[k] += (want[k] - cam[k]) * .16;
     const sp = Math.sin(cam.phi), cp = Math.cos(cam.phi), gy = .25;
@@ -3626,15 +3769,18 @@ function cqStart(root, THREE, first, reload){
     const k = want.d * (1.9 / Math.max(300, root.clientHeight)), sy = Math.sin(want.yaw), cy = Math.cos(want.yaw);
     want.tx += (-dx * cy - dy * sy / Math.max(.45, Math.cos(want.phi * .6))) * k; want.tz += (dx * sy - dy * cy / Math.max(.45, Math.cos(want.phi * .6))) * k; clampT();
   }
-  const flyTo = (t, d) => { want.tx = t.x; want.tz = t.z; if(d) want.d = d; clampT(); };
+  const flyTo = (t, d) => { want.tx = t.x; want.tz = t.z; if(d) want.d = Math.min(lim.dMax, d * ZS); clampT(); };
 
   /* ---------- souris et doigts ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(cx, cy){
     if(!land) return null;
     const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
-    ray.setFromCamera(ndc, camera); const h = ray.intersectObject(land, false)[0];
-    return h ? G.list[h.instanceId] : null;
+    ray.setFromCamera(ndc, camera); const o = ray.ray.origin, d = ray.ray.direction; if(d.y > -1e-3) return null;
+    const s0 = Math.max(0, (1.25 - o.y) / d.y), s1 = (-.36 - o.y) / d.y, n = Math.max(16, Math.min(600, Math.ceil((s1 - s0) * Math.hypot(d.x, d.z) / (HS * .2))));
+    for(let i = 0; i <= n; i++){ const k = s0 + (s1 - s0) * i / n, x = o.x + d.x * k, y = o.y + d.y * k, z = o.z + d.z * k;
+      const [q, rr] = toAxial(x, z), t = G.tiles.get(key(q, rr)); if(t && y <= topY(t) + .002) return t; }
+    return null;
   }
   const ptr = new Map(); let pinch = null, hoverAt = 0;
   const tip = document.createElement('div'); tip.className = 'cq-tip'; tip.hidden = true; root.append(tip);
@@ -3667,6 +3813,7 @@ function cqStart(root, THREE, first, reload){
     if(k === 'escape'){ if(G.mode) setMode(null); else select(null); return; }
     if(k === 'v' && e.type === 'keydown' && !e.repeat){ $h('[data-v=top]').click(); return; }
     if(k === 'f' && e.type === 'keydown' && !e.repeat){ $h('[data-v=fs]').click(); return; }
+    if(k === 'm' && e.type === 'keydown' && !e.repeat){ $h('[data-v=mm]').click(); return; }
     if(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'z', 'q', 's', 'd', 'w', 'a', 'e', 'r', '+', '-'].includes(k)){ keys.add(k); e.preventDefault(); }
   };
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
@@ -3681,17 +3828,19 @@ function cqStart(root, THREE, first, reload){
     G.hover = t; ringAt(hoverRing, t && t !== G.sel ? t : null);
     canvas.style.cursor = t ? (G.mode ? 'crosshair' : 'pointer') : 'grab';
     if(!t || !e || t.terrain === 'eau' && !G.mode){ tip.hidden = true; return; }
-    const r = root.getBoundingClientRect(), who = t.owner ? esc(pseudo(t.owner) || '?') + (tagOf(t.owner) ? ' [' + esc(tagOf(t.owner)) + ']' : '') : t.b === 'camp' ? 'Pillards' : t.b === 'merveille' ? 'Neutre' : (t.u.s || (t.dep && hidden(t)) ? 'Bandits' : 'Libre');
-    tip.innerHTML = `<b>${t.b ? esc(C().buildings[t.b].name) : CQ_TERRAIN[t.terrain]}</b>${t.b ? (t.bu ? ' · en chantier' : '') : t.dep ? ' · ' + CQ_DEP[t.dep] : ''}${t.tr ? ' · ' + (t.terrain === 'sable' ? 'épave' : 'trésor') : ''}<br><span style="color:${t.owner ? color(t.owner) : '#c9b089'}">${who}</span>${hidden(t) ? ' · troupes inconnues' : CQ_UK.some(k => t.u[k]) ? ' · ' + CQ_UK.filter(k => t.u[k]).map(k => t.u[k] + ' ' + C().units[k].name.toLowerCase()).join(', ') : ''}${G.mode && (G.mode.from || G.mode.missile) ? `<br><small>${dist(G.mode.from || G.mode.missile, t)} case${dist(G.mode.from || G.mode.missile, t) > 1 ? 's' : ''}</small>` : ''}`;
+    const r = root.getBoundingClientRect(), who = t.owner ? esc(pseudo(t.owner) || '?') + (tagOf(t.owner) ? ' [' + esc(tagOf(t.owner)) + ']' : '') + (G.me && !friend(t.owner) && warOf(t.owner) ? ' · en guerre' : '') : t.terrain === 'sommet' ? 'Infranchissable à pied' : t.b === 'camp' ? 'Pillards' : t.b === 'merveille' ? 'Neutre' : (hasU(t) || (t.dep && hidden(t)) ? 'Bandits' : 'Libre');
+    tip.innerHTML = `<b>${t.b ? esc(C().buildings[t.b].name) : CQ_TERRAIN[t.terrain]}</b>${t.b ? (t.bu ? ' · en chantier' : '') : t.dep ? ' · ' + CQ_DEP[t.dep] : ''}${t.tr ? ' · ' + (t.terrain === 'sable' ? 'épave' : 'trésor') : ''}<br><span style="color:${t.owner ? color(t.owner) : '#c9b089'}">${who}</span>${t.road ? ' · route' : ''}${hidden(t) ? ' · troupes inconnues' : hasU(t) ? ' · ' + esc(uList(t.u)) : ''}${G.mode && (G.mode.from || G.mode.missile) ? `<br><small>${dist(G.mode.from || G.mode.missile, t)} case${dist(G.mode.from || G.mode.missile, t) > 1 ? 's' : ''}</small>` : ''}`;
     tip.style.transform = `translate(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 14}px)`; tip.hidden = false;
   }
 
   /* ---------- interface ---------- */
   const hud = document.createElement('div'); hud.className = 'cq-hud';
   hud.innerHTML = `<div class="cq-top"><div class="cq-res" id="cqres"></div><div class="grow"></div>
-      <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="rank" title="Classement de la saison">${ic('trophy')}<span>Classement</span></button><button class="cq-tb" data-t="alliance" title="Alliance">${ic('users')}<span>Alliance</span><i class="cq-dot" data-dot="al" hidden></i></button><button class="cq-tb" data-t="chat" title="Chat d'alliance">${cqSvg(CQ_IC.chat, 16)}<span>Chat</span><i class="cq-dot" data-dot="chat" hidden></i></button><button class="cq-tb" data-t="tech" title="Recherche">${cqSvg(CQ_BIC.laboratoire, 16)}<span>Recherche</span><i class="cq-dot" data-dot="tech" hidden></i></button><button class="cq-tb" data-t="doc" title="Doctrine et spécialités des unités">${ic('star')}<span>Doctrine</span><i class="cq-dot" data-dot="doc" hidden></i></button><button class="cq-tb" data-t="quest" title="Objectifs du jour">${cqSvg(CQ_IC.quest, 16)}<span>Objectifs</span><i class="cq-dot" data-dot="quest" hidden></i></button><button class="cq-tb" data-t="trade" title="Commerce">${cqSvg(CQ_IC.trade, 16)}<span>Commerce</span></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button><button class="cq-tb" data-t="ticket" title="Signaler un bug ou proposer une idée">${ic('tag')}<span>Signaler</span></button></div></div>
-    <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
+      <div class="cq-tools"><button class="cq-tb" data-t="home" title="Mon quartier général">${cqSvg(CQ_BIC.qg, 16)}<span>Mon QG</span></button><button class="cq-tb" data-t="rank" title="Classement de la saison">${ic('trophy')}<span>Classement</span></button><button class="cq-tb" data-t="alliance" title="Alliance">${ic('users')}<span>Alliance</span><i class="cq-dot" data-dot="al" hidden></i></button><button class="cq-tb" data-t="chat" title="Chat (général et alliance)">${cqSvg(CQ_IC.chat, 16)}<span>Chat</span><i class="cq-dot" data-dot="chat" hidden></i></button><button class="cq-tb" data-t="tech" title="Recherche">${cqSvg(CQ_BIC.laboratoire, 16)}<span>Recherche</span><i class="cq-dot" data-dot="tech" hidden></i></button><button class="cq-tb" data-t="doc" title="Doctrine et spécialités des unités">${ic('star')}<span>Doctrine</span><i class="cq-dot" data-dot="doc" hidden></i></button><button class="cq-tb" data-t="quest" title="Objectifs du jour">${cqSvg(CQ_IC.quest, 16)}<span>Objectifs</span><i class="cq-dot" data-dot="quest" hidden></i></button><button class="cq-tb" data-t="trade" title="Commerce">${cqSvg(CQ_IC.trade, 16)}<span>Commerce</span></button><button class="cq-tb" data-t="log" title="Journal">${ic('clock')}<span>Journal</span><i class="cq-dot" hidden></i></button><button class="cq-tb" data-t="ticket" title="Signaler un bug ou proposer une idée">${ic('tag')}<span>Signaler</span></button></div></div>
+    <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="mm" title="Mini-carte (touche M)">${cqSvg('<path d="M2 4.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 2.5v13M13 4.5v13" stroke="currentColor" stroke-width="1.4"/>', 16)}<span>Carte</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
     <div class="cq-alert" id="cqalert" hidden></div>
+    <div class="cq-cedes" id="cqcede" hidden></div>
+    <div class="cq-mm" id="cqmm" hidden><canvas></canvas><i class="cq-mmv"></i></div>
     <div class="cq-modebar" id="cqmode" hidden></div>
     <div class="cq-side" id="cqside" hidden></div>
     <div class="cq-panel" id="cqpanel" hidden></div>
@@ -3702,7 +3851,7 @@ function cqStart(root, THREE, first, reload){
   root.append(hud);
   const $h = s => hud.querySelector(s);
   let side = null;
-  window.CQ_CTX = () => { const t = G.sel; return {saison: G.season || null, rayon: G.radius, cases: G.me ? G.list.filter(x => x.owner === G.me.id).length : 0, mode: G.mode || null, vue: G.topView ? 'dessus' : '3d',
+  window.CQ_CTX = () => { const t = G.sel; return {saison: G.season || null, rayon: G.radius, cases: G.own.length, mode: G.mode || null, vue: G.topView ? 'dessus' : '3d',
     case: t ? {q: t.q, r: t.r, terrain: t.terrain, bat: t.b || null, niv: t.lvl || 0, a_moi: !!(G.me && t.owner === G.me.id), unites: t.u} : null, troupes_en_route: G.moves.filter(m => G.me && m.p === G.me.id).length}; };
   const LABM = {all: 'Troupes : toutes', mine: 'Troupes : les miennes', none: 'Troupes : masquées'};
   const viewTop = on => { if(on === undefined) on = want.phi > .6; G.topView = on; want.phi = on ? .34 : .95; $h('[data-v=top]').classList.toggle('on', on); };
@@ -3731,10 +3880,40 @@ function cqStart(root, THREE, first, reload){
   hud.querySelectorAll('.cq-tb[data-t]').forEach(b => b.onclick = () => {
     const t = b.dataset.t;
     if(t === 'ticket'){ openTickets('send', {area: 'conquete'}); return; }
-    if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 6.2); select(h); } else flyTo({x: 0, z: 0}, WR * 1.4); return; }
+    if(t === 'home'){ if(G.me){ const h = G.tiles.get(key(...G.me.hq)); flyTo(h, 6.2); select(h); } else flyTo({x: 0, z: 0}, lim.dMax / ZS * .8); return; }
     side = side === t ? null : t; $h('#cqside')._sig = ''; drawSide();
     if(t === 'log'){ $h('[data-t=log] .cq-dot').hidden = true; }
   });
+  /* ----- mini-carte : toute la carte en petit, clic pour y aller ----- */
+  let mmDirty = true, mmOn = localStorage.getItem('casino_cq_mm') ? localStorage.getItem('casino_cq_mm') === '1' : !coarse;
+  const mmEl = $h('#cqmm'), mmCv = mmEl.querySelector('canvas'), mmBase = document.createElement('canvas'), MMS = 180;
+  const mmMap = () => { const m = WR + HS, sc = MMS / (2 * m); return {m, sc}; };
+  function drawMiniBase(){
+    const {m, sc} = mmMap(), px = Math.max(1.2, HS * sc * 1.1), dpr = Math.min(2, devicePixelRatio || 1);
+    mmBase.width = mmBase.height = Math.round(MMS * dpr); const g = mmBase.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#123a4c'; g.fillRect(0, 0, MMS, MMS);
+    const TC = {sable: '#cdb67c', plaine: '#6f9a4b', foret: '#3f7535', montagne: '#7f776a', sommet: '#141317'};
+    for(const t of G.list){ if(t.terrain === 'eau') continue; g.fillStyle = t.owner ? color(t.owner) : t.river ? '#4f9cc4' : TC[t.terrain] || '#6f9a4b';
+      g.fillRect((t.x + m) * sc - px / 2, (t.z + m) * sc - px / 2, px, px); }
+    // QG (points blancs) et merveille
+    for(const p of Object.values(G.players)){ const h = p.hq && G.tiles.get(key(...p.hq)); if(!h) continue; g.fillStyle = '#fff'; g.beginPath(); g.arc((h.x + m) * sc, (h.z + m) * sc, 2.2, 0, 7); g.fill(); g.fillStyle = p.color; g.beginPath(); g.arc((h.x + m) * sc, (h.z + m) * sc, 1.3, 0, 7); g.fill(); }
+    if(G.wonderT){ g.fillStyle = '#f1c75b'; g.fillRect((G.wonderT.x + m) * sc - 2.5, (G.wonderT.z + m) * sc - 2.5, 5, 5); }
+    mmDirty = false;
+  }
+  function drawMini(){
+    mmEl.hidden = !mmOn; $h('[data-v=mm]').classList.toggle('on', mmOn); if(!mmOn) return;
+    if(mmDirty) drawMiniBase();
+    const dpr = Math.min(2, devicePixelRatio || 1); if(mmCv.width !== mmBase.width){ mmCv.width = mmCv.height = mmBase.width; }
+    const g = mmCv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(mmBase, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const {m, sc} = mmMap(), cx = (cam.tx + m) * sc, cz = (cam.tz + m) * sc, rr = Math.max(4, cam.d * .9 * sc);
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.4; g.beginPath(); g.arc(cx, cz, rr, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(cx, cz); g.lineTo(cx - Math.sin(cam.yaw) * rr * 1.5, cz - Math.cos(cam.yaw) * rr * 1.5); g.stroke();
+    if(G.sel){ g.fillStyle = '#f1c75b'; g.beginPath(); g.arc((G.sel.x + m) * sc, (G.sel.z + m) * sc, 2.6, 0, 7); g.fill(); }
+  }
+  { let drag = false; const go = e => { const r = mmCv.getBoundingClientRect(), {m, sc} = mmMap(); want.tx = (e.clientX - r.left) / r.width * MMS / sc - m; want.tz = (e.clientY - r.top) / r.height * MMS / sc - m; clampT(); };
+    mmCv.addEventListener('pointerdown', e => { drag = true; mmCv.setPointerCapture(e.pointerId); go(e); if(want.d > 30 * ZS) want.d = 14 * ZS; });
+    mmCv.addEventListener('pointermove', e => { if(drag) go(e); }); mmCv.addEventListener('pointerup', () => { drag = false; }); }
+  $h('[data-v=mm]').onclick = () => { mmOn = !mmOn; localStorage.setItem('casino_cq_mm', mmOn ? '1' : '0'); drawMini(); };
   function liveRes(){
     if(!G.me) return null;
     const hrs = Math.min(48, (Date.now() - G.meAt) / 3600000), o = {};
@@ -3754,22 +3933,25 @@ function cqStart(root, THREE, first, reload){
     hud.querySelectorAll('.cq-tb').forEach(b => b.classList.toggle('on', b.dataset.t === side));
     if(!side) return;
     if(side === 'rank'){
+      const rsig = JSON.stringify([G.players, G.wars, G.wonder, G.ends, G.finished]); if(el._sig === rsig && el.contains(document.activeElement)) return; el._sig = rsig;
       const ps = Object.entries(G.players).sort((a, b) => b[1].score - a[1].score || b[1].tiles - a[1].tiles), rw = C().rewards || [], sc = C().score;
-      const wt = G.list.find(x => x.b === 'merveille'), W = G.wonder || [];
+      const wt = G.wonderT, W = G.wonder || [];
       el.innerHTML = `<h4>Classement <small>${G.test ? 'saison de test' : 'saison ' + G.season}</small></h4>${G.test ? '<p class="cq-note muted">Saison de test : elle ne compte pas et ne rapporte aucun jeton.</p>' : ''}
         ${wt ? `<button class="cq-wonder" data-q="${wt.q}" data-r="${wt.r}">${cqSvg(CQ_IC.wonder, 22)}<span class="grow"><b>Merveille</b><small>${wt.owner ? `Tenue par <b style="color:${color(wt.owner)}">${esc(pseudo(wt.owner) || '?')}</b>${tagOf(wt.owner) ? ' [' + esc(tagOf(wt.owner)) + ']' : ''} · ${C().wonder.pts_h} pts par heure` : 'Personne ne la tient encore : elle est gardée par une grosse armée.'}</small>
           ${W.length ? `<small>Temps de garde : ${W.slice(0, 3).map(x => `${esc(x.name)} ${cqDur(x.secs)}`).join(' · ')}</small>` : ''}</span></button>` : ''}
         <p class="cq-season">${G.finished ? `${ic('trophy')}Saison terminée` : G.ends ? `${ic('clock')}Fin dans <b data-at="${G.ends}"></b>` : `${ic('clock')}Pas encore de date de fin`}</p>
-        <div class="cq-list">${ps.map(([id, p], i) => `<button class="cq-pl ${G.me && id === G.me.id ? 'me' : ''}" data-hq="${p.hq}"><span class="n">${i + 1}</span><i style="background:${p.color}"></i><b>${esc(p.pseudo)}</b>${tagOf(id) ? `<span class="cq-atag">${esc(tagOf(id))}</span>` : ''}${p.shield ? ic('shield') : ''}<span class="grow"></span><span class="cq-sc"><b>${fmt(p.score)}</b><small>${p.tiles} case${p.tiles > 1 ? 's' : ''} · ${p.wins} victoire${p.wins > 1 ? 's' : ''}</small></span></button>`).join('') || '<p class="muted">Personne n\'a encore débarqué.</p>'}</div>
+        ${G.me && G.wars.length ? `<div class="cq-bh">${cqSvg(CQ_IC.war, 13)} Tes guerres</div><div class="cq-wars">${G.wars.map(w => `<div class="cq-pl"><i style="background:${color(w.p)}"></i><b>${esc(pseudo(w.p) || '?')}</b><span class="grow"></span><small>${new Date(w.ready).getTime() > now() ? `combats dans <b data-at="${w.ready}"></b>` : w.peace_them ? 'propose la paix' : w.peace_me ? 'paix proposée' : 'en guerre'}</small><button class="btn ${w.peace_them ? 'brass' : 'ghost'} sm" data-war="${w.peace_me ? 'unpeace' : 'peace'}" data-p="${w.p}">${w.peace_me ? 'Retirer' : w.peace_them ? 'Accepter la paix' : 'Paix'}</button></div>`).join('')}</div>` : ''}
+        <div class="cq-list">${ps.map(([id, p], i) => `<button class="cq-pl ${G.me && id === G.me.id ? 'me' : ''}" data-hq="${p.hq}"><span class="n">${i + 1}</span><i style="background:${p.color}"></i><b>${esc(p.pseudo)}</b>${tagOf(id) ? `<span class="cq-atag">${esc(tagOf(id))}</span>` : ''}${p.shield ? ic('shield') : ''}${G.me && warOf(id) ? `<span class="cq-war" title="En guerre">${cqSvg(CQ_IC.war, 13)}</span>` : ''}<span class="grow"></span><span class="cq-sc"><b>${fmt(p.score)}</b><small>${p.tiles} case${p.tiles > 1 ? 's' : ''} · ${p.wins} victoire${p.wins > 1 ? 's' : ''}</small></span></button>`).join('') || '<p class="muted">Personne n\'a encore débarqué.</p>'}</div>
         <p class="cq-note muted">Points : ${sc.tile} par case, ${sc.level} par niveau de bâtiment, ${sc.win} par victoire, ${sc.research} par niveau de recherche, plus les points de la merveille. Bonus de fin de saison pour l'alliance qui a gardé la merveille le plus longtemps : +${C().wonder.bonus_score} points et +${fmt(C().wonder.bonus_jetons)} jetons chacun. À la fin de la saison : ${rw.map((v, i) => `${i + 1}<sup>${i ? 'e' : 'er'}</sup> ${fmt(v)}`).join(', ')} jetons${C().participation ? `, et ${fmt(C().participation)} pour chaque participant` : ''}.</p>`;
       el.querySelectorAll('[data-hq]').forEach(b => b.onclick = () => { const h = G.tiles.get(key(...b.dataset.hq.split(',').map(Number))); if(h){ flyTo(h, 9); select(h); } });
+      bindWar(el);
       el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t, 8); select(t); } });
       tickTimers();
     } else if(side === 'alliance'){
       if(el.contains(document.activeElement) && el._sig === allySig()) return;
       el._sig = allySig(); el.innerHTML = allianceHTML(); bindAlliance(el);
     } else if(side === 'tech' || side === 'quest' || side === 'chat' || side === 'trade'){
-      const sig = side + JSON.stringify(side === 'chat' ? [G.chat.length && G.chat[G.chat.length - 1].id, G.me && G.me.al, G.sel && G.sel.k]
+      const sig = side + JSON.stringify(side === 'chat' ? [G.chat.length && G.chat[G.chat.length - 1].id, G.gchat.length && G.gchat[G.gchat.length - 1].id, chan(), G.me && G.me.al, G.sel && G.sel.k]
         : side === 'trade' ? [G.offers, G.me && G.me.gift, G.me && G.me.al, Math.floor(Object.values(liveRes() || {}).reduce((a, b) => a + b, 0) / 50)]
         : side === 'tech' ? [G.me && G.me.tech, G.me && G.me.rs, G.me && G.me.qg, Math.floor(Object.values(liveRes() || {}).reduce((a, b) => a + b, 0) / 50)] : [G.me && G.me.daily, G.me && G.me.qg]);
       if(el._sig === sig) return;
@@ -3785,7 +3967,7 @@ function cqStart(root, THREE, first, reload){
         <p class="cq-note muted">${cur ? (locked ? `Tu pourras en changer dans <b data-at="${new Date(next).toISOString()}"></b>.` : 'Tu peux en changer maintenant.') : `Choisis-en une : elle donne un bonus à un type d'unité. Ensuite, tu peux en changer tous les ${dd} jours.`}</p>
         <div class="cq-docs">${Object.entries(c.doctrines || {}).map(([k, d]) => `<button class="cq-doc ${cur === k ? 'on' : ''}" data-doc="${k}" ${!G.me || G.finished || cur === k || locked ? 'disabled' : ''}>${cqSvg(CQ_UNIT_IC[{infanterie: 's', blindes: 'c', aviation: 'a', marine: 'd'}[k]], 22)}<span><b>${esc(d.name)}${cur === k ? ' · active' : ''}</b><small>${esc(d.txt)}</small></span></button>`).join('')}</div>
         <h4 style="margin-top:18px">Spécialités des unités</h4>
-        <div class="cq-specs">${CQ_UK.filter(k => c.units[k] && c.specs && c.specs[k]).map(k => `<div>${cqSvg(CQ_UNIT_IC[k], 18)}<span><b>${esc(c.units[k].name)}</b>${c.units[k].atk ? ` <small class="muted">attaque ${c.units[k].atk} · défense ${c.units[k].def}</small>` : ''}<small>${esc(c.specs[k].txt)}</small></span></div>`).join('')}
+        <div class="cq-specs">${UKS().filter(k => c.specs && c.specs[k]).map(k => `<div>${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 18)}<span><b>${esc(c.units[k].name)}</b>${c.units[k].atk ? ` <small class="muted">attaque ${c.units[k].atk} · défense ${c.units[k].def}</small>` : ''}<small>${esc(c.specs[k].txt)}</small></span></div>`).join('')}
           <div>${ic('eye')}<span><b>Rivières</b><small>Les bâtiments posés sur une rivière produisent +${c.river_bonus || 15} %. Bateaux et navires y circulent, et on peut y construire un port.</small></span></div></div>`;
       el.querySelectorAll('[data-doc]').forEach(b => b.onclick = async () => {
         const d = c.doctrines[b.dataset.doc]; if(!await confirmBox(`Doctrine : ${d.name} ?`, `${d.txt}. Tu ne pourras plus en changer pendant ${dd} jours.`)) return;
@@ -3806,7 +3988,7 @@ function cqStart(root, THREE, first, reload){
   const scale = (o, m) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v * m)]));
   function techHTML(){
     if(!G.me) return `<h4>Recherche</h4><p class="muted cq-note">Débarque d'abord sur la carte.</p>`;
-    const c = C(), T = c.techs, my = G.me.tech || {}, rs = G.me.rs, res = liveRes(), lab = G.list.filter(x => x.owner === G.me.id && x.b === 'laboratoire' && x.lvl > 0).reduce((a, x) => Math.max(a, x.lvl), 0);
+    const c = C(), T = c.techs, my = G.me.tech || {}, rs = G.me.rs, res = liveRes(), lab = G.own.filter(x => x.b === 'laboratoire' && x.lvl > 0).reduce((a, x) => Math.max(a, x.lvl), 0);
     const boost = lab ? at5(c.buildings.laboratoire.boost, lab) / 100 : 0;
     return `<h4>Recherche <small>QG niv. ${G.me.qg}</small></h4>
       ${rs ? `<p class="cq-season">${cqSvg(CQ_BIC.laboratoire, 14)}${esc(T[rs.k].name)} niveau ${(my[rs.k] || 0) + 1} : <b data-at="${rs.at}"></b></p>` : `<p class="cq-note muted">Une recherche à la fois. Le niveau d'une technologie ne dépasse pas celui de ton QG${lab ? `. Ton laboratoire accélère les recherches de ${Math.round(boost * 100)} %` : ''}.</p>`}
@@ -3826,18 +4008,22 @@ function cqStart(root, THREE, first, reload){
           ${x.c ? `<span class="cq-tag ok">${ic('check')}Reçu</span>` : `<button class="btn sm ${ok ? 'brass' : 'ghost'}" data-claim="${i}" ${ok ? '' : 'disabled'}>Récupérer</button>`}</div>`; }).join('')}</div>
       <p class="cq-note muted">Les trois récupérés : bonus de ${cqCost(scale({or: 300, acier: 150, petrole: 100}, m))}${d.bonus ? ' (reçu)' : ''}. Les récompenses grandissent avec ton QG. Nouveaux objectifs chaque jour à minuit.</p>`;
   }
+  const chan = () => G.chan || (G.me && G.me.al ? 'al' : 'gen');
+  const lastId = L => L.length ? L[L.length - 1].id : 0;
   function chatHTML(){
-    if(!G.me || !G.me.al) return `<h4>Chat d'alliance</h4><p class="muted cq-note">Le chat est réservé aux membres d'une alliance. Fonde-en une ou accepte une invitation dans « Alliance ».</p>`;
-    const al = G.alliances[G.me.al] || {};
-    return `<h4>Chat <small>${esc(al.name || '')}</small></h4>
-      <div class="cq-list cq-chat" data-scroll>${G.chat.map(m => `<div class="cq-msg ${m.p === G.me.id ? 'me' : ''}"><span class="cq-mh"><i style="background:${color(m.p)}"></i><b>${esc(pseudo(m.p) || '?')}</b><small>${relTime(m.at)}</small></span>${m.t ? `<span>${esc(m.t)}</span>` : ''}${m.q != null ? `<button class="cq-ping" data-q="${m.q}" data-r="${m.r}">${cqSvg(CQ_IC.pin, 13)}Voir la case ${m.q}, ${m.r}</button>` : ''}</div>`).join('') || '<p class="muted cq-note">Aucun message. Dis bonjour à ton alliance.</p>'}</div>
-      <div class="cq-chf"><input class="inp" data-msg maxlength="300" placeholder="Message à ton alliance" autocomplete="off"><button class="btn brass sm" data-say>Envoyer</button></div>
-      ${G.sel ? `<button class="btn ghost sm cq-wide" data-pin>${cqSvg(CQ_IC.pin, 14)}Signaler la case sélectionnée (${G.sel.q}, ${G.sel.r})</button>` : `<p class="cq-note muted">Sélectionne une case sur la carte pour la signaler à ton alliance.</p>`}`;
+    const ch = chan(), al = G.me && G.me.al && G.alliances[G.me.al], L = ch === 'al' ? G.chat : G.gchat;
+    const tabs = `<div class="seg cq-seg cq-cht"><button class="${ch === 'gen' ? 'on' : ''}" data-chan="gen">Général</button><button class="${ch === 'al' ? 'on' : ''}" data-chan="al">${al ? esc(al.tag || 'Alliance') : 'Alliance'}</button></div>`;
+    if(!G.me) return `<h4>Chat</h4><p class="muted cq-note">Débarque d'abord sur la carte.</p>`;
+    if(ch === 'al' && !al) return `<h4>Chat</h4>${tabs}<p class="muted cq-note">Le chat d'alliance est réservé aux membres d'une alliance. Fonde-en une ou accepte une invitation dans « Alliance ». Le chat général est ouvert à tous.</p>`;
+    return `<h4>Chat <small>${ch === 'al' ? esc(al.name || '') : 'tous les joueurs'}</small></h4>${tabs}
+      <div class="cq-list cq-chat" data-scroll>${L.map(m => `<div class="cq-msg ${m.p === G.me.id ? 'me' : ''}"><span class="cq-mh"><i style="background:${color(m.p)}"></i><b>${esc(pseudo(m.p) || '?')}</b>${ch === 'gen' && tagOf(m.p) ? `<span class="cq-atag">${esc(tagOf(m.p))}</span>` : ''}<small>${relTime(m.at)}</small></span>${m.t ? `<span>${esc(m.t)}</span>` : ''}${m.q != null ? `<button class="cq-ping" data-q="${m.q}" data-r="${m.r}">${cqSvg(CQ_IC.pin, 13)}Voir la case ${m.q}, ${m.r}</button>` : ''}</div>`).join('') || `<p class="muted cq-note">Aucun message. ${ch === 'al' ? 'Dis bonjour à ton alliance.' : 'Dis bonjour à tout le monde.'}</p>`}</div>
+      <div class="cq-chf"><input class="inp" data-msg maxlength="300" placeholder="${ch === 'al' ? 'Message à ton alliance' : 'Message à tous les joueurs'}" autocomplete="off"><button class="btn brass sm" data-say>Envoyer</button></div>
+      ${G.sel ? `<button class="btn ghost sm cq-wide" data-pin>${cqSvg(CQ_IC.pin, 14)}Signaler la case sélectionnée (${G.sel.q}, ${G.sel.r})</button>` : `<p class="cq-note muted">Sélectionne une case sur la carte pour la signaler.</p>`}`;
   }
   function tradeHTML(){
     if(!G.me) return `<h4>Commerce</h4><p class="muted cq-note">Débarque d'abord sur la carte.</p>`;
     const c = C(), res = liveRes(), al = G.me.al && G.alliances[G.me.al], mates = al ? al.members.filter(id => id !== G.me.id) : [], gift = G.me.gift || {};
-    const comptoir = G.list.some(x => x.owner === G.me.id && x.b === 'comptoir' && x.lvl > 0), mineN = G.offers.filter(o => o.mine).length;
+    const comptoir = G.own.some(x => x.b === 'comptoir' && x.lvl > 0), mineN = G.offers.filter(o => o.mine).length;
     const rsel = (a, v) => `<select class="inp" ${a}>${Object.keys(CQ_RES).map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${CQ_RES[k][0]}</option>`).join('')}</select>`;
     return `<h4>Commerce</h4>
       <div class="cq-bh">Donner à un allié</div>
@@ -3861,9 +4047,10 @@ function cqStart(root, THREE, first, reload){
     el.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => go('casino_cq_daily_claim', {p_i: +b.dataset.claim}, r => r && r.bonus ? 'Objectif rempli, et bonus des trois objectifs !' : 'Récompense récupérée'));
     el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t, 8); select(t); } });
     const sc = q('[data-scroll]'); if(sc && side === 'chat') sc.scrollTop = sc.scrollHeight;
-    if(side === 'chat' && G.chat.length) localStorage.setItem('casino_cq_chat', G.chat[G.chat.length - 1].id);
+    if(side === 'chat'){ if(chan() === 'al' && G.chat.length) localStorage.setItem('casino_cq_chat', lastId(G.chat)); if(chan() === 'gen' && G.gchat.length) localStorage.setItem('casino_cq_gchat', lastId(G.gchat)); }
+    el.querySelectorAll('[data-chan]').forEach(b => b.onclick = () => { G.chan = b.dataset.chan; el._sig = ''; drawSide(); });
     if(q('[data-say]')){ const say = async (pin) => { const i = q('[data-msg]'), v = i.value.trim(); if(!v && !pin) return;
-        try{ await rpc('casino_cq_chat_send', {p_token: S.token, p_text: v, p_q: pin ? G.sel.q : null, p_r: pin ? G.sel.r : null}); i.value = ''; el._sig = ''; await refresh(); const j = el.querySelector('[data-msg]'); if(j) j.focus(); }catch(e){ toast(e.message, 'err'); } };
+        try{ await rpc('casino_cq_chat_send', {p_token: S.token, p_text: v, p_q: pin ? G.sel.q : null, p_r: pin ? G.sel.r : null, p_chan: chan()}); i.value = ''; el._sig = ''; await refresh(); const j = el.querySelector('[data-msg]'); if(j) j.focus(); }catch(e){ toast(e.message, 'err'); } };
       q('[data-say]').onclick = () => say(false); q('[data-msg]').onkeydown = e => { if(e.key === 'Enter') say(false); };
       if(q('[data-pin]')) q('[data-pin]').onclick = () => say(true); }
     if(q('[data-give]')) q('[data-give]').onclick = () => { const r = {}; el.querySelectorAll('[data-g]').forEach(i => { if(+i.value > 0) r[i.dataset.g] = +i.value; });
@@ -3906,35 +4093,42 @@ function cqStart(root, THREE, first, reload){
   }
   const relTime = at => { const s = Math.max(0, (now() - new Date(at).getTime()) / 1000); return s < 60 ? 'à l\'instant' : s < 3600 ? `il y a ${Math.floor(s / 60)} min` : s < 86400 ? `il y a ${Math.floor(s / 3600)} h` : new Date(at).toLocaleDateString('fr-FR'); };
 
+  // estimations : mêmes règles que le serveur (casino_cq_defense, casino_cq_fight)
   function defense(t){
-    const c = C(), u = t.u || {};
-    const own = mine(t), sd = k => (u[k] || 0) * (c.units[k].def || 0) * specMul(k, 'def', t.terrain) * docMul(k, own);
-    const base = sd('s') + sd('c') + sd('b') + (coastal(t) ? sd('d') : 0) + (t.b === 'qg' ? at5(c.buildings.qg.defs || c.buildings.qg.def, t.lvl) : t.b && t.owner && t.b !== 'merveille' ? 3 * t.lvl : 0);
-    let m = 1 + (t.terrain === 'montagne' ? .5 : t.terrain === 'foret' ? .25 : 0) + (t.b === 'tour' ? .6 * t.lvl : 0) + (t.b === 'merveille' ? 1 : 0) + (t.b === 'forteresse' && t.lvl ? at5(c.buildings.forteresse.fort, t.lvl) : 0);
+    const c = C(), u = t.u || {}, own = mine(t);
+    if(!t.owner && t.b !== 'merveille') return UKS().reduce((a, k) => a + (['sol', 'helico', 'transport', 'mer'].includes(cls(k)) ? (u[k] || 0) * (U(k).def || 0) : 0), 0) * (c.neutral_def ?? .8);
+    const ok = ['sol', 'helico', 'transport'].concat(coastal(t) ? ['mer'] : []);
+    const base = UKS().reduce((a, k) => a + (ok.includes(cls(k)) ? (u[k] || 0) * (U(k).def || 0) * specMul(k, 'def', t.terrain) * docMul(k, own) : 0), 0)
+      + (t.b === 'qg' ? at5(c.buildings.qg.defs || c.buildings.qg.def, t.lvl) : t.b && t.owner && !['merveille', 'camp'].includes(t.b) ? 3 * t.lvl : 0);
+    let m = 1 + ((c.terrain_def || {})[t.terrain] || 0) + (t.b === 'tour' ? .6 * t.lvl : 0) + (t.b === 'merveille' ? 1 : 0) + (t.b === 'forteresse' && t.lvl ? at5(c.buildings.forteresse.fort, t.lvl) : 0);
     if(t.owner){ let best = 0; for(const n of neigh(t)) if(n.owner === t.owner && n.lvl > 0 && (n.b === 'tour' || n.b === 'forteresse')) best = Math.max(best, n.b === 'tour' ? .15 * n.lvl : .3); m += best; }
-    if(mine(t)) m *= 1 + .06 * tech('fort');
+    if(own) m *= 1 + .06 * tech('fort');
     const g = genAt(t); if(g && g[0] === t.owner) m *= 1 + .04 * g[1].gen;
     return base * m;
   }
-  const attackOf = (u, gen, terrain) => ['s', 'c', 'a', 'd'].reduce((a, k) => a + (u[k] || 0) * C().units[k].atk * specMul(k, 'atk', terrain) * docMul(k, true), 0) * (1 + .06 * tech('arme')) * (gen && G.me ? 1 + .04 * G.me.gen.lvl : 1) * ((u.d || 0) && ((u.s || 0) + (u.c || 0)) ? 1.2 : 1);
-  function waterOnPath(f, t){
-    const d = dist(f, t);
-    for(let i = 1; i < d; i++){ const [q, r] = hexRound(f.q + (t.q - f.q) * i / d + 1e-6, f.r + (t.r - f.r) * i / d + 1e-6), x = G.tiles.get(key(q, r)); if(x && x.terrain === 'eau') return true; }
-    return false;
-  }
-  const unitRange = k => C().units[k].range;
-  const canShip = (f, t) => (f.u.b || 0) > 0 && coastal(f) && coastal(t);
-  // une unité de f peut-elle atteindre t ? (les troupes au sol traversent la mer en bateau)
+  const terrDef = t => Math.round(((C().terrain_def || {})[t.terrain] || 0) * 100);
+  const attackOf = (u, gen, terrain) => UKS().reduce((a, k) => a + (['sol', 'helico', 'air', 'mer'].includes(cls(k)) ? (u[k] || 0) * (U(k).atk || 0) * specMul(k, 'atk', terrain) * docMul(k, true) : 0), 0)
+    * (1 + .06 * tech('arme')) * (gen && G.me ? 1 + .04 * G.me.gen.lvl : 1) * (nCls(u, ['mer']) && nCls(u, ['sol']) ? 1.2 : 1);
+  // cases de la ligne droite (comme casino_cq_line) : i = 0 au départ, i = d à l'arrivée
+  const line = (f, t) => { const d = dist(f, t), out = []; for(let i = 0; i <= d; i++){ const [q, r] = hexRound(f.q + (t.q - f.q) * i / Math.max(1, d) + 1e-6, f.r + (t.r - f.r) * i / Math.max(1, d) + 1e-6); out.push(G.tiles.get(key(q, r))); } return out; };
+  const waterOnPath = (f, t) => line(f, t).some((x, i, a) => i > 0 && i < a.length - 1 && x && x.terrain === 'eau');
+  const blockedPath = (f, t) => line(f, t).some(x => x && x.terrain === 'sommet');
+  const travel = (f, t) => { const L = line(f, t), rs = C().road_speed ?? .4; let s = 0; for(let i = 1; i < L.length; i++) s += L[i - 1] && L[i] && L[i - 1].road && L[i].road ? rs : 1; return s; };
+  const carrierOn = f => Math.max(0, ...UKS().filter(k => f.u[k] > 0).map(k => U(k).carrier || 0));
+  const unitRange = (k, f) => (U(k).range || 0) + (f && FLY(k) ? carrierOn(f) : 0);
+  const canShip = (f, t) => (f.u[TK()] || 0) > 0 && coastal(f) && coastal(t);
+  // une unité de f peut-elle atteindre t ? (portée illimitée vers ses propres cases)
   function reach(f, t, k){
-    const d = dist(f, t);
-    if(k === 'a') return d <= unitRange('a');
-    if(t.terrain === 'eau') return false;
-    if(k === 'e') return d <= unitRange('e');
-    if(k === 'b') return canShip(f, t) && d <= unitRange('b');
-    if(k === 'd') return coastal(f) && coastal(t) && d <= unitRange('d');
-    if(d <= unitRange(k) && !waterOnPath(f, t)) return true;
-    return canShip(f, t) && d <= unitRange('b');
+    if(t.terrain === 'eau' || t.terrain === 'sommet') return false;
+    const d = dist(f, t), own = mine(t), c = cls(k), inR = r => own || d <= r;
+    if(c === 'air' || c === 'helico') return inR(unitRange(k, f));
+    if(c === 'transport' || c === 'mer') return coastal(f) && coastal(t) && inR(unitRange(k));
+    if(blockedPath(f, t)) return false;
+    if(c === 'espion') return inR(unitRange(k));
+    if(!waterOnPath(f, t)) return inR(unitRange(k));
+    return canShip(f, t) && inR(unitRange(TK()));
   }
+  const threat = t => t.owner || hasU(t) || t.b === 'camp' || t.b === 'merveille' || (t.dep && hidden(t));
 
   function select(t){
     G.sel = t; ringAt(selRing, t); if(t) ringAt(hoverRing, null);
@@ -3944,7 +4138,8 @@ function cqStart(root, THREE, first, reload){
     if(G.mode && G.mode.missile){
       if(!t) return;
       const f = G.mode.missile; setMode(null);
-      if(t === f || dist(f, t) > C().buildings.missiles.range || friend(t.owner) || (!t.owner && !(t.u.s || t.u.c || t.u.a || t.u.b || t.b === 'camp' || hidden(t)))) return toast('Choisis une case ennemie à portée.', 'err');
+      if(t === f || dist(f, t) > C().buildings.missiles.range || friend(t.owner) || (!t.owner && !(hasU(t) || t.b === 'camp' || hidden(t)))) return toast('Choisis une case ennemie à portée.', 'err');
+      if(t.owner && !warReady(t.owner)) return toast(warOf(t.owner) ? 'La guerre contre ' + (pseudo(t.owner) || '?') + ' n\'a pas encore commencé.' : 'Déclare d\'abord la guerre à ' + (pseudo(t.owner) || '?') + '.', 'err');
       fireMissile(f, t); return;
     }
     if(G.mode && G.mode.from){
@@ -3963,14 +4158,13 @@ function cqStart(root, THREE, first, reload){
       const f = m.missile, R = C().buildings.missiles.range;
       el.innerHTML = `<span>${cqSvg(CQ_BIC.missiles, 15)} Choisis la cible du missile (jusqu'à ${R} cases).</span><button class="btn ghost sm" data-x>Annuler</button>`;
       for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > R || t.terrain === 'eau' || friend(t.owner)) continue;
-        if(t.owner || t.u.s || t.u.c || t.u.a || t.u.b || t.b === 'camp') L.push([t, '#ff5f57']); }
+        if(t.owner ? warReady(t.owner) : hasU(t) || t.b === 'camp') L.push([t, '#ff5f57']); }
     } else {
-      const f = m.from, types = CQ_UK.filter(k => f.u[k] > 0), maxR = Math.max(...types.map(k => k !== 'a' && k !== 'd' && canShip(f, f) ? Math.max(unitRange(k), unitRange('b')) : unitRange(k)));
-      el.innerHTML = `<span>Choisis la case d'arrivée (jusqu'à ${maxR} cases). Une case ennemie sera attaquée, une case alliée renforcée.</span><button class="btn ghost sm" data-x>Annuler</button>`;
-      for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > maxR || t.terrain === 'eau') continue;
-        const ok = types.some(k => k !== 'b' && reach(f, t, k)) && !(types.every(k => k === 'a') && mine(t));
-        if(!ok) continue;
-        L.push([t, friend(t.owner) ? '#5fd38d' : t.owner || (t.u.s || 0) > 0 || t.b === 'camp' || t.b === 'merveille' || (t.dep && hidden(t)) ? '#ff5f57' : '#f1c75b']); }
+      const f = m.from, types = UKS().filter(k => f.u[k] > 0), maxR = Math.max(...types.map(k => cls(k) === 'sol' && canShip(f, f) ? Math.max(unitRange(k), unitRange(TK())) : unitRange(k, f)));
+      el.innerHTML = `<span>Choisis la case d'arrivée (jusqu'à ${maxR} cases, sans limite vers tes cases). Une case ennemie sera attaquée, une case alliée renforcée.</span><button class="btn ghost sm" data-x>Annuler</button>`;
+      for(const t of G.list){ const d = dist(f, t); if(d < 1 || t.terrain === 'eau' || t.terrain === 'sommet' || (d > maxR && !mine(t))) continue;
+        if(!types.some(k => cls(k) !== 'transport' && reach(f, t, k))) continue;
+        L.push([t, friend(t.owner) ? '#5fd38d' : t.owner && !warReady(t.owner) ? '#b9a27e' : threat(t) ? '#ff5f57' : '#f1c75b']); }
     }
     el.hidden = false; el.querySelector('[data-x]').onclick = () => setMode(null);
     showRange(L); $h('#cqpanel').hidden = true;
@@ -3986,16 +4180,17 @@ function cqStart(root, THREE, first, reload){
   function drawPanel(force){
     const el = $h('#cqpanel'), t = G.sel;
     if(!t || G.mode){ el.hidden = true; G.panelKey = ''; return; }
-    const sig = JSON.stringify([t.owner, t.b, t.lvl, t.u, t.bu, t.tr, t.vis, G.me && G.me.gen, G.me && G.me.qg, busy(), G.me && G.me.tech, G.train.filter(x => x.q === t.q && x.r === t.r).length, G.players[t.owner] && G.players[t.owner].shield, G.list.filter(x => G.me && x.owner === G.me.id && x.b).map(x => x.b).sort().join(), G.me && G.me.coins, G.me && G.me.al, G.me && G.me.missile_at, G.finished, G.moves.filter(m => m.t[0] === t.q && m.t[1] === t.r).length]);
+    const sig = JSON.stringify([t.owner, t.b, t.lvl, t.u, t.bu, t.tr, t.vis, t.road, G.wars, G.cedes, G.me && G.me.gen, G.me && G.me.qg, busy(), G.me && G.me.tech, G.train.filter(x => x.q === t.q && x.r === t.r).length, G.players[t.owner] && G.players[t.owner].shield, G.own.filter(x => x.b).map(x => x.b).sort().join(), G.me && G.me.coins, G.me && G.me.al, G.me && G.me.missile_at, G.finished, G.moves.filter(m => m.t[0] === t.q && m.t[1] === t.r).length]);
     if(!force && (sig === G.panelKey || el.contains(document.activeElement) || el.matches(':hover'))) return; G.panelKey = sig;
     const c = C(), me = G.finished ? null : G.me, own = mine(t), res = liveRes() || {}, b = t.b && c.buildings[t.b], coins = G.me ? G.me.coins : 0;
     const who = t.owner ? `<i style="background:${color(t.owner)}"></i><b>${esc(pseudo(t.owner) || '?')}</b>${tagOf(t.owner) ? `<span class="cq-atag">${esc(tagOf(t.owner))}</span>` : ''}${allyOf(t) ? `<span class="cq-tag ok">Allié</span>` : ''}${G.players[t.owner] && G.players[t.owner].shield ? `<span class="cq-tag">${ic('shield')}Protégé</span>` : ''}`
       : t.b === 'camp' ? `<i style="background:#7a1f1f"></i><b>Camp de pillards</b><span class="cq-tag">niv. ${t.lvl}</span>` : t.b === 'merveille' ? '<i style="background:#d6b67a"></i><b>Merveille neutre</b>'
-      : (t.u.s || (t.dep && hidden(t)) ? '<i style="background:#9a7a55"></i><b>Camp de bandits</b>' : '<i class="free"></i><b>Terre libre</b>');
-    let h = `<div class="cq-ph"><div class="cq-pi">${cqSvg(CQ_BIC[t.b] || '<path d="M10 2l7 4v8l-7 4-7-4V6z"/>', 22)}</div><div class="grow"><small>${CQ_TERRAIN[t.terrain]}${t.dep ? ' · ' + CQ_DEP[t.dep] : ''}${t.terrain === 'montagne' ? ' · défense +50 %' : t.terrain === 'foret' ? ' · défense +25 %' : ''}</small>
+      : t.terrain === 'sommet' ? '<i style="background:#26242b"></i><b>Personne ne peut s\'y poser</b>' : (hasU(t) || (t.dep && hidden(t)) ? '<i style="background:#9a7a55"></i><b>Camp de bandits</b>' : '<i class="free"></i><b>Terre libre</b>');
+    let h = `<div class="cq-ph"><div class="cq-pi">${cqSvg(CQ_BIC[t.b] || '<path d="M10 2l7 4v8l-7 4-7-4V6z"/>', 22)}</div><div class="grow"><small>${CQ_TERRAIN[t.terrain]}${t.dep ? ' · ' + CQ_DEP[t.dep] : ''}${terrDef(t) ? ` · défense +${terrDef(t)} %` : ''}${t.road ? ' · route' : ''}</small>
       <h3>${b ? esc(b.name) + (!['merveille', 'camp'].includes(t.b) ? ` <span class="cq-lv">niv. ${t.lvl}</span>` : '') : CQ_TERRAIN[t.terrain]}</h3></div><button class="cq-x" data-x aria-label="Fermer">${ic('x')}</button></div>
       <div class="cq-own">${who}</div>`;
-    if(t.terrain !== 'eau') h += hidden(t) ? `<div class="cq-gar"><span class="cq-u none" title="Envoie des éclaireurs pour voir cette case">${ic('eye')}Troupes inconnues</span><span class="grow"></span><span class="cq-def">${ic('shield')}?</span></div>`
+    if(t.terrain === 'sommet') h += `<p class="cq-note">${ic('ban')}<span>Une chaîne de sommets : les troupes au sol et les éclaireurs ne passent pas. Contourne-la, prends la mer, ou envoie des hélicoptères et des avions par-dessus.</span></p>`;
+    else if(t.terrain !== 'eau') h += hidden(t) ? `<div class="cq-gar"><span class="cq-u none" title="Envoie des éclaireurs pour voir cette case">${ic('eye')}Troupes inconnues</span><span class="grow"></span><span class="cq-def">${ic('shield')}?</span></div>`
       : `<div class="cq-gar">${cqUnits(t.u)}<span class="grow"></span><span class="cq-def" title="Force de défense de la case">${ic('shield')}${fmt(Math.round(defense(t)))}</span></div>`;
     if(t.bu) h += `<p class="cq-note cq-build">${cqSvg(CQ_BIC.usine, 14)}<span>${t.lvl ? `Chantier : niveau ${t.bt}` : 'En construction'} · fini dans <b data-at="${t.bu}"></b></span></p>`;
     if(t.tr) h += `<p class="cq-note">${cqSvg(CQ_IC.chest, 14)}<span>${t.terrain === 'sable' ? 'Une épave' : 'Un trésor'} : ${cqCost(t.tr)}. Envoie une troupe pour le ramasser.</span></p>`;
@@ -4007,44 +4202,59 @@ function cqStart(root, THREE, first, reload){
     if(b && b.boost && t.lvl) h += `<p class="cq-note">${ic('spark')}Toute la production +${at5(b.boost, t.lvl)} %, recherches plus rapides</p>`;
     if(b && b.fort && t.lvl) h += `<p class="cq-note">${ic('shield')}Défense de la case +${Math.round(at5(b.fort, t.lvl) * 100)} %, cases voisines +30 %</p>`;
     if(b && !own) h += `<p class="cq-note muted">${CQ_DESC[t.b] || ''}</p>`;
+    // guerre : avec le propriétaire de la case (pas un allié)
+    if(G.me && !G.finished && t.owner && !friend(t.owner) && warH() > 0) h += warHTML(t.owner);
+    // cession : proposée par moi (sur ma case) ou à moi
+    const cd = G.cedes.find(x => x.q === t.q && x.r === t.r);
+    if(cd && G.me) h += cd.from === G.me.id ? `<p class="cq-note">${cqSvg(CQ_IC.cede, 14)}<span>Tu proposes cette case à <b>${esc(pseudo(cd.to) || '?')}</b>.</span><button class="btn ghost sm" data-cede-x="${cd.id}">Annuler</button></p>`
+      : `<p class="cq-note">${cqSvg(CQ_IC.cede, 14)}<span><b>${esc(pseudo(cd.from) || '?')}</b> te propose cette case.</span><button class="btn brass sm" data-cede-ok="${cd.id}">Accepter</button><button class="btn ghost sm" data-cede-no="${cd.id}">Refuser</button></p>`;
     if(own && me){
       if(t.b){
         if(!t.bu){
           const n = t.lvl + 1, mul = at5(c.up_cost, n), cost = t.b === 'qg' ? c.qg_cost : b.cost, jt = (c.jetons[t.b] || 0) * t.lvl;
-          const why = n > 5 ? '' : t.b !== 'qg' && n > G.me.qg ? `Il faut d'abord un QG niveau ${n}` : busy() ? (G.me.builders > 1 ? 'Tes deux chantiers sont occupés' : 'Un chantier est déjà en cours') : '';
+          const why = n > 5 ? '' : t.b !== 'qg' && n > G.me.qg ? `Il faut d'abord un QG niveau ${n}` : busy() ? busyTxt() : '';
           h += `<div class="cq-acts">${n <= 5 ? `<button class="btn brass sm" data-up ${!why && cqCan(cost, mul, res) && coins >= jt ? '' : 'disabled'}>Niveau ${n} · ${cqCost(cost, mul, res)}${cqJt(jt, coins)}<span class="cq-c">${ic('clock')}${cqDur(bTime(t.b, n))}</span></button>` : '<span class="cq-tag">Niveau maximum</span>'}${t.b !== 'qg' ? '<button class="btn ghost sm" data-dem>Démolir</button>' : ''}</div>`;
           if(why) h += `<p class="cq-note muted">${esc(why)}.</p>`;
           if(t.b === 'qg') h += `<p class="cq-note muted">Le niveau du QG limite celui de tes autres bâtiments et de tes recherches.</p>`;
         }
-        const uts = Object.entries(c.units).filter(([, u]) => u.from === t.b).sort((a, b) => CQ_UK.indexOf(a[0]) - CQ_UK.indexOf(b[0]));
+        const uts = UKS().filter(k => U(k).from === t.b).map(k => [k, U(k)]);
         if(uts.length && !t.lvl) h += `<p class="cq-note muted">La formation commencera à la fin du chantier.</p>`;
         if(uts.length && t.lvl){ G.tk = G.tk && uts.some(([k]) => k === G.tk) ? G.tk : uts[0][0];
-          const ut = uts.find(([k]) => k === G.tk), [uk, u] = ut, max = Math.max(0, Math.min(200, ...Object.entries(u.cost).map(([k, v]) => Math.floor((res[k] || 0) / (v * docCost(uk))))));
-          h += `<div class="cq-train">${uts.length > 1 ? `<div class="seg cq-seg">${uts.map(([k, x]) => `<button class="${k === uk ? 'on' : ''}" data-tk="${k}">${cqSvg(CQ_UNIT_IC[k], 14)}${esc(x.name)}</button>`).join('')}</div>` : ''}<div class="cq-tr-h">${cqSvg(CQ_UNIT_IC[uk], 18)}<b>Former des ${u.name.toLowerCase()}</b><small>${uk === 'b' ? `porte ${boatCap()} soldats (un char en vaut ${c.load.c}) · portée ${u.range}` : uk === 'e' ? `espionnent une case pendant ${c.intel_hours} h · portée ${u.range}` : `attaque ${u.atk} · défense ${u.def} · portée ${u.range}`}</small></div>
+          const ut = uts.find(([k]) => k === G.tk), [uk, u] = ut, lvOk = t.lvl >= (u.lvl || 1), max = lvOk ? Math.max(0, Math.min(200, ...Object.entries(u.cost).map(([k, v]) => Math.floor((res[k] || 0) / (v * docCost(uk)))))) : 0;
+          const ucl = u.cls, info = ucl === 'transport' ? `${boatCap()} places${loadTxt() ? ' (' + loadTxt() + ')' : ''} · portée ${u.range}` : ucl === 'espion' ? `espionnent une case pendant ${c.intel_hours} h · portée ${u.range}`
+            : `attaque ${u.atk} · défense ${u.def}${u.aa ? ' · anti-aérien ' + u.aa : ''} · portée ${u.range}${u.carrier ? ' · +' + u.carrier + ' de portée aux avions' : ''}`;
+          h += `<div class="cq-train">${uts.length > 1 ? `<div class="seg cq-seg cq-ut">${uts.map(([k, x]) => `<button class="${k === uk ? 'on' : ''} ${t.lvl < (x.lvl || 1) ? 'lk' : ''}" data-tk="${k}" title="${esc(x.name)}${t.lvl < (x.lvl || 1) ? ' · niveau ' + x.lvl + ' requis' : ''}">${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 14)}${esc(x.name)}</button>`).join('')}</div>` : ''}<div class="cq-tr-h">${cqSvg(CQ_UNIT_IC[uk] || CQ_UNIT_IC.s, 18)}<b>Former des ${esc(u.name.toLowerCase())}</b><small>${info}</small></div>
+            ${c.classes && c.classes[ucl] ? `<p class="cq-spec muted">${esc(c.classes[ucl])}</p>` : ''}
+            ${!lvOk ? `<p class="cq-note cq-warn">${ic('ban')}<span>Il faut ${esc(c.buildings[t.b].name.toLowerCase())} niveau ${u.lvl} pour former des ${esc(u.name.toLowerCase())}.</span></p>` : ''}
             ${c.specs && c.specs[uk] ? `<p class="cq-spec">${ic('spark')}<span>${esc(c.specs[uk].txt)}${docCost(uk) < 1 ? ` · <b>doctrine : −${Math.round((1 - docCost(uk)) * 100)} % sur le prix</b>` : ''}</span></p>` : ''}
             <div class="cq-tr-r"><input type="range" min="1" max="${Math.max(1, max)}" value="${Math.max(1, Math.min(max, 10))}" data-n ${max ? '' : 'disabled'}><b data-nv>${Math.max(1, Math.min(max, 10))}</b></div>
             <div class="cq-tr-f"><span data-cost></span><button class="btn brass sm" data-train ${max ? '' : 'disabled'}>Former</button></div></div>`;
           const q = G.train.filter(x => x.q === t.q && x.r === t.r);
-          if(q.length) h += `<div class="cq-tq">${q.map(x => `<div>${cqSvg(CQ_UNIT_IC[x.u], 13)}${x.n} ${c.units[x.u].name.toLowerCase()}<span class="grow"></span><b data-at="${x.at}"></b></div>`).join('')}</div>`;
+          if(q.length) h += `<div class="cq-tq">${q.map(x => `<div>${cqSvg(CQ_UNIT_IC[x.u] || CQ_UNIT_IC.s, 13)}${x.n} ${uName(x.u, x.n)}<span class="grow"></span><b data-at="${x.at}"></b></div>`).join('')}</div>`;
         }
         if(t.b === 'comptoir') h += `<button class="btn brass sm cq-wide" data-ex>${cqSvg(CQ_BIC.comptoir, 15)}Ouvrir le comptoir de change</button>`;
         if(t.b === 'missiles'){ const rd = missileReady(t);
           h += rd ? `<p class="cq-note">${ic('clock')}<span>Missile en recharge : prêt dans <b data-at="${new Date(rd).toISOString()}"></b></span></p>` : `<button class="btn sm cq-wide cq-atk" data-mis>${cqSvg(CQ_BIC.missiles, 15)}Tirer un missile</button>`; }
       } else if(t.terrain !== 'eau'){
-        const hasComptoir = G.list.some(x => x.owner === me.id && x.b === 'comptoir'), count = k => G.list.filter(x => x.owner === me.id && x.b === k).length;
+        const hasComptoir = G.own.some(x => x.b === 'comptoir'), count = k => G.own.filter(x => x.b === k).length;
         const card = k => { const bb = c.buildings[k]; if(!bb) return ''; const jt = c.jetons[k] || 0;
           const why = bb.needs && t.dep !== bb.needs ? (bb.needs === 'fer' ? 'Il faut du fer' : 'Il faut du pétrole') : k === 'comptoir' && hasComptoir ? 'Tu en as déjà un'
             : bb.coast && !coastal(t) ? 'Au bord de l\'eau' : bb.max && count(k) >= bb.max ? (bb.max > 1 ? `${bb.max} au maximum` : 'Tu en as déjà un') : '';
           return `<button class="cq-b ${jt ? 'rare' : ''}" data-b="${k}" ${why || busy() || !cqCan(bb.cost, 1, res) || coins < jt ? 'disabled' : ''} title="${esc(CQ_DESC[k])}"><span class="cq-bi">${cqSvg(CQ_BIC[k], 20)}</span><b>${esc(bb.name)}</b><small>${why ? esc(why) : cqCost(bb.cost, 1, res) + cqJt(jt, coins) + `<span class="cq-c">${ic('clock')}${cqDur(bTime(k, 1))}</span>`}</small></button>`; };
-        if(busy()) h += `<p class="cq-note muted">${ic('clock')}${G.me.builders > 1 ? 'Tes deux chantiers sont occupés' : 'Un chantier est déjà en cours'} : attends qu'il se termine pour construire ici.</p>`;
+        if(busy()) h += `<p class="cq-note muted">${ic('clock')}${busyTxt()} : attends qu'un chantier se termine pour construire ici.</p>`;
         h += `<div class="cq-bh">Construire ici</div><div class="cq-builds">${CQ_ORDER.map(card).join('')}</div>
           <div class="cq-bh">${ic('star')} Bâtiments rares <small>payés aussi en jetons du casino</small></div><div class="cq-builds">${CQ_RARE.map(card).join('')}</div>`;
       }
-      if(CQ_UK.some(k => (t.u[k] || 0) > 0)) h += `<button class="btn sm cq-wide cq-send" data-send>${ic('target')}Envoyer des troupes</button>`;
+      if(hasU(t)) h += `<button class="btn sm cq-wide cq-send" data-send>${ic('target')}Envoyer des troupes</button>`;
+      // route et cession
+      if(t.terrain !== 'eau'){ const rc = c.road_cost || {or: 40};
+        h += `<div class="cq-acts cq-more">${t.road ? `<button class="btn ghost sm" data-road="0">${cqSvg(CQ_IC.road, 14)}Retirer la route</button>` : `<button class="btn ghost sm" data-road="1" ${cqCan(rc, 1, res) ? '' : 'disabled'} title="Sur une route, les troupes à pied vont plus vite (entre deux cases qui ont une route)">${cqSvg(CQ_IC.road, 14)}Route · ${cqCost(rc, 1, res)}</button>`}
+          ${!['qg', 'merveille'].includes(t.b) && !cd ? `<button class="btn ghost sm" data-cede>${cqSvg(CQ_IC.cede, 14)}Céder la case</button>` : ''}</div>`;
+        if(!t.road) h += `<p class="cq-note muted">Route : entre deux cases qui ont une route, les troupes à pied vont ${Math.round(1 / (c.road_speed ?? .4) * 10) / 10}× plus vite.</p>`; }
     } else if(me && t.terrain !== 'eau' && !own){
       const src = sourcesFor(t), joins = joinable(t);
       if(joins.length) h += `<p class="cq-note">${ic('users')}<span>${joins.map(m => `<b>${esc(pseudo(m.p) || '?')}</b>`).join(', ')} attaque cette case : tu peux rejoindre l'attaque.</span></p>`;
-      h += src.length ? `<button class="btn sm cq-wide ${allyOf(t) ? 'cq-send' : 'cq-atk'}" data-atk>${ic('target')}${allyOf(t) ? 'Envoyer des renforts' : joins.length ? 'Attaquer ou rejoindre l\'attaque' : t.owner || t.u.s || t.b || hidden(t) && t.dep ? 'Attaquer ou espionner' : 'Prendre cette case'}</button>` : `<p class="cq-note muted">Aucune de tes troupes n'est à portée de cette case.</p>`;
+      if(t.terrain !== 'sommet') h += src.length ? `<button class="btn sm cq-wide ${allyOf(t) ? 'cq-send' : 'cq-atk'}" data-atk>${ic('target')}${allyOf(t) ? 'Envoyer des renforts' : t.owner && !warReady(t.owner) ? 'Espionner' : joins.length ? 'Attaquer ou rejoindre l\'attaque' : threat(t) || t.b ? 'Attaquer ou espionner' : 'Prendre cette case'}</button>` : `<p class="cq-note muted">Aucune de tes troupes n'est à portée de cette case.</p>`;
     }
     el.innerHTML = h; el.hidden = false;
     el.querySelector('[data-x]').onclick = () => select(null);
@@ -4066,7 +4276,40 @@ function cqStart(root, THREE, first, reload){
     if(qs('[data-ex]')) qs('[data-ex]').onclick = () => exchangeDialog(t);
     if(qs('[data-send]')) qs('[data-send]').onclick = () => setMode({from: t});
     if(qs('[data-atk]')) qs('[data-atk]').onclick = () => sendDialog(t, sourcesFor(t));
+    bindWar(el);
+    if(qs('[data-road]')) qs('[data-road]').onclick = () => act('casino_cq_road', {p_q: t.q, p_r: t.r, p_on: qs('[data-road]').dataset.road === '1'}, qs('[data-road]').dataset.road === '1' ? 'Route construite' : 'Route retirée');
+    if(qs('[data-cede]')) qs('[data-cede]').onclick = () => cedeDialog(t);
+    const cedeGo = (a, id, ok) => act('casino_cq_cede', {p_action: a, p_arg: {id}}, ok);
+    if(qs('[data-cede-x]')) qs('[data-cede-x]').onclick = () => cedeGo('cancel', +qs('[data-cede-x]').dataset.cedeX, 'Proposition retirée');
+    if(qs('[data-cede-ok]')) qs('[data-cede-ok]').onclick = () => cedeGo('accept', +qs('[data-cede-ok]').dataset.cedeOk, 'La case est à toi');
+    if(qs('[data-cede-no]')) qs('[data-cede-no]').onclick = () => cedeGo('refuse', +qs('[data-cede-no]').dataset.cedeNo, 'Proposition refusée');
     tickPanel();
+  }
+  // guerre : déclaration, délai, paix (il faut que les deux la veuillent)
+  function warHTML(id){
+    const w = warOf(id), nm = esc(pseudo(id) || '?');
+    if(!w) return `<p class="cq-note">${cqSvg(CQ_IC.war, 14)}<span>Vous êtes en paix avec <b>${nm}</b>. Pour l'attaquer, déclare-lui la guerre : les combats commencent ${hTxt(warH())} h après.</span><button class="btn redc sm" data-war="declare" data-p="${id}">Déclarer la guerre</button></p>`;
+    const ready = new Date(w.ready).getTime() <= now();
+    return `<p class="cq-note cq-warn">${cqSvg(CQ_IC.war, 14)}<span>${ready ? `En guerre contre <b>${nm}</b>` : `Guerre déclarée${w.by === G.me.id ? '' : ' par ' + nm} : combats possibles dans <b data-at="${w.ready}"></b>`}${w.peace_them ? ` · <b>${nm}</b> propose la paix` : w.peace_me ? ' · tu as proposé la paix' : ''}.</span>
+      ${w.peace_me ? `<button class="btn ghost sm" data-war="unpeace" data-p="${id}">Retirer</button>` : `<button class="btn ${w.peace_them ? 'brass' : 'ghost'} sm" data-war="peace" data-p="${id}">${w.peace_them ? 'Accepter la paix' : 'Proposer la paix'}</button>`}</p>`;
+  }
+  function bindWar(el){
+    el.querySelectorAll('[data-war]').forEach(b => b.onclick = async () => {
+      const a = b.dataset.war, id = b.dataset.p, nm = pseudo(id) || '?';
+      if(a === 'declare' && !await confirmBox(`Déclarer la guerre à ${nm} ?`, `Tout le monde le saura. Les combats entre vous seront possibles dans ${hTxt(warH())} h. Pour revenir à la paix, il faudra que vous la vouliez tous les deux.`)) return;
+      try{ const r = await rpc('casino_cq_war', {p_token: S.token, p_action: a, p_player: id});
+        toast(a === 'declare' ? 'Guerre déclarée à ' + nm : a === 'peace' ? (r && r.peace ? 'La paix est signée avec ' + nm : 'Paix proposée à ' + nm) : 'Proposition retirée'); G.panelKey = ''; $h('#cqside')._sig = ''; await refresh(); }
+      catch(e){ toast(e.message, 'err'); } });
+  }
+  // céder une case à un voisin (il doit avoir une case juste à côté, et accepter)
+  function cedeDialog(t){
+    const nb = [...new Set(neigh(t).map(n => n.owner).filter(o => o && o !== G.me.id))];
+    if(!nb.length) return toast('Personne n\'a de case juste à côté de celle-ci.', 'err');
+    const m = modal(`<div class="mbox"><h3>Céder cette case</h3><p class="muted" style="margin-bottom:14px">Le joueur choisi doit accepter. Tes troupes sur la case rentrent à ton QG. On ne cède pas son QG ni la merveille.</p>
+      <label class="field"><span>À qui ?</span><select class="inp" data-to>${nb.map(id => `<option value="${esc(pseudo(id) || '')}">${esc(pseudo(id) || '?')}${friend(id) ? ' (allié)' : ''}</option>`).join('')}</select></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-n>Annuler</button><button class="btn brass" data-y>Proposer</button></div></div>`);
+    m.querySelector('[data-n]').onclick = closeModal;
+    m.querySelector('[data-y]').onclick = async () => { try{ await rpc('casino_cq_cede', {p_token: S.token, p_action: 'offer', p_arg: {q: t.q, r: t.r, to: m.querySelector('[data-to]').value}}); closeModal(); toast('Proposition envoyée'); G.panelKey = ''; await refresh(); }catch(e){ toast(e.message, 'err'); } };
   }
   function tickTimers(){ hud.querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
   function tickPanel(){ $h('#cqpanel').querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); }); }
@@ -4076,8 +4319,8 @@ function cqStart(root, THREE, first, reload){
   });
   function sourcesFor(t){
     if(!G.me) return [];
-    return G.list.filter(f => f.owner === G.me.id && f !== t && ['s', 'c', 'a', 'd', 'e'].some(k => f.u[k] > 0 && reach(f, t, k)))
-      .map(f => [f, ['s', 'c', 'a', 'd'].reduce((a, k) => a + (f.u[k] > 0 && reach(f, t, k) ? f.u[k] * C().units[k].atk : 0), 0)])
+    return G.own.filter(f => f !== t && hasU(f) && UKS().some(k => f.u[k] > 0 && cls(k) !== 'transport' && reach(f, t, k)))
+      .map(f => [f, UKS().reduce((a, k) => a + (f.u[k] > 0 && reach(f, t, k) ? f.u[k] * (U(k).atk || 0) : 0), 0)])
       .sort((a, b) => b[1] - a[1] || dist(a[0], t) - dist(b[0], t)).map(x => x[0]);
   }
   // attaques d'alliés en route vers t, qu'on peut rejoindre
@@ -4087,67 +4330,74 @@ function cqStart(root, THREE, first, reload){
     let f = srcs[0], join = null;
     const c = C(), m = modal(`<div class="mbox cq-send-m"></div>`), box = m.querySelector('.mbox');
     const draw = () => {
-      const d = dist(f, t), water = waterOnPath(f, t), own = mine(t), ally = allyOf(t), ship = canShip(f, t), joins = joinable(t);
+      const d = dist(f, t), water = waterOnPath(f, t), blocked = blockedPath(f, t), own = mine(t), ally = allyOf(t), ship = canShip(f, t), joins = joinable(t);
       const shielded = t.owner && !friend(t.owner) && G.players[t.owner] && G.players[t.owner].shield;
+      const needWar = t.owner && !friend(t.owner) && !warReady(t.owner);
       if(join && !joins.some(x => x.id === join.id)) join = null;
-      const rows = CQ_UK.filter(k => f.u[k] > 0).map(k => { const u = c.units[k];
+      const far = r => !own && d > r ? `trop loin (portée ${r})` : '';
+      const rows = UKS().filter(k => f.u[k] > 0).map(k => { const u = U(k), cl = cls(k);
         let why = '';
-        if(k === 'b') why = !ship ? (coastal(f) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : 'ta case n\'est pas au bord de l\'eau') : d > u.range ? `trop loin (portée ${u.range})` : '';
-        else if(k === 'a') why = d > u.range ? `trop loin (portée ${u.range})` : '';
-        else if(k === 'e') why = d > u.range ? `trop loin (portée ${u.range})` : '';
-        else if(k === 'd') why = !coastal(f) ? 'ta case n\'est pas au bord de l\'eau' : !coastal(t) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : d > u.range ? `trop loin (portée ${u.range})` : '';
-        else why = !reach(f, t, k) ? (water && !ship ? 'la mer bloque le chemin : il faut des bateaux' : `trop loin (portée ${water ? c.units.b.range : u.range})`) : '';
-        const onlyE = !CQ_UK.some(x => x !== 'e' && x !== 'b' && f.u[x] > 0 && reach(f, t, x));
-        const def = why ? 0 : k === 'b' ? (water ? Math.min(f.u.b, boatNeed(f.u)) : 0) : k === 'e' ? (onlyE && !friend(t.owner) ? Math.min(f.u.e, 3) : 0) : f.u[k];
-        return `<div class="cq-sr ${why ? 'off' : ''}">${cqSvg(CQ_UNIT_IC[k], 18)}<b>${u.name}</b><input type="range" min="0" max="${f.u[k]}" value="${def}" data-k="${k}" ${why ? 'disabled' : ''}><span class="v" data-v="${k}"></span>${why ? `<small>${why}</small>` : ''}</div>`; }).join('');
-      const title = own ? 'Déplacer des troupes' : ally ? 'Envoyer des renforts' : t.owner || t.u.s || t.b || hidden(t) ? (f.u.e ? 'Attaquer ou espionner' : 'Attaquer') : 'Prendre la case';
+        if(cl === 'transport') why = !coastal(f) ? 'ta case n\'est pas au bord de l\'eau' : !coastal(t) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : far(u.range);
+        else if(cl === 'mer') why = !coastal(f) ? 'ta case n\'est pas au bord de l\'eau' : !coastal(t) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : far(u.range);
+        else if(cl === 'air' || cl === 'helico') why = far(unitRange(k, f));
+        else if(blocked) why = 'des sommets bloquent le chemin';
+        else if(cl === 'espion') why = far(u.range);
+        else why = !reach(f, t, k) ? (water && !ship ? 'il y a de l\'eau : il faut des bateaux de transport' : far(water ? unitRange(TK()) : u.range) || 'hors de portée') : '';
+        const onlyE = !UKS().some(x => cls(x) !== 'espion' && cls(x) !== 'transport' && f.u[x] > 0 && reach(f, t, x));
+        const def = why ? 0 : cl === 'transport' ? (water ? Math.min(f.u[k], boatNeed(f.u)) : 0) : cl === 'espion' ? (onlyE && !friend(t.owner) ? Math.min(f.u[k], 3) : 0) : needWar ? 0 : f.u[k];
+        return `<div class="cq-sr ${why ? 'off' : ''}">${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 18)}<b>${esc(u.name)}</b><input type="range" min="0" max="${f.u[k]}" value="${def}" data-k="${k}" ${why ? 'disabled' : ''}><span class="v" data-v="${k}"></span>${why ? `<small>${why}</small>` : ''}</div>`; }).join('');
+      const title = own ? 'Déplacer des troupes' : ally ? 'Envoyer des renforts' : threat(t) || t.b ? (nCls(f.u, ['espion']) ? 'Attaquer ou espionner' : 'Attaquer') : 'Prendre la case';
       box.innerHTML = `<h3>${title}</h3>
         ${srcs.length > 1 ? `<label class="field"><span>Depuis</span><select class="inp" data-src>${srcs.map((s, i) => `<option value="${i}" ${s === f ? 'selected' : ''}>${s.b ? esc(c.buildings[s.b].name) : CQ_TERRAIN[s.terrain]} (${s.q}, ${s.r}) · ${dist(s, t)} case${dist(s, t) > 1 ? 's' : ''}</option>`).join('')}</select></label>` : ''}
         ${joins.length && !own && !ally ? `<div class="seg cq-seg cq-jn"><button class="${join ? '' : 'on'}" data-j="">Nouvelle attaque</button>${joins.map(x => `<button class="${join && join.id === x.id ? 'on' : ''}" data-j="${x.id}">${ic('users')}Rejoindre ${esc(pseudo(x.p) || '?')}</button>`).join('')}</div>` : ''}
         ${G.me.gen && G.me.gen.q === f.q && G.me.gen.r === f.r && !own ? `<label class="cq-chk"><input type="checkbox" data-gen ${f._gen ? 'checked' : ''}>${cqSvg(CQ_IC.gen, 14)}<span>Le général accompagne les troupes (niveau ${G.me.gen.lvl} : attaque +${G.me.gen.lvl * 4} %)</span></label>` : ''}
         <div class="cq-sto"><span>${f.b ? esc(c.buildings[f.b].name) : CQ_TERRAIN[f.terrain]}</span>${ic('target')}<span>${t.b ? esc(c.buildings[t.b].name) : CQ_TERRAIN[t.terrain]}${t.owner && !own ? ` de <b style="color:${color(t.owner)}">${esc(pseudo(t.owner))}</b>` : ''}</span></div>
+        ${needWar ? `<p class="cq-note cq-warn">${cqSvg(CQ_IC.war, 14)}<span>${warOf(t.owner) ? `La guerre contre <b>${esc(pseudo(t.owner))}</b> commence dans <b data-at="${warOf(t.owner).ready}"></b> : d'ici là, tu peux seulement l'espionner.` : `Tu n'es pas en guerre contre <b>${esc(pseudo(t.owner))}</b> : déclare-lui la guerre depuis sa case ou le classement. Les combats commencent ${hTxt(warH())} h après. Tu peux l'espionner dès maintenant.`}</span></p>` : ''}
         ${rows}<div class="cq-pred" data-pred></div>
         <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-n>Annuler</button><button class="btn brass" data-go ${shielded ? 'disabled' : ''}>${join ? 'Rejoindre l\'attaque' : 'Envoyer'}</button></div>`;
       const pred = () => {
         const u = {}; box.querySelectorAll('[data-k]').forEach(i => { u[i.dataset.k] = +i.value; box.querySelector(`[data-v=${i.dataset.k}]`).textContent = i.value; });
-        const n = CQ_UK.reduce((a, k) => a + (u[k] || 0), 0), gr = (u.s || 0) + (u.c || 0), gen = !!(box.querySelector('[data-gen]') && box.querySelector('[data-gen]').checked);
+        const n = UKS().reduce((a, k) => a + (u[k] || 0), 0), gr = nCls(u, ['sol']), cap = nCls(u, ['sol', 'helico']), nE = nCls(u, ['espion']), nT = nCls(u, ['transport']), gen = !!(box.querySelector('[data-gen]') && box.querySelector('[data-gen]').checked);
         f._gen = gen;
-        const spd = Math.max(...CQ_UK.filter(k => u[k] > 0).map(k => uSpeed((k === 's' || k === 'c') && u.b > 0 ? 'b' : k)), 0), eta = d * spd / c.speed;
-        let p = n ? `${ic('clock')}Arrivée dans <b>${cqDur(eta / (1 + .08 * tech('logi')))}</b>` : 'Choisis des troupes.', bad = !n || (shielded && !(u.e && n === u.e));
-        if(u.e && n > u.e){ bad = true; p = `${cqSvg(CQ_UNIT_IC.e, 15)}Les éclaireurs partent seuls : retire les autres troupes, ou les éclaireurs.`; }
-        else if(gen && !gr){ bad = true; p = `${cqSvg(CQ_IC.gen, 15)}Le général accompagne des soldats ou des chars.`; }
-        else if(u.e && !friend(t.owner)) p += ` · ${cqSvg(CQ_UNIT_IC.e, 14)}<span class="cq-ok">Espionnage</span> : si les éclaireurs passent, tu verras cette case et ses voisines pendant ${c.intel_hours} h. Ils peuvent être repérés et capturés.`;
-        else if(n && water && gr && (u.b || 0) < boatNeed(u)){ bad = true; p = `${cqSvg(CQ_UNIT_IC.b, 15)}Il y a de la mer sur le chemin : il faut <b>${boatNeed(u)}</b> bateau${boatNeed(u) > 1 ? 'x' : ''} pour ces troupes (un bateau porte ${boatCap()} soldats, un char en vaut ${c.load.c}).`; }
-        else if(n && u.b && !gr && !u.a && !u.d && !friend(t.owner)){ bad = true; p = 'Les bateaux ne se battent pas : ajoute des soldats, des chars ou des navires de guerre.'; }
+        const walk = n > 0 && nCls(u, ['sol', 'espion']) === n, dd = walk ? travel(f, t) : d;
+        const spd = Math.max(...UKS().filter(k => u[k] > 0).map(k => uSpeed(cls(k) === 'sol' && nT > 0 ? TK() : k)), 0), eta = dd * spd / c.speed / (1 + .08 * tech('logi'));
+        let p = n ? `${ic('clock')}Arrivée dans <b>${cqDur(eta)}</b>${walk && dd < d ? ` <small class="cq-ok">(route)</small>` : ''}` : 'Choisis des troupes.', bad = !n || (shielded && !(nE && n === nE));
+        if(nE && n > nE){ bad = true; p = `${cqSvg(CQ_UNIT_IC.e, 15)}Les éclaireurs partent seuls : retire les autres troupes, ou les éclaireurs.`; }
+        else if(gen && !cap){ bad = true; p = `${cqSvg(CQ_IC.gen, 15)}Le général accompagne des troupes au sol ou des hélicoptères.`; }
+        else if(nE && !friend(t.owner)) p += ` · ${cqSvg(CQ_UNIT_IC.e, 14)}<span class="cq-ok">Espionnage</span> : si les éclaireurs passent, tu verras cette case et ses voisines pendant ${c.intel_hours} h. Ils peuvent être repérés et capturés.`;
+        else if(n && needWar){ bad = true; p = `${cqSvg(CQ_IC.war, 15)}${warOf(t.owner) ? 'La guerre n\'a pas encore commencé : seuls les éclaireurs peuvent y aller.' : 'Déclare d\'abord la guerre pour attaquer ce joueur. Seuls les éclaireurs peuvent y aller.'}`; }
+        else if(n && water && gr && nT < boatNeed(u)){ bad = true; p = `${cqSvg(CQ_UNIT_IC.b, 15)}Il y a de l'eau sur le chemin : il faut <b>${boatNeed(u)}</b> bateau${boatNeed(u) > 1 ? 'x' : ''} de transport pour ces troupes (${boatCap()} places chacun${loadTxt() ? ' ; ' + loadTxt() : ''}).`; }
+        else if(n && nT && nT === n && !friend(t.owner)){ bad = true; p = 'Les bateaux de transport ne se battent pas : ajoute des troupes, des avions ou des navires.'; }
         else if(n && shielded) p = `${ic('shield')}Ce joueur est encore protégé : impossible de l'attaquer pour l'instant.`;
         if(!bad && water && gr) p += ` · ${cqSvg(CQ_UNIT_IC.b, 14)} Traversée en bateau`;
-        else if(n && ally) p += ` · Les troupes rejoindront la garnison de <b>${esc(pseudo(t.owner))}</b>${u.b ? ', les bateaux reviendront' : ''}.`;
-        else if(n && !own && !u.e && (t.owner || t.u.s || t.b || hidden(t))){
-          const lead = join ? join.u : {}, tot = {}; ['s', 'c', 'a', 'd'].forEach(k => { tot[k] = (u[k] || 0) + (lead[k] || 0); });
-          const air = !tot.s && !tot.c, a = attackOf(tot, gen, t.terrain), df = hidden(t) ? null : defense(t);
+        else if(n && ally) p += ` · Les troupes rejoindront la garnison de <b>${esc(pseudo(t.owner))}</b>${nT ? ', les bateaux reviendront' : ''}.`;
+        else if(n && !bad && !own && !nE && (threat(t) || t.b)){
+          const lead = join ? join.u : {}, tot = {}; UKS().forEach(k => { tot[k] = (u[k] || 0) + (lead[k] || 0); });
+          const air = !nCls(tot, ['sol', 'helico']), a = attackOf(tot, gen, t.terrain), df = hidden(t) ? null : defense(t);
           if(join){ const left = (new Date(join.a).getTime() - now()) / 1000;
             p = eta > left ? `${ic('clock')}<span class="cq-bad">Trop tard</span> : tes troupes mettraient ${cqDur(eta)}, l'attaque arrive dans ${cqDur(left)}.` : `${ic('users')}Vos troupes arriveront ensemble dans <b>${cqDur(left)}</b>`;
             if(eta > left) bad = true; }
-          if(air) p += tot.d && !tot.a ? ` · <span class="cq-ok">Bombardement naval</span> : les navires abîment la garnison puis rentrent, sans prendre la case. La DCA ne les touche pas.` : ` · <span class="cq-ok">Raid aérien</span> : ${tot.d ? 'avions et navires' : 'les avions'} abîment la garnison puis rentrent, sans prendre la case.`;
+          if(air) p += !nCls(tot, ['air']) ? ` · <span class="cq-ok">Bombardement naval</span> : les navires abîment la garnison puis rentrent, sans prendre la case. La DCA ne les touche pas.` : ` · <span class="cq-ok">Raid aérien</span> : ${nCls(tot, ['mer']) ? 'avions et navires' : 'les avions'} abîment la garnison puis rentrent, sans prendre la case. La DCA et les chasseurs ennemis (à 2 cases) peuvent abattre tes avions${nCls(tot, ['air']) && UKS().some(k => tot[k] && U(k).aa >= 2) ? ' : tes chasseurs les protègent' : ''}.`;
           else if(df == null) p += ` · Attaque <b>${fmt(Math.round(a))}</b> contre une défense <b>inconnue</b> : espionne d'abord cette case pour connaître sa garnison.`;
           else { const k = a / Math.max(.01, df); p += ` · Attaque <b>${fmt(Math.round(a))}</b> contre défense <b>${fmt(Math.round(df))}</b> : ${k * .9 > 1 ? '<span class="cq-ok">victoire probable</span>' : k * 1.1 < 1 ? '<span class="cq-bad">défaite probable</span>' : '<span class="cq-mid">combat serré</span>'}`;
             if(t.b === 'qg') p += `. Un QG ne se prend pas : en cas de victoire, vous pillez 25 % de ses ressources.`;
             else if(join) p += `. ${esc(pseudo(join.p))} prendra la case, tes survivants rentreront.`; }
-          if(!air && tot.d && (tot.s || tot.c)) p += `<br><small>${cqSvg(CQ_UNIT_IC.d, 13)} Débarquement escorté par les navires : attaque +20 %.</small>`;
-          if(u.b) p += `<br><small>Les bateaux déposent les troupes puis rentrent au port.</small>`;
+          if(!air && nCls(tot, ['mer']) && nCls(tot, ['sol'])) p += `<br><small>${cqSvg(CQ_UNIT_IC.d, 13)} Débarquement escorté par les navires : attaque +20 %.</small>`;
+          if(nT) p += `<br><small>Les bateaux déposent les troupes puis rentrent au port.</small>`;
           if(G.me.shield && new Date(G.me.shield).getTime() > now() && t.owner) p += `<br><small>Attaquer un joueur te fait perdre ta protection.</small>`;
         }
         box.querySelector('[data-pred]').innerHTML = p; box.querySelector('[data-go]').disabled = bad;
         return u;
       };
       box.querySelectorAll('[data-k]').forEach(i => i.oninput = pred); if(box.querySelector('[data-gen]')) box.querySelector('[data-gen]').onchange = pred; pred();
+      box.querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); });
       if(box.querySelector('[data-src]')) box.querySelector('[data-src]').onchange = e => { f = srcs[+e.target.value]; draw(); };
       box.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { join = b.dataset.j ? joins.find(x => x.id === +b.dataset.j) : null; draw(); });
       box.querySelector('[data-n]').onclick = closeModal;
       box.querySelector('[data-go]').onclick = async () => {
         const u = pred(); Object.keys(u).forEach(k => { if(!u[k]) delete u[k]; });
         try{ await rpc('casino_cq_send', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_units: u, p_join: join ? join.id : null, p_gen: !!f._gen}); closeModal(); f._gen = false;
-          toast(u.e && !friend(t.owner) ? 'Éclaireurs en route' : own ? 'Troupes en route' : ally ? 'Renforts en route' : join ? 'Tu as rejoint l\'attaque' : 'Attaque lancée'); if(S.sound){ tone(330, .08, 'square', .03); tone(440, .1, 'square', .03, .08); } await refresh(); }
+          toast(nCls(u, ['espion']) && !friend(t.owner) ? 'Éclaireurs en route' : own ? 'Troupes en route' : ally ? 'Renforts en route' : join ? 'Tu as rejoint l\'attaque' : 'Attaque lancée'); if(S.sound){ tone(330, .08, 'square', .03); tone(440, .1, 'square', .03, .08); } await refresh(); }
         catch(e){ toast(e.message, 'err'); }
       };
     };
@@ -4214,8 +4464,19 @@ function cqStart(root, THREE, first, reload){
     const el = $h('#cqqueue');
     if(!G.train.length){ el.hidden = true; return; }
     el.hidden = false;
-    el.innerHTML = G.train.slice(0, 4).map(x => `<button data-q="${x.q}" data-r="${x.r}">${cqSvg(CQ_UNIT_IC[x.u], 13)}${x.n}<b data-at="${x.at}"></b></button>`).join('') + (G.train.length > 4 ? `<span>+${G.train.length - 4}</span>` : '');
+    el.innerHTML = G.train.slice(0, 4).map(x => `<button data-q="${x.q}" data-r="${x.r}">${cqSvg(CQ_UNIT_IC[x.u] || CQ_UNIT_IC.s, 13)}${x.n}<b data-at="${x.at}"></b></button>`).join('') + (G.train.length > 4 ? `<span>+${G.train.length - 4}</span>` : '');
     el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t); select(t); } });
+  }
+  function drawCedes(){
+    const el = $h('#cqcede'), L = G.me ? G.cedes.filter(x => x.to === G.me.id) : [];
+    if(!L.length){ el.hidden = true; el._sig = ''; return; }
+    const sig = JSON.stringify(L); if(el._sig === sig) return; el._sig = sig; el.hidden = false;
+    const o = L[0];
+    el.innerHTML = `${cqSvg(CQ_IC.cede, 15)}<span><b>${esc(pseudo(o.from) || '?')}</b> te propose une case (${o.q}, ${o.r})${L.length > 1 ? ` · +${L.length - 1}` : ''}</span><button class="btn ghost sm" data-see>Voir</button><button class="btn brass sm" data-ok>Accepter</button><button class="btn ghost sm" data-no>Refuser</button>`;
+    const go = async (a, ok) => { try{ await rpc('casino_cq_cede', {p_token: S.token, p_action: a, p_arg: {id: o.id}}); toast(ok); el._sig = ''; await refresh(); }catch(e){ toast(e.message, 'err'); } };
+    el.querySelector('[data-see]').onclick = () => { const t = G.tiles.get(key(o.q, o.r)); if(t){ flyTo(t, 8); select(t); } };
+    el.querySelector('[data-ok]').onclick = () => go('accept', 'La case est à toi');
+    el.querySelector('[data-no]').onclick = () => go('refuse', 'Proposition refusée');
   }
   function drawAlert(){
     const el = $h('#cqalert');
@@ -4225,7 +4486,7 @@ function cqStart(root, THREE, first, reload){
     for(const m of inc) if(!G.alarm.has(m.id)){ G.alarm.add(m.id); if(S.sound){ tone(660, .12, 'square', .04); tone(520, .12, 'square', .04, .15); tone(660, .12, 'square', .04, .3); } }
     const m = inc[0];
     el.hidden = false;
-    el.innerHTML = `${ic('bolt')}<span><b>${esc(pseudo(m.p) || 'Des pillards')}</b> attaque${m.u.e && !m.u.s && !m.u.c && !m.u.a ? ' (éclaireurs)' : ''} ta case avec ${CQ_UK.filter(k => m.u[k]).map(k => m.u[k] + ' ' + C().units[k].name.toLowerCase()).join(', ')}</span><b class="cq-cd" data-at="${m.a}"></b>${inc.length > 1 ? `<small>+${inc.length - 1}</small>` : ''}`;
+    el.innerHTML = `${ic('bolt')}<span><b>${esc(pseudo(m.p) || 'Des pillards')}</b> attaque${nCls(m.u, ['espion']) && nCls(m.u, ['espion']) === UKS().reduce((a, k) => a + (m.u[k] || 0), 0) ? ' (éclaireurs)' : ''} ta case avec ${esc(uList(m.u))}</span><b class="cq-cd" data-at="${m.a}"></b>${inc.length > 1 ? `<small>+${inc.length - 1}</small>` : ''}`;
     el.onclick = () => { const t = G.tiles.get(key(...m.t)); if(t){ flyTo(t, 8); select(t); } };
   }
 
@@ -4238,30 +4499,50 @@ function cqStart(root, THREE, first, reload){
     const colorsChanged = oldColors !== JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
     G.me = s.me; G.meAt = Date.now(); G.moves = s.moves || []; G.train = s.train || [];
     G.alliances = s.alliances || {}; G.test = !!s.test; G.ends = s.ends_at; G.results = s.results; G.chat = s.chat || []; G.offers = s.offers || []; G.wonder = s.wonder || [];
+    G.gchat = s.gchat || []; G.wars = s.wars || []; G.cedes = s.cedes || [];
+    if(s.conf && Array.isArray(s.conf.order)) CQ_UK = s.conf.order.filter(k => s.conf.units[k]);
     if(s.finished && !G.finished && G.mode) setMode(null);
     G.finished = !!s.finished;
     const dirty = [];
+    if(firstLoad && s.map && s.map.t){
+      // relief de toute la carte : 1 caractère par case, ordre q puis r (les cases d'un hexagone de rayon R)
+      const M = s.map, R = G.radius, TC = {e: 'eau', s: 'sable', p: 'plaine', f: 'foret', m: 'montagne', x: 'sommet'}, DC = {o: 'or', f: 'fer', p: 'petrole'}, HA = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+      let i = 0;
+      for(let q = -R; q <= R; q++) for(let r = Math.max(-R, -q - R); r <= Math.min(R, -q + R); r++, i++){
+        const [x, z] = P(q, r), k = key(q, r);
+        const t = {q, r, k, x, z, i: G.list.length, terrain: TC[M.t[i]] || 'plaine', h: .2 + HA.indexOf(M.h[i]) * .016, dep: DC[M.d[i]] || null, owner: null, b: null, lvl: 0, u: {}, bu: null, bt: null, tr: null, river: M.v[i] === '1', road: false, vis: !s.fog};
+        G.tiles.set(k, t); G.list.push(t);
+      }
+    }
     for(const a of s.tiles){
-      const [q, r, terrain, h, dep, owner, b, lvl, u, bu, bt, tr, river] = a, k = key(q, r);
+      const [q, r, terrain, h, dep, owner, b, lvl, u, bu, bt, tr, river, road] = a, k = key(q, r);
       let t = G.tiles.get(k);
-      if(!t){ const [x, z] = P(q, r); t = {q, r, k, x, z, i: G.list.length}; G.tiles.set(k, t); G.list.push(t); }
+      if(!t){ const [x, z] = P(q, r); t = {q, r, k, x, z, i: G.list.length, vis: !s.fog}; G.tiles.set(k, t); G.list.push(t); }
       else if(!firstLoad && G.me && owner === G.me.id && t.owner === owner && u && !G.fog){   // nouvelles troupes sur mes cases : « +12 soldats »
-        const gain = CQ_UK.filter(x => (u[x] || 0) > ((t.u || {})[x] || 0)).map(x => `+${u[x] - ((t.u || {})[x] || 0)} ${C().units[x].name.toLowerCase()}`);
+        const gain = UKS().filter(x => (u[x] || 0) > ((t.u || {})[x] || 0)).map(x => `+${u[x] - ((t.u || {})[x] || 0)} ${uName(x, u[x] - ((t.u || {})[x] || 0))}`);
         if(gain.length) floatAt(t, gain.join(' · '), 'u');
       }
-      Object.assign(t, {terrain, h: +h, dep, owner, b, lvl, u: u || {}, bu, bt, tr, river: !!river}); dirty.push(t);
+      Object.assign(t, {terrain, h: +h, dep, owner, b, lvl, u: u || {}, bu, bt, tr, river: !!river, road: !!road}); dirty.push(t);
     }
-    // brouillard : seules les cases visibles montrent leurs troupes
+    // brouillard : seules les cases visibles montrent leurs troupes (on ne compare que ce qui a changé)
     const fogWas = G.fog; G.fog = !!s.fog;
-    if(G.fog || fogWas){ const V = new Set(), seen = s.seen || {}, dset = new Set(dirty);
+    const dset = new Set(dirty), mark = t => { if(!dset.has(t)){ dset.add(t); dirty.push(t); } };
+    if(G.fog || fogWas){ const V = new Set(), seen = s.seen || {};
       if(G.fog) for(let i = 0; i < (s.vis || []).length; i += 2) V.add(key(s.vis[i], s.vis[i + 1]));
-      for(const t of G.list){ const v = !G.fog || V.has(t.k), u = G.fog ? seen[t.k] || {} : t.u;
-        if(v !== t.vis || (G.fog && JSON.stringify(u) !== JSON.stringify(t.u))){ t.vis = v; t.u = u; if(!dset.has(t)){ dset.add(t); dirty.push(t); } } } }
+      if(firstLoad || !G.fog){ for(const t of G.list){ const v = !G.fog || V.has(t.k); if(v !== t.vis){ t.vis = v; mark(t); } } }
+      else { for(const k of V) if(!G.V.has(k)){ const t = G.tiles.get(k); if(t){ t.vis = true; mark(t); } }
+             for(const k of G.V) if(!V.has(k)){ const t = G.tiles.get(k); if(t){ t.vis = false; mark(t); } } }
+      G.V = V;
+      if(G.fog){ const ks = new Set([...Object.keys(seen), ...[...G.uset].map(t => t.k), ...dirty.map(t => t.k)]);
+        for(const k of ks){ const t = G.tiles.get(k); if(!t) continue; const nu = seen[k] || {};
+          if(JSON.stringify(nu) !== JSON.stringify(t.u)){ t.u = nu; mark(t); } } } }
     else for(const t of dirty) t.vis = true;
+    for(const t of (firstLoad ? G.list : dirty)){ if(hasU(t)) G.uset.add(t); else G.uset.delete(t); }
+    if(firstLoad || dirty.length || !G.me !== !s.me){ G.own = s.me ? G.list.filter(t => t.owner === s.me.id) : []; G.wonderT = G.list.find(t => t.b === 'merveille') || null; }
     G.ver = s.ver;
     if(firstLoad){ buildLand(); buildRivers(); }
-    else if(dirty.length || colorsChanged){ (colorsChanged ? G.list : dirty).forEach(placeTile); land.instanceMatrix.needsUpdate = true; land.instanceColor.needsUpdate = true; }
-    if(firstLoad || dirty.length || colorsChanged){ buildBorders(); buildDecor(); buildGarrisons(); buildLabels(); (colorsChanged || firstLoad ? G.list : dirty).forEach(buildBuilding); }
+    else if(dirty.length || colorsChanged){ (colorsChanged ? G.list : dirty).forEach(placeTile); flushLand(); }
+    if(firstLoad || dirty.length || colorsChanged){ buildBorders(); buildRoads(); buildLabels(); (colorsChanged || firstLoad ? G.list.filter(t => t.b || blds.has(t.k)) : dirty).forEach(buildBuilding); if(!firstLoad) updNear(true); mmDirty = true; }
     buildGenerals();
     syncMoves();
     // événements : effets et sons pour les nouveaux
@@ -4279,8 +4560,9 @@ function cqStart(root, THREE, first, reload){
     if(G.sel) G.sel = G.tiles.get(G.sel.k) || null;
     drawRes(); drawJoin(); drawEnd(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide(); tickTimers();
     $h('[data-dot=al]').hidden = !(G.me && G.me.invites && G.me.invites.length);
-    const lastChat = G.chat.length ? G.chat[G.chat.length - 1] : null;
-    $h('[data-dot=chat]').hidden = !(lastChat && side !== 'chat' && lastChat.p !== (G.me && G.me.id) && lastChat.id > +(localStorage.getItem('casino_cq_chat') || 0));
+    const unread = (L, k, c) => { const m = L.length ? L[L.length - 1] : null; return !!(m && !(side === 'chat' && chan() === c) && m.p !== (G.me && G.me.id) && m.id > +(localStorage.getItem(k) || 0)); };
+    $h('[data-dot=chat]').hidden = !(G.me && (unread(G.chat, 'casino_cq_chat', 'al') || unread(G.gchat, 'casino_cq_gchat', 'gen')));
+    drawCedes();
     $h('[data-dot=doc]').hidden = !(G.me && !G.me.doctrine && !G.finished);
     $h('[data-dot=quest]').hidden = !(G.me && G.me.daily && G.me.daily.quests.some(x => !x.c && x.n >= CQ_QT[x.k]));
     $h('[data-dot=tech]').hidden = !(G.me && !G.me.rs && !G.finished && Object.keys(C().techs).some(k => tech(k) < Math.min(5, G.me.qg)));
@@ -4313,20 +4595,27 @@ function cqStart(root, THREE, first, reload){
     if(!root.isConnected){ dispose(); return; }
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (tnow - last) / 1000), tm = tnow / 1000; last = tnow;
-    keyPan(dt); camUpdate();
+    keyPan(dt); camUpdate(); sunFollow();
+    { const o = Math.max(0, Math.min(.78, (cam.d - 5) / 9)); cloudMat.opacity = o; cloudMat.visible = o > .03; }
+    // le brouillard (et la limite d'affichage) suivent le zoom : on ne dessine que ce qu'on peut voir
+    scene.fog.near = Math.max(cam.d * 1.25, 18); scene.fog.far = Math.max(cam.d * 3.1, 60) + 10;
+    if(Math.abs(camera.far - scene.fog.far * 1.05) > 1){ camera.far = scene.fog.far * 1.05; camera.updateProjectionMatrix(); }
+    updNear(false);
     // vagues
-    if(!RM){ const a = wG.attributes.position.array; for(let i = 0; i < a.length; i += 3){ const x = wBase[i], z = wBase[i + 2]; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
+    water.position.x = Math.round(cam.tx / wSeg) * wSeg; water.position.z = Math.round(cam.tz / wSeg) * wSeg;
+    if(!RM){ const a = wG.attributes.position.array, ox = water.position.x, oz = water.position.z; for(let i = 0; i < a.length; i += 3){ const x = wBase[i] + ox, z = wBase[i + 2] + oz; a[i + 1] = Math.sin(x * .8 + tm * 1.3) * .035 + Math.cos(z * .9 - tm * 1.05) * .03 + Math.sin((x + z) * .45 + tm * .7) * .02; } wG.attributes.position.needsUpdate = true; }
     animMoves(); animFx(dt); animBuildings(dt, tm); animMissiles(dt);
     if(!RM) rivTex.offset.y -= dt * .35;
     for(const g of gens.values()){ const st = g.userData.star; st.rotation.y = tm * 2; st.position.y = .4 + Math.sin(tm * 2.4) * .03; }
     if(G.sel){ const s = 1 + Math.sin(tm * 4) * .04; selRing.scale.set(s, 1, s); }
     if(decor.fire) decor.fire.material.color.setHSL(.08 + Math.sin(tm * 9) * .015, 1, .58 + Math.sin(tm * 13) * .06);
     // étiquettes
-    const w = root.clientWidth, h = root.clientHeight, far = cam.d >= 12, cand = [];
-    for(const el of labs.values()){
-      const t = el._t;
-      if((labMode === 'mine' && !mine(t) && t !== G.sel) || labMode === 'none' && t !== G.sel){ el.style.display = 'none'; continue; }
-      v3.set(t.x, Math.max(topY(t), 0) + (t.b ? .85 : .42), t.z).project(camera);
+    const w = root.clientWidth, h = root.clientHeight, far = cam.d >= 12 * ZS, cand = [], LR = cam.d * 2.2 + 6;
+    for(const d of labData.values()){
+      const t = d.t, el0 = labs.get(t.k);
+      if((labMode === 'mine' && !mine(t) && t !== G.sel) || labMode === 'none' && t !== G.sel || Math.abs(t.x - cam.tx) > LR || Math.abs(t.z - cam.tz) > LR){ if(el0) el0.style.display = 'none'; continue; }
+      const el = labEl(d);
+      v3.set(t.x, Math.max(topY(t), 0) + (t.b ? .85 : .42) * ZS, t.z).project(camera);
       if(v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05){ el.style.display = 'none'; continue; }
       const md = far && t !== G.sel ? 'tot' : 'full';
       if(el._mode !== md){ el._mode = md; el.innerHTML = md === 'tot' ? el._tot : el._full; el._w = 0; }
@@ -4354,7 +4643,7 @@ function cqStart(root, THREE, first, reload){
       el.style.display = ''; el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`;
       const i = el.querySelector('i'); if(i) i.textContent = cqDur(Math.max(0, o.tag._left));
     }
-    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickTimers(); hudTop = ($h('.cq-top') || {}).offsetHeight + 12 || 60; }
+    slow += dt; if(slow > .5){ slow = 0; drawRes(); tickTimers(); drawMini(); hudTop = ($h('.cq-top') || {}).offsetHeight + 12 || 60; }
     renderer.render(scene, camera);
   }
   function dispose(){
@@ -4369,8 +4658,9 @@ function cqStart(root, THREE, first, reload){
   // premier affichage
   root._cq = {G, select, sendDialog, sourcesFor, setMode, clickTile, flyTo, key, launch};   // pour les tests automatiques
   apply(first, true);
-  if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: WR * 1.6}); Object.assign(want, {tx: h.x, tz: h.z, d: 6.2}); } }
-  else { want.d = WR * 1.25; }
+  if(G.me){ const h = G.tiles.get(key(...G.me.hq)); if(h){ Object.assign(cam, {tx: h.x, tz: h.z, d: Math.min(WR * 1.6, 40)}); Object.assign(want, {tx: h.x, tz: h.z, d: 6.2 * ZS}); } }
+  else { want.d = Math.min(WR * 1.25, lim.dMax * .8); }
+  updNear(true);
   hoverTile(null);
   requestAnimationFrame(frame);
   pollT = setTimeout(poll, 2000);
@@ -4385,8 +4675,8 @@ async function aConq(av){
   av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Conquête : l'Archipel</h2><p class="muted" style="margin-bottom:18px">Une carte partagée par toute la classe. Les joueurs construisent des usines qui produisent même hors connexion, forment des armées et s'attaquent en direct. Le comptoir de change transforme les ressources en jetons.</p>
     <div class="bankgrid"><div class="panel"><h3>Monde</h3>
         ${W ? `<p style="margin-bottom:14px">${W.test ? '<b>Saison de test</b>' : `Saison <b>${W.season}</b>`} · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">Lancée le ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
-        <label class="field"><span>Taille du monde (rayon, de 8 à 45 ; 28 à 36 pour une classe entière)</span><input class="inp" type="number" min="8" max="45" id="cqrad" value="${W ? Math.max(W.radius, 28) : 28}"></label>
-        <p class="muted" style="font-size:13px;margin-bottom:14px">Repère : 12 pour une dizaine de joueurs, 16 pour une classe de 25, 20 et plus pour plusieurs classes.</p>
+        <label class="field"><span>Taille du monde (rayon, de 8 à 150)</span><input class="inp" type="number" min="8" max="150" id="cqrad" value="${W ? Math.max(W.radius, 28) : 28}"></label>
+        <p class="muted" style="font-size:13px;margin-bottom:14px">Repère : 30 à 40 pour une classe, 60 à 80 pour une très grande carte, 150 pour une carte immense (68 000 cases : plus longue à charger sur les vieux téléphones).</p>
         <label class="field"><span>Fin de la saison (facultatif : sinon dans ${C.season_days || 14} jours, ou jamais pour une saison de test)</span><input class="inp" type="datetime-local" id="cqend"></label>
         <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="cqtest">Saison de test</label>
         <p class="muted" style="font-size:13px;margin-bottom:14px">Pour essayer la carte ou les règles : aucune récompense, rien dans l'historique, et la prochaine vraie saison garde son numéro.</p>
@@ -4405,6 +4695,7 @@ async function aConq(av){
         <div class="frow">${num('speed', C.speed, 'Vitesse du jeu (×)', .25, 20, .25)}${num('shield_hours', C.shield_hours, 'Protection des nouveaux (h)', 0, 168)}</div>
         ${num('storage', C.storage, 'Stock maximum par ressource (sans entrepôt)', 500, 1000000, 100)}
         <div class="frow">${num('season_days', C.season_days || 14, 'Durée d\'une saison (jours)', 1, 90)}${num('camps', (C.camps || {}).count || 4, 'Camps de pillards sur la carte', 0, 30)}${num('treasures', (C.treasures || {}).count || 3, 'Trésors sur la carte', 0, 30)}</div>
+        <div class="frow">${num('war_hours', C.war_hours ?? 12, 'Délai avant les combats après une déclaration de guerre (h, 0 = pas de déclaration)', 0, 168)}${num('builders', C.builders || 2, 'Chantiers en même temps', 1, 5)}</div>
         <label class="toggle" style="margin-bottom:14px"><input type="checkbox" data-c="fog" ${C.fog !== false ? 'checked' : ''}>Brouillard de guerre : on ne voit les troupes ennemies que de près ou en les espionnant</label>
         <p class="muted" style="font-size:13px;margin:-6px 0 14px">Conseil : laisse la vitesse à 1 pour une saison de deux semaines. À 2 ou plus, tout va deux fois plus vite (chantiers, recherches, formation, production).</p>
         <h4 style="margin:6px 0 8px">Comptoir de change</h4>
@@ -4431,7 +4722,7 @@ async function aConq(av){
   };
   $('#cqnew', av).onclick = async () => {
     const r = Math.round(+$('#cqrad', av).value || 28), test = $('#cqtest', av).checked;
-    if(r < 8 || r > 45) return toast('Le rayon doit être entre 8 et 45.', 'err');
+    if(r < 8 || r > 150) return toast('Le rayon doit être entre 8 et 150.', 'err');
     if(W && !confirm(test ? 'Tout effacer et lancer une saison de test ?' : 'Tout effacer et lancer une nouvelle saison ?')) return;
     const e = $('#cqend', av).value;
     try{ await adminRpc('casino_admin_cq_new', {p_radius: r, p_ends_at: e ? new Date(e).toISOString() : null, p_test: test}); toast(test ? 'Saison de test lancée' : W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
@@ -4460,6 +4751,7 @@ async function aConq(av){
     v.alliance_max = Math.min(30, Math.max(2, Math.round(n('alliance_max')))); v.alliance_cost = Math.max(0, Math.round(n('alliance_cost')));
     v.jetons = {}; for(const k of CQ_RARE) v.jetons[k] = Math.max(0, Math.round(n('jt.' + k)));
     v.season_days = Math.min(90, Math.max(1, Math.round(n('season_days')) || 14)); v.fog = g('fog').checked;
+    v.war_hours = Math.min(168, Math.max(0, +n('war_hours') || 0)); v.builders = Math.min(5, Math.max(1, Math.round(n('builders')) || 2));
     v.camps = {...(C.camps || {}), count: Math.min(30, Math.max(0, Math.round(n('camps'))))}; v.treasures = {...(C.treasures || {}), count: Math.min(30, Math.max(0, Math.round(n('treasures'))))};
     try{ await adminRpc('casino_admin_set_options', {k: 'conquete', v}); toast('Règles enregistrées'); aConq(av); }catch(e){ toast(e.message, 'err'); }
   };
@@ -5520,6 +5812,14 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.5', date: '2026-12-16', title: 'Guerre, routes et nouvelles armées', items: [
+    ['target', 'Douze types d\'unités', 'Chars légers, moyens et lourds ; hélicoptères (ils prennent les cases et survolent tout), bombardiers et chasseurs (ils protègent les cases autour d\'eux contre les raids) ; bateaux de transport, destroyers, sous-marins invisibles et porte-avions (+4 cases de portée à tes avions). Certains demandent un bâtiment de niveau 2 ou 3.'],
+    ['bolt', 'Déclarer la guerre', 'Pour attaquer un joueur, il faut d\'abord lui déclarer la guerre (depuis sa case ou le classement) : les combats commencent 12 h après. La paix se signe quand les deux la proposent. Les bandits, eux, s\'attaquent librement… et défendent beaucoup moins fort qu\'avant.'],
+    ['globe', 'Une carte immense', 'Les prochaines saisons peuvent se jouer sur une carte gigantesque, avec des cases plus grandes pour bien voir les bâtiments, une mini-carte (touche M) pour s\'y retrouver, et des chaînes de sommets noirs infranchissables à pied.'],
+    ['spark', 'Routes et déplacements', 'Construis des routes : entre deux cases qui en ont, les troupes à pied vont 2,5 fois plus vite. Et plus aucune limite de portée pour déplacer tes troupes entre tes propres cases.'],
+    ['users', 'Alliés et entraide', 'Tu vois ce que voient tes alliés, un chat général s\'ajoute au chat d\'alliance, et tu peux céder une case à un voisin (il doit accepter).'],
+    ['clock', 'Plus rapide', 'Deux chantiers en même temps (trois avec Ingénierie niveau 3) et des formations 30 % plus rapides.'],
+    ['eye', 'Lisibilité', 'Nuages au-dessus de ce que tu ne vois pas, couleurs de joueurs plus vives, mines bien brunes, barre de ressources plus discrète sur téléphone, et le classement défile enfin en plein écran.']]},
   {v: '5.4.1', date: '2026-12-15', title: 'De vraies rivières', items: [
     ['globe', 'Rivières redessinées', 'Les rivières de la Conquête serpentent maintenant en courbes douces de leur source jusqu\'à la mer, dans un lit de terre, avec un courant qui coule et des rapides là où le terrain descend.']]},
   {v: '5.4', date: '2026-12-15', title: 'Marine, rivières et doctrines', items: [
