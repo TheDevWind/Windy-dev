@@ -12,7 +12,9 @@ create or replace function casino_config() returns jsonb language sql stable sec
     'wardrobe', casino_wardrobe_conf(),
     'avpieces', casino_av_pieces(),
     'minigames', casino_minigames_conf(),
-    'conquete', jsonb_build_object('enabled', coalesce((casino_cq_conf()->>'enabled')::boolean, true)))
+    'conquete', jsonb_build_object('enabled', coalesce((casino_cq_conf()->>'enabled')::boolean, true),
+      'opens_at', (select opens_at from casino_cq_world where id = 1 and not opened and not finished and opens_at > now()),
+      'season', (select case when test then 'test' else season::text end from casino_cq_world where id = 1)))
 $$;
 
 revoke all on function casino_config() from public;

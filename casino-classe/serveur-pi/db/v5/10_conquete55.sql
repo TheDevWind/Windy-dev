@@ -97,7 +97,7 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'cede_max', 5,
     'river_bonus', 15,
     'jetons', '{"port": 300, "laboratoire": 2000, "forteresse": 3000, "missiles": 5000}'::jsonb,
-    'alliance_max', 5,
+    'alliance_max', 3,
     'alliance_cost', 500,
     'rewards', '[5000, 3000, 2000, 1000, 500]'::jsonb,
     'participation', 100,
@@ -947,7 +947,7 @@ begin
                         from casino_cq_tiles t join cq_vis x on x.q = t.q and x.r = t.r where t.units <> '{}'), '{}');
   end if;
   return jsonb_build_object(
-    'now', now(), 'ver', v, 'season', w.season, 'test', w.test, 'radius', w.radius,
+    'now', now(), 'ver', v, 'season', w.season, 'test', w.test, 'opens_at', case when w.opens_at > now() then w.opens_at end, 'radius', w.radius,
     'ends_at', w.ends_at, 'finished', w.finished, 'started_at', w.started_at,
     'results', case when w.finished then (select results from casino_cq_seasons where season = w.season) end,
     'conf', case when coalesce(p_since, 0) = 0 then casino_cq_conf() - 'enabled' end,

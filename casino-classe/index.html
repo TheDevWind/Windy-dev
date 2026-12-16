@@ -1272,6 +1272,16 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .cq-cedes{position:absolute;left:50%;top:104px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:12px;background:rgba(18,32,24,.92);border:1px solid rgba(95,211,141,.5);color:#d8f5e3;font-size:13px;max-width:calc(100% - 24px);z-index:3;flex-wrap:wrap}
 .cq-cedes svg{width:16px;height:16px;flex:none;color:#5fd38d}
 .cq-mm{position:absolute;left:12px;bottom:12px;width:180px;height:180px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.4);z-index:2;background:#123a4c}
+.cq-open{border-color:rgba(214,182,122,.35)}.cq-open b{font-variant-numeric:tabular-nums;color:var(--gold2)}
+.cq-jc .cq-note{display:flex;gap:10px;align-items:flex-start}.cq-jc .cq-note svg{flex:none;margin-top:2px}
+.cq-note.cq-gold svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold)}
+.cq-note.cq-gold{display:flex;flex-wrap:nowrap;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid;border-color:rgba(214,182,122,.3);background:rgba(214,182,122,.07);text-align:left}
+.cq-ann{display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:1240px;width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:14px;border:1px solid rgba(214,182,122,.3);background:rgba(214,182,122,.07);font-size:14px}
+.cq-ann[hidden]{display:none}
+.cq:has(.cq-join:not([hidden])) .cq-mm{display:none}.cq-ann svg{width:18px;height:18px;color:var(--gold);flex:none}.cq-ann span{flex:1;min-width:0}.cq-ann .x{background:none;border:0;color:var(--dim);cursor:pointer;padding:4px;display:flex}
+@media (max-width:760px){.cq-ann{font-size:13px;margin-top:8px;width:calc(100% - 20px)}}
+.cq-srcs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cq-srcs button{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:inherit;font-size:13px;cursor:pointer}
+.cq-srcs button.on{border-color:var(--gold);color:var(--txt);background:rgba(214,182,122,.08)}.cq-srcs button i{font-style:normal;font-size:11.5px;padding:1px 6px;border-radius:6px;background:rgba(95,211,141,.16);color:#8fe3b0}
 .cq-mm canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
 .cq-panel:not([hidden])~.cq-mm,.cq-mm:has(~.cq-panel:not([hidden])){display:none}
 .cq-side h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:0 6px 10px;display:flex;justify-content:space-between}
@@ -1450,6 +1460,7 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
   .cq-rc b{font-size:12.5px}.cq-rc small{display:none}.cq-rc svg{width:14px!important;height:14px!important}
   .cq-mm{width:132px;height:132px;bottom:auto;top:96px;left:8px}
   .cq-cedes{top:auto;bottom:64px}
+  .cq:has(.cq-panel:not([hidden])) .cq-cedes,.cq:has(.cq-modebar:not([hidden])) .cq-view{display:none}
   .cq-tools{align-self:flex-end;position:absolute;right:0;top:44px;flex-direction:column}
   .cq-tb{width:38px;padding:0;justify-content:center}.cq-tb span{display:none}
   .cq-side{left:8px;right:56px;width:auto;top:52px;max-height:calc(100% - 70px)}
@@ -2501,6 +2512,15 @@ const brand = sub => `<a class="brand" href="#caisses"><span class="brand-mark">
 // onglets masqués par l'admin (à la main ou par le calendrier)
 const tabHidden = k => !!(S.conf && S.conf.tabs && S.conf.tabs[k]);
 const navList = () => NAV.filter(([k]) => !tabHidden(k));
+// annonce de l'ouverture d'une saison de conquête, sur toutes les pages sauf la conquête
+function drawCqAnn(r){
+  const el = $('#cqann'); if(!el) return;
+  const c = S.conf && S.conf.conquete, at = c && c.opens_at;
+  if(!at || (r || route()) === 'conquete' || tabHidden('conquete') || ls('casino_cqann') === at || new Date(at) < new Date()){ el.hidden = true; return; }
+  el.hidden = false; el.className = 'cq-ann';
+  el.innerHTML = `${ic('globe')}<span><b>Conquête</b> : ${c.season === 'test' ? 'la saison de test' : 'la saison ' + c.season} ouvre <b>${new Date(at).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</b>, pour tout le monde en même temps. Choisis dès maintenant où poser ton QG.</span><a class="btn brass sm" href="#conquete">Choisir</a><button class="x" title="Masquer">${ic('x')}</button>`;
+  el.querySelector('.x').onclick = () => { ls('casino_cqann', at); el.hidden = true; };
+}
 async function loadConf(){ try{ S.conf = await rpc('casino_config'); avSetPieces(S.conf.avpieces); }catch(e){ S.conf = S.conf || {tabs: {}}; } }
 function tabClosed(main, k){
   const n = NAV.find(x => x[0] === k);
@@ -2525,6 +2545,7 @@ function render(){
         <div class="wallet" title="Tes jetons"><span class="chip"></span><b class="num" data-coins>0</b></div>
         <a class="avlink" href="#profil" title="Mon profil" id="av"></a>
       </header>
+      <div id="cqann" hidden></div>
       <main id="main"></main>
       <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-tk-open>${ic('tag')}Idées et bugs<span class="badge hidden"></span></button><button data-pwa hidden>${ic('download')}Installer l'appli</button><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
       <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${NAV_SHORT[k] || l}</a>`).join('')}</nav></div>`;
@@ -2544,6 +2565,7 @@ function render(){
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
   const main = $('#main'); main.classList.remove('cq-main'); const rk = r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : (r || 'caisses');
   if(tabHidden(rk) || (!NAV.some(x => x[0] === rk) && !['profil'].includes(rk) && tabHidden('caisses'))){ tabClosed(main, tabHidden(rk) ? rk : 'caisses'); window.scrollTo(0, 0); return; }
+  drawCqAnn(r);
   ({caisses: pCases, jeux: pGames, minijeux: pMini, conquete: pConq, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, banque: pBank, profil: pProfile, creer: pCreate}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
@@ -3013,8 +3035,10 @@ function cqHelp(){
       <li><b>Cession.</b> Tu peux donner une de tes cases à un joueur qui a une case juste à côté : il doit accepter.</li>
       <li><b>Quartier général.</b> Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui.</li>
       <li><b>Comptoir de change.</b> C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons.</li>
+      <li><b>Départ.</b> Tu choisis la case de ton QG sur la carte (plaine, forêt ou plage, à 5 cases au moins des autres). Quand l'admin annonce une ouverture, chacun place son QG à l'avance et peut le déplacer ; tout le monde démarre au même moment.</li>
+      <li><b>Envoi groupé.</b> Dans la fenêtre d'envoi, tu peux prendre des troupes sur plusieurs de tes cases. Pour une attaque, elles arrivent toutes ensemble.</li>
       <li><b>Protection.</b> Les nouveaux arrivants sont protégés quelques heures. Attaquer quelqu'un fait perdre sa propre protection.</li>
-      <li><b>Alliances.</b> Fonde une alliance (ou accepte une invitation) avec jusqu'à 5 joueurs. Entre alliés, on ne s'attaque pas : des troupes envoyées chez un allié deviennent des renforts. Quand un allié lance une attaque, tu peux la rejoindre : vos troupes arrivent ensemble.</li>
+      <li><b>Alliances.</b> Fonde une alliance (ou accepte une invitation) avec 3 joueurs au maximum (l'admin peut changer ce nombre). Entre alliés, on ne s'attaque pas : des troupes envoyées chez un allié deviennent des renforts. Quand un allié lance une attaque, tu peux la rejoindre : vos troupes arrivent ensemble.</li>
       <li><b>Bateaux.</b> Le port forme des bateaux. Avec assez de bateaux (un bateau porte 20 soldats, un char en vaut 4), tes troupes au sol traversent la mer, d'une côte à l'autre. Les bateaux rentrent au port après avoir déposé les troupes.</li>
       <li><b>Marine et rivières.</b> Le port forme aussi des navires de guerre : ils bombardent les cases au bord de l'eau (la DCA ne les touche pas), escortent les débarquements (+20 %) et défendent les côtes. Les rivières se naviguent comme la mer, et les bâtiments posés dessus produisent plus.</li>
       <li><b>Spécialités et doctrine.</b> Les soldats sont plus forts en forêt et en montagne, les chars en plaine et sur la plage. Choisis une doctrine (infanterie, blindés, aviation ou marine) pour renforcer ton type d'unité préféré.</li>
@@ -3840,6 +3864,7 @@ function cqStart(root, THREE, first, reload){
     <div class="cq-view"><button class="cq-tb" data-v="fs" title="Plein écran (touche F)">${ic('expand')}<span>Plein écran</span></button><button class="cq-tb" data-v="install" title="Installer le jeu sur cet appareil" hidden>${ic('download')}<span>Installer</span></button><button class="cq-tb" data-v="mm" title="Mini-carte (touche M)">${cqSvg('<path d="M2 4.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 2.5v13M13 4.5v13" stroke="currentColor" stroke-width="1.4"/>', 16)}<span>Carte</span></button><button class="cq-tb" data-v="top" title="Vue du dessus (touche V)">${ic('eye')}<span>Vue du dessus</span></button><button class="cq-tb" data-v="lab" title="Choisir les troupes affichées">${cqSvg(CQ_UNIT_IC.s, 15)}<span id="cqlabm"></span></button></div>
     <div class="cq-alert" id="cqalert" hidden></div>
     <div class="cq-cedes" id="cqcede" hidden></div>
+    <div class="cq-cedes cq-open" id="cqopen" hidden></div>
     <div class="cq-mm" id="cqmm" hidden><canvas></canvas><i class="cq-mmv"></i></div>
     <div class="cq-modebar" id="cqmode" hidden></div>
     <div class="cq-side" id="cqside" hidden></div>
@@ -3916,7 +3941,7 @@ function cqStart(root, THREE, first, reload){
   $h('[data-v=mm]').onclick = () => { mmOn = !mmOn; localStorage.setItem('casino_cq_mm', mmOn ? '1' : '0'); drawMini(); };
   function liveRes(){
     if(!G.me) return null;
-    const hrs = Math.min(48, (Date.now() - G.meAt) / 3600000), o = {};
+    const hrs = opensIn() > 0 ? 0 : Math.min(48, (Date.now() - G.meAt) / 3600000), o = {};
     for(const k in CQ_RES){ const v = +G.me.res[k] || 0; o[k] = v >= G.me.cap ? v : Math.min(G.me.cap, v + (+G.me.rates[k] || 0) * hrs); }
     return o;
   }
@@ -4142,19 +4167,28 @@ function cqStart(root, THREE, first, reload){
       if(t.owner && !warReady(t.owner)) return toast(warOf(t.owner) ? 'La guerre contre ' + (pseudo(t.owner) || '?') + ' n\'a pas encore commencé.' : 'Déclare d\'abord la guerre à ' + (pseudo(t.owner) || '?') + '.', 'err');
       fireMissile(f, t); return;
     }
+    if(G.mode && G.mode.place){
+      if(!t) return;
+      const why = spotWhy(t); if(why) return toast(why, 'err');
+      (async () => { if(await confirmBox(G.me ? 'Déplacer ton QG ici ?' : 'Poser ton QG ici ?', `${CQ_TERRAIN[t.terrain]} (${t.q}, ${t.r}). ${opensIn() > 0 ? 'Tu pourras encore le déplacer jusqu\'à l\'ouverture.' : 'Une fois posé, il ne bouge plus.'}`)) joinAt(t); })();
+      return;
+    }
     if(G.mode && G.mode.from){
       if(!t) return;
       if(t === G.mode.from){ setMode(null); return; }
-      const f = G.mode.from; setMode(null); sendDialog(t, [f]); return;
+      const f = G.mode.from; setMode(null); sendDialog(t, [f, ...sourcesFor(t).filter(x => x !== f)]); return;
     }
     select(t && (t.terrain !== 'eau' || t === G.sel) ? t : null);
     if(t && t.terrain !== 'eau' && S.sound) tone(880, .03, 'sine', .02);
   }
   function setMode(m){
     G.mode = m; const el = $h('#cqmode');
-    if(!m){ el.hidden = true; showRange(null); drawPanel(true); return; }
+    if(!m){ el.hidden = true; showRange(null); drawPanel(true); drawJoin(); drawOpen(); return; }
     const L = [];
-    if(m.missile){
+    if(m.place){
+      el.innerHTML = `<span>${cqSvg(CQ_BIC.qg, 15)} Clique sur une case en bleu clair pour y poser ton QG : plaine, forêt ou plage, à 5 cases au moins des autres joueurs.</span><button class="btn ghost sm" data-x>Annuler</button>`;
+      L.push(...placeList()); select(null);
+    } else if(m.missile){
       const f = m.missile, R = C().buildings.missiles.range;
       el.innerHTML = `<span>${cqSvg(CQ_BIC.missiles, 15)} Choisis la cible du missile (jusqu'à ${R} cases).</span><button class="btn ghost sm" data-x>Annuler</button>`;
       for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > R || t.terrain === 'eau' || friend(t.owner)) continue;
@@ -4167,7 +4201,7 @@ function cqStart(root, THREE, first, reload){
         L.push([t, friend(t.owner) ? '#5fd38d' : t.owner && !warReady(t.owner) ? '#b9a27e' : threat(t) ? '#ff5f57' : '#f1c75b']); }
     }
     el.hidden = false; el.querySelector('[data-x]').onclick = () => setMode(null);
-    showRange(L); $h('#cqpanel').hidden = true;
+    showRange(L); $h('#cqpanel').hidden = true; drawJoin(); drawOpen();
   }
   async function fireMissile(f, t){
     if(!await confirmBox('Tirer un missile ?', `Cible : ${t.b ? C().buildings[t.b].name : CQ_TERRAIN[t.terrain]}${t.owner ? ' de ' + (pseudo(t.owner) || '?') : ''}. 60 % de la garnison sera détruite et le bâtiment abîmé.`)) return;
@@ -4328,6 +4362,11 @@ function cqStart(root, THREE, first, reload){
   function sendDialog(t, srcs){
     if(!srcs.length) return toast('Aucune de tes troupes n\'est à portée.', 'err');
     let f = srcs[0], join = null;
+    const picks = new Map(), okMap = new Map();          // troupes choisies sur chaque case de départ
+    const sumU = x => UKS().reduce((a, k) => a + (x[k] || 0), 0);
+    const etaOf = (s, u) => { const n = sumU(u), nT = nCls(u, ['transport']), walk = n > 0 && nCls(u, ['sol', 'espion']) === n, dd = walk ? travel(s, t) : dist(s, t);
+      return dd * Math.max(...UKS().filter(k => u[k] > 0).map(k => uSpeed(cls(k) === 'sol' && nT > 0 ? TK() : k)), 0) / C().speed / (1 + .08 * tech('logi')); };
+    const picked = () => [...picks].filter(([s, x]) => srcs.includes(s) && sumU(x) > 0);
     const c = C(), m = modal(`<div class="mbox cq-send-m"></div>`), box = m.querySelector('.mbox');
     const draw = () => {
       const d = dist(f, t), water = waterOnPath(f, t), blocked = blockedPath(f, t), own = mine(t), ally = allyOf(t), ship = canShip(f, t), joins = joinable(t);
@@ -4345,10 +4384,10 @@ function cqStart(root, THREE, first, reload){
         else why = !reach(f, t, k) ? (water && !ship ? 'il y a de l\'eau : il faut des bateaux de transport' : far(water ? unitRange(TK()) : u.range) || 'hors de portée') : '';
         const onlyE = !UKS().some(x => cls(x) !== 'espion' && cls(x) !== 'transport' && f.u[x] > 0 && reach(f, t, x));
         const def = why ? 0 : cl === 'transport' ? (water ? Math.min(f.u[k], boatNeed(f.u)) : 0) : cl === 'espion' ? (onlyE && !friend(t.owner) ? Math.min(f.u[k], 3) : 0) : needWar ? 0 : f.u[k];
-        return `<div class="cq-sr ${why ? 'off' : ''}">${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 18)}<b>${esc(u.name)}</b><input type="range" min="0" max="${f.u[k]}" value="${def}" data-k="${k}" ${why ? 'disabled' : ''}><span class="v" data-v="${k}"></span>${why ? `<small>${why}</small>` : ''}</div>`; }).join('');
+        return `<div class="cq-sr ${why ? 'off' : ''}">${cqSvg(CQ_UNIT_IC[k] || CQ_UNIT_IC.s, 18)}<b>${esc(u.name)}</b><input type="range" min="0" max="${f.u[k]}" value="${why ? 0 : picks.has(f) ? Math.min(f.u[k], picks.get(f)[k] || 0) : def}" data-k="${k}" ${why ? 'disabled' : ''}><span class="v" data-v="${k}"></span>${why ? `<small>${why}</small>` : ''}</div>`; }).join('');
       const title = own ? 'Déplacer des troupes' : ally ? 'Envoyer des renforts' : threat(t) || t.b ? (nCls(f.u, ['espion']) ? 'Attaquer ou espionner' : 'Attaquer') : 'Prendre la case';
       box.innerHTML = `<h3>${title}</h3>
-        ${srcs.length > 1 ? `<label class="field"><span>Depuis</span><select class="inp" data-src>${srcs.map((s, i) => `<option value="${i}" ${s === f ? 'selected' : ''}>${s.b ? esc(c.buildings[s.b].name) : CQ_TERRAIN[s.terrain]} (${s.q}, ${s.r}) · ${dist(s, t)} case${dist(s, t) > 1 ? 's' : ''}</option>`).join('')}</select></label>` : ''}
+        ${srcs.length > 1 ? `<div class="cq-srcs">${srcs.map((s, i) => `<button class="${s === f ? 'on' : ''}" data-s="${i}" title="(${s.q}, ${s.r})">${s.b ? esc(c.buildings[s.b].name) : CQ_TERRAIN[s.terrain]} · ${dist(s, t)} case${dist(s, t) > 1 ? 's' : ''}<i ${picks.has(s) && sumU(picks.get(s)) ? '' : 'hidden'}>${picks.has(s) ? sumU(picks.get(s)) : 0}</i></button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:-4px 0 12px">Tu peux prendre des troupes sur plusieurs cases : clique sur une case de départ, règle ses troupes, puis passe à la suivante. Tout part en un seul envoi. <button class="btn ghost sm" data-all style="margin-left:4px">Toutes les cases</button></p>` : ''}
         ${joins.length && !own && !ally ? `<div class="seg cq-seg cq-jn"><button class="${join ? '' : 'on'}" data-j="">Nouvelle attaque</button>${joins.map(x => `<button class="${join && join.id === x.id ? 'on' : ''}" data-j="${x.id}">${ic('users')}Rejoindre ${esc(pseudo(x.p) || '?')}</button>`).join('')}</div>` : ''}
         ${G.me.gen && G.me.gen.q === f.q && G.me.gen.r === f.r && !own ? `<label class="cq-chk"><input type="checkbox" data-gen ${f._gen ? 'checked' : ''}>${cqSvg(CQ_IC.gen, 14)}<span>Le général accompagne les troupes (niveau ${G.me.gen.lvl} : attaque +${G.me.gen.lvl * 4} %)</span></label>` : ''}
         <div class="cq-sto"><span>${f.b ? esc(c.buildings[f.b].name) : CQ_TERRAIN[f.terrain]}</span>${ic('target')}<span>${t.b ? esc(c.buildings[t.b].name) : CQ_TERRAIN[t.terrain]}${t.owner && !own ? ` de <b style="color:${color(t.owner)}">${esc(pseudo(t.owner))}</b>` : ''}</span></div>
@@ -4357,6 +4396,9 @@ function cqStart(root, THREE, first, reload){
         <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-n>Annuler</button><button class="btn brass" data-go ${shielded ? 'disabled' : ''}>${join ? 'Rejoindre l\'attaque' : 'Envoyer'}</button></div>`;
       const pred = () => {
         const u = {}; box.querySelectorAll('[data-k]').forEach(i => { u[i.dataset.k] = +i.value; box.querySelector(`[data-v=${i.dataset.k}]`).textContent = i.value; });
+        picks.set(f, {...u});
+        { const b = box.querySelector(`[data-s="${srcs.indexOf(f)}"] i`); if(b){ b.textContent = sumU(u); b.hidden = !sumU(u); } }
+        const all = {}; picked().forEach(([, x]) => UKS().forEach(k => { all[k] = (all[k] || 0) + (x[k] || 0); })); const many = picked().length > 1;
         const n = UKS().reduce((a, k) => a + (u[k] || 0), 0), gr = nCls(u, ['sol']), cap = nCls(u, ['sol', 'helico']), nE = nCls(u, ['espion']), nT = nCls(u, ['transport']), gen = !!(box.querySelector('[data-gen]') && box.querySelector('[data-gen]').checked);
         f._gen = gen;
         const walk = n > 0 && nCls(u, ['sol', 'espion']) === n, dd = walk ? travel(f, t) : d;
@@ -4372,7 +4414,7 @@ function cqStart(root, THREE, first, reload){
         if(!bad && water && gr) p += ` · ${cqSvg(CQ_UNIT_IC.b, 14)} Traversée en bateau`;
         else if(n && ally) p += ` · Les troupes rejoindront la garnison de <b>${esc(pseudo(t.owner))}</b>${nT ? ', les bateaux reviendront' : ''}.`;
         else if(n && !bad && !own && !nE && (threat(t) || t.b)){
-          const lead = join ? join.u : {}, tot = {}; UKS().forEach(k => { tot[k] = (u[k] || 0) + (lead[k] || 0); });
+          const lead = join ? join.u : {}, tot = {}; UKS().forEach(k => { tot[k] = (all[k] || 0) + (lead[k] || 0); });
           const air = !nCls(tot, ['sol', 'helico']), a = attackOf(tot, gen, t.terrain), df = hidden(t) ? null : defense(t);
           if(join){ const left = (new Date(join.a).getTime() - now()) / 1000;
             p = eta > left ? `${ic('clock')}<span class="cq-bad">Trop tard</span> : tes troupes mettraient ${cqDur(eta)}, l'attaque arrive dans ${cqDur(left)}.` : `${ic('users')}Vos troupes arriveront ensemble dans <b>${cqDur(left)}</b>`;
@@ -4386,19 +4428,43 @@ function cqStart(root, THREE, first, reload){
           if(nT) p += `<br><small>Les bateaux déposent les troupes puis rentrent au port.</small>`;
           if(G.me.shield && new Date(G.me.shield).getTime() > now() && t.owner) p += `<br><small>Attaquer un joueur te fait perdre ta protection.</small>`;
         }
-        box.querySelector('[data-pred]').innerHTML = p; box.querySelector('[data-go]').disabled = bad;
+        okMap.set(f, n ? !bad : true);
+        if(!n && picked().length){ bad = false; p = 'Aucune troupe choisie sur cette case.'; }
+        if(many){ const wait = Math.max(...picked().map(([s2, x]) => etaOf(s2, x))), grp = !own && !ally && !join;
+          p += `<br><small>${ic('users')}Depuis <b>${picked().length} cases</b> (${fmt(sumU(all))} unités) : ${grp ? `attaque groupée, arrivée ensemble dans <b>${cqDur(wait)}</b>` : `les groupes partent en même temps, le dernier arrive dans <b>${cqDur(wait)}</b>`}.</small>`;
+          const ko = picked().filter(([s2]) => okMap.get(s2) === false);
+          if(ko.length){ bad = true; p += `<br><small class="cq-bad">Le choix sur ${ko.length > 1 ? ko.length + ' autres cases' : 'une autre case'} n'est pas possible : reviens-y pour le corriger.</small>`; } }
+        box.querySelector('[data-pred]').innerHTML = p; box.querySelector('[data-go]').disabled = bad || !picked().length;
         return u;
       };
       box.querySelectorAll('[data-k]').forEach(i => i.oninput = pred); if(box.querySelector('[data-gen]')) box.querySelector('[data-gen]').onchange = pred; pred();
       box.querySelectorAll('[data-at]').forEach(b => { b.textContent = cqDur((new Date(b.dataset.at).getTime() - now()) / 1000); });
-      if(box.querySelector('[data-src]')) box.querySelector('[data-src]').onchange = e => { f = srcs[+e.target.value]; draw(); };
+      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { pred(); f = srcs[+b.dataset.s]; draw(); });
+      if(box.querySelector('[data-all]')) box.querySelector('[data-all]').onclick = () => { pred(); const f0 = f; for(const x of srcs) if(!picks.has(x)){ f = x; draw(); } f = f0; draw(); };
       box.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { join = b.dataset.j ? joins.find(x => x.id === +b.dataset.j) : null; draw(); });
       box.querySelector('[data-n]').onclick = closeModal;
       box.querySelector('[data-go]').onclick = async () => {
-        const u = pred(); Object.keys(u).forEach(k => { if(!u[k]) delete u[k]; });
-        try{ await rpc('casino_cq_send', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_units: u, p_join: join ? join.id : null, p_gen: !!f._gen}); closeModal(); f._gen = false;
-          toast(nCls(u, ['espion']) && !friend(t.owner) ? 'Éclaireurs en route' : own ? 'Troupes en route' : ally ? 'Renforts en route' : join ? 'Tu as rejoint l\'attaque' : 'Attaque lancée'); if(S.sound){ tone(330, .08, 'square', .03); tone(440, .1, 'square', .03, .08); } await refresh(); }
-        catch(e){ toast(e.message, 'err'); }
+        pred();
+        // les plus lents partent d'abord : les autres groupes rejoignent leur attaque et arrivent avec eux
+        const L = picked().map(([s2, x]) => { const u = {}; UKS().forEach(k => { if(x[k] > 0) u[k] = x[k]; }); return {s: s2, u, eta: etaOf(s2, u)}; }).sort((a, b) => b.eta - a.eta);
+        const grp = L.length > 1 && !own && !ally && !nCls(L.reduce((a, x) => { UKS().forEach(k => { a[k] = (a[k] || 0) + (x.u[k] || 0); }); return a; }, {}), ['espion']);
+        let lead = join ? join.id : null, okN = 0; const errs = [];
+        box.querySelector('[data-go]').disabled = true;
+        for(const x of L){
+          const a = {p_token: S.token, p_fq: x.s.q, p_fr: x.s.r, p_tq: t.q, p_tr: t.r, p_units: x.u, p_join: lead, p_gen: !!x.s._gen};
+          try{ const r = await rpc('casino_cq_send', a); okN++; if(grp && !lead) lead = r.id; }
+          catch(e){
+            if(lead && !join && /Trop tard/.test(e.message)){ try{ await rpc('casino_cq_send', {...a, p_join: null}); okN++; continue; }catch(e2){ errs.push(e2.message); continue; } }
+            errs.push(e.message);
+          }
+        }
+        srcs.forEach(x => { x._gen = false; });
+        if(okN){ closeModal(); const u = L[0].u;
+          toast((nCls(u, ['espion']) && !friend(t.owner) ? 'Éclaireurs en route' : own ? 'Troupes en route' : ally ? 'Renforts en route' : join ? 'Tu as rejoint l\'attaque' : 'Attaque lancée') + (L.length > 1 ? ` depuis ${okN} case${okN > 1 ? 's' : ''}` : ''));
+          if(S.sound){ tone(330, .08, 'square', .03); tone(440, .1, 'square', .03, .08); } }
+        else box.querySelector('[data-go]').disabled = false;
+        if(errs.length) toast(errs[0] + (errs.length > 1 ? ` (+${errs.length - 1})` : ''), 'err');
+        if(okN) await refresh();
       };
     };
     draw();
@@ -4447,18 +4513,53 @@ function cqStart(root, THREE, first, reload){
       <p class="muted">La carte reste visible. L'admin lancera bientôt la prochaine saison.</p><button class="btn ghost" data-x>Voir la carte</button></div>`;
     el.querySelector('[data-x]').onclick = () => { el.hidden = true; el.dataset.closed = 1; };
   }
+  const opensIn = () => G.opens ? new Date(G.opens).getTime() - now() : 0;
+  const whenTxt = d => new Date(d).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
+  // cases où un QG peut se poser (mêmes règles que casino_cq_spot côté serveur)
+  function spotWhy(t){
+    if(!t || !['plaine', 'foret', 'sable'].includes(t.terrain)) return 'Un QG se pose sur une plaine, une forêt ou une plage.';
+    if((t.owner && !mine(t)) || t.b || t.tr || (!t.owner && hasU(t))) return 'Cette case est déjà occupée.';
+    for(const x of G.list){ if(Math.abs(x.q - t.q) > 4 || Math.abs(x.r - t.r) > 4) continue; const d = dist(x, t);
+      if(x.owner && !mine(x) && d <= 4) return 'Trop près d\'un autre joueur : il faut au moins 5 cases d\'écart.';
+      if(x.b === 'camp' && d <= 2) return 'Trop près d\'un camp de pillards.'; }
+    if(neigh(t).filter(x => x.terrain !== 'eau' && x.terrain !== 'sommet').length < 4) return 'Pas assez de terre autour : il faut au moins 4 cases voisines praticables.';
+    return '';
+  }
+  function placeList(){
+    const bad = new Set(), L = [];
+    for(const x of G.list){ const R = x.owner && !mine(x) ? 4 : x.b === 'camp' ? 2 : 0; if(!R) continue;
+      for(let dq = -R; dq <= R; dq++) for(let dr = Math.max(-R, -dq - R); dr <= Math.min(R, -dq + R); dr++) bad.add(key(x.q + dq, x.r + dr)); }
+    for(const t of G.list){ if(bad.has(key(t.q, t.r)) || !['plaine', 'foret', 'sable'].includes(t.terrain) || (t.owner && !mine(t)) || t.b || t.tr || (!t.owner && hasU(t))) continue;
+      if(neigh(t).filter(x => x.terrain !== 'eau' && x.terrain !== 'sommet').length < 4) continue;
+      L.push([t, '#7fe3ff']); }
+    return L;
+  }
+  async function joinAt(t){
+    try{ const a = {p_token: S.token}; if(t){ a.p_q = t.q; a.p_r = t.r; }
+      const moving = !!G.me, r = await rpc('casino_cq_join', a); if(G.mode) setMode(null); if(S.sound) sfx.big();
+      toast(moving ? 'QG déplacé' : opensIn() > 0 ? 'Ton QG est placé. Tu peux le déplacer jusqu\'à l\'ouverture.' : 'Bienvenue sur l\'Archipel');
+      await refresh(); const h = G.tiles.get(key(r.q, r.r)); if(h){ flyTo(h, 8); select(h); } }
+    catch(e){ toast(e.message, 'err'); }
+  }
   function drawJoin(){
     const el = $h('#cqjoin');
-    if(G.me || G.finished){ el.hidden = true; return; }
+    if(G.me || G.finished || (G.mode && G.mode.place)){ el.hidden = true; return; }
     el.hidden = false;
-    el.innerHTML = `<div class="cq-jc"><div class="eyebrow">Saison ${G.season}</div><h2>Débarque sur l'<em>Archipel</em></h2>
-      <p>${Object.keys(G.players).length ? `${Object.keys(G.players).length} joueur${Object.keys(G.players).length > 1 ? 's sont' : ' est'} déjà sur la carte.` : 'Personne n\'est encore arrivé : à toi d\'ouvrir la partie.'}</p>
-      <ul><li>${cqSvg(CQ_BIC.qg, 16)}Un quartier général et 12 soldats</li><li>${cqResIc('or', 16)}300 or, 100 acier et 50 pétrole pour commencer</li><li>${ic('shield')}${C().shield_hours} h de protection contre les attaques</li></ul>
-      <button class="btn brass" data-join>Débarquer</button></div>`;
-    el.querySelector('[data-join]').onclick = async () => {
-      try{ const r = await rpc('casino_cq_join', {p_token: S.token}); if(S.sound) sfx.big(); await refresh(); const h = G.tiles.get(key(r.q, r.r)); if(h){ flyTo(h, 8); select(h); } }
-      catch(e){ toast(e.message, 'err'); }
-    };
+    const n = Object.keys(G.players).length, pre = opensIn() > 0;
+    el.innerHTML = `<div class="cq-jc"><div class="eyebrow">${G.test ? 'Saison de test' : 'Saison ' + G.season}</div><h2>Débarque sur l'<em>Archipel</em></h2>
+      ${pre ? `<p class="cq-note cq-gold">${ic('clock')}<span>La partie commence <b>${whenTxt(G.opens)}</b>, pour tout le monde en même temps. D'ici là, choisis où poser ton QG : tu pourras le déplacer jusqu'à l'ouverture.</span></p>` : ''}
+      <p>${n ? `${n} joueur${n > 1 ? 's ont' : ' a'} déjà choisi ${n > 1 ? 'leur' : 'son'} point de départ.` : 'Personne n\'est encore arrivé : à toi d\'ouvrir la partie.'}</p>
+      <ul><li>${cqSvg(CQ_BIC.qg, 16)}Un quartier général et 12 soldats, là où tu veux</li><li>${cqResIc('or', 16)}300 or, 100 acier et 50 pétrole pour commencer</li><li>${ic('shield')}${C().shield_hours} h de protection${pre ? ' à partir de l\'ouverture' : ''}</li></ul>
+      <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn brass" data-pick>${ic('target')}Choisir mon emplacement</button><button class="btn ghost" data-join>Au hasard</button></div></div>`;
+    el.querySelector('[data-pick]').onclick = () => setMode({place: true});
+    el.querySelector('[data-join]').onclick = () => joinAt(null);
+  }
+  function drawOpen(){
+    const el = $h('#cqopen');
+    if(opensIn() <= 0 || G.finished || !G.me || (G.mode && G.mode.place)){ el.hidden = true; el._sig = ''; return; }
+    const sig = G.opens + '|' + !!G.me + '|' + !!(G.mode && G.mode.place); if(el._sig === sig) return; el._sig = sig; el.hidden = false;
+    el.innerHTML = `${ic('clock')}<span>Ouverture dans <b data-at="${G.opens}"></b>${G.me ? ' · ton QG peut encore bouger' : ''}</span>${G.me && !(G.mode && G.mode.place) ? '<button class="btn ghost sm" data-mv>Déplacer mon QG</button>' : ''}`;
+    if(el.querySelector('[data-mv]')) el.querySelector('[data-mv]').onclick = () => setMode({place: true});
   }
   function drawQueue(){
     const el = $h('#cqqueue');
@@ -4498,7 +4599,7 @@ function cqStart(root, THREE, first, reload){
     G.players = s.players || {};
     const colorsChanged = oldColors !== JSON.stringify(Object.entries(G.players).map(([k, p]) => k + p.color));
     G.me = s.me; G.meAt = Date.now(); G.moves = s.moves || []; G.train = s.train || [];
-    G.alliances = s.alliances || {}; G.test = !!s.test; G.ends = s.ends_at; G.results = s.results; G.chat = s.chat || []; G.offers = s.offers || []; G.wonder = s.wonder || [];
+    G.alliances = s.alliances || {}; G.opens = s.opens_at || null; G.test = !!s.test; G.ends = s.ends_at; G.results = s.results; G.chat = s.chat || []; G.offers = s.offers || []; G.wonder = s.wonder || [];
     G.gchat = s.gchat || []; G.wars = s.wars || []; G.cedes = s.cedes || [];
     if(s.conf && Array.isArray(s.conf.order)) CQ_UK = s.conf.order.filter(k => s.conf.units[k]);
     if(s.finished && !G.finished && G.mode) setMode(null);
@@ -4558,7 +4659,7 @@ function cqStart(root, THREE, first, reload){
     }
     G.firstEv = false; G.events = evs;
     if(G.sel) G.sel = G.tiles.get(G.sel.k) || null;
-    drawRes(); drawJoin(); drawEnd(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide(); tickTimers();
+    drawRes(); drawJoin(); drawOpen(); drawEnd(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide(); tickTimers();
     $h('[data-dot=al]').hidden = !(G.me && G.me.invites && G.me.invites.length);
     const unread = (L, k, c) => { const m = L.length ? L[L.length - 1] : null; return !!(m && !(side === 'chat' && chan() === c) && m.p !== (G.me && G.me.id) && m.id > +(localStorage.getItem(k) || 0)); };
     $h('[data-dot=chat]').hidden = !(G.me && (unread(G.chat, 'casino_cq_chat', 'al') || unread(G.gchat, 'casino_cq_gchat', 'gen')));
@@ -4674,16 +4775,20 @@ async function aConq(av){
   const num = (k, v, l, min, max, step = 1) => `<label class="field"><span>${l}</span><input class="inp" type="number" min="${min}" max="${max}" step="${step}" data-c="${k}" value="${v}"></label>`;
   av.innerHTML = `<h2 style="font-size:26px;margin-bottom:6px">Conquête : l'Archipel</h2><p class="muted" style="margin-bottom:18px">Une carte partagée par toute la classe. Les joueurs construisent des usines qui produisent même hors connexion, forment des armées et s'attaquent en direct. Le comptoir de change transforme les ressources en jetons.</p>
     <div class="bankgrid"><div class="panel"><h3>Monde</h3>
-        ${W ? `<p style="margin-bottom:14px">${W.test ? '<b>Saison de test</b>' : `Saison <b>${W.season}</b>`} · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">Lancée le ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
+        ${W ? `<p style="margin-bottom:14px">${W.test ? '<b>Saison de test</b>' : `Saison <b>${W.season}</b>`} · rayon ${W.radius} · <b>${I.players}</b> joueur${I.players > 1 ? 's' : ''} · ${I.land} cases de terre<br><span class="muted">${W.opened === false ? 'Ouverture le' : 'Lancée le'} ${new Date(W.started_at).toLocaleString('fr-FR')}</span></p>` : '<p class="muted" style="margin-bottom:14px">Aucun monde pour l\'instant : crée-le pour ouvrir le jeu.</p>'}
         <label class="field"><span>Taille du monde (rayon, de 8 à 150)</span><input class="inp" type="number" min="8" max="150" id="cqrad" value="${W ? Math.max(W.radius, 28) : 28}"></label>
         <p class="muted" style="font-size:13px;margin-bottom:14px">Repère : 30 à 40 pour une classe, 60 à 80 pour une très grande carte, 150 pour une carte immense (68 000 cases : plus longue à charger sur les vieux téléphones).</p>
-        <label class="field"><span>Fin de la saison (facultatif : sinon dans ${C.season_days || 14} jours, ou jamais pour une saison de test)</span><input class="inp" type="datetime-local" id="cqend"></label>
+        <label class="field"><span>Ouverture (facultatif : sinon tout de suite)</span><input class="inp" type="datetime-local" id="cqopen"></label>
+        <p class="muted" style="font-size:13px;margin:-6px 0 14px">Avec une date d'ouverture, la saison est annoncée sur tout le site. Chacun choisit où poser son QG (et peut le déplacer), puis tout le monde démarre en même temps : production et protection partent de l'ouverture.</p>
+        <label class="field"><span>Fin de la saison (facultatif : sinon ${C.season_days || 14} jours après l'ouverture, ou jamais pour une saison de test)</span><input class="inp" type="datetime-local" id="cqend"></label>
         <label class="toggle" style="margin-bottom:6px"><input type="checkbox" id="cqtest">Saison de test</label>
         <p class="muted" style="font-size:13px;margin-bottom:14px">Pour essayer la carte ou les règles : aucune récompense, rien dans l'historique, et la prochaine vraie saison garde son numéro.</p>
         <button class="btn ${W ? 'redc' : 'brass'}" id="cqnew">${W ? 'Lancer une nouvelle saison' : 'Créer le monde'}</button>
         ${W ? '<p class="muted" style="font-size:13px;margin-top:10px">Une nouvelle saison efface la carte, les bâtiments, les troupes, les alliances et les ressources de tout le monde. Si la saison en cours n\'est pas terminée, elle se termine d\'abord : classement et récompenses. Les jetons déjà gagnés restent.</p>' : ''}</div>
       ${W ? `<div class="panel"><h3>${W.test ? 'Saison de test' : 'Saison ' + W.season} ${W.finished ? '<span class="cq-tag">terminée</span>' : ''}${W.test ? ' <span class="tagl gold">test</span>' : ''}</h3>
         <p class="muted" style="font-size:13px;margin-bottom:12px">${W.test ? 'Elle ne compte pas : pas de récompenses, pas d\'historique.' : 'Vraie saison : classement et récompenses à la fin.'} <button class="btn ghost sm" id="cqtoggle" style="margin-left:6px">${W.test ? 'En faire une vraie saison' : 'Passer en saison de test'}</button></p>
+        ${!W.opened && !W.finished && W.opens_at ? `<div class="cq-note cq-gold" style="margin-bottom:12px">${ic('clock')}<span>Phase de placement : ouverture le <b>${new Date(W.opens_at).toLocaleString('fr-FR')}</b>. Les joueurs posent leur QG, rien d'autre n'est possible avant.</span></div>
+        <div class="frow" style="align-items:end"><label class="field"><span>Changer l'ouverture</span><input class="inp" type="datetime-local" id="cqopdate"></label><button class="btn ghost" id="cqopgo" style="margin-bottom:14px">Enregistrer</button><button class="btn brass" id="cqopnow" style="margin-bottom:14px">Ouvrir maintenant</button></div>` : ''}
         ${W.finished ? `<p class="muted" style="margin-bottom:12px">${W.test ? 'Cette saison de test est finie.' : 'Les récompenses ont été versées.'} Tu peux la rouvrir telle quelle (même carte, mêmes joueurs) ou lancer une nouvelle saison.</p>
         <div class="frow" style="align-items:end"><label class="field"><span>Nouvelle date de fin (vide : pas de fin)</span><input class="inp" type="datetime-local" id="cqreend"></label><button class="btn brass" id="cqreopen" style="margin-bottom:14px">Rouvrir la saison</button></div>` : `<p style="margin-bottom:12px">${W.ends_at ? `Fin prévue le <b>${new Date(W.ends_at).toLocaleString('fr-FR')}</b>` : 'Pas de date de fin : la saison dure jusqu\'à ce que tu la termines.'}</p>
         <div class="frow" style="align-items:end"><label class="field"><span>Changer la date de fin</span><input class="inp" type="datetime-local" id="cqdate"></label><button class="btn ghost" id="cqdatego" style="margin-bottom:14px">Enregistrer</button></div>
@@ -4724,8 +4829,9 @@ async function aConq(av){
     const r = Math.round(+$('#cqrad', av).value || 28), test = $('#cqtest', av).checked;
     if(r < 8 || r > 150) return toast('Le rayon doit être entre 8 et 150.', 'err');
     if(W && !confirm(test ? 'Tout effacer et lancer une saison de test ?' : 'Tout effacer et lancer une nouvelle saison ?')) return;
-    const e = $('#cqend', av).value;
-    try{ await adminRpc('casino_admin_cq_new', {p_radius: r, p_ends_at: e ? new Date(e).toISOString() : null, p_test: test}); toast(test ? 'Saison de test lancée' : W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+    const e = $('#cqend', av).value, o = $('#cqopen', av).value;
+    if(o && new Date(o) <= new Date()) return toast('La date d\'ouverture doit être dans le futur.', 'err');
+    try{ await adminRpc('casino_admin_cq_new', {p_radius: r, p_ends_at: e ? new Date(e).toISOString() : null, p_test: test, p_opens_at: o ? new Date(o).toISOString() : null}); toast(test ? 'Saison de test lancée' : W ? 'Nouvelle saison lancée' : 'Monde créé'); aConq(av); }catch(e){ toast(e.message, 'err'); }
   };
   $('#cqtoggle', av) && ($('#cqtoggle', av).onclick = async () => {
     try{ await adminRpc('casino_admin_cq_season', {p_action: W.test ? 'real' : 'test'}); toast(W.test ? 'C\'est maintenant une vraie saison' : 'C\'est maintenant une saison de test'); aConq(av); }catch(e){ toast(e.message, 'err'); }
@@ -4733,6 +4839,14 @@ async function aConq(av){
   if($('#cqreopen', av)) $('#cqreopen', av).onclick = async () => {
     const e = $('#cqreend', av).value;
     try{ await adminRpc('casino_admin_cq_season', {p_action: 'reopen', p_ends_at: e ? new Date(e).toISOString() : null}); toast('Saison rouverte'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  };
+  if($('#cqopgo', av)) $('#cqopgo', av).onclick = async () => {
+    const e = $('#cqopdate', av).value; if(!e) return toast('Choisis une date.', 'err');
+    try{ await adminRpc('casino_admin_cq_season', {p_action: 'opens', p_ends_at: new Date(e).toISOString()}); toast('Date d\'ouverture enregistrée'); aConq(av); }catch(e){ toast(e.message, 'err'); }
+  };
+  if($('#cqopnow', av)) $('#cqopnow', av).onclick = async () => {
+    if(!confirm('Ouvrir la saison maintenant ? Tout le monde démarre tout de suite.')) return;
+    try{ await adminRpc('casino_admin_cq_season', {p_action: 'open_now'}); toast('La saison est ouverte'); aConq(av); }catch(e){ toast(e.message, 'err'); }
   };
   if($('#cqendnow', av)) $('#cqendnow', av).onclick = async () => {
     if(!confirm(W.test ? 'Terminer la saison de test maintenant ? (aucune récompense)' : 'Terminer la saison maintenant ? Le classement est figé et les récompenses sont versées.')) return;
@@ -5812,6 +5926,11 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.6', date: '2026-12-16', title: 'Départ groupé et attaques combinées', items: [
+    ['target', 'Ton QG où tu veux', 'Au début d\'une saison, tu choisis toi-même ta case de départ sur la carte (plaine, forêt ou plage, à 5 cases au moins des autres). Le bouton « Au hasard » existe toujours.'],
+    ['clock', 'Tout le monde part en même temps', 'L\'ouverture de chaque saison est annoncée à l\'avance sur tout le site. Jusque-là, chacun place son QG et peut le déplacer ; la production et la protection démarrent pour tous à l\'ouverture.'],
+    ['users', 'Troupes de plusieurs cases', 'Dans la fenêtre d\'envoi, prends des troupes sur plusieurs de tes cases à la fois. Pour une attaque, elles arrivent ensemble, au rythme des plus lentes.'],
+    ['shield', 'Alliances de 3', 'Une alliance compte maintenant 3 joueurs au maximum, pour garder des parties équilibrées.']]},
   {v: '5.5', date: '2026-12-16', title: 'Guerre, routes et nouvelles armées', items: [
     ['target', 'Douze types d\'unités', 'Chars légers, moyens et lourds ; hélicoptères (ils prennent les cases et survolent tout), bombardiers et chasseurs (ils protègent les cases autour d\'eux contre les raids) ; bateaux de transport, destroyers, sous-marins invisibles et porte-avions (+4 cases de portée à tes avions). Certains demandent un bâtiment de niveau 2 ou 3.'],
     ['bolt', 'Déclarer la guerre', 'Pour attaquer un joueur, il faut d\'abord lui déclarer la guerre (depuis sa case ou le classement) : les combats commencent 12 h après. La paix se signe quand les deux la proposent. Les bandits, eux, s\'attaquent librement… et défendent beaucoup moins fort qu\'avant.'],
@@ -7443,7 +7562,7 @@ function aSettings(av){
   document.addEventListener('visibilitychange', ping);
   setInterval(async () => {
     if(!S.token || document.hidden || S.busy || route() === 'admin') return;
-    try{ const h0 = JSON.stringify(S.conf && S.conf.tabs); await Promise.all([loadMe(), loadConf()]); if(JSON.stringify(S.conf.tabs) !== h0) render(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
+    try{ const h0 = JSON.stringify(S.conf && S.conf.tabs); await Promise.all([loadMe(), loadConf()]); if(JSON.stringify(S.conf.tabs) !== h0) render(); else drawCqAnn(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
   }, 45000);
 })();
 </script>
