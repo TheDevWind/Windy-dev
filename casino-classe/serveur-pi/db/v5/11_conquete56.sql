@@ -31,7 +31,7 @@ begin
   return me;
 end $$;
 
--- avant l'ouverture : seuls la carte, le placement du QG, le chat et les alliances sont permis
+-- avant l'ouverture : seuls la carte, le placement du QG et le chat sont permis (les alliances aussi, mais fonder coûte de l'or)
 create or replace function casino_cq_need(p_token text, p_act boolean default true) returns casino_players language plpgsql security definer set search_path to 'public' as $$
 declare pl casino_players := casino_player(p_token); w casino_cq_world; ctx text;
 begin
@@ -49,7 +49,7 @@ begin
   if p_act and not w.opened then
     get diagnostics ctx = pg_context;
     if ctx !~ 'casino_cq_(alliance|join)\(' then
-      raise exception 'La partie commence le % : en attendant, tu peux seulement placer ton QG, discuter et former ton alliance',
+      raise exception 'La partie commence le % : en attendant, tu peux seulement placer ton QG et discuter',
         to_char(w.opens_at at time zone 'Europe/Paris', 'DD/MM à HH24"h"MI'); end if;
   end if;
   return pl;
