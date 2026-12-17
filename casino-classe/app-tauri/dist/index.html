@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino de la classe</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0b;color:#eeece6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font:400 34px Georgia,serif;margin:0 0 6px}
+  h1 i{color:#d6b67a}
+  p{color:#9b9890;margin:0 0 22px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#d6b67a;margin:0 auto 18px;animation:p 1s ease-in-out infinite alternate}
+  @keyframes p{to{opacity:.2}}
+  button{font:600 15px system-ui,sans-serif;background:#d6b67a;color:#0a0a0b;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Casino <i>de la classe</i></h1>
+    <div id="wait"><div class="dot"></div><p>Connexion au casino…</p></div>
+    <div id="off" hidden>
+      <p>Impossible de joindre le casino.<br>Vérifie ta connexion internet.</p>
+      <button id="retry">Réessayer</button>
+    </div>
+  </div>
+</main>
+<script>
+  // l'adresse vient de l'appli (CASINO_URL à la compilation)
+  const url = window.CASINO_URL;
+  async function go(){
+    wait.hidden = false; off.hidden = true;
+    try {
+      await fetch(url, {mode: 'no-cors', cache: 'no-store'});
+      location.replace(url);
+    } catch(e) {
+      wait.hidden = true; off.hidden = false;
+    }
+  }
+  retry.onclick = go;
+  go();
+</script>
+</body>
+</html>

@@ -1497,6 +1497,18 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 // dernières erreurs JavaScript, jointes aux tickets de bug
 const JSERR = [];
 // appli installable : Android et PC proposent « Installer », l'iPhone passe par « Partager → Sur l'écran d'accueil »
+// appli native (Tauri) : notifications du système quand la fenêtre est en arrière-plan
+const NATIVE = (() => {
+  const n = window.__TAURI__ && window.__TAURI__.notification;
+  let ok = null;
+  const allowed = async () => { if(!n) return false; if(ok === null){ try{ ok = await n.isPermissionGranted(); }catch(e){ ok = false; } } return ok; };
+  return {
+    on: !!window.__TAURI__,
+    // à appeler pendant que le joueur regarde : Android affiche alors la demande d'autorisation
+    async ask(){ if(n && !await allowed()){ try{ ok = await n.requestPermission() === 'granted'; }catch(e){} } },
+    async notify(title, body){ if(document.hidden && await allowed()) try{ n.sendNotification({title, body}); }catch(e){} }
+  };
+})();
 const PWA = (() => {
   let ev = null;
   const standalone = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
@@ -1505,7 +1517,7 @@ const PWA = (() => {
   addEventListener('appinstalled', () => { ev = null; dispatchEvent(new Event('pwa-change')); if(typeof toast === 'function') toast('Le jeu est installé : tu le retrouves avec tes applis.'); });
   if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   return {
-    can: () => !standalone() && (!!ev || ios()),
+    can: () => !NATIVE.on && !standalone() && (!!ev || ios()),
     async install(){
       if(ev){ ev.prompt(); try{ await ev.userChoice; }catch(e){} ev = null; dispatchEvent(new Event('pwa-change')); return; }
       if(ios()) modal(`<div class="mbox"><h3>Installer le jeu sur l'iPhone</h3><ol class="muted" style="margin:8px 0 18px 18px;display:grid;gap:8px"><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol><p class="muted" style="margin-bottom:16px">Le casino s'ouvrira alors en plein écran, comme une appli.</p><div class="row" style="justify-content:flex-end"><button class="btn brass" onclick="closeModal()">Compris</button></div></div>`);
@@ -3071,6 +3083,7 @@ function cqHelp(){
 }
 
 function cqStart(root, THREE, first, reload){
+  NATIVE.ask();
   const SQ3 = Math.sqrt(3), key = (q, r) => q + ',' + r;
   const G = {chat: [], gchat: [], wars: [], cedes: [], chan: null, own: [], uset: new Set(), V: new Set(), wonderT: null, offers: [], wonder: [], fog: false, conf: first.conf, ver: 0, season: first.season, started: first.started_at, test: !!first.test, radius: first.radius, tiles: new Map(), list: [], players: {}, alliances: {}, me: null, meAt: 0, ends: null, finished: false, results: null,
     moves: [], train: [], events: [], seenEv: new Set(), firstEv: true, off: 0, sel: null, hover: null, mode: null, alarm: new Set(), panelKey: ''};
@@ -4783,7 +4796,7 @@ function cqStart(root, THREE, first, reload){
       if(t && ['capture', 'defense', 'pillage', 'raid', 'pillards', 'camp'].includes(e.k)) boom(t, e.k !== 'raid');
       if(e.me && ['tresor', 'chantier', 'recherche'].includes(e.k) && S.sound) sfx.coin();
       if(t && e.k === 'missile' && e.f){ const f = G.tiles.get(key(...e.f)); if(f) launch(f, t); else boom(t, true); }
-      if(e.me) toast(e.txt);
+      if(e.me){ toast(e.txt); NATIVE.notify('Conquête', e.txt); }
       if(side !== 'log') $h('[data-t=log] .cq-dot').hidden = false;
     }
     G.firstEv = false; G.events = evs;
