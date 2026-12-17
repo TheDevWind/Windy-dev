@@ -1423,6 +1423,11 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .cq-atag{font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--mute)}
 .cq-sc{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.cq-sc b{font-variant-numeric:tabular-nums}.cq-sc small{font-size:11px}
 .cq-side .cq-note{padding:10px 6px 0;margin:0;display:block}
+.cq-acts.cq-pact{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.cq-acts.cq-pact .btn{flex:1 1 auto;justify-content:center}.cq-acts.cq-pact .btn small{opacity:.7;margin-left:2px}
+.cq-side.cq-rank{overflow-y:auto;overscroll-behavior:contain}.cq-side.cq-rank>.cq-list{flex:none;min-height:0;overflow:visible;max-height:none}
+.cq-pts{margin:10px 6px 0;border-top:1px solid var(--line);padding-top:8px}.cq-pts summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text);padding:6px 0}.cq-pts summary::-webkit-details-marker{display:none}.cq-pts summary svg{width:15px;height:15px;color:var(--gold)}
+.cq-ptab{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13px;color:var(--mute);padding:4px 0}.cq-ptab b{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+.cq-mypts{margin:10px 6px 0;padding:10px 12px;border-radius:12px;background:rgba(214,182,122,.07);border:1px solid rgba(214,182,122,.18);display:grid;gap:4px}.cq-mypts>b{font-size:14px}.cq-mypts small{color:var(--mute);font-size:12.5px;line-height:1.5}.cq-mypts small b{color:var(--text);font-weight:500}
 .cq-side .cq-bh{padding:0 6px;margin-top:8px}
 .cq-inv{display:flex;align-items:center;gap:6px;padding:6px;flex-wrap:wrap}.cq-inv>span{flex:1;min-width:120px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.cq-inv small{width:100%;color:var(--dim)}
 .cq-alf{display:grid;grid-template-columns:1fr 86px;gap:8px;padding:0 6px}.cq-alf .field{margin-bottom:8px}
@@ -2953,6 +2958,8 @@ const CQ_RES = {or: ['Or', '#e8c25a', '<path d="M2.5 16.5l3-7h9l3 7z" fill="#c99
   acier: ['Acier', '#9fb3c8', '<path d="M4 3.5h12v3h-4.2v7H16v3H4v-3h4.2v-7H4z" fill="#9fb3c8"/><path d="M4 3.5h12v1.2H4z" fill="#d4e0ec"/>'],
   petrole: ['Pétrole', '#9c86e0', '<path d="M10 2.5S4 9.6 4 13a6 6 0 0 0 12 0c0-3.4-6-10.5-6-10.5z" fill="#7d68c4"/><path d="M7.4 13.2a2.7 2.7 0 0 0 2.4 2.7" stroke="#cfc3f5" stroke-width="1.3" fill="none" stroke-linecap="round"/>']};
 const CQ_UNIT_IC = {s: '<circle cx="10" cy="5.6" r="3"/><path d="M4.5 18c0-4.4 2.3-7 5.5-7s5.5 2.6 5.5 7z"/>',
+  n: '<circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.6 6.4l-2.2 5-5 2.2 2.2-5z"/>',
+  k: '<path d="M2.5 14.5V9.2C2.5 6 5.5 4 10 4s7.5 2 7.5 5.2v5.3z"/><circle cx="5.5" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   c: '<rect x="2.5" y="11" width="15" height="5" rx="2.4"/><rect x="5.5" y="7" width="7.5" height="4" rx="1.2"/><path d="M12.5 8.6H18.5" stroke="currentColor" stroke-width="1.7"/>',
   a: '<path d="M10 1.8c.9 0 1.4 1 1.4 2.4v3.6l6.3 3.3v2l-6.3-1.6v3.6l2 1.5v1.6L10 17.2l-3.4 1v-1.6l2-1.5v-3.6l-6.3 1.6v-2l6.3-3.3V4.2c0-1.4.5-2.4 1.4-2.4z"/>',
   b: '<path d="M1.5 12.5h17l-3.2 4.5H4.7z"/><path d="M9.2 2.5v9H3.5z"/><path d="M10.6 4.5l5.4 7h-5.4z"/>',
@@ -2981,14 +2988,15 @@ const CQ_TERRAIN = {eau: 'Mer', sable: 'Plage', plaine: 'Plaine', foret: 'Forêt
 const CQ_DEP = {or: 'Filon d\'or', fer: 'Gisement de fer', petrole: 'Nappe de pétrole'};
 const CQ_DESC = {qg: 'Point de départ d\'un joueur. On ne peut pas le prendre, seulement le piller.', mine: 'Produit de l\'or, même quand tu n\'es pas connecté.',
   acierie: 'Produit de l\'acier. Se construit sur un gisement de fer.', raffinerie: 'Produit du pétrole. Se construit sur une nappe de pétrole.',
-  caserne: 'Forme des soldats et des éclaireurs (pour espionner).', usine: 'Fabrique des chars, lents mais très solides.', aerodrome: 'Forme des avions : rapides, ils survolent la mer.',
+  caserne: 'Forme des soldats, des éclaireurs (pour espionner), des explorateurs (pour découvrir la carte) et des colons (pour fonder des colonies).', usine: 'Fabrique des chars, lents mais très solides.', aerodrome: 'Forme des avions : rapides, ils survolent la mer.',
   tour: 'Renforce la défense de la case, et un peu celle des cases voisines.', dca: 'Abat les avions ennemis jusqu\'à 2 cases.',
   entrepot: 'Augmente le stock maximum de chaque ressource.', comptoir: 'Échange tes ressources contre des jetons du casino, ou l\'inverse.',
   port: 'Forme des bateaux : ils font traverser la mer à tes soldats et à tes chars. Se construit au bord de l\'eau.',
   laboratoire: 'Augmente toute ta production (+10 % au niveau 1, jusqu\'à +30 % au niveau 5) et accélère tes recherches. Un seul par joueur.',
   forteresse: 'La défense de la case est fortement augmentée, et les cases voisines sont aussi mieux protégées. Deux au maximum.',
-  missiles: 'Frappe une case jusqu\'à 10 cases de distance : 60 % de la garnison détruite et le bâtiment abîmé. Puis il faut attendre la recharge.'};
-const CQ_ORDER = ['mine', 'acierie', 'raffinerie', 'caserne', 'usine', 'aerodrome', 'tour', 'dca', 'entrepot', 'comptoir'];
+  missiles: 'Frappe une case jusqu\'à 10 cases de distance : 60 % de la garnison détruite et le bâtiment abîmé. Puis il faut attendre la recharge.',
+  commerce: 'Un grand port marchand pour la fin de partie : cher, mais il rapporte beaucoup d\'or. Au bord de l\'eau, 2 au maximum.'};
+const CQ_ORDER = ['mine', 'acierie', 'raffinerie', 'caserne', 'usine', 'aerodrome', 'tour', 'dca', 'entrepot', 'comptoir', 'commerce'];
 const CQ_RARE = ['port', 'laboratoire', 'forteresse', 'missiles'];
 let CQ_UK = ['s', 'e', 'l', 'c', 'h', 'x', 'a', 'f', 'b', 'd', 'u', 'p'];   // remplacé par conf.order au chargement
 const CQ_BIC = {qg: '<path d="M3 18V8l2 1V5l2 1v3l3-2 3 2V6l2-1v4l2-1v10z"/>', mine: '<path d="M2 18l6-10 3 4 2-3 5 9z"/><circle cx="14" cy="5" r="2"/>',
@@ -3001,6 +3009,7 @@ const CQ_BIC = {qg: '<path d="M3 18V8l2 1V5l2 1v3l3-2 3 2V6l2-1v4l2-1v10z"/>', m
   port: '<circle cx="10" cy="4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.1 6h1.8v10.4c2.3-.4 4-1.9 4.6-4.1l-1.8.4 2.7-3.5 1 4.3-1.4-.8c-.9 3.3-3.8 5.7-6 5.7s-5.1-2.4-6-5.7l-1.4.8 1-4.3 2.7 3.5-1.8-.4c.6 2.2 2.3 3.7 4.6 4.1z"/><path d="M6.5 8h7v1.6h-7z"/>',
   laboratoire: '<path d="M7 2h6v1.6h-1v4.2l4.7 7.7c.8 1.3-.2 2.5-1.6 2.5H4.9c-1.4 0-2.4-1.2-1.6-2.5L8 7.8V3.6H7z"/><path d="M6.2 13h7.6l1.5 2.6H4.7z" fill="#0b0b0c" opacity=".35"/>',
   forteresse: '<path d="M2 18V6.5h3V4h2v2.5h2V4h2v2.5h2V4h2v2.5h3V18h-5.5v-3.5a2.5 2.5 0 0 0-5 0V18z"/>',
+  commerce: '<path d="M2 15.5h16l-2.4 3H4.4z"/><path d="M5 9h4v5.5H5zM10 7h5v7.5h-5z"/><path d="M11.5 3.5h2V7h-2z"/>',
   missiles: '<path d="M10 1.5c1.7 1.5 2.6 3.5 2.6 6V13l2.6 2.6V18l-3.1-1.4H7.9L4.8 18v-2.4L7.4 13V7.5c0-2.5.9-4.5 2.6-6z"/><circle cx="10" cy="7.5" r="1.3" fill="#0b0b0c"/>'};
 const cqCost = (c, n = 1, res) => Object.entries(c || {}).map(([k, v]) => `<span class="cq-c ${res && (res[k] || 0) < v * n ? 'no' : ''}">${cqResIc(k, 13)}${fmt(Math.round(v * n))}</span>`).join('') || '<span class="cq-c">Gratuit</span>';
 const cqCan = (c, n, res) => Object.entries(c || {}).every(([k, v]) => (res[k] || 0) >= v * n);
@@ -3033,7 +3042,7 @@ function cqHelp(){
       <li><b>Qui fait quoi.</b> Les troupes au sol et les hélicoptères prennent les cases. Les avions font des raids : ils frappent la garnison puis rentrent ; la DCA et les chasseurs ennemis (à 2 cases) les abattent. Les navires partent d'une côte ou d'une rivière. Les sous-marins sont invisibles pour l'ennemi.</li>
       <li><b>Attaques en direct.</b> Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense. Vers tes propres cases, la portée est illimitée.</li>
       <li><b>Guerre.</b> Pour attaquer un joueur, déclare-lui d'abord la guerre (sur sa case ou dans le classement) : les combats commencent quelques heures plus tard. La paix revient quand les deux la proposent. Les espions, eux, passent toujours.</li>
-      <li><b>Routes et sommets.</b> Entre deux cases qui ont une route, les troupes à pied vont bien plus vite. Les chaînes de sommets noirs ne se traversent pas à pied : contourne-les, prends la mer ou passe par les airs.</li>
+      <li><b>Routes et sommets.</b> Entre deux cases qui ont une route, les troupes à pied vont 4 fois plus vite, et 1,7 fois plus vite entre deux cases de ton camp. « Route jusqu'à… » trace toute une ligne d'un coup, moins chère par case. Les chaînes de sommets noirs ne se traversent pas à pied : contourne-les, prends la mer ou passe par les airs.</li>
       <li><b>Cession.</b> Tu peux donner une de tes cases à un joueur qui a une case juste à côté : il doit accepter.</li>
       <li><b>Quartier général.</b> Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui.</li>
       <li><b>Comptoir de change.</b> C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons.</li>
@@ -3047,11 +3056,11 @@ function cqHelp(){
       <li><b>Bâtiments rares.</b> Port, laboratoire (production +15 à 35 %), forteresse et base de missiles se paient aussi en jetons du casino.</li>
       <li><b>Chantiers.</b> Construire et améliorer prend du temps : deux chantiers à la fois (trois avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG.</li>
       <li><b>Recherche.</b> Huit technologies (production, attaque, défense, vitesse, stockage…) qui montent jusqu'au niveau 5. Une recherche à la fois ; le laboratoire les accélère.</li>
-      <li><b>Exploration.</b> Au début, toute la carte est sous les nuages sauf les environs de ton QG. Chaque case que tu prends découvre les cases à 2 cases autour (plus avec la recherche Renseignement), et ce qui est découvert le reste. Tes alliés partagent ce qu'ils voient.</li>
+      <li><b>Exploration.</b> Au début, toute la carte est sous les nuages sauf les environs de ton QG. Chaque case que tu prends découvre les cases à 2 cases autour (plus avec la recherche Renseignement), et ce qui est découvert le reste. Tes alliés partagent ce qu'ils voient. Les <b>explorateurs</b> (caserne) vont loin sous les nuages pour découvrir la carte, et les <b>colons</b> prennent d'un coup une case libre et ses voisines. Les troupes au sol prennent aussi au passage les cases vides de leur chemin.</li>
       <li><b>Graphismes.</b> Si la carte rame, le bouton « Graphismes » passe en mode économie ; « Original » garde tous les effets.</li>
       <li><b>Brouillard.</b> Sur les cases découvertes, tu ne vois les troupes que près de tes cases et de celles de ton alliance (et ce qu'espionnent tes alliés). Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h.</li>
       <li><b>Pillards et trésors.</b> Des camps de pillards apparaissent sur la carte et attaquent parfois les cases proches ; détruis-les pour leur butin. Des trésors et des épaves sont à ramasser en envoyant une troupe dessus.</li>
-      <li><b>Merveille.</b> Au centre de la carte, très bien gardée. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus.</li>
+      <li><b>Merveilles.</b> Au centre de la carte (et, sur les grandes cartes, aussi au nord, au sud, à l'est et à l'ouest ; celle du centre vaut double), très bien gardées. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus.</li>
       <li><b>Général.</b> Ton général accompagne une attaque (+4 % d'attaque par niveau) ou défend la case où il se trouve. Il gagne de l'expérience à chaque combat.</li>
       <li><b>Objectifs du jour, chat et commerce.</b> Trois objectifs par jour pour des ressources. Un chat pour ton alliance, des dons entre alliés et des offres d'échange au comptoir.</li>
       <li><b>Saison.</b> Une saison dure environ deux semaines. Points pour chaque case, niveau de bâtiment, victoire, recherche et heure passée sur la merveille. À la fin, les meilleurs gagnent des jetons, et chaque participant reçoit un bonus.</li>
@@ -3440,6 +3449,9 @@ function cqStart(root, THREE, first, reload){
       const coin = shade(new THREE.Mesh(cylG(.085, .085, .02, 18), mat('#f1c75b', {metalness: .7, roughness: .25, emissive: '#4a3000'}))); coin.rotation.x = Math.PI / 2; coin.position.y = .6; g.add(coin);
       g.userData.coin = coin; g.add(B(.1, .014, .1, oc, 0, .46)); },
     // le port regarde vers la mer (+z) : un ponton, une grue, un hangar
+    commerce(g, oc){ BUILD.port(g, oc);
+      for(const [x, z, c] of [[-.3, .14, '#c0563b'], [-.3, .02, '#3d6fa8'], [-.18, .14, '#d6a33b']]) g.add(B(.1, .07, .1, c, x, 0, z));
+      g.add(B(.1, .07, .1, '#4f8a5b', -.3, .07, .08), Cy(.012, .012, .5, '#e0b13a', .02, 0, -.32, 5), B(.28, .02, .03, '#e0b13a', .1, .48, -.32)); },
     port(g, oc){ g.add(B(.18, .03, .62, '#8a6a46', 0, .0, .24));
       for(const z of [.1, .3, .5]) for(const x of [-.08, .08]) g.add(Cy(.016, .016, .2, '#5b4330', x, -.17, z, 5));
       g.add(B(.3, .17, .22, '#b9a27e', -.12, 0, -.16), Pr(.14, .34, oc, -.12, .17, -.16));
@@ -3499,7 +3511,7 @@ function cqStart(root, THREE, first, reload){
     g.userData.sig = sig; g.userData.phase = hash(t.q, t.r) * 6;
     let s = t.b === 'qg' ? 1 + .04 * t.lvl : t.b === 'merveille' ? 1.05 : t.b === 'camp' ? .9 + .08 * t.lvl : .82 + .07 * Math.min(5, t.lvl); g.scale.setScalar(s *= 1.4 * ZS);
     g.position.set(t.x, topY(t), t.z); g.rotation.y = (Math.floor(hash(t.q, t.r, 5) * 6)) * Math.PI / 3;
-    if(t.b === 'port'){ const w = neigh(t).find(n => n.terrain === 'eau'); if(w) g.rotation.y = Math.atan2(w.x - t.x, w.z - t.z); }
+    if(t.b === 'port' || t.b === 'commerce'){ const w = neigh(t).find(n => n.terrain === 'eau'); if(w) g.rotation.y = Math.atan2(w.x - t.x, w.z - t.z); }
     if(t.lvl >= 2 && !['merveille', 'camp'].includes(t.b) && kind === t.b){
       for(let k = 0; k < t.lvl - 1; k++){ const st = B(.06, .06, .06, '#f1c75b', -.3 + k * .09, 0, .32, {metalness: .6, roughness: .3}); st.rotation.y = Math.PI / 4; g.add(st); }
       // niveau 3 : un socle aux couleurs du joueur ; niveau 4 : liseré doré ; niveau 5 : étoile au sommet
@@ -3547,6 +3559,13 @@ function cqStart(root, THREE, first, reload){
   UG.e = merge([[new THREE.BoxGeometry(.1, .03, .06).translate(0, .035, 0), W1], [new THREE.BoxGeometry(.04, .025, .056).translate(-.015, .062, 0), '#efe9dc'],
     ...[[.033, .03], [.033, -.03], [-.033, .03], [-.033, -.03]].map(([x, z]) => [new THREE.CylinderGeometry(.015, .015, .012, 8).rotateX(Math.PI / 2).translate(x, .016, z), DK]),
     [new THREE.CylinderGeometry(.003, .003, .06, 4).translate(-.04, .08, .02), DK]]);
+  // explorateur : un marcheur avec sac à dos et chapeau ; colons : un chariot bâché
+  UG.n = merge([[new THREE.CapsuleGeometry(.024, .05, 2, 6).translate(0, .05, 0), '#c9a26b'], [new THREE.SphereGeometry(.022, 8, 6).translate(0, .115, 0), '#ffe2c8'],
+    [new THREE.CylinderGeometry(.04, .04, .006, 10).translate(0, .13, 0), '#6b4a2a'], [new THREE.CylinderGeometry(.02, .024, .022, 8).translate(0, .142, 0), '#6b4a2a'],
+    [new THREE.BoxGeometry(.03, .045, .04).translate(-.03, .07, 0), W1], [new THREE.CylinderGeometry(.003, .003, .15, 4).rotateZ(.2).translate(.035, .07, .02), '#5b4330']]);
+  UG.k = merge([[new THREE.BoxGeometry(.15, .035, .075).translate(0, .04, 0), '#8a6a46'], [new THREE.CylinderGeometry(.045, .045, .14, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(Math.PI / 2).translate(0, .058, 0), W1],
+    ...[[.05, .042], [.05, -.042], [-.05, .042], [-.05, -.042]].map(([x, z]) => [new THREE.CylinderGeometry(.02, .02, .008, 8).rotateX(Math.PI / 2).translate(x, .02, z), '#3a2a1a']),
+    [new THREE.BoxGeometry(.05, .006, .006).translate(.1, .03, 0), '#3a2a1a']]);
   // sous-marin : long, bas, un kiosque
   UG.u = merge([[new THREE.CapsuleGeometry(.032, .2, 4, 10).rotateZ(Math.PI / 2).scale(1, .75, 1).translate(0, .012, 0), W1], [new THREE.BoxGeometry(.05, .045, .022).translate(.02, .05, 0), W1],
     [new THREE.BoxGeometry(.06, .004, .012).translate(.02, .06, 0), W1], [new THREE.CylinderGeometry(.003, .003, .05, 4).translate(.03, .09, 0), DK], [new THREE.BoxGeometry(.012, .04, .004).translate(-.15, .015, 0), DK]]);
@@ -3559,7 +3578,7 @@ function cqStart(root, THREE, first, reload){
   const garr = {};
   const figs = n => n <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.log2(n)));
   // taille des figurines par type (avant le facteur ZS)
-  const USC = {s: 2.7, e: 2.4, l: 2.3, c: 2.3, h: 2.3, x: 2.2, a: 2.2, f: 2.2, b: 1.7, d: 2.1, u: 2.1, p: 2.2};
+  const USC = {s: 2.7, e: 2.4, n: 2.7, k: 2.3, l: 2.3, c: 2.3, h: 2.3, x: 2.2, a: 2.2, f: 2.2, b: 1.7, d: 2.1, u: 2.1, p: 2.2};
   function buildGarrisons(NT){
     const L = {};
     const push = (k, it) => (L[k] = L[k] || []).push(it);
@@ -3934,7 +3953,7 @@ function cqStart(root, THREE, first, reload){
       g.fillRect((t.x + m) * sc - px / 2, (t.z + m) * sc - px / 2, px, px); }
     // QG (points blancs) et merveille
     for(const p of Object.values(G.players)){ const h = p.hq && G.tiles.get(key(...p.hq)); if(!h) continue; g.fillStyle = '#fff'; g.beginPath(); g.arc((h.x + m) * sc, (h.z + m) * sc, 2.2, 0, 7); g.fill(); g.fillStyle = p.color; g.beginPath(); g.arc((h.x + m) * sc, (h.z + m) * sc, 1.3, 0, 7); g.fill(); }
-    if(G.wonderT){ g.fillStyle = '#f1c75b'; g.fillRect((G.wonderT.x + m) * sc - 2.5, (G.wonderT.z + m) * sc - 2.5, 5, 5); }
+    g.fillStyle = '#f1c75b'; for(const w of (G.wonders || [])){ const z = w.lvl > 1 ? 6 : 4.5; g.fillRect((w.x + m) * sc - z / 2, (w.z + m) * sc - z / 2, z, z); }
     mmDirty = false;
   }
   function drawMini(){
@@ -3978,20 +3997,25 @@ function cqStart(root, THREE, first, reload){
       + (G.ends && !G.finished ? `<div class="cq-rc se" title="Fin de la saison : classement et récompenses">${ic('trophy')}<b>${cqDur((new Date(G.ends).getTime() - now()) / 1000)}</b><small>fin de saison</small></div>` : '');
   }
   function drawSide(){
-    const el = $h('#cqside'); el.hidden = !side;
+    const el = $h('#cqside'); el.hidden = !side; el.classList.toggle('cq-rank', side === 'rank');
     hud.querySelectorAll('.cq-tb').forEach(b => b.classList.toggle('on', b.dataset.t === side));
     if(!side) return;
     if(side === 'rank'){
-      const rsig = JSON.stringify([G.players, G.wars, G.wonder, G.ends, G.finished]); if(el._sig === rsig && el.contains(document.activeElement)) return; el._sig = rsig;
+      const rsig = JSON.stringify([G.players, G.wars, G.wonder, G.ends, G.finished, G.me && G.me.tech, (G.wonders || []).map(w => w.owner)]); if(el._sig === rsig) return;
+      const keepTop = el._sig && el._sig.startsWith('[') ? el.scrollTop : 0, openPts = !!el.querySelector('details[open]'); el._sig = rsig;
       const ps = Object.entries(G.players).sort((a, b) => b[1].score - a[1].score || b[1].tiles - a[1].tiles), rw = C().rewards || [], sc = C().score;
       const wt = G.wonderT, W = G.wonder || [];
       el.innerHTML = `<h4>Classement <small>${G.test ? 'saison de test' : 'saison ' + G.season}</small></h4>${G.test ? '<p class="cq-note muted">Saison de test : elle ne compte pas et ne rapporte aucun jeton.</p>' : ''}
-        ${wt ? `<button class="cq-wonder" data-q="${wt.q}" data-r="${wt.r}">${cqSvg(CQ_IC.wonder, 22)}<span class="grow"><b>Merveille</b><small>${wt.owner ? `Tenue par <b style="color:${color(wt.owner)}">${esc(pseudo(wt.owner) || '?')}</b>${tagOf(wt.owner) ? ' [' + esc(tagOf(wt.owner)) + ']' : ''} · ${C().wonder.pts_h} pts par heure` : 'Personne ne la tient encore : elle est gardée par une grosse armée.'}</small>
-          ${W.length ? `<small>Temps de garde : ${W.slice(0, 3).map(x => `${esc(x.name)} ${cqDur(x.secs)}`).join(' · ')}</small>` : ''}</span></button>` : ''}
+        ${(G.wonders || []).map((w, i, A) => `<button class="cq-wonder" data-q="${w.q}" data-r="${w.r}">${cqSvg(CQ_IC.wonder, 22)}<span class="grow"><b>${A.length > 1 ? (w.lvl > 1 ? 'Grande merveille (centre)' : 'Merveille ' + wDir(w)) : 'Merveille'}</b><small>${w.owner ? `Tenue par <b style="color:${color(w.owner)}">${esc(pseudo(w.owner) || '?')}</b>${tagOf(w.owner) ? ' [' + esc(tagOf(w.owner)) + ']' : ''} · ${C().wonder.pts_h * (w.lvl || 1)} pts par heure` : `Personne ne la tient : gardée par une grosse armée · ${C().wonder.pts_h * (w.lvl || 1)} pts par heure`}</small>
+          ${i === A.length - 1 && W.length ? `<small>Temps de garde : ${W.slice(0, 3).map(x => `${esc(x.name)} ${cqDur(x.secs)}`).join(' · ')}</small>` : ''}</span></button>`).join('')}
         <p class="cq-season">${G.finished ? `${ic('trophy')}Saison terminée` : G.ends ? `${ic('clock')}Fin dans <b data-at="${G.ends}"></b>` : `${ic('clock')}Pas encore de date de fin`}</p>
         ${G.me && G.wars.length ? `<div class="cq-bh">${cqSvg(CQ_IC.war, 13)} Tes guerres</div><div class="cq-wars">${G.wars.map(w => `<div class="cq-pl"><i style="background:${color(w.p)}"></i><b>${esc(pseudo(w.p) || '?')}</b><span class="grow"></span><small>${new Date(w.ready).getTime() > now() ? `combats dans <b data-at="${w.ready}"></b>` : w.peace_them ? 'propose la paix' : w.peace_me ? 'paix proposée' : 'en guerre'}</small><button class="btn ${w.peace_them ? 'brass' : 'ghost'} sm" data-war="${w.peace_me ? 'unpeace' : 'peace'}" data-p="${w.p}">${w.peace_me ? 'Retirer' : w.peace_them ? 'Accepter la paix' : 'Paix'}</button></div>`).join('')}</div>` : ''}
         <div class="cq-list">${ps.map(([id, p], i) => `<button class="cq-pl ${G.me && id === G.me.id ? 'me' : ''}" data-hq="${p.hq}"><span class="n">${i + 1}</span><i style="background:${p.color}"></i><b>${esc(p.pseudo)}</b>${tagOf(id) ? `<span class="cq-atag">${esc(tagOf(id))}</span>` : ''}${p.shield ? ic('shield') : ''}${G.me && warOf(id) ? `<span class="cq-war" title="En guerre">${cqSvg(CQ_IC.war, 13)}</span>` : ''}<span class="grow"></span><span class="cq-sc"><b>${fmt(p.score)}</b><small>${p.tiles} case${p.tiles > 1 ? 's' : ''} · ${p.wins} victoire${p.wins > 1 ? 's' : ''}</small></span></button>`).join('') || '<p class="muted">Personne n\'a encore débarqué.</p>'}</div>
-        <p class="cq-note muted">Points : ${sc.tile} par case, ${sc.level} par niveau de bâtiment, ${sc.win} par victoire, ${sc.research} par niveau de recherche, plus les points de la merveille. Bonus de fin de saison pour l'alliance qui a gardé la merveille le plus longtemps : +${C().wonder.bonus_score} points et +${fmt(C().wonder.bonus_jetons)} jetons chacun. À la fin de la saison : ${rw.map((v, i) => `${i + 1}<sup>${i ? 'e' : 'er'}</sup> ${fmt(v)}`).join(', ')} jetons${C().participation ? `, et ${fmt(C().participation)} pour chaque participant` : ''}.</p>`;
+        ${myPts()}
+        <details class="cq-pts" ${openPts ? 'open' : ''}><summary>${ic('target')}Comment gagner des points</summary>
+          <div class="cq-ptab"><span>Chaque case</span><b>+${sc.tile}</b><span>Chaque niveau de bâtiment</span><b>+${sc.level}</b><span>Chaque victoire (attaque ou défense)</span><b>+${sc.win}</b><span>Chaque niveau de recherche</span><b>+${sc.research}</b><span>Merveille tenue</span><b>+${C().wonder.pts_h} / h</b></div>
+          <p class="cq-note muted">Bonus de fin de saison pour l'alliance qui a gardé une merveille le plus longtemps : +${C().wonder.bonus_score} points et +${fmt(C().wonder.bonus_jetons)} jetons chacun. Jetons à la fin : ${rw.map((v, i) => `${i + 1}<sup>${i ? 'e' : 'er'}</sup> ${fmt(v)}`).join(', ')}${C().participation ? `, et ${fmt(C().participation)} pour chaque participant` : ''}.</p></details>`;
+      if(keepTop) el.scrollTop = keepTop;
       el.querySelectorAll('[data-hq]').forEach(b => b.onclick = () => { const h = G.tiles.get(key(...b.dataset.hq.split(',').map(Number))); if(h){ flyTo(h, 9); select(h); } else toast('Ce joueur est encore caché par les nuages.'); });
       bindWar(el);
       el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t, 8); select(t); } });
@@ -4026,6 +4050,16 @@ function cqStart(root, THREE, first, reload){
       el.innerHTML = `<h4>Journal</h4><div class="cq-list">${G.events.map(e => `<button class="cq-ev k-${e.k} ${e.me ? 'me' : ''}" ${e.q != null ? `data-q="${e.q}" data-r="${e.r}"` : ''}><span>${esc(e.txt)}</span><small>${relTime(e.at)}</small></button>`).join('') || '<p class="muted">Rien pour l\'instant.</p>'}</div>`;
       el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const t = G.tiles.get(key(+b.dataset.q, +b.dataset.r)); if(t){ flyTo(t, 8); select(t); } });
     }
+  }
+  const wDir = w => { const x = w.x, z = w.z; return Math.abs(x) > Math.abs(z) ? (x > 0 ? 'de l\'est' : 'de l\'ouest') : (z > 0 ? 'du sud' : 'du nord'); };
+  // mon score détaillé (calculé ici : cases, niveaux, victoires, recherches ; le reste vient des merveilles)
+  function myPts(){
+    if(!G.me || !G.players[G.me.id]) return '';
+    const p = G.players[G.me.id], sc = C().score, lv = G.own.reduce((a, t) => a + (t.b && t.b !== 'camp' && t.b !== 'merveille' ? (t.lvl || 0) : 0), 0), rs = Object.values(G.me.tech || {}).reduce((a, b) => a + (+b || 0), 0);
+    const parts = [[p.tiles * sc.tile, `${p.tiles} case${p.tiles > 1 ? 's' : ''}`], [lv * sc.level, `${lv} niveau${lv > 1 ? 'x' : ''}`], [p.wins * sc.win, `${p.wins} victoire${p.wins > 1 ? 's' : ''}`], [rs * sc.research, `${rs} recherche${rs > 1 ? 's' : ''}`]];
+    const rest = Math.max(0, Math.round(p.score - parts.reduce((a, x) => a + x[0], 0)));
+    if(rest) parts.push([rest, 'merveilles et bonus']);
+    return `<div class="cq-mypts"><b>Ton score : ${fmt(p.score)}</b><small>${parts.filter(x => x[0]).map(([v, l]) => `${l} <b>+${fmt(v)}</b>`).join(' · ') || 'Prends des cases pour marquer tes premiers points.'}</small></div>`;
   }
   /* ----- recherche, objectifs, chat, commerce ----- */
   const CQ_Q = {build: 'Lance 2 chantiers', train: 'Forme 40 unités', win: 'Gagne une bataille', capture: 'Prends 2 cases', renfort: 'Envoie des renforts à un allié', spy: 'Espionne une case',
@@ -4162,13 +4196,15 @@ function cqStart(root, THREE, first, reload){
   const line = (f, t) => { const d = dist(f, t), out = []; for(let i = 0; i <= d; i++){ const [q, r] = hexRound(f.q + (t.q - f.q) * i / Math.max(1, d) + 1e-6, f.r + (t.r - f.r) * i / Math.max(1, d) + 1e-6); out.push(G.tiles.get(key(q, r))); } return out; };
   const waterOnPath = (f, t) => line(f, t).some((x, i, a) => i > 0 && i < a.length - 1 && x && x.terrain === 'eau');
   const blockedPath = (f, t) => line(f, t).some(x => x && x.terrain === 'sommet');
-  const travel = (f, t) => { const L = line(f, t), rs = C().road_speed ?? .4; let s = 0; for(let i = 1; i < L.length; i++) s += L[i - 1] && L[i] && L[i - 1].road && L[i].road ? rs : 1; return s; };
+  const travel = (f, t) => { const L = line(f, t), rs = C().road_speed ?? .25, os = C().own_speed ?? 1; let s = 0;
+    for(let i = 1; i < L.length; i++){ const a = L[i - 1], b = L[i]; s += a && b && a.road && b.road ? rs : a && b && a.owner && b.owner && friend(a.owner) && friend(b.owner) ? os : 1; } return s; };
   const carrierOn = f => Math.max(0, ...UKS().filter(k => f.u[k] > 0).map(k => U(k).carrier || 0));
   const unitRange = (k, f) => (U(k).range || 0) + (f && FLY(k) ? carrierOn(f) : 0);
   const canShip = (f, t) => (f.u[TK()] || 0) > 0 && coastal(f) && coastal(t);
   // une unité de f peut-elle atteindre t ? (portée illimitée vers ses propres cases)
+  const SPEC = k => cls(k) === 'explo' || cls(k) === 'colon';
   function reach(f, t, k){
-    if(t.terrain === 'eau' || t.terrain === 'sommet') return false;
+    if(SPEC(k) || t.terrain === 'eau' || t.terrain === 'sommet') return false;
     const d = dist(f, t), own = mine(t), c = cls(k), inR = r => own || d <= r;
     if(c === 'air' || c === 'helico') return inR(unitRange(k, f));
     if(c === 'transport' || c === 'mer') return coastal(f) && coastal(t) && inR(unitRange(k));
@@ -4184,7 +4220,16 @@ function cqStart(root, THREE, first, reload){
     drawPanel(true);
   }
   function clickTile(t){
-    if(t && t.unk){ if(G.mode) return; select(null); return toast('Zone inexplorée : prends des cases à côté (ou envoie des éclaireurs) pour lever les nuages.'); }
+    if(t && t.unk && !(G.mode && G.mode.explore)){ if(G.mode) return; select(null); return toast('Zone inexplorée : prends des cases à côté, ou envoie un explorateur (formé à la caserne) pour lever les nuages.'); }
+    if(G.mode && (G.mode.explore || G.mode.colon || G.mode.road)){
+      if(!t) return;
+      const m = G.mode, f = m.explore || m.colon || m.road;
+      if(t === f){ setMode(null); return; }
+      if(!(m.ok || new Set()).has(t)) return toast(m.explore ? 'Choisis une case à portée de ton explorateur.' : m.colon ? 'Choisis une case libre en jaune (ou une de tes cases en vert).' : 'Choisis une de tes cases en ligne droite, sans eau ni case étrangère entre les deux.', 'err');
+      setMode(null);
+      if(m.explore) sendSpecial(f, t, 'n'); else if(m.colon) sendSpecial(f, t, 'k'); else roadTo(f, t);
+      return;
+    }
     if(G.mode && G.mode.missile){
       if(!t) return;
       const f = G.mode.missile; setMode(null);
@@ -4210,7 +4255,26 @@ function cqStart(root, THREE, first, reload){
     G.mode = m; const el = $h('#cqmode');
     if(!m){ el.hidden = true; showRange(null); drawPanel(true); drawJoin(); drawOpen(); return; }
     const L = [];
-    if(m.place){
+    if(m.explore){
+      const f = m.explore, R = (U('n') || {}).range || 16; m.ok = new Set();
+      el.innerHTML = `<span>${cqSvg(CQ_UNIT_IC.n, 15)} Choisis où envoyer ton explorateur (jusqu'à ${R} cases, même sous les nuages). Il s'arrête devant l'eau, les sommets et les frontières.</span><button class="btn ghost sm" data-x>Annuler</button>`;
+      for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > R) continue;
+        if(!t.unk && (t.terrain === 'eau' || t.terrain === 'sommet' || (t.owner && !friend(t.owner)))) continue;
+        m.ok.add(t); L.push([t, t.unk ? '#7fe3ff' : '#c9e8f2']); }
+    } else if(m.colon){
+      const f = m.colon, R = (U('k') || {}).range || 6; m.ok = new Set();
+      el.innerHTML = `<span>${cqSvg(CQ_UNIT_IC.k, 15)} Choisis où fonder la colonie (jusqu'à ${R} cases) : la case et ses voisines libres deviendront à toi.</span><button class="btn ghost sm" data-x>Annuler</button>`;
+      for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > R || t.unk || t.terrain === 'eau' || t.terrain === 'sommet') continue;
+        const free = !t.owner && !hasU(t) && !t.b && !(t.dep && hidden(t));
+        if(!(free || mine(t)) || blockedPath(f, t) || waterOnPath(f, t)) continue;
+        if(!colonyOf(t).length) continue;
+        m.ok.add(t); L.push([t, mine(t) ? '#5fd38d' : '#f1c75b']); }
+    } else if(m.road){
+      const f = m.road; m.ok = new Set();
+      el.innerHTML = `<span>${cqSvg(CQ_IC.road, 15)} Choisis la case où la route arrive : une de tes cases en ligne droite (30 cases au plus). Plus la route est longue, moins chaque case coûte.</span><button class="btn ghost sm" data-x>Annuler</button>`;
+      for(const t of G.own){ const d = dist(f, t); if(d < 1 || d > 30) continue;
+        if(line(f, t).every(x => x && mine(x) && x.terrain !== 'eau' && x.terrain !== 'sommet') && line(f, t).some(x => !x.road)){ m.ok.add(t); L.push([t, '#d6b67a']); } }
+    } else if(m.place){
       el.innerHTML = `<span>${cqSvg(CQ_BIC.qg, 15)} Clique sur une case en bleu clair pour y poser ton QG : plaine, forêt ou plage, à 5 cases au moins des autres joueurs.</span><button class="btn ghost sm" data-x>Annuler</button>`;
       L.push(...placeList()); select(null);
     } else if(m.missile){
@@ -4219,7 +4283,7 @@ function cqStart(root, THREE, first, reload){
       for(const t of G.list){ const d = dist(f, t); if(d < 1 || d > R || t.unk || t.terrain === 'eau' || friend(t.owner)) continue;
         if(t.owner ? warReady(t.owner) : hasU(t) || t.b === 'camp') L.push([t, '#ff5f57']); }
     } else {
-      const f = m.from, types = UKS().filter(k => f.u[k] > 0), maxR = Math.max(...types.map(k => cls(k) === 'sol' && canShip(f, f) ? Math.max(unitRange(k), unitRange(TK())) : unitRange(k, f)));
+      const f = m.from, types = UKS().filter(k => f.u[k] > 0 && !SPEC(k)), maxR = Math.max(...types.map(k => cls(k) === 'sol' && canShip(f, f) ? Math.max(unitRange(k), unitRange(TK())) : unitRange(k, f)));
       el.innerHTML = `<span>Choisis la case d'arrivée (jusqu'à ${maxR} cases, sans limite vers tes cases). Une case ennemie sera attaquée, une case alliée renforcée.</span><button class="btn ghost sm" data-x>Annuler</button>`;
       for(const t of G.list){ const d = dist(f, t); if(d < 1 || t.unk || t.terrain === 'eau' || t.terrain === 'sommet' || (d > maxR && !mine(t))) continue;
         if(!types.some(k => cls(k) !== 'transport' && reach(f, t, k))) continue;
@@ -4227,6 +4291,26 @@ function cqStart(root, THREE, first, reload){
     }
     el.hidden = false; el.querySelector('[data-x]').onclick = () => setMode(null);
     showRange(L); $h('#cqpanel').hidden = true; drawJoin(); drawOpen();
+  }
+  // cases que des colons prendraient en arrivant sur t
+  const freeT = x => x && !x.unk && !x.owner && x.terrain !== 'eau' && x.terrain !== 'sommet' && !x.b && !hasU(x) && !(x.dep && hidden(x));
+  const colonyOf = t => [t, ...neigh(t)].filter(freeT);
+  async function sendSpecial(f, t, k){
+    const n = (f.u[k] || 0); if(!n) return toast('Il n\'y a plus de ' + uName(k, 2) + ' sur cette case.', 'err');
+    const ex = k === 'n', took = ex ? 0 : colonyOf(t).length;
+    if(!await confirmBox(ex ? 'Envoyer un explorateur ?' : 'Fonder une colonie ?', ex
+      ? `Il part vers ${t.unk ? 'les nuages' : CQ_TERRAIN[t.terrain].toLowerCase()} (${t.q}, ${t.r}), découvre tout à 2 cases de son chemin, puis rentre. Il s'arrête plus tôt s'il rencontre de l'eau, des sommets ou une frontière.`
+      : `Les colons partent vers (${t.q}, ${t.r}). À l'arrivée, ${took} case${took > 1 ? 's' : ''} libre${took > 1 ? 's' : ''} deviendr${took > 1 ? 'ont' : 'a'} à toi (si elles sont encore libres). Les colons s'installent : ils ne reviennent pas.`)) return;
+    try{ const r = await rpc('casino_cq_send', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_units: {[k]: 1}});
+      const to = r && r.to; toast(ex ? (to && (to[0] !== t.q || to[1] !== t.r) ? `Explorateur en route : il s'arrêtera en (${to[0]}, ${to[1]}), devant un obstacle` : 'Explorateur en route') : 'Colons en route');
+      await refresh(); }catch(e){ toast(e.message, 'err'); }
+  }
+  async function roadTo(f, t){
+    try{ const p = await rpc('casino_cq_road_line', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_go: false});
+      if(p.error) return toast(p.error, 'err'); if(!p.n) return toast('Il y a déjà une route tout du long.', 'err');
+      if(!await confirmBox(`Construire ${p.n} case${p.n > 1 ? 's' : ''} de route ?`, `Prix : ${p.cost.or ?? p.cost} or. Entre deux cases de route, les troupes à pied vont ${Math.round(1 / (C().road_speed ?? .25) * 10) / 10}× plus vite.`)) return;
+      await rpc('casino_cq_road_line', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_go: true}); toast('Route construite'); if(S.sound) sfx.coin(); await refresh();
+    }catch(e){ toast(e.message, 'err'); }
   }
   async function fireMissile(f, t){
     if(!await confirmBox('Tirer un missile ?', `Cible : ${t.b ? C().buildings[t.b].name : CQ_TERRAIN[t.terrain]}${t.owner ? ' de ' + (pseudo(t.owner) || '?') : ''}. 60 % de la garnison sera détruite et le bâtiment abîmé.`)) return;
@@ -4255,7 +4339,7 @@ function cqStart(root, THREE, first, reload){
     if(t.tr) h += `<p class="cq-note">${cqSvg(CQ_IC.chest, 14)}<span>${t.terrain === 'sable' ? 'Une épave' : 'Un trésor'} : ${cqCost(t.tr)}. Envoie une troupe pour le ramasser.</span></p>`;
     const gh = genAt(t);
     if(gh) h += `<p class="cq-note">${cqSvg(CQ_IC.gen, 14)}<span>${G.me && gh[0] === G.me.id ? 'Ton général' : 'Le général de ' + esc(gh[1].pseudo)} est ici · niveau ${gh[1].gen} · défense de la case +${gh[1].gen * 4} %</span>${G.me && gh[0] === G.me.id && (t.q !== G.me.hq[0] || t.r !== G.me.hq[1]) && !G.finished ? `<button class="btn ghost sm" data-ghome>Rappeler au QG</button>` : ''}</p>`;
-    if(t.b === 'merveille') h += `<p class="cq-note">${cqSvg(CQ_IC.wonder, 14)}<span>Défense doublée. Qui la tient gagne ${C().wonder.pts_h} points par heure ; l'alliance qui l'a gardée le plus longtemps reçoit un gros bonus en fin de saison.</span></p>`;
+    if(t.b === 'merveille') h += `<p class="cq-note">${cqSvg(CQ_IC.wonder, 14)}<span>Défense doublée. Qui la tient gagne ${C().wonder.pts_h * (t.lvl || 1)} points par heure${t.lvl > 1 ? ' (la merveille du centre vaut double)' : ''} ; l'alliance qui l'a gardée le plus longtemps reçoit un gros bonus en fin de saison.</span></p>`;
     if(t.b === 'camp') h += `<p class="cq-note">${cqSvg(CQ_IC.camp, 14)}<span>Ses pillards attaquent parfois les cases voisines. Prends-le pour récupérer son butin d'or, d'acier et de pétrole.</span></p>`;
     if(b && b.prod && t.lvl){ h += `<p class="cq-note">${Object.entries(b.prod).map(([k, v]) => `${cqResIc(k, 13)} +${fmt(Math.round(at5(v, t.lvl) * (1 + .06 * (own ? tech('eco') : 0))))} ${CQ_RES[k][0].toLowerCase()} par heure`).join(' · ')}</p>`; }
     if(b && b.boost && t.lvl) h += `<p class="cq-note">${ic('spark')}Toute la production +${at5(b.boost, t.lvl)} %, recherches plus rapides</p>`;
@@ -4268,6 +4352,7 @@ function cqStart(root, THREE, first, reload){
     if(cd && G.me) h += cd.from === G.me.id ? `<p class="cq-note">${cqSvg(CQ_IC.cede, 14)}<span>Tu proposes cette case à <b>${esc(pseudo(cd.to) || '?')}</b>.</span><button class="btn ghost sm" data-cede-x="${cd.id}">Annuler</button></p>`
       : `<p class="cq-note">${cqSvg(CQ_IC.cede, 14)}<span><b>${esc(pseudo(cd.from) || '?')}</b> te propose cette case.</span><button class="btn brass sm" data-cede-ok="${cd.id}">Accepter</button><button class="btn ghost sm" data-cede-no="${cd.id}">Refuser</button></p>`;
     if(own && me){
+      const h0 = h; h = '';
       if(t.b){
         if(!t.bu){
           const n = t.lvl + 1, mul = at5(c.up_cost, n), cost = t.b === 'qg' ? c.qg_cost : b.cost, jt = (c.jetons[t.b] || 0) * t.lvl;
@@ -4304,12 +4389,18 @@ function cqStart(root, THREE, first, reload){
         h += `<div class="cq-bh">Construire ici</div><div class="cq-builds">${CQ_ORDER.map(card).join('')}</div>
           <div class="cq-bh">${ic('star')} Bâtiments rares <small>payés aussi en jetons du casino</small></div><div class="cq-builds">${CQ_RARE.map(card).join('')}</div>`;
       }
-      if(hasU(t)) h += `<button class="btn sm cq-wide cq-send" data-send>${ic('target')}Envoyer des troupes</button>`;
-      // route et cession
-      if(t.terrain !== 'eau'){ const rc = c.road_cost || {or: 40};
-        h += `<div class="cq-acts cq-more">${t.road ? `<button class="btn ghost sm" data-road="0">${cqSvg(CQ_IC.road, 14)}Retirer la route</button>` : `<button class="btn ghost sm" data-road="1" ${cqCan(rc, 1, res) ? '' : 'disabled'} title="Sur une route, les troupes à pied vont plus vite (entre deux cases qui ont une route)">${cqSvg(CQ_IC.road, 14)}Route · ${cqCost(rc, 1, res)}</button>`}
-          ${!['qg', 'merveille'].includes(t.b) && !cd ? `<button class="btn ghost sm" data-cede>${cqSvg(CQ_IC.cede, 14)}Céder la case</button>` : ''}</div>`;
-        if(!t.road) h += `<p class="cq-note muted">Route : entre deux cases qui ont une route, les troupes à pied vont ${Math.round(1 / (c.road_speed ?? .4) * 10) / 10}× plus vite.</p>`; }
+      // actions principales en haut : envoyer, explorer, coloniser, routes ; puis les bâtiments ; la cession tout en bas
+      let top = '';
+      const nX = t.u.n || 0, nK = t.u.k || 0, war = UKS().some(k => t.u[k] > 0 && !SPEC(k));
+      if(war) top += `<button class="btn sm cq-send" data-send>${ic('target')}Envoyer des troupes</button>`;
+      if(nX) top += `<button class="btn sm cq-send" data-explore>${cqSvg(CQ_UNIT_IC.n, 14)}Explorer <small>${nX}</small></button>`;
+      if(nK) top += `<button class="btn sm cq-send" data-colon>${cqSvg(CQ_UNIT_IC.k, 14)}Fonder une colonie <small>${nK}</small></button>`;
+      if(t.terrain !== 'eau'){ const rc = c.road_cost || {or: 20};
+        top += t.road ? `<button class="btn ghost sm" data-road="0">${cqSvg(CQ_IC.road, 14)}Retirer la route</button>` : `<button class="btn ghost sm" data-road="1" ${cqCan(rc, 1, res) ? '' : 'disabled'} title="Entre deux cases qui ont une route, les troupes à pied vont ${Math.round(1 / (c.road_speed ?? .25) * 10) / 10}× plus vite">${cqSvg(CQ_IC.road, 14)}Route · ${cqCost(rc, 1, res)}</button>`;
+        if(G.own.length > 1) top += `<button class="btn ghost sm" data-roadto title="Une route en ligne droite jusqu'à une autre de tes cases : plus elle est longue, moins chaque case coûte">${cqSvg(CQ_IC.road, 14)}Route jusqu'à…</button>`; }
+      if(top) top = `<div class="cq-acts cq-pact">${top}</div>`;
+      if(t.terrain !== 'eau' && !['qg', 'merveille'].includes(t.b) && !cd) h += `<div class="cq-acts cq-more"><button class="btn ghost sm" data-cede>${cqSvg(CQ_IC.cede, 14)}Céder la case</button></div>`;
+      h = h0 + top + h;
     } else if(me && t.terrain !== 'eau' && !own){
       const src = sourcesFor(t), joins = joinable(t);
       if(joins.length) h += `<p class="cq-note">${ic('users')}<span>${joins.map(m => `<b>${esc(pseudo(m.p) || '?')}</b>`).join(', ')} attaque cette case : tu peux rejoindre l'attaque.</span></p>`;
@@ -4334,6 +4425,9 @@ function cqStart(root, THREE, first, reload){
     }
     if(qs('[data-ex]')) qs('[data-ex]').onclick = () => exchangeDialog(t);
     if(qs('[data-send]')) qs('[data-send]').onclick = () => setMode({from: t});
+    if(qs('[data-explore]')) qs('[data-explore]').onclick = () => setMode({explore: t});
+    if(qs('[data-colon]')) qs('[data-colon]').onclick = () => setMode({colon: t});
+    if(qs('[data-roadto]')) qs('[data-roadto]').onclick = () => setMode({road: t});
     if(qs('[data-atk]')) qs('[data-atk]').onclick = () => sendDialog(t, sourcesFor(t));
     bindWar(el);
     if(qs('[data-road]')) qs('[data-road]').onclick = () => act('casino_cq_road', {p_q: t.q, p_r: t.r, p_on: qs('[data-road]').dataset.road === '1'}, qs('[data-road]').dataset.road === '1' ? 'Route construite' : 'Route retirée');
@@ -4389,7 +4483,7 @@ function cqStart(root, THREE, first, reload){
     let f = srcs[0], join = null;
     const picks = new Map(), okMap = new Map();          // troupes choisies sur chaque case de départ
     const sumU = x => UKS().reduce((a, k) => a + (x[k] || 0), 0);
-    const etaOf = (s, u) => { const n = sumU(u), nT = nCls(u, ['transport']), walk = n > 0 && nCls(u, ['sol', 'espion']) === n, dd = walk ? travel(s, t) : dist(s, t);
+    const etaOf = (s, u) => { const n = sumU(u), nT = nCls(u, ['transport']), walk = n > 0 && nCls(u, ['sol', 'espion', 'explo', 'colon']) === n, dd = walk ? travel(s, t) : dist(s, t);
       return dd * Math.max(...UKS().filter(k => u[k] > 0).map(k => uSpeed(cls(k) === 'sol' && nT > 0 ? TK() : k)), 0) / C().speed / (1 + .08 * tech('logi')); };
     const picked = () => [...picks].filter(([s, x]) => srcs.includes(s) && sumU(x) > 0);
     const c = C(), m = modal(`<div class="mbox cq-send-m"></div>`), box = m.querySelector('.mbox');
@@ -4399,7 +4493,7 @@ function cqStart(root, THREE, first, reload){
       const needWar = t.owner && !friend(t.owner) && !warReady(t.owner);
       if(join && !joins.some(x => x.id === join.id)) join = null;
       const far = r => !own && d > r ? `trop loin (portée ${r})` : '';
-      const rows = UKS().filter(k => f.u[k] > 0).map(k => { const u = U(k), cl = cls(k);
+      const rows = UKS().filter(k => f.u[k] > 0 && !SPEC(k)).map(k => { const u = U(k), cl = cls(k);
         let why = '';
         if(cl === 'transport') why = !coastal(f) ? 'ta case n\'est pas au bord de l\'eau' : !coastal(t) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : far(u.range);
         else if(cl === 'mer') why = !coastal(f) ? 'ta case n\'est pas au bord de l\'eau' : !coastal(t) ? 'la case d\'arrivée n\'est pas au bord de l\'eau' : far(u.range);
@@ -4643,9 +4737,11 @@ function cqStart(root, THREE, first, reload){
     }
     const found = [];                              // cases qui sortent des nuages
     for(const a of s.tiles){
-      const [q, r, terrain, h, dep, owner, b, lvl, u, bu, bt, tr, river, road] = a, k = key(q, r);
+      const [q, r, terrain, h, dep, owner, b, lvl, u, bu, bt, tr, river, road] = a, k = key(q, r), sig = JSON.stringify(a);
       let t = G.tiles.get(k);
-      if(!t){ const [x, z] = P(q, r); t = {q, r, k, x, z, i: G.list.length, vis: !s.fog}; G.tiles.set(k, t); G.list.push(t); }
+      if(t && !firstLoad && !t.unk && t.sig === sig) continue;
+      if(t) t.sig = sig;
+      if(!t){ const [x, z] = P(q, r); t = {q, r, k, x, z, i: G.list.length, vis: !s.fog, sig}; G.tiles.set(k, t); G.list.push(t); }
       else if(!firstLoad && G.me && owner === G.me.id && t.owner === owner && u && !G.fog){   // nouvelles troupes sur mes cases : « +12 soldats »
         const gain = UKS().filter(x => (u[x] || 0) > ((t.u || {})[x] || 0)).map(x => `+${u[x] - ((t.u || {})[x] || 0)} ${uName(x, u[x] - ((t.u || {})[x] || 0))}`);
         if(gain.length) floatAt(t, gain.join(' · '), 'u');
@@ -4667,11 +4763,15 @@ function cqStart(root, THREE, first, reload){
           if(JSON.stringify(nu) !== JSON.stringify(t.u)){ t.u = nu; mark(t); } } } }
     else for(const t of dirty) t.vis = true;
     for(const t of (firstLoad ? G.list : dirty)){ if(hasU(t)) G.uset.add(t); else G.uset.delete(t); }
-    if(firstLoad || dirty.length || !G.me !== !s.me){ G.own = s.me ? G.list.filter(t => t.owner === s.me.id) : []; G.wonderT = G.list.find(t => t.b === 'merveille') || null; }
-    G.ver = s.ver;
+    if(firstLoad || dirty.length || !G.me !== !s.me){ G.own = s.me ? G.list.filter(t => t.owner === s.me.id) : []; G.wonders = G.list.filter(t => t.b === 'merveille').sort((a, b) => (b.lvl || 1) - (a.lvl || 1)); G.wonderT = G.wonders[0] || null; }
+    // version de reprise : celle reçue il y a au moins 30 s (une case modifiée par un autre joueur peut porter un numéro plus petit que le nôtre et n'être validée qu'après notre lecture)
+    if(firstLoad) G.vh = [];
+    const nowMs = Date.now(); G.vh.push([nowMs, s.ver]);
+    while(G.vh.length > 1 && G.vh[1][0] <= nowMs - 30000) G.vh.shift();
+    G.ver = G.vh[0][1];
     if(firstLoad){ buildLand(); buildRivers(); }
-    else if(found.some(t => t.river)) buildRivers();
-    else if(dirty.length || colorsChanged){ (colorsChanged ? G.list : dirty).forEach(placeTile); flushLand(); }
+    else { if(found.some(t => t.river)) buildRivers();
+     if(dirty.length || colorsChanged){ (colorsChanged ? G.list : dirty).forEach(placeTile); flushLand(); } }
     if(firstLoad || dirty.length || colorsChanged){ buildBorders(); buildRoads(); buildLabels(); (colorsChanged || firstLoad ? G.list.filter(t => t.b || blds.has(t.k)) : dirty).forEach(buildBuilding); if(!firstLoad) updNear(true); mmDirty = true; }
     buildGenerals();
     syncMoves();
@@ -5973,6 +6073,13 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.7', date: '2026-12-17', title: 'Explorateurs, colons et routes', items: [
+    ['eye', 'Explorateurs', 'Nouvelle unité de la caserne : deux fois plus rapide qu\'un soldat, elle part même sous les nuages et découvre tout à 2 cases de son chemin, puis rentre. Elle ignore les bandits et s\'arrête devant l\'eau, les sommets et les frontières.'],
+    ['home', 'Colons', 'Envoie des colons sur une case libre : à l\'arrivée, elle et ses 6 voisines libres deviennent à toi. Et tes soldats prennent maintenant au passage les cases vides de leur chemin.'],
+    ['spark', 'Routes et déplacements', 'Bouton « Route jusqu\'à… » : une route en ligne droite entre deux de tes cases, moins chère par case quand elle est longue (1 case 20 or, 3 cases 51, 10 cases 142). Les routes vont 4 fois plus vite, et tes troupes vont 1,7 fois plus vite entre deux cases de ton camp.'],
+    ['globe', 'Nouvelles cartes', 'Pour les prochaines saisons : 3 fois moins de gisements, mais aciéries et raffineries produisent 2,5 fois plus (un peu plus chères). Un grand lac au centre, de petits lacs partout, et sur les grandes cartes 5 merveilles : au centre (points doublés) et aux 4 points cardinaux.'],
+    ['coins', 'Port de commerce', 'Un bâtiment de fin de partie au bord de l\'eau : cher en acier et en pétrole, mais il rapporte beaucoup d\'or (2 au maximum).'],
+    ['target', 'Corrections', 'Les chantiers qui restaient bloqués à 0 seconde, les soldats qui disparaissaient à la fin d\'un trajet et les nuages qui ne partaient pas : la carte manquait certaines mises à jour quand plusieurs joueurs jouaient en même temps. Le classement défile en entier et explique le calcul des points, avec le détail de ton score.']]},
   {v: '5.6.1', date: '2026-12-16', title: 'Carte plus fluide sur téléphone et petit PC', items: [
     ['bolt', 'Graphismes économie', 'Sur téléphone et sur les petits ordinateurs, la carte passe toute seule en graphismes économie : pas d\'ombres, éclairage simple, moins d\'arbres et de nuages, mer immobile et 30 images par seconde au plus. Elle ne redessine presque plus rien quand rien ne bouge, ce qui économise la batterie.'],
     ['spark', 'Garder les graphismes d\'origine', 'Le bouton « Graphismes » de la carte permet de choisir : Automatique, Économie ou Original (tous les effets). Si la carte rame en Automatique, elle passe d\'elle-même en économie.']]},

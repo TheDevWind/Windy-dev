@@ -46,6 +46,8 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'units', '{
       "s": {"name": "Soldats", "one": "soldat", "cls": "sol", "fam": "inf", "atk": 1, "def": 1.3, "cost": {"or": 20}, "train": 28, "speed": 60, "range": 3, "load": 1, "from": "caserne"},
       "e": {"name": "Éclaireurs", "one": "éclaireur", "cls": "espion", "atk": 0, "def": 0, "cost": {"or": 40}, "train": 42, "speed": 20, "range": 6, "from": "caserne"},
+      "n": {"name": "Explorateurs", "one": "explorateur", "cls": "explo", "atk": 0, "def": 0, "cost": {"or": 50}, "train": 40, "speed": 30, "range": 16, "from": "caserne"},
+      "k": {"name": "Colons", "one": "colon", "cls": "colon", "atk": 0, "def": 0, "cost": {"or": 220, "acier": 40}, "train": 120, "speed": 70, "range": 6, "from": "caserne"},
       "l": {"name": "Chars légers", "one": "char léger", "cls": "sol", "fam": "char", "atk": 3, "def": 2.2, "cost": {"acier": 14, "petrole": 8}, "train": 60, "speed": 30, "range": 5, "load": 2, "from": "usine"},
       "c": {"name": "Chars moyens", "one": "char moyen", "cls": "sol", "fam": "char", "atk": 6, "def": 5, "cost": {"acier": 30, "petrole": 12}, "train": 105, "speed": 40, "range": 4, "load": 4, "from": "usine"},
       "h": {"name": "Chars lourds", "one": "char lourd", "cls": "sol", "fam": "char", "atk": 10, "def": 10, "cost": {"acier": 60, "petrole": 25}, "train": 190, "speed": 65, "range": 3, "load": 6, "from": "usine", "lvl": 3},
@@ -57,7 +59,7 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
       "u": {"name": "Sous-marins", "one": "sous-marin", "cls": "mer", "atk": 7, "def": 2, "stealth": true, "cost": {"acier": 70, "petrole": 40}, "train": 170, "speed": 28, "range": 10, "from": "port", "lvl": 2},
       "p": {"name": "Porte-avions", "one": "porte-avions", "cls": "mer", "atk": 2, "def": 7, "aa": 2, "carrier": 4, "cost": {"acier": 220, "petrole": 120}, "train": 420, "speed": 34, "range": 8, "from": "port", "lvl": 3}
     }'::jsonb,
-    'order', '["s", "e", "l", "c", "h", "x", "a", "f", "b", "d", "u", "p"]'::jsonb,
+    'order', '["s", "e", "n", "k", "l", "c", "h", "x", "a", "f", "b", "d", "u", "p"]'::jsonb,
     'load', '{"s": 1, "l": 2, "c": 4, "h": 6}'::jsonb,
     'classes', '{
       "sol": "Prend les cases. Traverse la mer en bateau de transport, jamais les sommets.",
@@ -65,11 +67,15 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
       "air": "Raid : frappe la garnison sans prendre la case. La DCA et les chasseurs ennemis l''abattent.",
       "mer": "Navire : part d''une côte ou d''une rivière, bombarde le bord de l''eau.",
       "transport": "Porte les troupes au sol sur l''eau.",
-      "espion": "Espionne une case et ses voisines."
+      "espion": "Espionne une case et ses voisines.",
+      "explo": "Va partout, même sous les nuages, et découvre la carte. Ne se bat pas, ne prend rien.",
+      "colon": "Fonde une colonie : prend la case libre d''arrivée et toutes ses voisines libres."
     }'::jsonb,
     'specs', '{
       "s": {"txt": "Fort en forêt et en montagne (+25 %)", "atk": {"foret": 1.25, "montagne": 1.25}, "def": {"foret": 1.25, "montagne": 1.25}},
       "e": {"txt": "Espionne une case et ses voisines. Repérés plus souvent si la case a des éclaireurs."},
+      "n": {"txt": "Deux fois plus rapide qu''un soldat, va même sous les nuages et découvre tout à 2 cases de son chemin. Ignore les bandits, s''arrête devant l''eau, les sommets et les frontières, puis rentre."},
+      "k": {"txt": "Prend la case libre d''arrivée et ses 6 voisines libres (terre, sans bandits ni bâtiment). Ne se bat pas, ne traverse pas l''eau."},
       "l": {"txt": "Rapide et pas cher, porte loin. Bon en plaine (+20 %)", "atk": {"plaine": 1.2, "sable": 1.2}},
       "c": {"txt": "Écrase tout en plaine et sur la plage (+30 %), peine en forêt et en montagne (−30 %)", "atk": {"plaine": 1.3, "sable": 1.3, "foret": 0.7, "montagne": 0.7}, "def": {"plaine": 1.2, "sable": 1.2}},
       "h": {"txt": "Une forteresse qui roule : lent, très solide. Usine niveau 3. Peine en forêt et en montagne (−40 %)", "atk": {"foret": 0.6, "montagne": 0.6}, "def": {"plaine": 1.2}},
@@ -91,8 +97,9 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'terrain_def', '{"montagne": 0.2, "foret": 0.1}'::jsonb,   -- bonus de défense du terrain (cases des joueurs)
     'neutral_def', 0.8,                          -- défense des bandits : leurs troupes sans aucun bonus, × 0,8
     'war_hours', 12,                             -- délai entre la déclaration de guerre et la première attaque (0 = pas de déclaration)
-    'road_cost', '{"or": 40}'::jsonb,
-    'road_speed', 0.4,                           -- sur une route, une case coûte 40 % du temps
+    'road_cost', '{"or": 20}'::jsonb,            -- prix d'une case de route ; une route de n cases coûte 20 × n^0,85
+    'road_speed', 0.25,                          -- sur une route, une case coûte 25 % du temps
+    'own_speed', 0.6,                            -- entre deux cases de son camp, 60 % du temps
     'builders', 2,                               -- chantiers en même temps (+1 avec Ingénierie niveau 3)
     'cede_max', 5,
     'river_bonus', 15,
@@ -119,8 +126,8 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'buildings', '{
       "qg":         {"name": "Quartier général", "cost": {}, "time": 60, "prod": {"or": [80, 110, 150, 200, 260]}, "def": 20, "defs": [20, 30, 45, 60, 80]},
       "mine":       {"name": "Mine d''or",       "cost": {"or": 120},                     "time": 8,   "prod": {"or": [60, 110, 170, 240, 320]}},
-      "acierie":    {"name": "Aciérie",          "cost": {"or": 220},                     "time": 15,  "prod": {"acier": [35, 65, 100, 140, 190]}, "needs": "fer"},
-      "raffinerie": {"name": "Raffinerie",       "cost": {"or": 220, "acier": 60},        "time": 20,  "prod": {"petrole": [30, 55, 85, 120, 160]}, "needs": "petrole"},
+      "acierie":    {"name": "Aciérie",          "cost": {"or": 300},                     "time": 15,  "prod": {"acier": [85, 160, 250, 350, 470]}, "needs": "fer"},
+      "raffinerie": {"name": "Raffinerie",       "cost": {"or": 300, "acier": 90},        "time": 20,  "prod": {"petrole": [75, 140, 210, 300, 400]}, "needs": "petrole"},
       "caserne":    {"name": "Caserne",          "cost": {"or": 150},                     "time": 10},
       "usine":      {"name": "Usine de chars",   "cost": {"or": 320, "acier": 120},       "time": 30},
       "aerodrome":  {"name": "Aérodrome",        "cost": {"or": 450, "acier": 220, "petrole": 120}, "time": 60},
@@ -128,6 +135,7 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
       "dca":        {"name": "Défense anti-aérienne", "cost": {"or": 160, "acier": 70},   "time": 20},
       "entrepot":   {"name": "Entrepôt",         "cost": {"or": 200},                     "time": 10},
       "comptoir":   {"name": "Comptoir de change", "cost": {"or": 500, "acier": 100},     "time": 45},
+      "commerce":   {"name": "Port de commerce", "cost": {"or": 700, "acier": 350, "petrole": 300}, "time": 120, "coast": true, "max": 2, "prod": {"or": [220, 340, 480, 650, 850]}},
       "port":       {"name": "Port",             "cost": {"or": 160, "acier": 60},        "time": 30,  "coast": true, "rare": true, "prod": {"or": [20, 40, 60, 85, 110]}},
       "laboratoire":{"name": "Laboratoire",      "cost": {"or": 600, "acier": 250},       "time": 120, "max": 1, "boost": [10, 15, 20, 25, 30], "rare": true},
       "forteresse": {"name": "Forteresse",       "cost": {"or": 450, "acier": 350},       "time": 180, "max": 2, "fort": [1, 1.3, 1.6, 1.9, 2.2], "rare": true},
@@ -139,7 +147,7 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'exchange', '{"sell": {"or": 8, "acier": 4, "petrole": 4}, "buy": {"or": 4, "acier": 2, "petrole": 2}, "cap": 150}'::jsonb,
     'fog', true,
     'intel_hours', 6,
-    'wonder', '{"guard": {"s": 160, "c": 25}, "pts_h": 12, "bonus_score": 600, "bonus_jetons": 1000}'::jsonb,
+    'wonder', '{"guard": {"s": 160, "c": 25}, "pts_h": 12, "far": 0.55, "bonus_score": 600, "bonus_jetons": 1000}'::jsonb,
     'camps', '{"count": 4, "raid_chance": 0.35}'::jsonb,
     'treasures', '{"count": 3, "hours": 24}'::jsonb,
     'gift_cap', 1500,                            -- dons à un allié : par ressource et par jour
