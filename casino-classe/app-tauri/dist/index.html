@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casino de la classe</title>
+<title>Jòc</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;background:#0a0a0b;color:#eeece6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
   main{height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-  h1{font:400 34px Georgia,serif;margin:0 0 6px}
-  h1 i{color:#d6b67a}
+  h1{font:italic 400 64px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.02em;margin:0}
+  h1 .o{position:relative;display:inline-block}
+  h1 .o::before{content:"";position:absolute;left:.15em;top:.1em;width:.2em;height:.18em;background:#d6b67a;clip-path:polygon(0 10%,14% 0,46% 0,100% 90%,88% 100%,70% 100%)}
+  .tag{font:italic 20px Georgia,serif;color:#ecd3a0;margin:4px 0 26px}
   p{color:#9b9890;margin:0 0 22px}
   .dot{width:10px;height:10px;border-radius:50%;background:#d6b67a;margin:0 auto 18px;animation:p 1s ease-in-out infinite alternate}
   @keyframes p{to{opacity:.2}}
@@ -19,7 +22,7 @@
 <body>
 <main>
   <div>
-    <h1>Casino <i>de la classe</i></h1>
+    <img src="joc.svg" alt="" width="84" height="84" style="margin-bottom:18px"><h1>J<span class="o">o</span>c</h1><p class="tag">le casino de la classe</p>
     <div id="wait"><div class="dot"></div><p>Connexion au casino…</p></div>
     <div id="off" hidden>
       <p>Impossible de joindre le casino.<br>Vérifie ta connexion internet.</p>

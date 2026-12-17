@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dcab"/><stop offset=".55" stop-color="#d6b67a"/><stop offset="1" stop-color="#a8864c"/></linearGradient></defs>
+  <circle cx="32" cy="32" r="31" fill="url(#g)"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#0a0a0b" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="#0a0a0b" fill-opacity=".28">
+    <circle cx="32" cy="3.9" r="1.6"/><circle cx="46.05" cy="7.65" r="1.6"/><circle cx="56.35" cy="17.95" r="1.6"/><circle cx="60.1" cy="32" r="1.6"/><circle cx="56.35" cy="46.05" r="1.6"/><circle cx="46.05" cy="56.35" r="1.6"/><circle cx="32" cy="60.1" r="1.6"/><circle cx="17.95" cy="56.35" r="1.6"/><circle cx="7.65" cy="46.05" r="1.6"/><circle cx="3.9" cy="32" r="1.6"/><circle cx="7.65" cy="17.95" r="1.6"/><circle cx="17.95" cy="7.65" r="1.6"/>
+  </g>
+  <path fill="#0a0a0b" fill-rule="evenodd" transform="rotate(-14 32.5 38)" d="M32.5 27.6a11.2 10.4 0 1 0 0.01 0Z M32.5 31a5.6 7.2 0 1 1 -0.01 0Z"/>
+  <path d="M21.8 14.6 Q24.6 11.6 27.8 13.2 L35.4 23.6 Q34.6 24.6 33.4 24.6 Z" fill="#0a0a0b"/>
+</svg>

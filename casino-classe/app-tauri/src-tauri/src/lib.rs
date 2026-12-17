@@ -34,7 +34,7 @@ pub fn run() {
                 .background_color(Color(10, 10, 11, 255));
             #[cfg(desktop)]
             let fenetre = fenetre
-                .title("Casino de la classe")
+                .title("Jòc")
                 .inner_size(1360.0, 860.0)
                 .min_inner_size(380.0, 600.0)
                 .center();
@@ -42,5 +42,5 @@ pub fn run() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("impossible de lancer le casino");
+        .expect("impossible de lancer Jòc");
 }

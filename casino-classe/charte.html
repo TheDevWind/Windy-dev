@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jòc · Charte graphique</title>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="app/joc.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuech:#0a0a0b;--carbon:#131315;--carbon2:#18181b;--carbon3:#212125;
+  --ivori:#eeece6;--mute:#a5a29a;--dim:#85837c;--line:rgba(255,255,255,.08);
+  --aur:#d6b67a;--aur2:#ecd3a0;--roge:#c2453b;--tapis:#0c3527;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nuech);color:var(--ivori);font:16px/1.6 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,52px);margin-bottom:12px}
+h2 em,h1 em{color:var(--aur2)}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+p{color:var(--mute);max-width:62ch}
+.lead{font-size:18px;margin-bottom:40px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+/* l'éclat : l'accent grave du ò, devenu le motif de la marque */
+.eclat,.eyebrow::before{content:"";display:inline-block;width:5px;height:14px;background:var(--aur);border-radius:3px 3px 1px 1px;transform:skewX(34deg);flex:none}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.box{background:var(--carbon);border:1px solid var(--line);border-radius:18px;padding:28px}
+.box p{font-size:15px}
+
+/* le mot-symbole : Jòc en Instrument Serif, l'accent en or */
+.wm{font-family:var(--serif);font-style:italic;line-height:1;letter-spacing:-.02em;display:inline-flex;align-items:baseline}
+.wm .o{position:relative;display:inline-block}
+.wm .o::before{content:"";position:absolute;left:.15em;top:.1em;width:.2em;height:.18em;background:var(--aur);clip-path:polygon(0 10%,14% 0,46% 0,100% 90%,88% 100%,70% 100%)}
+
+header{min-height:92vh;display:grid;align-content:center;padding:80px 0;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 75% 40%,rgba(214,182,122,.12),transparent 70%);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;position:relative}
+.hero .wm{font-size:clamp(120px,18vw,230px);margin-top:20px}
+.hero p{font-size:19px;margin-top:22px}
+.hero img{width:100%;max-width:360px;justify-self:center;filter:drop-shadow(0 30px 60px rgba(214,182,122,.18))}
+.say{display:inline-block;margin-top:26px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute)}
+.say b{color:var(--ivori);font-weight:600}
+
+.logos .box{display:grid;place-items:center;min-height:220px;gap:14px}
+.logos .light{background:var(--ivori)}
+.logos .light .wm{color:var(--nuech)}
+.logos .rouge{background:var(--roge)}
+.logos small{font-size:13px;color:var(--dim)}
+.logos .light small{color:#6a675f}
+.logos .rouge small{color:#f3d6d2}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup img{width:52px}
+.lockup .wm{font-size:58px}
+
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--carbon)}
+.sw .c{height:120px;display:flex;align-items:flex-end;padding:12px 14px;font-size:12px;font-weight:600}
+.sw .t{padding:14px 16px}
+.sw .t b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.1}
+.sw .t span{font-size:13px;color:var(--mute);display:block}
+.sw .t code{font:12px ui-monospace,monospace;color:var(--dim)}
+
+.rar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.rar span{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--carbon2);border:1px solid var(--line);font-size:14px}
+.rar i{width:10px;height:10px;border-radius:50%}
+
+.type .big{font-family:var(--serif);font-size:clamp(56px,8vw,96px);line-height:1}
+.type .big em{color:var(--aur2)}
+.scale{display:grid;gap:14px;margin-top:10px}
+.scale div{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+.scale small{color:var(--dim);font-size:13px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:600 15px 'Geist',sans-serif;border:1px solid transparent}
+.btn.ivori{background:var(--ivori);color:var(--nuech)}
+.btn.aur{background:linear-gradient(180deg,var(--aur2),var(--aur));color:var(--nuech)}
+.btn.ghost{border-color:var(--line);color:var(--ivori);background:var(--carbon2)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:var(--carbon2);border:1px solid var(--line);font-weight:600}
+.chip img{width:28px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--roge);color:var(--ivori);padding:4px 9px;border-radius:999px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.demo{display:grid;gap:18px}
+
+.do li,.dont li{list-style:none;padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.do li::before,.dont li::before{position:absolute;left:0;top:9px;font-weight:700}
+.do li::before{content:"✓";color:#5ee6a0}
+.dont li::before{content:"✕";color:#ff7b72}
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:18px;overflow:hidden;margin-top:24px}
+.voice div{background:var(--carbon);padding:18px 22px;font-size:15px}
+.voice .h{background:var(--carbon2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--dim)}
+.voice .no{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,123,114,.6)}
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px}
+.lex div{padding:16px 18px;border-radius:14px;background:var(--carbon);border:1px solid var(--line)}
+.lex b{font-family:var(--serif);font-size:26px;font-weight:400;display:block;line-height:1.1}
+.lex span{font-size:14px;color:var(--mute)}
+footer{padding:48px 0 80px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-width:220px;justify-self:start}.voice{grid-template-columns:1fr}.scale div{grid-template-columns:1fr;gap:4px}section{padding:64px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Charte graphique · version 1</div>
+      <span class="wm">J<span class="o">o</span>c</span>
+      <p>« Le jeu », en occitan. Le casino de la classe porte un nom de chez nous, court, facile à dire, et qui ne ressemble à aucun autre.</p>
+      <span class="say">Se prononce <b>« djòc »</b>, avec le o ouvert de « porte ».</span>
+    </div>
+    <img src="app/joc.svg" alt="Le jeton Jòc">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">L'idée</div>
+    <h2>Un club de jeu <em>de chez nous</em></h2>
+    <p class="lead">Jòc garde l'esprit du casino de la classe : un salon sombre et chaleureux, de l'or utilisé avec retenue, et les cartes des profs en vedette. La charte lui ajoute une signature : l'accent du ò, un éclat doré que l'on retrouve partout.</p>
+    <div class="grid g3">
+      <div class="box"><h3>Sobre</h3><p>Fond nuit, peu de couleurs. L'or se mérite : un mot en italique dans un titre, les jetons, le bouton qui lance une partie.</p></div>
+      <div class="box"><h3>Lisible</h3><p>Texte clair sur fond sombre, contraste d'au moins 4,5 pour tout ce qui se lit. Une action principale par écran, nommée par un verbe.</p></div>
+      <div class="box"><h3>D'ici</h3><p>Le nom, les noms des couleurs et quelques mots d'accueil sont en occitan. L'interface reste en français, pour que tout le monde comprenne.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="wrap">
+    <div class="eyebrow">Logo</div>
+    <h2>Le jeton et <em>le mot</em></h2>
+    <p class="lead">Le jeton est un « ò » frappé dans une pièce d'or. Les 12 points du bord rappellent à la fois la tranche d'un jeton de casino et les 12 pommettes de la croix occitane. Le mot-symbole s'écrit en Instrument Serif italique, l'accent toujours en or.</p>
+    <div class="grid g3">
+      <div class="box"><div class="lockup"><img src="app/joc.svg" alt=""><span class="wm">J<span class="o">o</span>c</span></div><small>Version principale, sur fond nuit</small></div>
+      <div class="box light"><div class="lockup"><img src="app/joc.svg" alt=""><span class="wm">J<span class="o">o</span>c</span></div><small>Sur fond clair, le mot passe en nuit</small></div>
+      <div class="box rouge"><img src="app/joc.svg" alt="" style="width:96px"><small>Le jeton seul : icône d'appli, onglet, avatar</small></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <ul class="do"><li>Laisser autour du logo un espace égal à la moitié du jeton.</li><li>Jeton seul en dessous de 32 px (onglet, barre de navigation).</li><li>Garder l'accent en or, même quand le mot change de couleur.</li></ul>
+      <ul class="dont"><li>Écrire « Joc » sans accent : c'est l'accent qui fait le nom.</li><li>Déformer, faire tourner ou ombrer le jeton.</li><li>Poser le logo sur une photo chargée ou sur le tapis vert.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Couleurs</div>
+    <h2>Six couleurs, <em>un nom chacune</em></h2>
+    <p class="lead">Les couleurs portent un nom occitan. Nuèch et Carbon font 90 % de l'écran ; Aur et Roge sont rares, c'est ce qui leur donne de la valeur.</p>
+    <div class="grid g3">
+      <div class="sw"><div class="c" style="background:#0a0a0b;color:#a5a29a">Fond</div><div class="t"><b>Nuèch</b><span>la nuit · le fond de tout le site</span><code>#0A0A0B</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(90deg,#131315 33%,#18181b 33% 66%,#212125 66%);color:#a5a29a">Surfaces</div><div class="t"><b>Carbon</b><span>le charbon · cartes, panneaux, champs</span><code>#131315 · #18181B · #212125</code></div></div>
+      <div class="sw"><div class="c" style="background:#eeece6;color:#0a0a0b">Texte 16,8:1</div><div class="t"><b>Ivòri</b><span>l'ivoire · texte, bouton principal</span><code>#EEECE6 · gris #A5A29A · #85837C</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(135deg,#ecd3a0,#d6b67a 60%,#a8864c);color:#0a0a0b">Accent 10,2:1</div><div class="t"><b>Aur</b><span>l'or · jetons, l'éclat, l'action de jeu</span><code>#D6B67A · clair #ECD3A0</code></div></div>
+      <div class="sw"><div class="c" style="background:#c2453b;color:#eeece6">Signature</div><div class="t"><b>Roge</b><span>le rouge de la croix occitane · « Nouveau », grands moments</span><code>#C2453B</code></div></div>
+      <div class="sw"><div class="c" style="background:#0c3527;color:#9fd6bd">Tables</div><div class="t"><b>Tapís</b><span>le tapis · réservé aux tables de jeu</span><code>#0C3527</code></div></div>
+    </div>
+    <p style="margin-top:28px">Les raretés gardent leurs couleurs : elles servent à reconnaître une carte d'un coup d'œil, et non à décorer.</p>
+    <div class="rar"><span><i style="background:#a7adb6"></i>Commune</span><span><i style="background:#5b9bff"></i>Rare</span><span><i style="background:#a979ff"></i>Épique</span><span><i style="background:#f0b648"></i>Légendaire</span><span><i style="background:#ff5d7d"></i>Mythique</span><span><i style="background:linear-gradient(90deg,#ff6b6b,#ffd166,#5ee6a0,#5cc8ff,#a78bfa)"></i>Prismatique</span><span><i style="background:#e5c07b"></i>Secrète</span></div>
+  </div>
+</section>
+
+<section class="type">
+  <div class="wrap">
+    <div class="eyebrow">Typographie</div>
+    <div class="big">Ouvre un <em>booster</em></div>
+    <p class="lead" style="margin-top:18px">Deux polices seulement. Instrument Serif pour les titres et les noms de cartes, avec un mot en italique doré. Geist pour tout le reste.</p>
+    <div class="scale">
+      <div><small>Titre de page</small><span style="font-family:var(--serif);font-size:56px;line-height:1">Ta <em style="color:var(--aur2)">collection</em></span></div>
+      <div><small>Titre de bloc</small><span style="font-family:var(--serif);font-size:30px;line-height:1.1">Blackjack</span></div>
+      <div><small>Intertitre</small><span style="font-size:17px;font-weight:600">La roue du jour t'attend</span></div>
+      <div><small>Texte · 15–16 px</small><span>Chaque booster contient une carte de prof. Plus il est cher, plus tu as de chances de tomber sur une carte rare.</span></div>
+      <div><small>Étiquette · 12 px min.</small><span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Salle de jeux</span></div>
+      <div><small>Chiffres</small><span style="font-variant-numeric:tabular-nums;font-weight:600;font-size:22px">40 400 · 1 000 · 2 h 00</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Motif</div>
+    <h2>L'<em>éclat</em></h2>
+    <p class="lead">L'accent grave du ò devient un petit trait doré penché. Il ouvre les étiquettes de section, marque l'étape en cours dans les guides et signale ce qui est à toi. On ne l'utilise jamais comme décoration de remplissage.</p>
+    <div class="grid g3">
+      <div class="box"><div class="eyebrow" style="margin:0">Boutique</div><p style="margin-top:10px">Devant chaque étiquette de section.</p></div>
+      <div class="box"><div class="row" style="gap:8px"><span class="eclat"></span><span class="eclat" style="opacity:.3"></span><span class="eclat" style="opacity:.3"></span><span class="eclat" style="opacity:.3"></span></div><p style="margin-top:10px">Étapes d'un guide : l'éclat plein marque l'étape en cours.</p></div>
+      <div class="box"><span class="wm" style="font-size:64px">J<span class="o">o</span>c</span><p style="margin-top:10px">Dans le logo, c'est lui qui donne le nom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Composants</div>
+    <h2>Les <em>briques</em></h2>
+    <p class="lead">Une seule action principale par écran. Les boutons disent ce qu'ils font, avec un verbe et un objet.</p>
+    <div class="grid g2">
+      <div class="box demo">
+        <div class="row"><span class="btn ivori">Ouvrir pour 100</span><span class="btn ghost">Voir les chances</span></div>
+        <p>Ivòri : l'action principale de la page. Carbon bordé : les actions secondaires.</p>
+        <div class="row"><span class="btn aur">Distribuer</span></div>
+        <p>Aur : seulement pour lancer une partie dans un jeu.</p>
+      </div>
+      <div class="box demo">
+        <div class="row"><span class="chip"><img src="app/joc.svg" alt="">40 400</span><span class="badge">Nouveau</span></div>
+        <p>Le solde de jetons se lit toujours avec le jeton Jòc. Le badge Roge annonce une nouveauté, un seul à la fois par écran.</p>
+        <p>Icônes : traits fins de 1,7 px, dessinées en SVG. Jamais d'émoji comme icône.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Ton</div>
+    <h2>On parle <em>comme en classe</em></h2>
+    <p class="lead">Tutoiement, phrases courtes, aucun jargon. On explique pourquoi quand c'est utile, et on dit tout de suite quoi faire.</p>
+    <div class="voice">
+      <div class="h">À dire</div><div class="h">À éviter</div>
+      <div>Il te manque 40 jetons. Reviens demain pour ton cadeau du jour.</div><div class="no">Solde insuffisant (erreur 402).</div>
+      <div>Envoie tes soldats sur une case voisine pour l'agrandir.</div><div class="no">Initialisez une séquence d'expansion territoriale.</div>
+      <div>Adiu Lina ! Ton cadeau du jour t'attend.</div><div class="no">Bienvenue, utilisateur.</div>
+    </div>
+    <div class="lex">
+      <div><b>Adiu</b><span>bonjour, salut · message d'accueil</span></div>
+      <div><b>Mercés</b><span>merci · après un don, une validation</span></div>
+      <div><b>Jòc</b><span>le jeu · le nom du casino</span></div>
+      <div><b>Aur · Roge</b><span>l'or et le rouge · les couleurs de la croix occitane</span></div>
+    </div>
+    <p style="margin-top:20px;font-size:14px;color:var(--dim)">Les mots occitans sont en graphie classique (languedocien). À faire relire par quelqu'un qui parle la langue avant d'en ajouter d'autres.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">Jòc · charte graphique v1 · décembre 2026 · jetons virtuels, aucun argent réel</div></footer>
+</body>
+</html>

@@ -9,17 +9,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Casino">
-<title>Casino de la classe</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23d6b67a'/><text x='31' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%230a0a0b'>C</text></svg>">
+<meta name="apple-mobile-web-app-title" content="Jòc">
+<title>Jòc · le casino de la classe</title>
+<link rel="icon" href="app/joc.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0a0b;--bg2:#0f0f11;--s1:#131315;--s2:#18181b;--s3:#212125;
-  --text:#eeece6;--mute:#8d8b85;--dim:#5e5d58;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
-  --gold:#d6b67a;--gold2:#ecd3a0;--red:#e5484d;--green:#3dd68c;--felt:#0c3527;
+  --text:#eeece6;--mute:#a5a29a;--dim:#85837c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --gold:#d6b67a;--gold2:#ecd3a0;--aur:var(--gold);--roge:#c2453b;--red:#e5484d;--green:#3dd68c;--felt:#0c3527;
   --brass:var(--gold);--brass2:var(--gold2);--ivory:var(--text);
   --commune:#a7adb6;--rare:#5b9bff;--epique:#a979ff;--legendaire:#f0b648;--mythique:#ff5d7d;--prismatique:#7dd3fc;--secrete:#e5c07b;
   --serif:'Instrument Serif',Georgia,serif;
@@ -53,16 +53,121 @@ h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .page-title em,.serif-em{font-family:var(--serif);font-style:italic;color:var(--gold2)}
 .page-sub{color:var(--mute);max-width:56ch;margin-bottom:36px;font-size:15px}
 .eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold)}
+.eyebrow::before{content:"";width:5px;height:13px;border-radius:3px 3px 1px 1px;background:var(--gold);transform:skewX(34deg);flex:none}
 ::selection{background:rgba(214,182,122,.35)}
+
+
+
+.mbox.cq-rules{width:min(880px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.cq-rules h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1}
+.cq-rules h3 em{color:var(--gold2)}
+.cr-intro{color:var(--mute);margin:8px 0 16px;max-width:70ch}
+.cr-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:none}
+.cr-tabs button{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}
+.cr-tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.cr-tabs svg.i{width:16px;height:16px}
+.cr-body{overflow:auto;margin-top:14px;min-height:0;flex:1}
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cr-item{padding:14px 16px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.cr-item b{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:6px}
+.cr-item p{font-size:14px;color:var(--mute);line-height:1.5}
+.cr-item p b{display:inline;color:var(--text);font-size:inherit}
+.cr-p{color:var(--mute);font-size:14.5px}
+.cr-h{font-size:15px;margin-top:16px}
+/* premiers pas de la Conquête (tutoriel guidé) */
+.cq-guide{position:absolute;left:12px;top:112px;width:310px;z-index:4;border-radius:18px;background:rgba(19,19,21,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.45);pointer-events:auto;animation:cqin .22s var(--ease);display:flex;flex-direction:column;max-height:calc(100% - 320px)}
+.cq:has(.cq-mm[hidden]) .cq-guide{max-height:calc(100% - 130px)}
+.cq:has(.cq-panel:not([hidden])) .cq-guide,.cq:has(.cq-modebar:not([hidden])) .cq-guide,.cq:has(.cq-join:not([hidden])) .cq-guide{display:none}
+.cq-guide .gh{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;width:100%;text-align:left;color:var(--text)}
+.cq-guide .gh b{font-size:14.5px;flex:1}
+.cq-guide .gh small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.cq-guide .gp{display:flex;gap:4px}
+.cq-guide .gp .eclat{height:11px;width:4px;opacity:.25}.cq-guide .gp .eclat.on{opacity:1}
+.cq-guide ol{list-style:none;padding:0 12px 6px;display:grid;align-content:start;gap:2px;overflow:auto;min-height:0;flex:1}
+.cq-guide li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 6px;border-radius:12px;font-size:14px;color:var(--mute)}
+.cq-guide li i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;margin-top:1px}
+.cq-guide li.ok{color:var(--dim)}.cq-guide li.ok span{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.cq-guide li.ok i{background:var(--green);border-color:var(--green);color:#03200f}
+.cq-guide li.cur{background:rgba(214,182,122,.08);color:var(--text)}
+.cq-guide li.cur i{border-color:var(--gold);color:var(--gold2)}
+.cq-guide li p{font-size:13.5px;color:var(--mute);margin:4px 0 8px;line-height:1.45}
+.cq-guide .gf{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 12px;font-size:13px}
+.cq-guide .gf button{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.cq-guide.min{width:auto}
+.cq-guide.min ol,.cq-guide.min .gf{display:none}
+.cq-tools-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.cq-tools-legend span{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px}
+.cq-tools-legend svg{width:18px;height:18px;color:var(--gold2);flex:none}
+@media (max-width:700px){
+  .cq-guide{top:auto;bottom:12px;left:8px;width:calc(100% - 70px);max-height:calc(100% - 250px)!important}
+  .cq-guide.min{width:auto}
+  .cq:has(.cq-guide:not(.min):not([hidden])) .cq-view{display:none}
+}
+
+/* ---------- prise en main : guide d'accueil, astuces, menu Plus (charte Jòc) ---------- */
+.eclat{display:inline-block;width:5px;height:13px;border-radius:3px 3px 1px 1px;background:var(--gold);transform:skewX(34deg);flex:none}
+.guide{width:min(560px,100%);padding:0;overflow:hidden}
+.g-vis{height:230px;display:grid;place-items:center;position:relative;background:radial-gradient(55% 70% at 50% 45%,rgba(214,182,122,.16),transparent 70%),var(--bg2);border-bottom:1px solid var(--line);overflow:hidden}
+.g-vis>*{animation:gin .5s var(--ease) both}
+@keyframes gin{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.g-body{padding:26px 28px 8px;min-height:150px}
+.g-body h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-.01em;margin-bottom:10px}
+.g-body h3 em{color:var(--gold2)}
+.g-body p{color:var(--mute);font-size:15.5px;line-height:1.55}
+.g-body p b{color:var(--text);font-weight:600}
+.g-foot{display:flex;align-items:center;gap:10px;padding:18px 28px 24px}
+.g-steps{display:flex;gap:7px;margin-right:auto}
+.g-steps .eclat{opacity:.25;transition:opacity .2s}
+.g-steps .eclat.on{opacity:1}
+.g-coin{width:120px;height:120px;filter:drop-shadow(0 18px 40px rgba(214,182,122,.25))}
+.g-wm{font-size:64px;margin-top:6px}
+.g-row{display:flex;align-items:center;gap:18px}
+.g-wallet{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;background:var(--s2);border:1px solid var(--line2);font-size:26px;font-weight:600}
+.g-wallet .chip{width:34px;height:34px}
+.g-gift{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--s2);border:1px solid rgba(214,182,122,.4);color:var(--gold2)}
+.g-gift svg.i{width:30px;height:30px}
+.g-crate{width:92px}
+.g-rar{display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
+.g-rar span{display:flex;align-items:center;gap:8px}
+.g-rar i{width:9px;height:9px;border-radius:50%}
+.g-games{display:grid;grid-template-columns:repeat(4,74px);gap:10px}
+.g-games span{height:84px;border-radius:14px;background:var(--s2);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--serif);font-size:32px;color:var(--gold2)}
+.g-hex{width:150px;height:130px}
+.tipbox{width:100%;max-width:1200px;margin:0 auto;padding:22px clamp(16px,3vw,36px) 0}
+.tip{display:flex;align-items:flex-start;gap:14px;padding:14px 14px 14px 18px;border-radius:16px;background:var(--s1);border:1px solid var(--line2);animation:gin .35s var(--ease) both}
+.tip .eclat{margin-top:5px}
+.tip div{flex:1}
+.tip b{display:block;font-size:15px;margin-bottom:2px}
+.tip p{color:var(--mute);font-size:14.5px;line-height:1.5;max-width:80ch}
+.tip+.tip{margin-top:10px}
+.more{width:min(520px,100%)}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.more-grid a,.more-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--text);text-decoration:none;text-align:left;position:relative}
+.more-grid a.on{border-color:rgba(214,182,122,.5)}
+.more-grid svg.i{width:22px;height:22px;color:var(--gold2);margin-bottom:4px}
+.more-grid b{font-size:15px}
+.more-grid small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.more-grid .badge{position:absolute;top:10px;right:10px}
+.more-links{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){
+  .g-vis{height:200px}.g-body{padding:22px 20px 6px}.g-body h3{font-size:30px}.g-foot{padding:16px 20px 20px;flex-wrap:wrap}.g-steps{width:100%;margin-bottom:6px}.g-foot .btn{flex:1}
+  .g-coin{width:88px;height:88px}.g-wm{font-size:48px}
+  .g-games{grid-template-columns:repeat(4,60px)}.g-games span{height:70px;font-size:26px}
+  .tipbox{padding:16px 16px 0}
+  .tabbar a,.tabbar button{font-size:11.5px}
+}
 
 /* ---------- shell joueur ---------- */
 .shell[data-kind=player]{min-height:100vh;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;gap:8px;padding:14px clamp(16px,3vw,36px);position:sticky;top:0;z-index:30;background:rgba(10,10,11,.72);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex:none}
-.brand-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--bg);background:linear-gradient(140deg,var(--gold2),var(--gold) 60%,#a8864c);line-height:1;padding-bottom:2px}
-.brand-name{font-family:var(--serif);font-size:22px;line-height:1;white-space:nowrap}
-.brand-name em{color:var(--mute);font-size:17px}
+.brand-mark{width:30px;height:30px;display:block;flex:none}
+/* mot-symbole Jòc : Instrument Serif italique, l'accent du ò en or (voir charte.html) */
+.wm{font-family:var(--serif);font-style:italic;line-height:1;letter-spacing:-.02em;display:inline-flex;align-items:baseline;white-space:nowrap}
+.wm .o{position:relative;display:inline-block}
+.wm .o::before{content:"";position:absolute;left:.15em;top:.1em;width:.2em;height:.18em;background:var(--aur);clip-path:polygon(0 10%,14% 0,46% 0,100% 90%,88% 100%,70% 100%)}
+.brand-name{font-family:var(--serif);font-size:25px;line-height:1;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand-name em{color:var(--mute);font-size:16px}
 .topnav{display:flex;gap:0;margin-left:22px}
 @media (max-width:1320px){.topnav a{padding:8px 10px}.topnav{margin-left:12px}}
 @media (max-width:1200px){.topnav a svg{display:none}.topnav a{padding:8px 8px}}
@@ -114,7 +219,8 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
 .tk-adm .inp{height:38px}
 @media (max-width:560px){.tk-kinds{grid-template-columns:1fr}.tk-kinds button{flex-direction:row;align-items:center;flex-wrap:wrap}.tk-kinds button small{width:100%}}
 .tabbar{display:none}
-@media (max-width:980px){.topnav a{padding:8px 10px}.topnav a svg{display:none}.brand-name em{display:none}}
+@media (max-width:1440px){.brand-name em{display:none}.topnav a svg{display:none}}
+@media (max-width:980px){.topnav a{padding:8px 10px}.topnav a svg{display:none}}
 @media (max-width:820px){
   .topnav{display:none}
   .topbar{padding:10px 14px}
@@ -122,8 +228,9 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:48px clamp(16px,3vw,36px)
   main{padding:28px 16px 120px}
   .sitefoot{padding-bottom:110px}
   .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(22,22,25,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:20px;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;color:var(--dim);text-decoration:none;font-size:10.5px;font-weight:500;border-radius:14px;transition:.15s}
-  .tabbar a.on{color:var(--text);background:rgba(255,255,255,.06)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:500;border-radius:14px;transition:.15s;position:relative}
+  .tabbar a.on,.tabbar button.on{color:var(--text);background:rgba(255,255,255,.07)}
+  .tabbar .badge{position:absolute;top:2px;right:calc(50% - 22px)}
   .tabbar svg.i{width:21px;height:21px}
 }
 
@@ -170,6 +277,18 @@ kbd{font:500 11px Geist,system-ui;padding:2px 6px;border-radius:5px;background:v
 .ah-quick button:hover{border-color:rgba(255,255,255,.16);transform:translateY(-1px)}.ah-quick svg{width:16px;height:16px;color:var(--brass2)}
 .ah-pl{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:10px;font-size:14px;text-align:left}.ah-pl:hover{background:var(--s2)}.ah-pl>.muted{width:14px}
 .ah-tip{margin-top:20px;font-size:13px}
+.ah-setup{margin-bottom:16px}
+.ah-setup h3{display:flex;align-items:center;gap:10px}
+.ah-steps{display:grid;gap:4px}
+.ah-step{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px}
+.ah-step i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--mute);flex:none}
+.ah-step i svg.i{width:14px;height:14px}
+.ah-step.ok i{background:var(--green);border-color:var(--green);color:#03200f}
+.ah-step b{display:block;font-size:14.5px}.ah-step small{color:var(--mute);font-size:13px}
+.ah-step.ok b{color:var(--dim);text-decoration:line-through}.ah-step.ok small{display:none}
+.ah-step .btn{flex:none}
+.ah-hide{margin-top:8px;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.ah-step{flex-wrap:wrap}.ah-step .grow{min-width:calc(100% - 40px)}.ah-step .btn{margin-left:38px}}
 .pal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;animation:avin .12s ease-out}
 .pal{width:min(640px,100%);max-height:70vh;display:flex;flex-direction:column;background:#141416;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
 .pal-in{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}.pal-in svg{width:18px;height:18px;color:var(--mute)}
@@ -279,6 +398,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .auth-art .brand{position:absolute;top:32px;left:56px;z-index:3}
 .auth-art h1{font-size:clamp(54px,7vw,104px);line-height:.92;max-width:8ch;position:relative;z-index:2}
 .auth-art h1 em{color:var(--gold2)}
+.auth-art h1.auth-wm{font-size:clamp(110px,13vw,180px);line-height:1;max-width:none}
+.auth-tag{font-family:var(--serif);font-style:italic;font-size:28px!important;color:var(--gold2)!important;margin-top:4px!important;line-height:1.1}
 .auth-art p{color:var(--mute);max-width:40ch;margin-top:18px;position:relative;z-index:2;font-size:16px}
 .fan{position:absolute;top:12%;left:58%;width:0;height:0}
 .fan .card{position:absolute;--w:min(200px,19vw);left:calc(var(--w)/-2);top:0;transform-origin:50% 140%;animation:fanin 1s var(--ease) backwards}
@@ -293,6 +414,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
   .fan{top:70px;left:50%}
   .fan .card{--w:118px}
   .auth-art h1{font-size:56px}
+  .auth-art h1.auth-wm{font-size:96px}.auth-tag{font-size:22px!important}
   .auth-form{padding:8px 24px 48px;align-items:flex-start}
 }
 
@@ -504,7 +626,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .gtab .gi{font-family:var(--serif);font-size:30px;line-height:1;margin-bottom:8px;color:var(--gold2);height:30px;display:flex;align-items:center}
 .gtab b{font-weight:600;font-size:15px}
 .gtab small{color:var(--mute);font-size:12.5px}
-.gtab .new{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(214,182,122,.4);padding:1px 7px;border-radius:99px}
+.gtab .new{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);background:var(--roge);padding:2px 8px;border-radius:99px}
 @media (max-width:760px){.gtab{padding:12px 14px}.gtab small{display:none}.gtab .gi{font-size:24px;height:24px;margin-bottom:4px}.gtab .new{top:10px;right:10px;font-size:9.5px}}
 .game{border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;background:var(--s1);border:1px solid var(--line)}
 @media (max-width:900px){.game{grid-template-columns:1fr;padding:18px;gap:20px}}
@@ -513,7 +635,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .gside .rules{font-size:13px;color:var(--mute);line-height:1.55}
 .gside .rules b{color:var(--text);font-weight:500}
 /* mini-jeux */
-.gtab .new.off{color:var(--mute);border-color:var(--line2)}
+.gtab .new.off{color:var(--mute);background:none;border:1px solid var(--line2)}
 .sb{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#1b1410,#120e0c);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;min-height:560px}
 .sb-top{display:flex;align-items:center;gap:14px}
 .sb-time{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -1807,7 +1929,7 @@ function crateSVG(color, cls=''){
     <rect x="30" y="123" width="60" height="1.5" rx=".75" fill="rgba(255,255,255,.4)"/>
     <circle cx="60" cy="80" r="21" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
     <circle cx="60" cy="80" r="16.5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".8" stroke-dasharray="2 2"/>
-    <text x="59.5" y="90" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="#fff" fill-opacity=".92">C</text>
+    <text x="59.5" y="90" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="#fff" fill-opacity=".92">ò</text>
     <g class="lid">
       <path d="${teeth(20, -1)} L108 20 L108 30 L12 30 Z" style="fill:color-mix(in srgb,var(--cc) 75%,#fff)"/>
       <rect x="12" y="26" width="96" height="4" style="fill:color-mix(in srgb,var(--cc) 50%,#000)" opacity=".6"/>
@@ -1853,7 +1975,7 @@ function cardHTML(c, o = {}){
     ${o.count > 1 ? `<span class="cnt">×${o.count}</span>` : ''}${o.isNew ? '<span class="newb">Nouvelle</span>' : ''}
   </div>`;
 }
-const backHTML = r => `<div class="card cardback r-${r}"><div class="card-in"><div class="cb-emb"><b>C</b></div></div></div>`;
+const backHTML = r => `<div class="card cardback r-${r}"><div class="card-in"><div class="cb-emb"><b>ò</b></div></div></div>`;
 
 function tiltAt(c, x, y){
   c.style.transform = `perspective(800px) rotateY(${(x - .5) * 20}deg) rotateX(${(.5 - y) * 20}deg) scale(1.04)`;
@@ -2526,7 +2648,8 @@ window.addEventListener('hashchange', () => {
   if(prev === location.hash.split('/')[0] && route() === 'jeux' && $('#main')) return pGames($('#main'));
   render();
 });
-const brand = sub => `<a class="brand" href="#caisses"><span class="brand-mark">C</span><span class="brand-name">Casino <em>${sub}</em></span></a>`;
+const JOC = '<span class="wm" role="img" aria-label="Jòc">J<span class="o">o</span>c</span>';
+const brand = sub => `<a class="brand" href="#caisses" aria-label="Jòc, accueil"><img class="brand-mark" src="app/joc.svg" alt="" width="30" height="30"><span class="brand-name">${JOC}${sub ? ` <em>${sub}</em>` : ''}</span></a>`;
 
 // onglets masqués par l'admin (à la main ou par le calendrier)
 const tabHidden = k => !!(S.conf && S.conf.tabs && S.conf.tabs[k]);
@@ -2556,7 +2679,7 @@ function render(){
   const old = $('.shell[data-kind=player]', root); if(old && old.dataset.h !== hk) old.remove();
   if(!$('.shell[data-kind=player]', root)){
     root.innerHTML = `<div class="shell" data-kind="player" data-h="${hk}">
-      <header class="topbar">${brand('de la classe')}
+      <header class="topbar">${brand('le casino de la classe')}
         <nav class="topnav">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${l}${k === 'missions' ? '<span class="badge hidden" data-pend></span>' : ''}</a>`).join('')}</nav>
         <div class="grow"></div>
         <button class="hbtn" data-snd></button>
@@ -2565,14 +2688,17 @@ function render(){
         <a class="avlink" href="#profil" title="Mon profil" id="av"></a>
       </header>
       <div id="cqann" hidden></div>
+      <div class="tipbox" id="tip" hidden></div>
       <main id="main"></main>
-      <footer class="sitefoot"><span>Casino de la classe · jetons virtuels, aucun argent réel</span><span class="grow"></span><button data-tk-open>${ic('tag')}Idées et bugs<span class="badge hidden"></span></button><button data-pwa hidden>${ic('download')}Installer l'appli</button><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
-      <nav class="tabbar" style="grid-template-columns:repeat(${Math.max(1, navList().length)},1fr)">${navList().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${NAV_SHORT[k] || l}</a>`).join('')}</nav></div>`;
+      <footer class="sitefoot"><span>Jòc · le casino de la classe · jetons virtuels, aucun argent réel · <a href="charte.html" target="_blank" rel="noopener">charte</a></span><span class="grow"></span><button data-tk-open>${ic('tag')}Idées et bugs<span class="badge hidden"></span></button><button data-pwa hidden>${ic('download')}Installer l'appli</button><button data-guide>${ic('home')}Guide</button><button data-patch>${ic('spark')}Nouveautés</button><a href="#profil">${ic('clock')}Historique</a><a href="#admin">${ic('shield')}Espace admin</a></footer>
+      <nav class="tabbar" style="grid-template-columns:repeat(${tabMain().length + (tabMore().length ? 1 : 0)},1fr)">${tabMain().map(([k,i,l]) => `<a href="#${k}" data-r="${k}">${ic(i)}${NAV_SHORT[k] || l}</a>`).join('')}${tabMore().length ? `<button data-more>${ic('menu')}Plus<span class="badge hidden" data-pend2></span></button>` : ''}</nav></div>`;
     const snd = $('[data-snd]');
     const drawSnd = () => { snd.innerHTML = S.sound ? ic('vol') : ic('mute'); snd.title = S.sound ? 'Couper le son' : 'Activer le son'; };
     drawSnd(); snd.onclick = () => { S.sound = !S.sound; ls('casino_sound', S.sound ? 'on' : 'off'); drawSnd(); if(S.sound) sfx.coin(); };
     $('#gift').onclick = claimDaily;
     $('[data-patch]').onclick = () => showPatchNotes(true);
+    $('[data-guide]').onclick = () => showGuide();
+    { const mb = $('[data-more]'); if(mb) mb.onclick = openMore; }
     $('[data-tk-open]').onclick = () => openTickets(S.tkUnseen ? 'mine' : 'send'); tkBadge(); tkCheck();
     { const b = $('[data-pwa]'), upd = () => { if(b.isConnected) b.hidden = !PWA.can(); }; upd(); addEventListener('pwa-change', upd); b.onclick = () => PWA.install(); }
     shownCoins = S.me.coins;
@@ -2582,9 +2708,12 @@ function render(){
   $('#gift').classList.toggle('ready', !!S.me.daily_ready);
   $$('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : r)));
   const pend = $('[data-pend]'); if(pend){ pend.textContent = S.me.pending; pend.classList.toggle('hidden', !S.me.pending); }
+  { const p2 = $('[data-pend2]'), inMore = tabMore().some(x => x[0] === 'missions'); if(p2){ p2.textContent = S.me.pending; p2.classList.toggle('hidden', !S.me.pending || !inMore); }
+    const mb = $('[data-more]'), rr = r === 'joueur' ? 'classement' : r; if(mb) mb.classList.toggle('on', rr === 'profil' || tabMore().some(x => x[0] === rr)); }
   const main = $('#main'); main.classList.remove('cq-main'); const rk = r === 'joueur' ? 'classement' : r === 'creer' ? 'collection' : (r || 'caisses');
   if(tabHidden(rk) || (!NAV.some(x => x[0] === rk) && !['profil'].includes(rk) && tabHidden('caisses'))){ tabClosed(main, tabHidden(rk) ? rk : 'caisses'); window.scrollTo(0, 0); return; }
   drawCqAnn(r);
+  drawTip(rk);
   ({caisses: pCases, jeux: pGames, minijeux: pMini, conquete: pConq, collection: pCollection, marche: pMarket, missions: pMissions, classement: pBoard, joueur: pPlayer, banque: pBank, profil: pProfile, creer: pCreate}[r] || pCases)(main);
   window.scrollTo(0, 0);
 }
@@ -2598,10 +2727,10 @@ function renderAuth(){
     return `<div style="transform:rotate(${rot}deg);transform-origin:50% 140%;position:absolute;left:0;top:0">${c ? cardHTML(c) : backHTML(['rare','legendaire','prismatique'][i])}</div>`;
   }).join('');
   $('#root').innerHTML = `<div class="auth">
-    <div class="auth-art">${brand('de la classe')}<div class="fan">${fan}</div>
-      <h1>Le casino <em>de la classe</em></h1><p>Des jetons gratuits chaque jour, des boosters à ouvrir, du blackjack, de la roulette, et toutes les cartes de nos profs à collectionner.</p></div>
+    <div class="auth-art">${brand('le casino de la classe')}<div class="fan">${fan}</div>
+      <h1 class="auth-wm">${JOC}</h1><p class="auth-tag">Le casino de la classe</p><p>Des jetons gratuits chaque jour, des boosters à ouvrir, du blackjack, de la roulette, et toutes les cartes de nos profs à collectionner.</p></div>
     <div class="auth-form"><div class="box">
-      <h2 id="atitle">Content de te revoir</h2><p class="muted" style="margin-bottom:22px" id="asub2">Connecte-toi pour retrouver tes jetons.</p>
+      <h2 id="atitle">Adiu, content de te revoir</h2><p class="muted" style="margin-bottom:22px" id="asub2">Connecte-toi pour retrouver tes jetons.</p>
       <div class="seg" style="margin-bottom:20px"><button data-m="login" class="on">Connexion</button><button data-m="register">Créer un compte</button></div>
       <form id="af">
         <label class="field reg hidden"><span>Code de la classe</span><input class="inp" name="code" autocomplete="off" placeholder="Demande-le à l'organisateur"></label>
@@ -2618,7 +2747,7 @@ function renderAuth(){
     const reg = mode === 'register';
     $('.reg').classList.toggle('hidden', !reg); $('[name=code]').required = reg;
     $('#asub').textContent = reg ? 'Créer mon compte' : 'Se connecter';
-    $('#atitle').textContent = reg ? 'Rejoins la table' : 'Content de te revoir';
+    $('#atitle').textContent = reg ? 'Rejoins la table' : 'Adiu, content de te revoir';
     $('#asub2').textContent = reg ? 'Il te faut le code de la classe. Tu commences avec des jetons offerts.' : 'Connecte-toi pour retrouver tes jetons.';
     $('[name=pass]').autocomplete = reg ? 'new-password' : 'current-password';
   });
@@ -2633,7 +2762,7 @@ function renderAuth(){
       await Promise.all([loadMe(), loadInv()]);
       sfx.coin();
       if(mode === 'register') toast(`Compte créé : ${fmt(S.me.coins)} jetons offerts`);
-      render(); setTimeout(() => showPatchNotes(), 700);
+      render(); setTimeout(welcome, 700);
     }catch(err){ toast(err.message, 'err'); btn.disabled = false; }
   };
 }
@@ -3045,41 +3174,31 @@ async function pConq(main){
   catch(e){ console.error(e); fail('La 3D ne démarre pas', 'Ton appareil ne prend peut-être pas en charge WebGL. Recharge la page ou essaie un autre navigateur. (' + (e && e.message || e) + ')'); }
 }
 
-function cqHelp(){
-  modal(`<div class="mbox cq-help"><h3>L'Archipel : comment ça marche</h3>
-    <p>Toute la classe partage la même carte. Tu débarques avec un <b>quartier général</b> et 12 soldats, puis tu agrandis ton territoire.</p>
-    <ul>
-      <li><b>Ressources.</b> Les mines, aciéries et raffineries produisent de l'or, de l'acier et du pétrole chaque heure, même quand tu n'es pas là (jusqu'à 48 h et dans la limite de ton stock). Les aciéries et raffineries se construisent sur un gisement.</li>
-      <li><b>Armée.</b> La caserne forme soldats et éclaireurs ; l'usine des chars légers, moyens et lourds ; l'aérodrome des hélicoptères, bombardiers et chasseurs ; le port des bateaux de transport, destroyers, sous-marins et porte-avions. Certaines unités demandent un bâtiment de niveau 2 ou 3.</li>
-      <li><b>Qui fait quoi.</b> Les troupes au sol et les hélicoptères prennent les cases. Les avions font des raids : ils frappent la garnison puis rentrent ; la DCA et les chasseurs ennemis (à 2 cases) les abattent. Les navires partent d'une côte ou d'une rivière. Les sous-marins sont invisibles pour l'ennemi.</li>
-      <li><b>Attaques en direct.</b> Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense. Vers tes propres cases, la portée est illimitée.</li>
-      <li><b>Guerre.</b> Pour attaquer un joueur, déclare-lui d'abord la guerre (sur sa case ou dans le classement) : les combats commencent quelques heures plus tard. La paix revient quand les deux la proposent. Les espions, eux, passent toujours.</li>
-      <li><b>Routes et sommets.</b> Entre deux cases qui ont une route, les troupes à pied vont 4 fois plus vite, et 1,7 fois plus vite entre deux cases de ton camp. « Route jusqu'à… » trace toute une ligne d'un coup, moins chère par case. Les chaînes de sommets noirs ne se traversent pas à pied : contourne-les, prends la mer ou passe par les airs.</li>
-      <li><b>Cession.</b> Tu peux donner une de tes cases à un joueur qui a une case juste à côté : il doit accepter.</li>
-      <li><b>Quartier général.</b> Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui.</li>
-      <li><b>Comptoir de change.</b> C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons.</li>
-      <li><b>Départ.</b> Tu choisis la case de ton QG sur la carte (plaine, forêt ou plage, à 5 cases au moins des autres). Quand l'admin annonce une ouverture, chacun place son QG à l'avance et peut le déplacer ; tout le monde démarre au même moment.</li>
-      <li><b>Envoi groupé.</b> Dans la fenêtre d'envoi, tu peux prendre des troupes sur plusieurs de tes cases. Pour une attaque, elles arrivent toutes ensemble.</li>
-      <li><b>Protection.</b> Les nouveaux arrivants sont protégés quelques heures. Attaquer quelqu'un fait perdre sa propre protection.</li>
-      <li><b>Alliances.</b> Fonde une alliance (ou accepte une invitation) avec 3 joueurs au maximum (l'admin peut changer ce nombre). Entre alliés, on ne s'attaque pas : des troupes envoyées chez un allié deviennent des renforts. Quand un allié lance une attaque, tu peux la rejoindre : vos troupes arrivent ensemble.</li>
-      <li><b>Bateaux.</b> Le port forme des bateaux. Avec assez de bateaux (un bateau porte 20 soldats, un char en vaut 4), tes troupes au sol traversent la mer, d'une côte à l'autre. Les bateaux rentrent au port après avoir déposé les troupes.</li>
-      <li><b>Marine et rivières.</b> Le port forme aussi des navires de guerre : ils bombardent les cases au bord de l'eau (la DCA ne les touche pas), escortent les débarquements (+20 %) et défendent les côtes. Les rivières se naviguent comme la mer, et les bâtiments posés dessus produisent plus.</li>
-      <li><b>Spécialités et doctrine.</b> Les soldats sont plus forts en forêt et en montagne, les chars en plaine et sur la plage. Choisis une doctrine (infanterie, blindés, aviation ou marine) pour renforcer ton type d'unité préféré.</li>
-      <li><b>Bâtiments rares.</b> Port, laboratoire (production +15 à 35 %), forteresse et base de missiles se paient aussi en jetons du casino.</li>
-      <li><b>Chantiers.</b> Construire et améliorer prend du temps : deux chantiers à la fois (trois avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG.</li>
-      <li><b>Recherche.</b> Huit technologies (production, attaque, défense, vitesse, stockage…) qui montent jusqu'au niveau 5. Une recherche à la fois ; le laboratoire les accélère.</li>
-      <li><b>Exploration.</b> Au début, toute la carte est sous les nuages sauf les environs de ton QG. Chaque case que tu prends découvre les cases à 2 cases autour (plus avec la recherche Renseignement), et ce qui est découvert le reste. Tes alliés partagent ce qu'ils voient. Les <b>explorateurs</b> (caserne) vont loin sous les nuages pour découvrir la carte, et les <b>colons</b> prennent d'un coup une case libre et ses voisines. Les troupes au sol prennent aussi au passage les cases vides de leur chemin.</li>
-      <li><b>Graphismes.</b> Si la carte rame, le bouton « Graphismes » passe en mode économie ; « Original » garde tous les effets.</li>
-      <li><b>Brouillard.</b> Sur les cases découvertes, tu ne vois les troupes que près de tes cases et de celles de ton alliance (et ce qu'espionnent tes alliés). Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h.</li>
-      <li><b>Pillards et trésors.</b> Des camps de pillards apparaissent sur la carte et attaquent parfois les cases proches ; détruis-les pour leur butin. Des trésors et des épaves sont à ramasser en envoyant une troupe dessus.</li>
-      <li><b>Merveilles.</b> Au centre de la carte (et, sur les grandes cartes, aussi au nord, au sud, à l'est et à l'ouest ; celle du centre vaut double), très bien gardées. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus.</li>
-      <li><b>Général.</b> Ton général accompagne une attaque (+4 % d'attaque par niveau) ou défend la case où il se trouve. Il gagne de l'expérience à chaque combat.</li>
-      <li><b>Objectifs du jour, chat et commerce.</b> Trois objectifs par jour pour des ressources. Un chat pour ton alliance, des dons entre alliés et des offres d'échange au comptoir.</li>
-      <li><b>Saison.</b> Une saison dure environ deux semaines. Points pour chaque case, niveau de bâtiment, victoire, recherche et heure passée sur la merveille. À la fin, les meilleurs gagnent des jetons, et chaque participant reçoit un bonus.</li>
-    </ul>
-    <p class="muted">Sur ordinateur : glisser pour déplacer, clic droit (ou Maj) pour tourner, molette pour zoomer, ZQSD ou les flèches pour bouger, M pour la mini-carte. Sur téléphone : un doigt pour déplacer, deux pour zoomer et tourner.</p>
-    <div class="row" style="justify-content:flex-end"><button class="btn brass" data-x>Compris</button></div></div>`);
-  $('#modal [data-x]').onclick = closeModal;
+const CQ_RULES = [["essentiel", "home", "L'essentiel", [["Départ", "Tu choisis la case de ton QG sur la carte (plaine, forêt ou plage, à 5 cases au moins des autres). Quand l'admin annonce une ouverture, chacun place son QG à l'avance et peut le déplacer ; tout le monde démarre au même moment."], ["Quartier général", "Il ne peut pas être pris : un attaquant victorieux le pille (25 % des ressources) et rentre chez lui."], ["Protection", "Les nouveaux arrivants sont protégés quelques heures. Attaquer quelqu'un fait perdre sa propre protection."], ["Chantiers", "Construire et améliorer prend du temps : deux chantiers à la fois (trois avec Ingénierie niveau 3). Les bâtiments montent jusqu'au niveau 5, jamais au-dessus du niveau de ton QG."], ["Saison", "Une saison dure environ deux semaines. Points pour chaque case, niveau de bâtiment, victoire, recherche et heure passée sur la merveille. À la fin, les meilleurs gagnent des jetons, et chaque participant reçoit un bonus."]]], ["eco", "coins", "Économie", [["Ressources", "Les mines, aciéries et raffineries produisent de l'or, de l'acier et du pétrole chaque heure, même quand tu n'es pas là (jusqu'à 48 h et dans la limite de ton stock). Les aciéries et raffineries se construisent sur un gisement."], ["Comptoir de change", "C'est le seul moyen de transformer tes ressources en jetons du casino (avec un plafond par jour), ou d'acheter des ressources avec des jetons."], ["Bâtiments rares", "Port, laboratoire (production +15 à 35 %), forteresse et base de missiles se paient aussi en jetons du casino."], ["Recherche", "Huit technologies (production, attaque, défense, vitesse, stockage…) qui montent jusqu'au niveau 5. Une recherche à la fois ; le laboratoire les accélère."], ["Objectifs du jour, chat et commerce", "Trois objectifs par jour pour des ressources. Un chat pour ton alliance, des dons entre alliés et des offres d'échange au comptoir."]]], ["armee", "shield", "Armée", [["Armée", "La caserne forme soldats et éclaireurs ; l'usine des chars légers, moyens et lourds ; l'aérodrome des hélicoptères, bombardiers et chasseurs ; le port des bateaux de transport, destroyers, sous-marins et porte-avions. Certaines unités demandent un bâtiment de niveau 2 ou 3."], ["Qui fait quoi", "Les troupes au sol et les hélicoptères prennent les cases. Les avions font des raids : ils frappent la garnison puis rentrent ; la DCA et les chasseurs ennemis (à 2 cases) les abattent. Les navires partent d'une côte ou d'une rivière. Les sous-marins sont invisibles pour l'ennemi."], ["Spécialités et doctrine", "Les soldats sont plus forts en forêt et en montagne, les chars en plaine et sur la plage. Choisis une doctrine (infanterie, blindés, aviation ou marine) pour renforcer ton type d'unité préféré."], ["Général", "Ton général accompagne une attaque (+4 % d'attaque par niveau) ou défend la case où il se trouve. Il gagne de l'expérience à chaque combat."], ["Bateaux", "Le port forme des bateaux. Avec assez de bateaux (un bateau porte 20 soldats, un char en vaut 4), tes troupes au sol traversent la mer, d'une côte à l'autre. Les bateaux rentrent au port après avoir déposé les troupes."], ["Marine et rivières", "Le port forme aussi des navires de guerre : ils bombardent les cases au bord de l'eau (la DCA ne les touche pas), escortent les débarquements (+20 %) et défendent les côtes. Les rivières se naviguent comme la mer, et les bâtiments posés dessus produisent plus."]]], ["combat", "target", "Combat", [["Attaques en direct", "Choisis une case, puis « Envoyer des troupes ». Elles traversent la carte en temps réel ; le combat a lieu à l'arrivée, même si l'adversaire n'est pas connecté. Montagnes, forêts et tours aident la défense. Vers tes propres cases, la portée est illimitée."], ["Guerre", "Pour attaquer un joueur, déclare-lui d'abord la guerre (sur sa case ou dans le classement) : les combats commencent quelques heures plus tard. La paix revient quand les deux la proposent. Les espions, eux, passent toujours."], ["Envoi groupé", "Dans la fenêtre d'envoi, tu peux prendre des troupes sur plusieurs de tes cases. Pour une attaque, elles arrivent toutes ensemble."], ["Alliances", "Fonde une alliance (ou accepte une invitation) avec 3 joueurs au maximum (l'admin peut changer ce nombre). Entre alliés, on ne s'attaque pas : des troupes envoyées chez un allié deviennent des renforts. Quand un allié lance une attaque, tu peux la rejoindre : vos troupes arrivent ensemble."], ["Brouillard", "Sur les cases découvertes, tu ne vois les troupes que près de tes cases et de celles de ton alliance (et ce qu'espionnent tes alliés). Envoie des éclaireurs (formés à la caserne) pour espionner une case ennemie pendant 6 h."], ["Pillards et trésors", "Des camps de pillards apparaissent sur la carte et attaquent parfois les cases proches ; détruis-les pour leur butin. Des trésors et des épaves sont à ramasser en envoyant une troupe dessus."]]], ["carte", "globe", "Carte", [["Exploration", "Au début, toute la carte est sous les nuages sauf les environs de ton QG. Chaque case que tu prends découvre les cases à 2 cases autour (plus avec la recherche Renseignement), et ce qui est découvert le reste. Tes alliés partagent ce qu'ils voient. Les <b>explorateurs</b> (caserne) vont loin sous les nuages pour découvrir la carte, et les <b>colons</b> prennent d'un coup une case libre et ses voisines. Les troupes au sol prennent aussi au passage les cases vides de leur chemin."], ["Routes et sommets", "Entre deux cases qui ont une route, les troupes à pied vont 4 fois plus vite, et 1,7 fois plus vite entre deux cases de ton camp. « Route jusqu'à… » trace toute une ligne d'un coup, moins chère par case. Les chaînes de sommets noirs ne se traversent pas à pied : contourne-les, prends la mer ou passe par les airs."], ["Merveilles", "Au centre de la carte (et, sur les grandes cartes, aussi au nord, au sud, à l'est et à l'ouest ; celle du centre vaut double), très bien gardées. Celui qui la tient gagne des points chaque heure ; à la fin de la saison, l'alliance qui l'a tenue le plus longtemps reçoit un gros bonus."], ["Cession", "Tu peux donner une de tes cases à un joueur qui a une case juste à côté : il doit accepter."], ["Graphismes", "Si la carte rame, le bouton « Graphismes » passe en mode économie ; « Original » garde tous les effets."]]], ["cmd", "cog", "Commandes", []]];
+const CQ_RULES_INTRO = "Toute la classe partage la même carte. Tu débarques avec un <b>quartier général</b> et 12 soldats, puis tu agrandis ton territoire.";
+const CQ_RULES_CTRL = "Sur ordinateur : glisser pour déplacer, clic droit (ou Maj) pour tourner, molette pour zoomer, ZQSD ou les flèches pour bouger, M pour la mini-carte. Sur téléphone : un doigt pour déplacer, deux pour zoomer et tourner.";
+// règles de la Conquête : onglets illustrés plutôt qu'une longue liste
+function cqHelp(tab){
+  const TOOLS = [[cqSvg(CQ_BIC.qg, 18), 'Mon QG : y retourner'], [ic('trophy'), 'Classement et points'], [ic('users'), 'Alliance'], [cqSvg(CQ_IC.chat, 18), 'Chat général et d\'alliance'],
+    [cqSvg(CQ_BIC.laboratoire, 18), 'Recherche'], [ic('star'), 'Doctrine des unités'], [cqSvg(CQ_IC.quest, 18), 'Objectifs du jour'], [cqSvg(CQ_IC.trade, 18), 'Commerce et dons'],
+    [ic('clock'), 'Journal des événements'], [ic('tag'), 'Signaler un bug'], [ic('expand'), 'Plein écran'], [ic('eye'), 'Vue du dessus'], [ic('bolt'), 'Graphismes'], [ic('users'), 'Troupes affichées']];
+  let cur = typeof tab === 'string' ? tab : 'essentiel';
+  const m = modal(`<div class="mbox cq-help cq-rules"><div class="eyebrow" style="margin-bottom:6px">Règles du jeu</div><h3>L'<em>Archipel</em></h3><p class="cr-intro">${CQ_RULES_INTRO}</p>
+    <div class="cr-tabs" role="tablist">${CQ_RULES.map(([k, i, l]) => `<button role="tab" data-rt="${k}">${ic(i)}${l}</button>`).join('')}</div>
+    <div class="cr-body"></div>
+    <div class="row" style="justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" data-g>${ic('home')}Revoir les premiers pas</button><button class="btn brass" data-x>Compris</button></div></div>`);
+  const draw = () => {
+    $$('[data-rt]', m).forEach(b => { b.classList.toggle('on', b.dataset.rt === cur); b.setAttribute('aria-selected', b.dataset.rt === cur); });
+    const T = CQ_RULES.find(x => x[0] === cur);
+    $('.cr-body', m).innerHTML = cur === 'cmd'
+      ? `<p class="cr-p">${CQ_RULES_CTRL}</p><h4 class="cr-h">La barre d'outils</h4><div class="cq-tools-legend">${TOOLS.map(([s, l]) => `<span>${s}${l}</span>`).join('')}</div>`
+      : `<div class="cr-grid">${T[3].map(([t, d]) => `<div class="cr-item"><b><span class="eclat"></span>${t}</b><p>${d}</p></div>`).join('')}</div>`;
+    $('.cr-body', m).scrollTop = 0;
+  };
+  $$('[data-rt]', m).forEach(b => b.onclick = () => { cur = b.dataset.rt; draw(); });
+  $('[data-x]', m).onclick = closeModal;
+  $('[data-g]', m).onclick = () => { ls('cq_g_off', null); closeModal(); dispatchEvent(new Event('cq-guide')); };
+  draw();
 }
 
 function cqStart(root, THREE, first, reload){
@@ -3911,6 +4030,7 @@ function cqStart(root, THREE, first, reload){
     <div class="cq-cedes cq-open" id="cqopen" hidden></div>
     <div class="cq-mm" id="cqmm" hidden><canvas></canvas><i class="cq-mmv"></i></div>
     <div class="cq-modebar" id="cqmode" hidden></div>
+    <div class="cq-guide" id="cqguide" hidden></div>
     <div class="cq-side" id="cqside" hidden></div>
     <div class="cq-panel" id="cqpanel" hidden></div>
     <div class="cq-queue" id="cqqueue" hidden></div>
@@ -3953,6 +4073,38 @@ function cqStart(root, THREE, first, reload){
     side = side === t ? null : t; $h('#cqside')._sig = ''; drawSide();
     if(t === 'log'){ $h('[data-t=log] .cq-dot').hidden = true; }
   });
+
+  /* ----- premiers pas : 6 étapes cochées toutes seules d'après l'état de la partie ----- */
+  const ownFree = () => G.own.find(t => !t.b && !t.unk);
+  const showTile = (t, why) => { if(!t) return toast(why); flyTo(t, 6.2); select(t); };
+  const CQG = [
+    {t: 'Place ton QG', h: 'Choisis une plaine, une forêt ou une plage libre, puis confirme. C\'est ta capitale : elle ne peut pas être prise.', ok: () => !!G.me},
+    {t: 'Prends une case voisine', h: 'Touche ton QG, puis « Envoyer des troupes » vers une case libre juste à côté. Chaque case prise rapporte des points et lève les nuages autour.', ok: () => G.own.length >= 2,
+      go: () => showTile(G.me && G.tiles.get(key(...G.me.hq)), 'Place d\'abord ton QG.')},
+    {t: 'Construis une mine', h: 'Touche une de tes cases sans bâtiment et choisis Mine : elle produit de l\'or chaque heure, même quand tu n\'es pas là.', ok: () => G.own.some(t => t.b === 'mine'),
+      go: () => showTile(ownFree(), 'Prends d\'abord une case libre à côté de ton QG.')},
+    {t: 'Construis une caserne', h: 'Elle forme les soldats, les éclaireurs, les explorateurs et les colons.', ok: () => G.own.some(t => t.b === 'caserne'),
+      go: () => showTile(ownFree(), 'Il te faut une case libre de plus : prends-en une autre.')},
+    {t: 'Explore sous les nuages', h: 'Forme un explorateur à la caserne. Sur sa case, touche « Explorer », puis une zone sous les nuages : il découvre tout sur son chemin.', ok: () => !!ls('cq_g_explo'),
+      go: () => showTile(G.own.find(t => t.u && t.u.n > 0) || G.own.find(t => t.b === 'caserne'), 'Construis d\'abord une caserne.')},
+    {t: 'Lance une recherche', h: 'Ouvre la Recherche dans la barre d\'outils : production, attaque, défense… Une recherche à la fois.', ok: () => !!(G.me && (G.me.rs || Object.values(G.me.tech || {}).some(v => +v > 0))),
+      go: () => { side = 'tech'; $h('#cqside')._sig = ''; drawSide(); }}
+  ];
+  function drawGuide(){
+    const el = $h('#cqguide'); if(!el) return;
+    if(ls('cq_g_off') || G.finished){ el.hidden = true; return; }
+    const st = CQG.map(x => x.ok()), n = st.filter(Boolean).length, cur = st.indexOf(false);
+    const open = ls('cq_g_open') ? ls('cq_g_open') === '1' : !coarse;
+    const sig = st.join() + open; if(el._sig === sig && !el.hidden) return; el._sig = sig; el.hidden = false;
+    el.classList.toggle('min', !open);
+    el.innerHTML = `<button class="gh" data-gt aria-expanded="${open}"><span class="eclat"></span><b>${cur < 0 ? 'Bravo, tu connais l\'essentiel' : 'Premiers pas'}</b><small>${n}/${CQG.length}</small></button>
+      <ol>${CQG.map((x, i) => `<li class="${st[i] ? 'ok' : i === cur ? 'cur' : ''}"><i>${st[i] ? '✓' : i + 1}</i><div><span>${x.t}</span>${i === cur ? `<p>${x.h}</p>${x.go ? '<button class="btn sm ghost" data-ggo>Montre-moi</button>' : ''}` : ''}</div></li>`).join('')}</ol>
+      <div class="gf"><span class="muted">${cur < 0 ? 'Les règles complètes sont dans « Règles du jeu ».' : 'Coché tout seul quand c\'est fait.'}</span><button data-goff>Masquer</button></div>`;
+    $('[data-gt]', el).onclick = () => { ls('cq_g_open', open ? '0' : '1'); el._sig = ''; drawGuide(); };
+    $('[data-goff]', el).onclick = () => { ls('cq_g_off', '1'); drawGuide(); toast('Premiers pas masqués. Tu peux les rouvrir depuis « Règles du jeu ».'); };
+    const g = $('[data-ggo]', el); if(g) g.onclick = () => CQG[cur].go();
+  }
+  addEventListener('cq-guide', () => { const el = $h('#cqguide'); if(el){ el._sig = ''; ls('cq_g_open', '1'); drawGuide(); } });
   /* ----- mini-carte : toute la carte en petit, clic pour y aller ----- */
   let mmDirty = true, mmOn = localStorage.getItem('casino_cq_mm') ? localStorage.getItem('casino_cq_mm') === '1' : !coarse;
   const mmEl = $h('#cqmm'), mmCv = mmEl.querySelector('canvas'), mmBase = document.createElement('canvas'), MMS = 180;
@@ -4315,6 +4467,7 @@ function cqStart(root, THREE, first, reload){
       ? `Il part vers ${t.unk ? 'les nuages' : CQ_TERRAIN[t.terrain].toLowerCase()} (${t.q}, ${t.r}), découvre tout à 2 cases de son chemin, puis rentre. Il s'arrête plus tôt s'il rencontre de l'eau, des sommets ou une frontière.`
       : `Les colons partent vers (${t.q}, ${t.r}). À l'arrivée, ${took} case${took > 1 ? 's' : ''} libre${took > 1 ? 's' : ''} deviendr${took > 1 ? 'ont' : 'a'} à toi (si elles sont encore libres). Les colons s'installent : ils ne reviennent pas.`)) return;
     try{ const r = await rpc('casino_cq_send', {p_token: S.token, p_fq: f.q, p_fr: f.r, p_tq: t.q, p_tr: t.r, p_units: {[k]: 1}});
+      if(ex) ls('cq_g_explo', '1');
       const to = r && r.to; toast(ex ? (to && (to[0] !== t.q || to[1] !== t.r) ? `Explorateur en route : il s'arrêtera en (${to[0]}, ${to[1]}), devant un obstacle` : 'Explorateur en route') : 'Colons en route');
       await refresh(); }catch(e){ toast(e.message, 'err'); }
   }
@@ -4800,6 +4953,7 @@ function cqStart(root, THREE, first, reload){
       if(side !== 'log') $h('[data-t=log] .cq-dot').hidden = false;
     }
     G.firstEv = false; G.events = evs;
+    drawGuide();
     if(G.sel) G.sel = G.tiles.get(G.sel.k) || null;
     drawRes(); drawJoin(); drawOpen(); drawEnd(); drawQueue(); drawAlert(); drawPanel(false); if(side) drawSide(); tickTimers();
     $h('[data-dot=al]').hidden = !(G.me && G.me.invites && G.me.invites.length);
@@ -6086,6 +6240,13 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.8', date: '2026-12-17', title: 'Le casino s\'appelle Jòc', items: [
+    ['star', 'Un nom : Jòc', 'Jòc veut dire « le jeu » en occitan (on prononce « djòc »). Nouveau logo en forme de jeton, nouveaux boosters et dos de carte, et une charte graphique accessible en bas de page.'],
+    ['home', 'Guide de bienvenue', 'Six étapes pour comprendre les jetons, les boosters, les jeux et la Conquête. Tu peux le revoir à tout moment avec le lien « Guide » en bas de page.'],
+    ['menu', 'Menu « Plus » sur téléphone', 'La barre du bas garde les 4 pages principales, tout le reste est rangé dans « Plus » avec une courte description. Les textes gris sont aussi plus lisibles.'],
+    ['spark', 'Astuces', 'La première fois que tu ouvres une page, une petite astuce explique comment elle marche. Un clic sur « Compris » et elle ne revient plus.'],
+    ['globe', 'Premiers pas en Conquête', 'Une liste de 6 étapes (QG, première case, mine, caserne, explorateur, recherche) se coche toute seule, avec un bouton « Montre-moi » pour chacune. Les règles sont rangées par thème.']
+  ]},
   {v: '5.7', date: '2026-12-17', title: 'Explorateurs, colons et routes', items: [
     ['eye', 'Explorateurs', 'Nouvelle unité de la caserne : deux fois plus rapide qu\'un soldat, elle part même sous les nuages et découvre tout à 2 cases de son chemin, puis rentre. Elle ignore les bandits et s\'arrête devant l\'eau, les sommets et les frontières.'],
     ['home', 'Colons', 'Envoie des colons sur une case libre : à l\'arrivée, elle et ses 6 voisines libres deviennent à toi. Et tes soldats prennent maintenant au passage les cases vides de leur chemin.'],
@@ -6274,8 +6435,92 @@ function showPatchNotes(force){
   const [cur, ...old] = list;
   const m = modal(`<div class="mbox patch"><div class="patch-head"><div class="eyebrow">Mise à jour ${esc(cur.v)} · ${new Date(cur.date).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}</div><h3>${esc(cur.title)}</h3></div>
     <div class="patch-list">${items(cur)}${old.map(p => `<div class="patch-old"><h4>${esc(p.v)} · ${esc(p.title)}</h4>${items(p)}</div>`).join('')}</div>
-    <div class="patch-foot"><button class="btn brass" data-x>C'est parti</button></div></div>`);
-  $('[data-x]', m).onclick = closeModal;
+    <div class="patch-foot">${ls('joc_guide') ? '' : '<button class="btn ghost" data-g>Voir le guide</button>'}<button class="btn brass" data-x>C'est parti</button></div></div>`);
+  $('[data-x]', m).onclick = () => { closeModal(); if(!ls('joc_guide')){ ls('joc_guide', '1'); render(); } };
+  { const g = $('[data-g]', m); if(g) g.onclick = () => { closeModal(); showGuide(); }; }
+}
+
+
+/* ---------- prise en main : guide d'accueil, astuces par page, menu Plus ---------- */
+// barre du téléphone : 4 entrées principales + « Plus » pour le reste
+const TAB_MAIN = ['caisses', 'jeux', 'conquete', 'collection'];
+const tabMain = () => { const L = navList(); if(L.length <= 5) return L; const m = L.filter(x => TAB_MAIN.includes(x[0])); return m.concat(L.filter(x => !m.includes(x))).slice(0, 4); };
+const tabMore = () => { const m = tabMain(); return navList().filter(x => !m.includes(x)); };
+const MORE_DESC = {caisses: 'Ouvre des boosters', jeux: 'Blackjack, roulette…', minijeux: 'Petits jeux du jour', conquete: 'La carte de l\'Archipel', collection: 'Ton album de cartes', marche: 'Achète et vends des cartes', missions: 'Gagne des jetons', banque: 'Prêts de jetons', classement: 'Les meilleurs de la classe'};
+function openMore(){
+  const r = route();
+  const m = modal(`<div class="mbox more"><div class="eyebrow" style="margin-bottom:6px">Menu</div><h3 style="font-family:var(--serif);font-weight:400;font-size:30px">Tout <em style="color:var(--gold2)">Jòc</em></h3>
+    <div class="more-grid">${tabMore().map(([k, i, l]) => `<a href="#${k}" class="${r === k ? 'on' : ''}">${ic(i)}<b>${l}</b><small>${MORE_DESC[k] || ''}</small>${k === 'missions' && S.me.pending ? `<span class="badge">${S.me.pending}</span>` : ''}</a>`).join('')}
+      <a href="#profil" class="${r === 'profil' ? 'on' : ''}">${ic('crown')}<b>Profil</b><small>Avatar, historique, réglages</small></a></div>
+    <div class="more-links"><button class="btn ghost sm" data-g>${ic('home')}Guide de Jòc</button><button class="btn ghost sm" data-p>${ic('spark')}Nouveautés</button><button class="btn ghost sm" data-t>${ic('tag')}Idées et bugs</button>${PWA.can() ? `<button class="btn ghost sm" data-i>${ic('download')}Installer l'appli</button>` : ''}</div></div>`);
+  $$('a', m).forEach(a => a.addEventListener('click', closeModal));
+  $('[data-g]', m).onclick = () => { closeModal(); showGuide(); };
+  $('[data-p]', m).onclick = () => { closeModal(); showPatchNotes(true); };
+  $('[data-t]', m).onclick = () => { closeModal(); openTickets('send'); };
+  const ib = $('[data-i]', m); if(ib) ib.onclick = () => { closeModal(); PWA.install(); };
+}
+
+// astuce affichée à la première visite de chaque page (une seule fois, « Compris » la range)
+const TIPS = {
+  caisses: ['Comment ça marche', 'Choisis un booster et ouvre-le avec tes jetons : il donne une carte de prof. Le bouton en forme d\'œil montre les chances de chaque rareté. Tes cartes vont dans ta Collection.'],
+  jeux: ['Avant de jouer', 'Choisis un jeu, règle ta mise, puis lance. Le résultat est tiré sur le serveur et ton solde change tout de suite. La banque garde un petit avantage : joue pour le plaisir.'],
+  minijeux: ['Les mini-jeux', 'Des petits jeux rapides, limités chaque jour. Le compteur sur chaque jeu montre combien de parties il te reste aujourd\'hui.'],
+  collection: ['Ton album', 'Les cartes avec un point d\'interrogation sont celles qui te manquent. Revends tes doublons pour récupérer des jetons, ou propose ta propre carte.'],
+  marche: ['Le marché', 'Mets une carte en vente au prix que tu choisis, ou achète celles des autres. Le vendeur reçoit le prix moins 5 % de commission.'],
+  missions: ['Les missions', 'Chaque mission rapporte des jetons. Certaines demandent un code donné en classe, d\'autres sont validées par un admin.'],
+  banque: ['La banque', 'Tu peux emprunter des jetons ou en prêter à d\'autres joueurs. Les conditions de chaque prêt sont affichées avant que tu acceptes.'],
+  classement: ['Le classement', 'Change de classement avec les onglets, et touche un joueur pour voir ses stats.']
+};
+const tipsSeen = () => { try{ return JSON.parse(ls('joc_tips') || '{}'); }catch(e){ return {}; } };
+function drawTip(k){
+  const box = $('#tip'); if(!box) return;
+  const t = TIPS[k];
+  if(!t || tipsSeen()[k] || !ls('joc_guide')){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="tip" role="note"><span class="eclat"></span><div><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div><button class="btn ghost sm" data-ok>Compris</button></div>`;
+  $('[data-ok]', box).onclick = () => { const v = tipsSeen(); v[k] = 1; ls('joc_tips', JSON.stringify(v)); box.hidden = true; box.innerHTML = ''; };
+}
+
+// guide d'accueil : 6 étapes illustrées, montré une fois puis disponible dans le pied de page et le menu Plus
+const HEX_SVG = `<svg class="g-hex" viewBox="0 0 150 130" aria-hidden="true">${[[40,38,'#3b6e48'],[75,58,'#d6b67a'],[110,38,'#5a6b7a'],[40,78,'#6b5a45'],[110,78,'#3b6e48'],[75,98,'#2f5d86'],[75,18,'#6b5a45']].map(([x, y, c]) => `<polygon points="${[0,1,2,3,4,5].map(i => { const a = Math.PI / 3 * i; return `${(x + 21 * Math.cos(a)).toFixed(1)},${(y + 21 * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="${c}" stroke="#0a0a0b" stroke-width="2.5"/>`).join('')}<path d="M75 52v-14l10 4-10 4" fill="#c2453b" stroke="#0a0a0b" stroke-width="1"/></svg>`;
+function guideSteps(){
+  const me = S.me || {}, daily = me.daily_amount || 100;
+  return [
+    {v: `<div style="display:grid;justify-items:center"><img class="g-coin" src="app/joc.svg" alt=""><span class="g-wm">${JOC}</span></div>`,
+     t: `Adiu${me.pseudo ? ' ' + esc(me.pseudo) : ''} !`, p: `Bienvenue sur <b>Jòc</b>, « le jeu » en occitan : le casino de la classe. Ici, tout se joue avec des <b>jetons virtuels</b>. Aucun argent réel, jamais.`},
+    {v: `<div class="g-row"><div class="g-wallet"><span class="chip"></span><span class="num">${fmt(me.coins || 0)}</span></div><div class="g-gift">${ic('gift')}</div></div>`,
+     t: 'Tes <em>jetons</em>', p: `Ton solde est en haut de l'écran. Chaque jour, touche le <b>cadeau</b> pour recevoir tes jetons du jour (${fmt(daily)} ou plus avec la roue). Les missions en rapportent aussi.`},
+    {v: `<div class="g-row"><div class="g-crate">${crateSVG('#8b5cf6')}</div><div class="g-rar">${RORDER.map(r => `<span><i style="background:${rbg(r)}"></i>${RAR[r].l}</span>`).join('')}</div></div>`,
+     t: 'Boosters et <em>cartes</em>', p: `Chaque booster donne <b>une carte de prof</b>. Il y a 7 raretés, de Commune à Secrète. Collectionne-les, revends tes doublons, ou échange-les au Marché.`},
+    {v: `<div class="g-games"><span>21</span><span>36</span><span>777</span><span>½</span></div>`,
+     t: 'Les <em>jeux</em>', p: `Blackjack, roulette, machine à sous, pile ou face et d'autres. Tout le hasard est tiré sur le serveur, personne ne peut tricher. La banque garde un petit avantage : <b>mise ce que tu peux perdre</b>.`},
+    {v: HEX_SVG,
+     t: 'La <em>Conquête</em>', p: `Sur la carte de l'Archipel, toute la classe joue en même temps : place ton QG, construis, explore et agrandis ton territoire. Un tutoriel t'accompagne à ta première partie.`},
+    {v: `<div style="display:grid;justify-items:center;gap:12px"><img class="g-coin" src="app/joc.svg" alt="" style="width:92px;height:92px"><div class="g-row" style="gap:8px">${[0,1,2,3,4,5].map(() => '<span class="eclat"></span>').join('')}</div></div>`,
+     t: 'À toi de <em>jouer</em>', p: `Une astuce s'affiche la première fois que tu ouvres chaque page. Ce guide reste disponible en bas de page${matchMedia('(max-width:980px)').matches ? ' et dans le menu Plus' : ''}.`, last: true}
+  ];
+}
+function showGuide(){
+  const steps = guideSteps(); let i = 0;
+  const m = modal(`<div class="mbox guide" role="dialog" aria-label="Guide de Jòc"><div class="g-vis"></div><div class="g-body" aria-live="polite"></div>
+    <div class="g-foot"><div class="g-steps">${steps.map(() => '<span class="eclat"></span>').join('')}</div><button class="btn ghost" data-skip>Passer</button><button class="btn brass" data-next></button></div></div>`);
+  const draw = () => {
+    const st = steps[i];
+    $('.g-vis', m).innerHTML = st.v; $('.g-body', m).innerHTML = `<h3>${st.t}</h3><p>${st.p}</p>`;
+    $$('.g-steps .eclat', m).forEach((e, j) => e.classList.toggle('on', j <= i));
+    $('[data-skip]', m).textContent = i ? 'Retour' : 'Passer';
+    $('[data-next]', m).textContent = st.last ? 'Ouvrir un booster' : 'Suivant';
+  };
+  const done = () => { ls('joc_guide', '1'); closeModal(); };
+  $('[data-next]', m).onclick = () => { if(steps[i].last){ done(); if(route() !== 'caisses') location.hash = '#caisses'; else render(); return; } i++; draw(); };
+  $('[data-skip]', m).onclick = () => { if(i){ i--; draw(); } else { done(); render(); } };
+  draw();
+}
+// à l'arrivée : guide pour un nouveau joueur, notes de version pour les autres
+function welcome(){
+  if(!S.me || route() === 'admin' || $('#modal')) return;
+  if(!ls('joc_guide') && !ls('casino_patch')){ if(PATCHES.length) ls('casino_patch', PATCHES[0].v); showGuide(); return; }
+  showPatchNotes();
 }
 
 /* ---------- missions ---------- */
@@ -6512,7 +6757,7 @@ function renderAdminShell(){
       <div class="foot">${S.who ? `<small class="muted" style="padding:0 12px 6px;display:block">Connecté : ${esc(S.who.name)}${isAdmin() ? '' : ' (créateur)'}</small>` : ''}${S.admin ? `<button id="alo">${ic('out')}Quitter l'admin</button>` : ''}<a href="#caisses">${ic('left')}Retour au casino</a></div></aside>
     <div class="side-bg" data-navx></div>
     <div class="content"><div class="topbar">${S.admin ? `<button class="ibtn adm-menu" data-navo title="Menu">${ic('menu')}</button>` : ''}${brand('admin')}<div class="adm-crumb" id="acrumb"></div><div class="grow"></div>
-      ${S.admin ? `<button class="adm-k" data-pal title="Tout trouver (Ctrl K)">${ic('search')}<span>Rechercher</span><kbd>Ctrl K</kbd></button><button class="ibtn" id="arefresh" title="Recharger les données">${ic('refresh')}</button>` : ''}<a class="btn ghost sm" href="#caisses">${ic('left')}<span class="adm-hide">Casino</span></a></div>
+      ${S.admin ? `<button class="adm-k" data-pal title="Tout trouver (Ctrl K)">${ic('search')}<span>Rechercher</span><kbd>Ctrl K</kbd></button><button class="ibtn" id="arefresh" title="Recharger les données">${ic('refresh')}</button>` : ''}<a class="btn ghost sm" href="#caisses">${ic('left')}<span class="adm-hide">Jòc</span></a></div>
       <main id="main"></main></div></div>`;
   const main = $('#main');
   if($('#alo')) $('#alo').onclick = () => { adminOut(); render(); };
@@ -6558,7 +6803,7 @@ function adminView(){
   lastHash = location.hash;
   const cur = ATABS.find(x => x[0] === t), grp = (() => { let g = ''; for(const x of ATABS){ if(x[3]) g = x[3]; if(x[0] === t) return x[0] === 'accueil' ? '' : g; } return ''; })();
   if($('#acrumb')) $('#acrumb').innerHTML = cur ? `${grp ? `<span>${grp}</span><i>/</i>` : ''}<b>${cur[2]}</b>` : '';
-  document.title = (cur ? cur[2] + ' · ' : '') + 'Admin · Casino';
+  document.title = (cur ? cur[2] + ' · ' : '') + 'Admin · Jòc';
   main.innerHTML = `<div id="av" class="av-in"></div>`;
   ({accueil: aHome, cartes: aCards, caisses: aCases, saisons: aSeasons, objets: aCosmetics, missions: aMissions, valid: aClaims, propositions: aProposals, horaires: aHours, prets: aLoans, roue: aWheel, mini: aMini, conquete: aConq, doublons: aAlts, joueurs: aPlayers, offrir: aGive, tickets: aTickets, equipe: aTeam, reseau: aNet, reglages: aSettings}[t])($('#av'));
   window.scrollTo(0, 0);
@@ -6573,11 +6818,24 @@ function aHome(av){
     ['tickets', 'tag', 'Idées et bugs', c.bugs ? `Dont ${c.bugs} bug${c.bugs > 1 ? 's' : ''}.` : 'Retours des joueurs.'], ['doublons', 'eye', 'Comptes liés', 'Deux comptes sur le même appareil.']].map(x => [...x, aCount(x[0])]).filter(x => x[4]);
   const kpi = (l, v, sub, t) => `<button class="kpi" ${t ? `data-go="${t}"` : 'disabled'}><span>${l}</span><b class="num">${v}</b><small>${sub}</small></button>`;
   const rich = [...pl].filter(p => !p.banned).sort((a, b) => b.coins - a.coins).slice(0, 5);
+  // bien démarrer : étapes d'installation cochées d'après les données (ou à la main pour celles qu'on ne peut pas voir)
+  const manual = (() => { try{ return JSON.parse(ls('joc_adm_setup') || '{}'); }catch(e){ return {}; } })();
+  const setup = [
+    ['cartes', 'cards', 'Crée tes premières cartes', 'Au moins 5 cartes de profs, avec une image et une citation.', cards.length >= 5],
+    ['caisses', 'box', 'Mets un booster en vente', 'Choisis son prix et les chances de chaque rareté.', (ad.cases || []).some(x => x.active !== false)],
+    ['missions', 'target', 'Ajoute une mission', 'Un code donné en classe ou une tâche à valider : c\'est la façon de gagner des jetons.', (ad.missions || []).some(x => x.active !== false)],
+    ['reglages', 'users', 'Invite la classe', 'Donne l\'adresse du site et le code de classe (modifiable dans Réglages).', pl.length > 0 || !!manual.invite, 'invite'],
+    ['conquete', 'globe', 'Lance une saison de Conquête', 'Facultatif : la carte de l\'Archipel pour toute la classe.', !!manual.conquete, 'conquete']
+  ].filter(x => tabs().some(t => t[0] === x[0]));
+  const setupN = setup.filter(x => x[4]).length, showSetup = !ls('joc_adm_setup_off') && setupN < setup.length;
   const quick = [['offrir', 'gift', 'Offrir'], ['cartes', 'plus', 'Nouvelle carte', 'newcard'], ['missions', 'target', 'Missions'], ['conquete', 'globe', 'Conquête'], ['horaires', 'clock', 'Onglets et horaires'], ['reglages', 'cog', 'Réglages']].filter(q => tabs().some(t => t[0] === q[0]));
   av.innerHTML = `<div class="ah-head"><div><p class="eyebrow">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1 class="page-title" style="font-size:40px">${h < 18 ? 'Bonjour' : 'Bonsoir'}, <em>${esc(S.who.name || 'admin')}</em></h1></div>
       <button class="adm-k big" data-pal2>${ic('search')}<span>Chercher un joueur, une carte, un onglet…</span><kbd>Ctrl K</kbd></button></div>
     <div class="kpis">${kpi('Joueurs', fmt(pl.length), `${act} venu${act > 1 ? 's' : ''} aujourd'hui`, 'joueurs')}${kpi('Jetons en circulation', fmt(coins), pl.length ? `${fmt(Math.round(coins / pl.length))} en moyenne` : '—', 'joueurs')}
       ${kpi('Cartes', fmt(cards.length), `${cards.filter(x => x.active !== false).length} actives`, 'cartes')}${kpi('Boosters', fmt((ad.cases || []).length), `${(ad.cases || []).filter(x => x.active !== false).length} en vente`, 'caisses')}</div>
+    ${showSetup ? `<section class="panel ah-setup"><div class="row" style="align-items:center;margin-bottom:6px"><h3 class="grow"><span class="eclat"></span>Bien démarrer</h3><span class="muted num">${setupN}/${setup.length}</span></div>
+      <div class="ah-steps">${setup.map(([k, i, l, d, ok, man], n) => `<div class="ah-step ${ok ? 'ok' : ''}"><i>${ok ? ic('check') : n + 1}</i><span class="grow"><b>${l}</b><small>${d}</small></span>${ok ? '' : `${man ? `<button class="btn ghost sm" data-man="${man}">C'est fait</button>` : ''}<button class="btn sm ${n === setup.findIndex(x => !x[4]) ? 'brass' : 'ghost'}" data-go="${k}">Ouvrir</button>`}</div>`).join('')}</div>
+      <button class="ah-hide" data-sethide>Masquer cette liste</button></section>` : ''}
     <div class="ah-grid">
       <section class="panel ah-todo"><h3>À traiter</h3>${todo.length ? todo.map(([k, i, l, d, n]) => `<button class="ah-row" data-go="${k}"><span class="ah-ic">${ic(i)}</span><span class="grow"><b>${l}</b><small>${d}</small></span><span class="ah-n num">${n}</span>${ic('arrow')}</button>`).join('')
         : `<div class="ah-ok">${ic('check')}<b>Tout est à jour</b><small>${S.adc ? 'Aucune demande en attente.' : 'Vérification des tickets…'}</small></div>`}</section>
@@ -6589,6 +6847,8 @@ function aHome(av){
   $$('[data-go]', av).forEach(b => b.onclick = () => { if(b.dataset.x === 'newcard'){ newDraft(); } aGo(b.dataset.go); });
   $$('[data-pl]', av).forEach(b => b.onclick = () => { S.plq = b.dataset.pl; aGo('joueurs'); });
   $('[data-pal2]', av).onclick = aPalette;
+  $$('[data-man]', av).forEach(b => b.onclick = () => { manual[b.dataset.man] = 1; ls('joc_adm_setup', JSON.stringify(manual)); aHome(av); });
+  { const h = $('[data-sethide]', av); if(h) h.onclick = () => { ls('joc_adm_setup_off', '1'); aHome(av); }; }
 }
 
 /* ---------- recherche rapide (Ctrl K) ---------- */
@@ -7720,7 +7980,7 @@ function aSettings(av){
     if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); noteDevice(); }catch(e){ S.token = null; ls('casino_token', null); } }
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
-  if(S.me) setTimeout(() => showPatchNotes(), 900);
+  if(S.me) setTimeout(welcome, 900);
   // rappel des prêts : en retard, ou une proposition qui attend une réponse
   if(S.me) rpc('casino_my_loans', {p_token: S.token}).then(d => {
     const late = d.loans.filter(l => l.late && l.me === 'emprunteur').length, ask_ = d.loans.filter(l => (l.status === 'offre' && l.me === 'emprunteur') || (l.status === 'demande' && l.me === 'preteur')).length;
