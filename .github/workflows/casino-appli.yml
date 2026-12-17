@@ -11,7 +11,7 @@ on:
 
 env:
   # adresse ouverte par l'appli : variable du dépôt CASINO_URL (Settings → Variables),
-  # sinon le site Netlify
+  # sinon le Pi (adresse par défaut dans src-tauri/src/lib.rs)
   CASINO_URL: ${{ vars.CASINO_URL }}
 
 defaults:

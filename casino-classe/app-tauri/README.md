@@ -6,7 +6,7 @@ Chaque mise à jour du site arrive dans l'appli sans la réinstaller.
 - **Écran d'accueil** (`dist/index.html`) : vérifie la connexion, puis ouvre le casino. Sans réseau, il affiche « Réessayer ».
 - **Notifications** : le site n'a accès qu'au module de notifications (`src-tauri/src/lib.rs`).
   Côté site, l'objet `NATIVE` de `index.html` les envoie quand la fenêtre est en arrière-plan (événements de la Conquête).
-- **Adresse** : `CASINO_URL` à la compilation, sinon le site Netlify.
+- **Adresse** : `CASINO_URL` à la compilation, sinon le Pi (`https://serveur-pi.taild666a5.ts.net/`).
 
 ## Construire
 

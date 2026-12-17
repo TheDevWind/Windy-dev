@@ -1,10 +1,10 @@
 use tauri::{ipc::CapabilityBuilder, webview::Color, Manager, WebviewUrl, WebviewWindowBuilder};
 
 /// Adresse du casino si `CASINO_URL` n'est pas donnée à la compilation.
-const ADRESSE_PAR_DEFAUT: &str = "https://casino-de-la-classe.netlify.app/";
+const ADRESSE_PAR_DEFAUT: &str = "https://serveur-pi.taild666a5.ts.net/";
 
 /// L'appli ouvre le site en ligne : chaque mise à jour du site arrive
-/// dans l'appli sans la réinstaller. `CASINO_URL` permet de viser le Pi.
+/// dans l'appli sans la réinstaller. `CASINO_URL` permet de viser une autre adresse.
 fn adresse_casino() -> String {
     let u = option_env!("CASINO_URL")
         .map(str::trim)
