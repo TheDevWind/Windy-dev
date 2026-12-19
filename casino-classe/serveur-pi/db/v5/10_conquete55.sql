@@ -44,20 +44,20 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'shield_hours', 24,
     'season_days', 14,
     'units', '{
-      "s": {"name": "Soldats", "one": "soldat", "cls": "sol", "fam": "inf", "atk": 1, "def": 1.3, "cost": {"or": 20}, "train": 28, "speed": 60, "range": 3, "load": 1, "from": "caserne"},
-      "e": {"name": "Éclaireurs", "one": "éclaireur", "cls": "espion", "atk": 0, "def": 0, "cost": {"or": 40}, "train": 42, "speed": 20, "range": 6, "from": "caserne"},
-      "n": {"name": "Explorateurs", "one": "explorateur", "cls": "explo", "atk": 0, "def": 0, "cost": {"or": 50}, "train": 40, "speed": 30, "range": 16, "from": "caserne"},
-      "k": {"name": "Colons", "one": "colon", "cls": "colon", "atk": 0, "def": 0, "cost": {"or": 220, "acier": 40}, "train": 120, "speed": 70, "range": 6, "from": "caserne"},
-      "l": {"name": "Chars légers", "one": "char léger", "cls": "sol", "fam": "char", "atk": 3, "def": 2.2, "cost": {"acier": 14, "petrole": 8}, "train": 60, "speed": 30, "range": 5, "load": 2, "from": "usine"},
-      "c": {"name": "Chars moyens", "one": "char moyen", "cls": "sol", "fam": "char", "atk": 6, "def": 5, "cost": {"acier": 30, "petrole": 12}, "train": 105, "speed": 40, "range": 4, "load": 4, "from": "usine"},
-      "h": {"name": "Chars lourds", "one": "char lourd", "cls": "sol", "fam": "char", "atk": 10, "def": 10, "cost": {"acier": 60, "petrole": 25}, "train": 190, "speed": 65, "range": 3, "load": 6, "from": "usine", "lvl": 3},
-      "x": {"name": "Hélicoptères", "one": "hélicoptère", "cls": "helico", "atk": 4, "def": 1.5, "cost": {"acier": 30, "petrole": 30}, "train": 150, "speed": 18, "range": 5, "from": "aerodrome", "lvl": 2},
-      "a": {"name": "Bombardiers", "one": "bombardier", "cls": "air", "atk": 5, "def": 0, "aa": 0.5, "cost": {"acier": 25, "petrole": 35}, "train": 170, "speed": 14, "range": 7, "from": "aerodrome"},
-      "f": {"name": "Chasseurs", "one": "chasseur", "cls": "air", "atk": 1.5, "def": 0, "aa": 3, "cost": {"acier": 20, "petrole": 25}, "train": 120, "speed": 10, "range": 6, "from": "aerodrome"},
-      "b": {"name": "Bateaux de transport", "one": "bateau de transport", "cls": "transport", "atk": 0, "def": 0.5, "cost": {"or": 70, "acier": 50}, "train": 140, "speed": 30, "range": 8, "from": "port", "cap": 20},
-      "d": {"name": "Destroyers", "one": "destroyer", "cls": "mer", "atk": 5, "def": 4, "aa": 1, "cost": {"acier": 90, "petrole": 45}, "train": 196, "speed": 26, "range": 9, "from": "port"},
-      "u": {"name": "Sous-marins", "one": "sous-marin", "cls": "mer", "atk": 7, "def": 2, "stealth": true, "cost": {"acier": 70, "petrole": 40}, "train": 170, "speed": 28, "range": 10, "from": "port", "lvl": 2},
-      "p": {"name": "Porte-avions", "one": "porte-avions", "cls": "mer", "atk": 2, "def": 7, "aa": 2, "carrier": 4, "cost": {"acier": 220, "petrole": 120}, "train": 420, "speed": 34, "range": 8, "from": "port", "lvl": 3}
+      "s": {"name": "Soldats", "one": "soldat", "cls": "sol", "fam": "inf", "atk": 1, "def": 1.3, "cost": {"or": 20}, "train": 28, "speed": 60, "range": 5, "load": 1, "from": "caserne"},
+      "e": {"name": "Éclaireurs", "one": "éclaireur", "cls": "espion", "atk": 0, "def": 0, "cost": {"or": 40}, "train": 42, "speed": 20, "range": 14, "from": "caserne"},
+      "n": {"name": "Explorateurs", "one": "explorateur", "cls": "explo", "atk": 0, "def": 0, "cost": {"or": 50}, "train": 40, "speed": 30, "range": 30, "from": "caserne"},
+      "k": {"name": "Colons", "one": "colon", "cls": "colon", "atk": 0, "def": 0, "cost": {"or": 150, "acier": 25}, "train": 90, "speed": 60, "range": 10, "from": "caserne"},
+      "l": {"name": "Chars légers", "one": "char léger", "cls": "sol", "fam": "char", "atk": 3, "def": 2.2, "cost": {"acier": 14, "petrole": 8}, "train": 60, "speed": 30, "range": 8, "load": 2, "from": "usine"},
+      "c": {"name": "Chars moyens", "one": "char moyen", "cls": "sol", "fam": "char", "atk": 6, "def": 5, "cost": {"acier": 30, "petrole": 12}, "train": 105, "speed": 40, "range": 6, "load": 4, "from": "usine"},
+      "h": {"name": "Chars lourds", "one": "char lourd", "cls": "sol", "fam": "char", "atk": 10, "def": 10, "cost": {"acier": 60, "petrole": 25}, "train": 190, "speed": 65, "range": 5, "load": 6, "from": "usine", "lvl": 3},
+      "x": {"name": "Hélicoptères", "one": "hélicoptère", "cls": "helico", "atk": 4, "def": 1.5, "cost": {"acier": 30, "petrole": 30}, "train": 150, "speed": 18, "range": 12, "from": "aerodrome", "lvl": 2},
+      "a": {"name": "Bombardiers", "one": "bombardier", "cls": "air", "atk": 5, "def": 0, "aa": 0.5, "cost": {"acier": 25, "petrole": 35}, "train": 170, "speed": 14, "range": 30, "from": "aerodrome"},
+      "f": {"name": "Chasseurs", "one": "chasseur", "cls": "air", "atk": 1.5, "def": 0, "aa": 3, "cost": {"acier": 20, "petrole": 25}, "train": 120, "speed": 10, "range": 24, "from": "aerodrome"},
+      "b": {"name": "Bateaux de transport", "one": "bateau de transport", "cls": "transport", "atk": 0, "def": 0.5, "cost": {"or": 70, "acier": 50}, "train": 140, "speed": 30, "range": 16, "from": "port", "cap": 20},
+      "d": {"name": "Destroyers", "one": "destroyer", "cls": "mer", "atk": 5, "def": 4, "aa": 1, "cost": {"acier": 90, "petrole": 45}, "train": 196, "speed": 26, "range": 16, "from": "port"},
+      "u": {"name": "Sous-marins", "one": "sous-marin", "cls": "mer", "atk": 7, "def": 2, "stealth": true, "cost": {"acier": 70, "petrole": 40}, "train": 170, "speed": 28, "range": 18, "from": "port", "lvl": 2},
+      "p": {"name": "Porte-avions", "one": "porte-avions", "cls": "mer", "atk": 2, "def": 7, "aa": 2, "carrier": 4, "cost": {"acier": 220, "petrole": 120}, "train": 420, "speed": 34, "range": 16, "from": "port", "lvl": 3}
     }'::jsonb,
     'order', '["s", "e", "n", "k", "l", "c", "h", "x", "a", "f", "b", "d", "u", "p"]'::jsonb,
     'load', '{"s": 1, "l": 2, "c": 4, "h": 6}'::jsonb,
@@ -67,15 +67,15 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
       "air": "Raid : frappe la garnison sans prendre la case. La DCA et les chasseurs ennemis l''abattent.",
       "mer": "Navire : part d''une côte ou d''une rivière, bombarde le bord de l''eau.",
       "transport": "Porte les troupes au sol sur l''eau.",
-      "espion": "Espionne une case et ses voisines.",
+      "espion": "Espionne une zone de 2 cases autour de la cible : troupes et relief, pendant 12 h.",
       "explo": "Va partout, même sous les nuages, et découvre la carte. Ne se bat pas, ne prend rien.",
-      "colon": "Fonde une colonie : prend la case libre d''arrivée et toutes ses voisines libres."
+      "colon": "Fonde une colonie : prend la case libre d''arrivée et toutes les cases libres à 2 cases autour."
     }'::jsonb,
     'specs', '{
       "s": {"txt": "Fort en forêt et en montagne (+25 %)", "atk": {"foret": 1.25, "montagne": 1.25}, "def": {"foret": 1.25, "montagne": 1.25}},
-      "e": {"txt": "Espionne une case et ses voisines. Repérés plus souvent si la case a des éclaireurs."},
-      "n": {"txt": "Deux fois plus rapide qu''un soldat, va même sous les nuages et découvre tout à 2 cases de son chemin. Ignore les bandits, s''arrête devant l''eau, les sommets et les frontières, puis rentre."},
-      "k": {"txt": "Prend la case libre d''arrivée et ses 6 voisines libres (terre, sans bandits ni bâtiment). Ne se bat pas, ne traverse pas l''eau."},
+      "e": {"txt": "Espionne la cible et 2 cases autour (troupes, relief, sous les nuages) pendant 12 h. Repérés plus souvent si la case a des éclaireurs. Vers tes cases, ils se déplacent simplement."},
+      "n": {"txt": "Deux fois plus rapide qu''un soldat, va même sous les nuages et découvre tout à 2 cases de son chemin. Découvre tout à 3 cases de son chemin. Ignore les bandits, s''arrête devant l''eau, les sommets et les frontières, puis rentre. Vers une de tes cases, il se déplace simplement."},
+      "k": {"txt": "Prend la case libre d''arrivée et toutes les cases libres à 2 cases autour (jusqu''à 19 cases). Ne se bat pas, ne traverse pas l''eau. Vers une de tes cases, ils se déplacent simplement."},
       "l": {"txt": "Rapide et pas cher, porte loin. Bon en plaine (+20 %)", "atk": {"plaine": 1.2, "sable": 1.2}},
       "c": {"txt": "Écrase tout en plaine et sur la plage (+30 %), peine en forêt et en montagne (−30 %)", "atk": {"plaine": 1.3, "sable": 1.3, "foret": 0.7, "montagne": 0.7}, "def": {"plaine": 1.2, "sable": 1.2}},
       "h": {"txt": "Une forteresse qui roule : lent, très solide. Usine niveau 3. Peine en forêt et en montagne (−40 %)", "atk": {"foret": 0.6, "montagne": 0.6}, "def": {"plaine": 1.2}},
@@ -146,7 +146,7 @@ create or replace function casino_cq_conf() returns jsonb language sql stable se
     'storage', 2000,
     'exchange', '{"sell": {"or": 8, "acier": 4, "petrole": 4}, "buy": {"or": 4, "acier": 2, "petrole": 2}, "cap": 150}'::jsonb,
     'fog', true,
-    'intel_hours', 6,
+    'intel_hours', 12,
     'wonder', '{"guard": {"s": 160, "c": 25}, "pts_h": 12, "far": 0.55, "bonus_score": 600, "bonus_jetons": 1000}'::jsonb,
     'camps', '{"count": 4, "raid_chance": 0.35}'::jsonb,
     'treasures', '{"count": 3, "hours": 24}'::jsonb,
@@ -439,9 +439,13 @@ begin
     ch := least(.95, greatest(.1, ch));
     if random() < ch then
       insert into casino_cq_intel(player_id, q, r, until)
-        select m.player_id, x.q, x.r, now() + make_interval(hours => coalesce((c->>'intel_hours')::int, 6))
-          from casino_cq_tiles x where x.q between t.q - 1 and t.q + 1 and x.r between t.r - 1 and t.r + 1 and casino_cq_dist(x.q, x.r, t.q, t.r) <= 1
+        select m.player_id, x.q, x.r, now() + make_interval(hours => coalesce((c->>'intel_hours')::int, 12))
+          from casino_cq_tiles x where x.q between t.q - 2 and t.q + 2 and x.r between t.r - 2 and t.r + 2 and casino_cq_dist(x.q, x.r, t.q, t.r) <= 2
         on conflict (player_id, q, r) do update set until = excluded.until;
+      insert into casino_cq_explored(player_id, q, r, ver)
+        select m.player_id, x.q, x.r, nextval('casino_cq_ver') from casino_cq_tiles x
+         where x.q between t.q - 2 and t.q + 2 and x.r between t.r - 2 and t.r + 2 and casino_cq_dist(x.q, x.r, t.q, t.r) <= 2
+        on conflict do nothing;
       perform casino_cq_back(m.player_id, t.q, t.r, m.fq, m.fr, m.units);
       insert into casino_cq_events(kind, q, r, players, private, text) values ('espion', t.q, t.r, array[m.player_id], true,
         format('Tes éclaireurs ont repéré %s : %s.', case when foe is null then 'un camp de bandits' else 'une case de ' || casino_cq_pseudo(foe) end, casino_cq_units_txt(t.units)));
@@ -889,6 +893,9 @@ begin
 end $$;
 
 /* ------------------------------------------------------------------ état envoyé au joueur */
+-- haute mer (eau à plus de 3 cases de toute terre) : jamais sous les nuages, la forme des îles reste cachée
+alter table casino_cq_tiles add column if not exists deep boolean not null default false;
+
 create or replace function casino_cq_state(p_token text, p_since bigint default 0) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare pl casino_players := casino_cq_need(p_token, false); me casino_cq_players := casino_cq_collect(pl.id); w casino_cq_world; v bigint; fog boolean;
         vis jsonb; seen jsonb; tl jsonb; mp jsonb; nnew int; s0 bigint := coalesce(p_since, 0);
@@ -916,9 +923,9 @@ begin
                               'v', string_agg(case when river then '1' else '0' end, '' order by q, r))
       into mp from casino_cq_tiles;
     if fog then                                   -- cases jamais découvertes : rien d'autre que « ? »
-      select jsonb_build_object('t', string_agg(case when e.q is null then '?' when terrain = 'eau' then 'e' when terrain = 'sable' then 's' when terrain = 'plaine' then 'p' when terrain = 'foret' then 'f' when terrain = 'montagne' then 'm' else 'x' end, '' order by t.q, t.r),
-                                'h', string_agg(case when e.q is null then '0' else substr('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', 1 + least(63, greatest(0, round((h - .2) / .016)::int)), 1) end, '' order by t.q, t.r),
-                                'd', string_agg(case when e.q is null then '.' when deposit = 'or' then 'o' when deposit = 'fer' then 'f' when deposit = 'petrole' then 'p' else '.' end, '' order by t.q, t.r),
+      select jsonb_build_object('t', string_agg(case when e.q is null and not t.deep then '?' when terrain = 'eau' then 'e' when terrain = 'sable' then 's' when terrain = 'plaine' then 'p' when terrain = 'foret' then 'f' when terrain = 'montagne' then 'm' else 'x' end, '' order by t.q, t.r),
+                                'h', string_agg(case when e.q is null and not t.deep then '0' else substr('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', 1 + least(63, greatest(0, round((h - .2) / .016)::int)), 1) end, '' order by t.q, t.r),
+                                'd', string_agg(case when e.q is null and not t.deep then '.' when deposit = 'or' then 'o' when deposit = 'fer' then 'f' when deposit = 'petrole' then 'p' else '.' end, '' order by t.q, t.r),
                                 'v', string_agg(case when river and e.q is not null then '1' else '0' end, '' order by t.q, t.r))
         into mp from casino_cq_tiles t left join casino_cq_explored e on e.player_id = pl.id and e.q = t.q and e.r = t.r;
     end if;

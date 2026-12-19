@@ -47,8 +47,13 @@ begin
   nexp := casino_cq_ncls(u, '{explo}'); ncol := casino_cq_ncls(u, '{colon}');
   if nexp > 0 and casino_cq_total(u) > nexp then raise exception 'Les explorateurs partent seuls'; end if;
   if ncol > 0 and casino_cq_total(u) > ncol then raise exception 'Les colons partent seuls'; end if;
+  -- explorateurs, colons, éclaireurs vers une case de son camp : simple déplacement
+  if nexp + ncol + nesp > 0 and casino_cq_friend(t.owner, pl.id) then
+    if casino_cq_wet(p_fq, p_fr, p_tq, p_tr) then raise exception 'Il y a de l''eau sur le chemin : ces unités ne traversent pas la mer'; end if;
+    if casino_cq_blocked(p_fq, p_fr, p_tq, p_tr) then raise exception 'Une chaîne de sommets bloque le passage : contourne-la'; end if;
+  end if;
   -- explorateurs : ils avancent en ligne droite et s'arrêtent devant l'eau, les sommets ou une frontière
-  if nexp > 0 then
+  if nexp > 0 and not casino_cq_friend(t.owner, pl.id) then
     select min(x.i) into stp from casino_cq_line(p_fq, p_fr, p_tq, p_tr) x join casino_cq_tiles y on y.q = x.q and y.r = x.r
      where x.i >= 1 and (y.terrain in ('eau', 'sommet') or (y.owner is not null and not casino_cq_friend(y.owner, pl.id)));
     if stp is not null then
@@ -58,7 +63,7 @@ begin
     end if;
   end if;
   if ncol > 0 then
-    if not (t.owner is not distinct from pl.id or (t.owner is null and casino_cq_total(t.units) = 0 and t.building is null and t.terrain not in ('eau', 'sommet'))) then
+    if not (casino_cq_friend(t.owner, pl.id) or (t.owner is null and casino_cq_total(t.units) = 0 and t.building is null and t.terrain not in ('eau', 'sommet'))) then
       raise exception 'Les colons ne se battent pas : envoie-les sur une case libre (sans bandits ni bâtiment) ou sur une de tes cases'; end if;
     if casino_cq_wet(p_fq, p_fr, p_tq, p_tr) then raise exception 'Les colons ne traversent pas l''eau'; end if;
   end if;
@@ -137,12 +142,12 @@ begin
   select * into t0 from casino_cq_tiles where q = m.tq and r = m.tr;
   cls := (select array_agg(distinct casino_cq_conf()->'units'->k->>'cls') from jsonb_object_keys(m.units) k where casino_cq_n(m.units, k) > 0);
   -- explorateurs : ils découvrent tout à 2 cases de leur chemin, puis rentrent (ils ignorent les bandits)
-  if m.kind = 'aller' and m.player_id is not null and cls = array['explo'] then
+  if m.kind = 'aller' and m.player_id is not null and cls = array['explo'] and not casino_cq_friend(t0.owner, m.player_id) then
     update casino_cq_moves set done = true where id = m.id and not done;
     if not found then return; end if;
     insert into casino_cq_explored(player_id, q, r, ver)
       select m.player_id, z.q, z.r, nextval('casino_cq_ver') from (select distinct y.q, y.r from casino_cq_line(m.fq, m.fr, m.tq, m.tr) x
-        join casino_cq_tiles y on y.q between x.q - 2 and x.q + 2 and y.r between x.r - 2 and x.r + 2 and casino_cq_dist(x.q, x.r, y.q, y.r) <= 2) z
+        join casino_cq_tiles y on y.q between x.q - 3 and x.q + 3 and y.r between x.r - 3 and x.r + 3 and casino_cq_dist(x.q, x.r, y.q, y.r) <= 3) z
        where not exists (select 1 from casino_cq_explored e where e.player_id = m.player_id and e.q = z.q and e.r = z.r)
       on conflict do nothing;
     get diagnostics nn = row_count;
@@ -152,23 +157,23 @@ begin
            else 'Ton explorateur n''a rien trouvé de nouveau et rentre.' end);
     return;
   end if;
-  -- colons : la case d'arrivée et ses voisines libres deviennent à toi (les colons s'installent)
-  if m.kind = 'aller' and m.player_id is not null and cls = array['colon'] then
+  -- colons : la case d'arrivée et les cases libres à 2 cases autour deviennent à toi (les colons s'installent)
+  if m.kind = 'aller' and m.player_id is not null and cls = array['colon'] and not casino_cq_friend(t0.owner, m.player_id) then
     update casino_cq_moves set done = true where id = m.id and not done;
     if not found then return; end if;
-    if not (t0.owner is not distinct from m.player_id or (t0.owner is null and casino_cq_total(t0.units) = 0 and t0.building is null)) then
+    if not (t0.owner is null and casino_cq_total(t0.units) = 0 and t0.building is null) then
       perform casino_cq_back(m.player_id, m.tq, m.tr, m.fq, m.fr, m.units);
       insert into casino_cq_events(kind, q, r, players, private, text) values ('colon', m.tq, m.tr, array[m.player_id], true,
         'La case n''est plus libre : tes colons rentrent.');
       return;
     end if;
     update casino_cq_tiles y set owner = m.player_id
-     where y.q between m.tq - 1 and m.tq + 1 and y.r between m.tr - 1 and m.tr + 1 and casino_cq_dist(y.q, y.r, m.tq, m.tr) <= 1
+     where y.q between m.tq - 2 and m.tq + 2 and y.r between m.tr - 2 and m.tr + 2 and casino_cq_dist(y.q, y.r, m.tq, m.tr) <= 2
        and y.owner is null and y.terrain not in ('eau', 'sommet') and y.building is null and casino_cq_total(y.units) = 0;
     get diagnostics nn = row_count;
     -- un trésor sur les cases fondées est ramassé
     for hq in select q, r, treasure, terrain from casino_cq_tiles y where y.owner = m.player_id and y.treasure is not null
-               and y.q between m.tq - 1 and m.tq + 1 and y.r between m.tr - 1 and m.tr + 1 and casino_cq_dist(y.q, y.r, m.tq, m.tr) <= 1 loop
+               and y.q between m.tq - 2 and m.tq + 2 and y.r between m.tr - 2 and m.tr + 2 and casino_cq_dist(y.q, y.r, m.tq, m.tr) <= 2 loop
       perform casino_cq_give(m.player_id, hq.treasure, true);
       update casino_cq_tiles set treasure = null, expires_at = null where q = hq.q and r = hq.r;
     end loop;
@@ -317,6 +322,16 @@ begin
 end $$;
 
 /* ------------------------------------------------------------------ génération : moins de gisements, lacs, merveilles */
+/* ------------------------------------------------------------------ haute mer : eau à plus de 3 cases de toute terre */
+create or replace function casino_cq_mark_deep() returns void language sql security definer set search_path to 'public' as $$
+  update casino_cq_tiles t set deep = t.terrain = 'eau' and not exists (
+    select 1 from casino_cq_tiles y where y.q between t.q - 3 and t.q + 3 and y.r between t.r - 3 and t.r + 3
+      and y.terrain <> 'eau' and casino_cq_dist(y.q, y.r, t.q, t.r) <= 3)
+   where t.deep is distinct from (t.terrain = 'eau' and not exists (
+    select 1 from casino_cq_tiles y where y.q between t.q - 3 and t.q + 3 and y.r between t.r - 3 and t.r + 3
+      and y.terrain <> 'eau' and casino_cq_dist(y.q, y.r, t.q, t.r) <= 3)) $$;
+revoke all on function casino_cq_mark_deep() from public, anon, authenticated;
+
 create or replace function casino_cq_generate(p_radius int, p_seed int, p_ends_at timestamptz default null) returns void language plpgsql security definer set search_path to 'public' as $$
 declare q int; r int; src record; cq int; cr int; nq int; nr int; nh real; k2 int; n_riv int; pq int[]; pr int[]; ok boolean; x double precision; y double precision;
         h double precision; d double precision; t text; dep text; u jsonb; k double precision; rn double precision;
@@ -373,6 +388,7 @@ begin
       n_riv := n_riv - 1;
     end if;
   end loop;
+  perform casino_cq_mark_deep();
   perform casino_cq_place_wonders(p_radius);
 end $$;
 
@@ -380,3 +396,8 @@ end $$;
 revoke all on function casino_cq_travel2(uuid, int, int, int, int), casino_cq_road_price(int), casino_cq_place_wonders(int) from public, anon, authenticated;
 revoke all on function casino_cq_road_line(text, int, int, int, int, boolean) from public;
 grant execute on function casino_cq_road_line(text, int, int, int, int, boolean) to anon, authenticated;
+
+-- carte en cours : marque la haute mer une fois (les saisons suivantes le font à la génération)
+do $$ begin
+  if exists (select 1 from casino_cq_tiles) and not exists (select 1 from casino_cq_tiles where deep) then perform casino_cq_mark_deep(); end if;
+end $$;

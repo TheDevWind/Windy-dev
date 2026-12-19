@@ -76,7 +76,7 @@ create or replace function casino_sushi_start(p_token text) returns jsonb
 declare pl casino_players := casino_player(p_token); c jsonb := casino_minigames_conf(); R jsonb := casino_sushi_recipes();
         orders jsonb := '[]'; i int; k text; id uuid;
 begin
-  for i in 0..79 loop
+  for i in 0..199 loop
     select key into k from jsonb_each(R) where (value->>'lvl')::int <= i order by random() limit 1;
     orders := orders || to_jsonb(k);
   end loop;
@@ -100,13 +100,13 @@ begin
     begin
       t := (x->>'t')::int;
       exit when (x->>'i')::int = any(seen) or (x->>'i')::int < 0 or t < last_t or t > (secs + 2) * 1000 or t > (el + 3) * 1000;
+      continue when last_t >= 0 and t - last_t < 350;               -- pas plus vite qu'un humain : 0,35 s au moins entre deux plats
       k := g.state->'orders'->>((x->>'i')::int);
       if k is not null and (select array_agg(v order by v) from jsonb_array_elements_text(x->'items') v)
                          = (select array_agg(v order by v) from jsonb_array_elements_text(R->k->'items') v) then ok := ok + 1; end if;
       seen := seen || (x->>'i')::int; last_t := t;
     exception when others then exit; end;
   end loop;
-  ok := least(ok, floor(least(el, secs + 2) / 1.2)::int);      -- au mieux un plat toutes les 1,2 s
   rw := least((c->'sushi'->>'max')::int, ok * (c->'sushi'->>'per_dish')::int);
   update casino_mini set ended_at = now(), score = ok, reward = rw where id = g.id;
   coins := case when rw > 0 then casino_add(pl.id, rw, 'mini', 'Sushi express : ' || ok || ' plats servis') else pl.coins end;
