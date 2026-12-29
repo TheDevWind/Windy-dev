@@ -1,0 +1,9 @@
+interface:
+  display_name: "Inspiration"
+  short_description: "Turn sites you like into your own custom style"
+  icon_small: "./assets/codex-icon.svg"
+  icon_large: "./assets/codex-icon.svg"
+  brand_color: "#F59E0B"
+  default_prompt: "Use $inspiration to extract the style of the sites I like and mix them into my own style."
+policy:
+  allow_implicit_invocation: true
