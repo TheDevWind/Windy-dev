@@ -154,7 +154,7 @@ h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
   .g-coin{width:88px;height:88px}.g-wm{font-size:48px}
   .g-games{grid-template-columns:repeat(4,60px)}.g-games span{height:70px;font-size:26px}
   .tipbox{padding:16px 16px 0}
-  .tabbar a,.tabbar button{font-size:11.5px}
+  .tabbar a,.tabbar button{font-size:12px}
 }
 
 /* ---------- shell joueur ---------- */
@@ -618,18 +618,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .ractions.on{opacity:1}
 
 /* ---------- jeux : accueil ---------- */
-.gtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
-@media (max-width:760px){.gtabs{grid-template-columns:repeat(2,1fr)}.hr-lane{height:44px}}
-.gtab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px 18px;border-radius:16px;background:var(--s1);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s;position:relative;overflow:hidden}
-.gtab:hover{border-color:var(--line2);background:var(--s2)}
-.gtab.on{border-color:rgba(214,182,122,.5);background:linear-gradient(180deg,rgba(214,182,122,.09),var(--s1))}
-.gtab .gi{font-family:var(--serif);font-size:30px;line-height:1;margin-bottom:8px;color:var(--gold2);height:30px;display:flex;align-items:center}
-.gtab b{font-weight:600;font-size:15px}
-.gtab small{color:var(--mute);font-size:12.5px}
-.gtab .new{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);background:var(--roge);padding:2px 8px;border-radius:99px}
-@media (max-width:760px){.gtab{padding:12px 14px}.gtab small{display:none}.gtab .gi{font-size:24px;height:24px;margin-bottom:4px}.gtab .new{top:10px;right:10px;font-size:9.5px}}
+.gtabs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-bottom:22px}
+@media (max-width:760px){.hr-lane{height:44px}}
+.gtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px 11px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none;color:var(--mute);transition:background .2s,border-color .2s,color .2s;position:relative;text-align:center;min-width:0}
+.gtab:hover{border-color:var(--line2);background:var(--s2);color:var(--text)}
+.gtab.on{border-color:rgba(214,182,122,.5);background:linear-gradient(180deg,rgba(214,182,122,.1),var(--s1));color:var(--text)}
+.gtab .gi{font-family:var(--serif);font-size:22px;line-height:1;color:var(--gold2);height:22px;display:flex;align-items:center}
+.gtab b{font-weight:600;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gtab small{display:none}
+.gtab .new{position:absolute;top:6px;right:6px;width:7px;height:7px;padding:0;border-radius:50%;background:var(--roge);font-size:0}
+@media (max-width:1100px){.gtabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1 * clamp(16px,3vw,36px)) 18px;padding:0 clamp(16px,3vw,36px)}.gtabs::-webkit-scrollbar{display:none}.gtab{flex:0 0 auto;min-width:92px;scroll-snap-align:start;padding:10px 12px}}
 .game{border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;background:var(--s1);border:1px solid var(--line)}
 @media (max-width:900px){.game{grid-template-columns:1fr;padding:18px;gap:20px}}
+/* page Jeux : en-tête plus court pour que la table arrive vite à l'écran */
+.page-title.gpt{font-size:clamp(34px,4.6vw,52px)}.page-sub.gps{margin-bottom:24px}
+@media (max-width:600px){.eyebrow.gpe,.page-sub.gps{display:none}.page-title.gpt{font-size:34px;margin-bottom:14px}.daily{margin-bottom:22px}.game{padding:12px;border-radius:20px}.game h3.gname{display:none}.gside{gap:14px}.daily span{display:none}.daily{padding:10px 10px 10px 14px}.daily .chipstack{display:none}}
 .game h3{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.01em}
 .gside{display:flex;flex-direction:column;gap:18px}
 .gside .rules{font-size:13px;color:var(--mute);line-height:1.55}
@@ -699,13 +702,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 @media (max-width:600px){.reel{--cell:100px}}
 .reel .rs{will-change:transform}
 .reel .sy{height:var(--cell);display:grid;place-items:center;font-size:calc(var(--cell)*.52);line-height:1;font-family:var(--serif)}
-.sy.s0{color:#1f6b45}.sy.s1{color:#c2333a}.sy.s2{color:#c4702a}.sy.s3{color:#24262b}.sy.s4{color:#b8871a}.sy.s5{color:#b51d2a;font-style:italic}
+.sy.s0{color:#1f6b45}.sy.s1{color:#c2333a}.sy.s2{color:#c4702a}.sy.s3{color:#24262b}.pay .sy.s3{color:#c9ccd4}.sy.s4{color:#b8871a}.sy.s5{color:#b51d2a;font-style:italic}
 .machine.win{animation:mwin .45s 5 alternate}
 @keyframes mwin{to{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 50px rgba(236,211,160,.45)}}
 .bet{display:flex;flex-direction:column;gap:12px}
 .betrow{display:flex;align-items:center;gap:10px}
 .betrow .inp{width:110px;text-align:center;font-weight:600;font-size:18px;padding:9px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.bet .chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;justify-items:center}.bet .cbtn{width:100%;max-width:46px;height:auto;aspect-ratio:1}
 .cbtn{width:46px;height:46px;border-radius:50%;font-weight:700;font-size:12.5px;position:relative;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.3);transition:transform .12s}
 .cbtn::before{content:"";position:absolute;inset:3px;border-radius:50%;border:3px dashed rgba(255,255,255,.65)}
 .cbtn::after{content:"";position:absolute;inset:10px;border-radius:50%;background:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
@@ -752,9 +756,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .hr-list{display:flex;flex-direction:column;gap:6px}
 .hr-row{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
 .hr-row .hr-silk{width:28px;height:28px;font-size:12px;border-width:1.5px}
-.hr-row b{font-size:14px;font-weight:600}.hr-row small{display:block;color:var(--mute);font-size:11.5px;font-weight:400}
+.hr-row b{font-size:14px;font-weight:600}.hr-row small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
 .hr-pick{height:34px;min-width:68px;padding:0 8px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:12.5px;line-height:1.1;cursor:pointer}
-.hr-pick i{display:block;font-style:normal;color:var(--mute);font-size:11px}
+.hr-pick i{display:block;font-style:normal;color:var(--mute);font-size:12px}
 .hr-pick.on{background:var(--gold);border-color:var(--gold);color:#111}.hr-pick.on i{color:#3a2f18}
 /* salons multijoueur */
 .rm-lob{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.rm-lob{grid-template-columns:1fr}}
@@ -811,6 +815,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .crashm small{display:block;font-family:Geist,system-ui,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;margin-top:6px}
 .result{min-height:30px;text-align:center;font-weight:500;font-size:17px}
 .result.w{color:var(--green)}.result.l{color:#ff9b9e}
+.result.big{color:var(--gold2);font-family:var(--serif);font-size:26px;letter-spacing:-.01em;animation:bigw .7s var(--ease) both}
+@keyframes bigw{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.winfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion: reduce){.result.big{animation:none}}
 .coinwrap{perspective:900px;height:300px;display:grid;place-items:center}
 .coin3d{width:180px;height:180px;position:relative;transform-style:preserve-3d;transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
 .coin3d.toss{animation:toss 2.2s cubic-bezier(.3,.6,.4,1)}
@@ -837,7 +845,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .bj-mid .msg.w{color:#9ff5c8}.bj-mid .msg.l{color:#ffb3b5}.bj-mid .msg.g{color:var(--gold2)}
 .bj-mid .hint{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,211,160,.45)}
 .bj-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media (max-width:600px){.felt{padding:18px 10px;min-height:0}.bj{min-height:330px;gap:14px}.bj-mid .hint{font-size:10px;letter-spacing:.12em;padding:0 16px}.rc.out{font-size:10px}}
+@media (max-width:600px){.felt{padding:18px 10px;min-height:0}.bj{min-height:280px;gap:12px}.bj-mid .hint{font-size:11.5px;letter-spacing:.1em;padding:0 16px}.rc.out{font-size:11px}}
 /* carte à jouer */
 .pc{--pw:94px;width:var(--pw);aspect-ratio:5/7;flex:none;position:relative;perspective:800px;animation:deal .45s var(--ease) backwards}
 @media (max-width:600px){.pc{--pw:70px}.hand .pc{margin-left:-28px}.hand{min-height:100px}}
@@ -959,6 +967,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .rpick button{padding:9px 4px;border-radius:10px;font-weight:500;font-size:13px;background:var(--bg2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px}
 .rpick button.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
 .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.cauto{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.cauto .toggle{font-size:14px}.cauto-in{display:flex;align-items:center;gap:6px;color:var(--gold2);font-family:var(--serif);font-size:20px}.cauto-in .inp{width:86px;padding:8px 10px;text-align:right;font-family:'Geist',sans-serif;font-size:15px;color:var(--text)}
 .toggle input{appearance:none;width:40px;height:23px;border-radius:99px;background:var(--s3);position:relative;transition:background-color var(--d-ui),border-color var(--d-ui);flex:none;cursor:pointer;border:1px solid var(--line2)}
 .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--text);transition:transform var(--d-ui) var(--spring-soft),background-color var(--d-ui)}
 .toggle input:checked{background:var(--gold);border-color:var(--gold)}
@@ -1607,10 +1617,15 @@ body.cq-fs .cq-top{top:calc(12px + env(safe-area-inset-top));left:calc(12px + en
 .alt-ok{margin-bottom:6px}
 .alt-tag{font-size:12px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:var(--mute)}.alt-tag.red{background:rgba(255,95,87,.14);color:#ff9f95}
 .alt-dev .btn{margin:0 6px 4px 0}
+/* écran de démarrage (remplacé au premier rendu) */
+.boot{min-height:100vh;display:grid;place-items:center}
+.boot img{opacity:.85;animation:bootp 1.4s ease-in-out infinite}
+@keyframes bootp{50%{opacity:.35;transform:scale(.94)}}
+@media (prefers-reduced-motion: reduce){.boot img{animation:none}}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div class="boot" aria-label="Chargement"><img src="app/joc.svg" alt="" width="56" height="56"></div></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="uxbar" aria-hidden="true"></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -1841,7 +1856,7 @@ if(ON_PI) setInterval(async () => {
 }, 5000);
 const SKEL = '<div class="ux-skel" role="status" aria-label="Chargement"><i></i><i></i><i></i></div>', SKEL_SM = SKEL.replace('ux-skel', 'ux-skel sm');
 // chargement visible : barre en haut + bouton cliqué qui tourne (les appels en boucle restent discrets)
-const UX_QUIET = new Set(['casino_cq_state','casino_avatars','casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
+const UX_QUIET = new Set(['casino_horses_odds','casino_crash_resume','casino_cq_state','casino_avatars','casino_room_state','casino_crash_peek','casino_ping','casino_tabs_state','casino_config','casino_me','casino_mines_state']);
 let uxPending = 0, uxTimer = null, uxLast = {el: null, t: 0};
 function uxStart(fn){
   if(UX_QUIET.has(fn)) return null;
@@ -2611,7 +2626,11 @@ async function equipCos(it, off){
     toast(off ? `${it.kind === 'badge' ? 'Badge' : 'Cadre'} retiré` : `${esc(it.name)} équipé`);
   }catch(e){ toast(e.message, 'err'); }
 }
-async function loadCatalog(){ S.cat = await rpc('casino_catalog'); }
+// le catalogue (cartes + images) est gardé en copie locale : le site s'affiche tout de suite, puis se met à jour
+const CAT_URL = './__catalogue';
+async function catCached(){ try{ const r = await (await caches.open('joc-data')).match(CAT_URL); return r ? await r.json() : null; }catch(e){ return null; } }
+function catStore(d){ try{ caches.open('joc-data').then(c => c.put(CAT_URL, new Response(JSON.stringify(d), {headers: {'Content-Type': 'application/json'}}))).catch(() => {}); }catch(e){} }
+async function loadCatalog(){ S.cat = await rpc('casino_catalog'); catStore(S.cat); }
 async function loadInv(){ S.inv = await rpc('casino_my_cards', {p_token: S.token}); }
 let shownCoins = 0, coinAnim;
 function setCoins(n, animate = true){
@@ -2973,6 +2992,13 @@ function roll(m, cs, ch, win, isNew){
 }
 
 /* ---------- particules ---------- */
+// gros gain (×10 et plus) : éclat de particules, grand son, résultat en doré
+function bigWin(mult, out){
+  if(!(mult >= 10)) return false;
+  sfx.big(); if(out) out.classList.add('big');
+  if(!RM){ const c = document.createElement('canvas'); c.className = 'winfx'; document.body.appendChild(c); burst(c, mult >= 50 ? 'prismatique' : 'legendaire', mult >= 50 ? 240 : 140); setTimeout(() => c.remove(), 3200); }
+  return true;
+}
 function burst(canvas, rarity, n){
   const ctx = canvas.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
   const W = canvas.width = innerWidth * dpr, H = canvas.height = innerHeight * dpr;
@@ -3044,11 +3070,11 @@ async function reveal(cs, c, isNew){
 const GAMES = [
   ['blackjack', 'Blackjack', 'Fais 21 sans le dépasser', '21', false],
   ['roulette', 'Roulette', 'Européenne, un seul zéro', '36', false],
-  ['couleurs', 'Couleurs', 'À plusieurs : vide ta main en premier', '◐', true],
-  ['grille', 'Grille', 'À plusieurs : le plus petit score gagne', '▦', true],
-  ['chevaux', 'Courses', 'Parie sur le cheval qui gagne', '1·2·3', true],
-  ['mines', 'Mines', 'Évite les mines, encaisse quand tu veux', '✦', true],
-  ['crash', 'Crash', 'Encaisse avant que ça tombe', '×2', true],
+  ['couleurs', 'Couleurs', 'À plusieurs : vide ta main en premier', '◐', false],
+  ['grille', 'Grille', 'À plusieurs : le plus petit score gagne', '▦', false],
+  ['chevaux', 'Courses', 'Parie sur le cheval qui gagne', '1·2·3', false],
+  ['mines', 'Mines', 'Évite les mines, encaisse quand tu veux', '✦', false],
+  ['crash', 'Crash', 'Encaisse avant que ça tombe', '×2', false],
   ['slots', 'Machine à sous', 'Aligne trois symboles', '777', false],
   ['pile', 'Pile ou face', 'Une chance sur deux', '½', false]
 ];
@@ -3073,10 +3099,11 @@ function readBet(id){
 }
 function pGames(main){
   const g = GAMES.some(x => x[0] === subRoute()) ? subRoute() : 'blackjack';
-  main.innerHTML = `${dailyBanner()}<div class="eyebrow">Salle de jeux</div><h1 class="page-title">Faites vos <em>jeux</em></h1><p class="page-sub">Mise tes jetons et tente ta chance. Tout le hasard est tiré sur le serveur, et sur la durée la banque garde un petit avantage.</p>
-    <nav class="gtabs">${GAMES.map(([k, l, d, gi, isNew]) => `<a class="gtab ${k === g ? 'on' : ''}" href="#jeux/${k}"><span class="gi">${gi}</span><b>${l}</b><small>${d}</small>${isNew ? '<span class="new">Nouveau</span>' : ''}</a>`).join('')}</nav>
+  main.innerHTML = `${dailyBanner()}<div class="eyebrow gpe">Salle de jeux</div><h1 class="page-title gpt">Faites vos <em>jeux</em></h1><p class="page-sub gps">Mise tes jetons et tente ta chance. Tout le hasard est tiré sur le serveur, et sur la durée la banque garde un petit avantage.</p>
+    <nav class="gtabs">${GAMES.map(([k, l, d, gi, isNew]) => `<a class="gtab ${k === g ? 'on' : ''}" href="#jeux/${k}" title="${d}" ${k === g ? 'aria-current="page"' : ''}><span class="gi">${gi}</span><b>${l}</b><small>${d}</small>${isNew ? '<span class="new">Nouveau</span>' : ''}</a>`).join('')}</nav>
     <div id="gv"></div>`;
   bindDaily(main);
+  const on = $('.gtab.on', main), bar = $('.gtabs', main); if(on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
   ({blackjack: gBlackjack, roulette: gRoulette, slots: gSlots, pile: gFlip, mines: gMines, crash: gCrash, chevaux: gHorses, couleurs: el => gRoom(el, 'couleurs'), grille: el => gRoom(el, 'grille')}[g])($('#gv', main));
 }
 
@@ -5629,7 +5656,7 @@ function gSlots(el){
       <div class="machine" id="machine"><div class="reels">${[0,1,2].map(i => `<div class="reel"><div class="rs">${symHTML([4,5,4][i])}</div></div>`).join('')}</div></div>
       <div class="result" id="sres" aria-live="polite"></div>
     </div>
-    <div class="gside"><h3>Machine à sous</h3>${betUI('s')}
+    <div class="gside"><h3 class="gname">Machine à sous</h3>${betUI('s')}
       <button class="btn gold lg block" id="spin">Tirer le levier</button>
       <div><p class="rules" style="margin-bottom:10px">Trois symboles identiques multiplient ta mise. <b>Deux identiques : ×1,5.</b></p>
       <div class="pay">${SYMS.map((s, i) => `<div><span class="sy s${i}">${s}${s}${s}</span><b class="num">×${MULT[i]}</b></div>`).join('')}</div></div>
@@ -5660,7 +5687,7 @@ function gSlots(el){
       const triple = res.reels[0] === res.reels[1] && res.reels[1] === res.reels[2];
       const net = res.win - bet, mul = (res.win / bet).toLocaleString('fr-FR');
       out.className = 'result w'; out.textContent = triple ? `Jackpot ×${mul} ! +${fmt(net)} jetons` : `Paire ×${mul} : +${fmt(net)} jetons`;
-      if(triple){ sfx.big(); $('#machine', el).classList.add('win'); } else sfx.win();
+      if(triple){ if(!bigWin(res.win / bet, out)) sfx.big(); $('#machine', el).classList.add('win'); } else sfx.win();
     } else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(bet)} jetons`; sfx.lose(); }
     btn.disabled = false;
   };
@@ -5673,7 +5700,7 @@ function gFlip(el){
       <div class="coinwrap"><div class="coin3d" id="coin3d"><div>Pile</div><div class="back">Face</div></div></div>
       <div class="result" id="fres" aria-live="polite"></div>
     </div>
-    <div class="gside"><h3>Pile ou face</h3>
+    <div class="gside"><h3 class="gname">Pile ou face</h3>
       <div class="sides"><button data-side="pile" class="${S.side === 'pile' ? 'on' : ''}">Pile</button><button data-side="face" class="${S.side === 'face' ? 'on' : ''}">Face</button></div>
       ${betUI('f')}
       <button class="btn gold lg block" id="flip">Lancer la pièce</button>
@@ -5709,7 +5736,7 @@ function gMines(el){
   el.innerHTML = `<section class="game">
     <div style="display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="mgrid" id="mg">${Array.from({length: 25}, (_, i) => `<button class="mcell" data-c="${i}" disabled aria-label="Case ${i + 1}">?</button>`).join('')}</div>
       <div class="result" id="mres" aria-live="polite"></div></div>
-    <div class="gside"><h3>Mines</h3><div id="mset">${betUI('m')}
+    <div class="gside"><h3 class="gname">Mines</h3><div id="mset">${betUI('m')}
       <label class="field" style="margin:0"><span>Nombre de mines : <b id="mnv">${S.mines || 3}</b></span><input type="range" min="1" max="24" value="${S.mines || 3}" id="mn"></label></div>
       <div class="mstat"><span>Prochaine case</span><b id="mnext">×${casinoMinesMult(S.mines || 3, 1)}</b></div>
       <button class="btn gold lg block" id="mgo">Jouer</button>
@@ -5734,7 +5761,7 @@ function gMines(el){
     try{
       if(G && !G.over){
         const r = await rpc('casino_mines_cashout', {p_token: S.token}); G = r; draw(); setCoins(r.coins);
-        out.className = 'result w'; out.textContent = `Encaissé : +${fmt(r.net)} jetons (×${String(r.mult).replace('.', ',')})`; sfx.win();
+        out.className = 'result w'; out.textContent = `Encaissé : +${fmt(r.net)} jetons (×${String(r.mult).replace('.', ',')})`; if(!bigWin(r.mult, out)) sfx.win();
       } else {
         const bet = readBet('m'); if(!bet){ busy = false; return; }
         G = await rpc('casino_mines_start', {p_token: S.token, p_bet: bet, p_mines: S.mines || 3}); setCoins(G.coins); out.textContent = ''; draw(); sfx.coin();
@@ -5747,7 +5774,7 @@ function gMines(el){
     try{
       const r = await rpc('casino_mines_pick', {p_token: S.token, p_cell: +c.dataset.c}); G = r;
       if(r.over && r.boom !== undefined){ draw(); sfx.lose(); out.className = 'result l'; out.textContent = `Boum ! Perdu : −${fmt(-r.net)} jetons`; if(!RM){ const g = $('#mg', el); g.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}], 300); } }
-      else if(r.over){ draw(); setCoins(r.coins); sfx.big(); out.className = 'result w'; out.textContent = `Grille terminée ! +${fmt(r.net)} jetons`; }
+      else if(r.over){ draw(); setCoins(r.coins); out.className = 'result w'; out.textContent = `Grille terminée ! +${fmt(r.net)} jetons`; if(!bigWin(r.won / r.bet, out)) sfx.big(); }
       else { draw(); tone(660 + r.revealed.length * 60, .12, 'triangle', .06); }
     }catch(e){ toast(e.message, 'err'); }
     busy = false;
@@ -5762,9 +5789,9 @@ function gCrash(el){
   el.innerHTML = `<section class="game">
     <div style="display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="crashbox"><canvas id="cc"></canvas><div class="crashm" id="cm">×1,00<small>Prêt</small></div></div>
       <div class="result" id="cres" aria-live="polite"></div></div>
-    <div class="gside"><h3>Crash</h3><div id="cset">${betUI('c')}
-      <label class="toggle"><input type="checkbox" id="cauto" ${S.crashAuto ? 'checked' : ''}>Encaisser tout seul à</label>
-      <input class="inp num" type="number" min="1.01" max="1000" step="0.1" value="${S.crashT || 2}" id="ct" aria-label="Multiplicateur d'encaissement automatique"></div>
+    <div class="gside"><h3 class="gname">Crash</h3><div id="cset">${betUI('c')}
+      <div class="cauto"><label class="toggle"><input type="checkbox" id="cauto" ${S.crashAuto ? 'checked' : ''}>Encaisser tout seul à</label>
+      <span class="cauto-in"><b>×</b><input class="inp num" type="number" min="1.01" max="1000" step="0.1" value="${S.crashT || 2}" id="ct" aria-label="Multiplicateur d'encaissement automatique"></span></div></div>
       <button class="btn gold lg block" id="cgo">Lancer</button>
       <p class="rules">Le multiplicateur monte… jusqu'au crash, tiré au hasard par le serveur. <b>Encaisse avant</b> pour gagner ta mise × le multiplicateur. Le crash peut arriver très tôt, ou très tard.</p>
     </div></section>`;
@@ -5786,12 +5813,15 @@ function gCrash(el){
     cx.beginPath(); cx.moveTo(X(0), Y(1)); for(let s = 0; s <= t; s += t / 80) cx.lineTo(X(s), Y(Math.exp(.1 * s)));
     cx.strokeStyle = col === 'b' ? '#f87171' : col === 'w' ? '#5ee6a0' : '#d6b67a'; cx.lineWidth = 3 * d; cx.lineCap = 'round'; cx.stroke();
   };
+  const fx = v => String(v).replace('.', ',');
+  const prevMsg = r => { out.className = 'result ' + (r.at ? 'w' : 'l'); out.textContent = r.at ? `Ta partie précédente : encaissée à ×${fx(r.at)}, +${fmt(r.net)} jetons.` : `Ta partie précédente : crash à ×${fx(r.crash)}, −${fmt(-r.net)} jetons.`; };
   const finish = r => {
     if(!run) return; const st = run; run = null; cancelAnimationFrame(st.raf); clearInterval(st.poll);
+    if(!cv.isConnected) return;
     const t = Math.log(r.at || r.crash) / .1; plot(t, r.at ? 'w' : 'b');
     setCoins(r.coins); $$('#cset input, #cset button', el).forEach(x => x.disabled = false); $('#cset', el).style.opacity = 1;
     go.textContent = 'Relancer'; go.classList.remove('cash');
-    if(r.at){ cm.className = 'crashm win'; cm.innerHTML = `×${String(r.at).replace('.', ',')}<small>Encaissé · crash à ×${String(r.crash).replace('.', ',')}</small>`; out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; sfx.win(); }
+    if(r.at){ cm.className = 'crashm win'; cm.innerHTML = `×${String(r.at).replace('.', ',')}<small>Encaissé · crash à ×${String(r.crash).replace('.', ',')}</small>`; out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; if(!bigWin(r.at, out)) sfx.win(); }
     else { cm.className = 'crashm boom'; cm.innerHTML = `×${String(r.crash).replace('.', ',')}<small>Crash</small>`; out.className = 'result l'; out.textContent = `Perdu : −${fmt(-r.net)} jetons`; sfx.lose(); }
   };
   go.onclick = async () => {
@@ -5800,20 +5830,36 @@ function gCrash(el){
     const auto = $('#cauto', el).checked, tg = Math.round((+$('#ct', el).value || 2) * 100) / 100; S.crashAuto = auto; S.crashT = tg;
     go.disabled = true; let r;
     try{ r = await rpc('casino_crash_start', {p_token: S.token, p_bet: bet, p_target: auto ? tg : null}); }catch(e){ go.disabled = false; return toast(e.message, 'err'); }
-    go.disabled = false; setCoins(r.coins); out.textContent = ''; out.className = 'result'; cm.className = 'crashm';
+    go.disabled = false; setCoins(r.coins); out.textContent = ''; out.className = 'result';
+    if(r.previous) prevMsg(r.previous);
+    startRun(bet, auto ? tg : null, 0);
+  };
+  // le compteur part de l'heure du serveur (elapsed), et se recale à chaque vérification
+  const startRun = (bet, tg, elapsed) => {
+    const auto = tg != null; cm.className = 'crashm';
     $$('#cset input, #cset button', el).forEach(x => x.disabled = true); $('#cset', el).style.opacity = .45;
     go.classList.add('cash');
-    const t0 = performance.now(); run = {bet, t0};
+    run = {bet, t0: performance.now() - elapsed * 1000};
     let lastTick = 1;
-    const frame = now => { if(!run) return; const t = (now - t0) / 1000, m = mAt(t);
+    const frame = now => { if(!run) return; if(!cv.isConnected){ cancelAnimationFrame(run.raf); clearInterval(run.poll); run = null; return; }
+      const t = (now - run.t0) / 1000, m = mAt(t);
       cm.innerHTML = `×${m.toFixed(2).replace('.', ',')}<small>${auto ? 'Encaissement auto à ×' + String(tg).replace('.', ',') : 'En cours'}</small>`;
       go.textContent = `Encaisser ${fmt(Math.floor(bet * m))} jetons`; plot(t);
       if(m >= lastTick + .25){ lastTick = m; tone(400 + m * 40, .04, 'sine', .03); }
       run.raf = requestAnimationFrame(frame); };
     run.raf = requestAnimationFrame(frame);
-    run.poll = setInterval(async () => { if(!run) return; try{ const p = await rpc('casino_crash_peek', {p_token: S.token}); if(p.over && !p.none) finish(p); }catch(e){} }, 400);
+    run.poll = setInterval(async () => { if(!run) return; if(!cv.isConnected){ cancelAnimationFrame(run.raf); clearInterval(run.poll); run = null; return; }
+      const sent = performance.now();
+      try{ const p = await rpc('casino_crash_peek', {p_token: S.token}); if(!run) return;
+        if(p.over && !p.none) finish(p);
+        else if(p.elapsed != null){ const t0 = sent - p.elapsed * 1000; if(Math.abs(t0 - run.t0) > 40) run.t0 = t0; } }catch(e){} }, 400);
   };
   plot(0);
+  rpc('casino_crash_resume', {p_token: S.token}).then(r => {
+    if(!r || run || !cv.isConnected) return;
+    if(r.over){ prevMsg(r); setCoins(r.coins); return; }
+    startRun(r.bet, r.target, r.elapsed); out.className = 'result'; out.textContent = 'Partie en cours reprise.';
+  }).catch(() => {});
 }
 
 /* ---------- courses de chevaux ---------- */
@@ -5823,13 +5869,15 @@ const HORSES = {names: ['Éclair', 'Caramel', 'Tornade', 'Biscotte', 'Comète', 
 const silk = i => `<div class="hr-silk" style="background:${HORSES.colors[i]}">${i + 1}</div>`;
 const cote = v => '×' + v.toFixed(2).replace('.', ',');
 function gHorses(el){
+  // les cotes viennent du serveur (une fois par visite) ; si elles diffèrent de la copie locale, on redessine
+  if(!S.hOdds){ S.hOdds = rpc('casino_horses_odds').then(o => { if(o && o.gagnant && (o.gagnant.join() !== HORSES.gagnant.join() || o.place.join() !== HORSES.place.join() || o.names.join() !== HORSES.names.join())){ Object.assign(HORSES, {names: o.names, gagnant: o.gagnant, place: o.place}); if(el.isConnected && subRoute() === 'chevaux') gHorses(el); } }).catch(() => {}); }
   const sel = S.hsel || (S.hsel = new Set(['0:gagnant']));
   el.innerHTML = `<section class="game">
     <div class="felt" style="display:flex;flex-direction:column;justify-content:center">
       <div class="hr-track">${HORSES.names.map((n, i) => `<div class="hr-lane"><div class="hr-run" data-h="${i}">${silk(i)}</div><span class="hr-name">${n}</span></div>`).join('')}</div>
       <div class="hr-live" id="hlive" aria-live="polite">Choisis tes chevaux, puis lance la course.</div><div class="hr-pod" id="hpod"></div>
       <div class="result" id="hres" aria-live="polite" style="margin-top:6px"></div></div>
-    <div class="gside"><h3>Courses</h3>
+    <div class="gside"><h3 class="gname">Courses</h3>
       <div class="hr-list">${HORSES.names.map((n, i) => `<div class="hr-row">${silk(i)}<b>${n}<small>Gagne ${Math.round(.95 / HORSES.gagnant[i] * 100)} % des courses${i === 0 ? ' · favori' : i === 5 ? ' · outsider' : ''}</small></b>
         <button class="hr-pick" data-p="${i}:gagnant">Gagnant<i>${cote(HORSES.gagnant[i])}</i></button><button class="hr-pick" data-p="${i}:place">Placé<i>${cote(HORSES.place[i])}</i></button></div>`).join('')}</div>
       ${betUI('h')}
@@ -5877,7 +5925,7 @@ function gHorses(el){
     live.textContent = `${HORSES.names[r.order[0]]} gagne la course !`;
     pod.innerHTML = r.order.slice(0, 3).map((h, k) => `<div>${silk(h)}<span>${k + 1}<sup>${k ? 'e' : 'er'}</sup> ${HORSES.names[h]}</span></div>`).join('');
     setCoins(r.coins);
-    if(r.won > 0){ out.className = 'result w'; out.textContent = r.net >= 0 ? `Gagné : +${fmt(r.net)} jetons` : `Tu récupères ${fmt(r.won)} jetons (−${fmt(-r.net)})`; r.net > total * 3 ? sfx.big() : sfx.win(); }
+    if(r.won > 0){ out.className = 'result w'; out.textContent = r.net >= 0 ? `Gagné : +${fmt(r.net)} jetons` : `Tu récupères ${fmt(r.won)} jetons (−${fmt(-r.net)})`; if(!bigWin(r.won / total, out)) r.net > total * 3 ? sfx.big() : sfx.win(); }
     else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(total)} jetons`; sfx.lose(); }
     setTimeout(() => { runs.forEach(x => { x.style.transition = 'transform .5s'; x.style.transform = 'translateX(0)'; }); setTimeout(() => runs.forEach(x => x.style.transition = ''), 520); }, 2600);
     racing = false; label();
@@ -5909,7 +5957,7 @@ function gBlackjack(el){
       <div class="bj-mid" id="bjmid"><span class="hint">Le croupier reste sur 17 · Le blackjack paie 3 contre 2</span></div>
       <div class="bj-zone"><div class="hand" id="ph"></div><span class="bj-label" style="display:inline-flex;align-items:center;gap:8px">${avHTML(S.me.pseudo, myCos('cadre'), 26)}Toi <span class="bj-val hidden" id="pv"></span></span></div>
     </div></div>
-    <div class="gside"><h3>Blackjack</h3><div id="bjctl" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="gside"><h3 class="gname">Blackjack</h3><div id="bjctl" style="display:flex;flex-direction:column;gap:14px"></div>
       <p class="rules">Approche-toi le plus possible de <b>21</b> sans le dépasser. Les figures valent 10, l'as vaut 1 ou 11.<br><br>
       <b>Tirer</b> : prendre une carte. <b>Rester</b> : laisser jouer le croupier. <b>Doubler</b> : doubler la mise et recevoir une seule dernière carte.<br><br>
       Gagné : ×2 · Blackjack : ×2,5 · Égalité : mise rendue.</p>
@@ -6016,7 +6064,7 @@ function gRoulette(el){
       <div class="rtable" id="rtable">${cells}</div>
       <div class="rl-bar"><div class="rhist" id="rhist"></div><div class="result" id="rres" aria-live="polite" style="min-height:0"></div></div>
     </div></div>
-    <div class="gside"><h3>Roulette</h3>
+    <div class="gside"><h3 class="gname">Roulette</h3>
       <div><p class="muted" style="font-size:13px;margin-bottom:10px">Choisis un jeton, puis clique sur le tapis pour miser.</p>
       <div class="chips">${[[5,'c1'],[10,'c10'],[50,'c50'],[100,'c100'],[500,'c500'],[1000,'c1000'],[5000,'c5000'],[10000,'c10000']].map(([v, c]) => `<button class="cbtn ${c} ${v === chipV ? 'on' : ''}" data-cv="${v}" aria-label="Jeton de ${fmt(v)}"><span>${chipLabel(v)}</span></button>`).join('')}</div></div>
       <div class="rl-total">Mise totale <b class="num" id="rtot">0</b></div>
@@ -6063,7 +6111,7 @@ function gRoulette(el){
     hist.unshift(r); hist = hist.slice(0, 10);
     $('#rhist', el).innerHTML = hist.map(h => `<span class="${h.color === 'rouge' ? 'red' : h.color}">${h.n}</span>`).join('');
     setCoins(r.coins);
-    if(r.net > 0){ out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; r.net >= tot * 5 ? sfx.big() : sfx.win(); }
+    if(r.net > 0){ out.className = 'result w'; out.textContent = `Gagné : +${fmt(r.net)} jetons`; if(!bigWin((r.net + tot) / tot, out)) r.net >= tot * 5 ? sfx.big() : sfx.win(); }
     else if(r.win > 0){ out.className = 'result'; out.textContent = r.net === 0 ? 'Mise récupérée' : `Récupéré ${fmt(r.win)}, perdu ${fmt(-r.net)} au total`; sfx.coin(); }
     else { out.className = 'result l'; out.textContent = `Perdu : −${fmt(tot)} jetons`; sfx.lose(); }
     spinning = false; btn.disabled = false;
@@ -6136,16 +6184,19 @@ function cardModal(c){
       <button class="btn brass" data-s="x">Fermer</button></div></div>`);
   $('.card', m).style.setProperty('--w', 'min(320px,76vw)');
   onClose = gyroTilt($('.card', m));
+  let selling = false;
   $$('[data-s]', m).forEach(b => b.onclick = async () => {
     if(b.dataset.s === 'x') return closeModal();
+    if(selling) return;
     if(b.dataset.s === 'market') return sellDialog(c);
     if(b.dataset.s === 'one' && n === 1 && RAR[c.rarity].t >= 3){
       if(!await ask('Revendre ton seul exemplaire ?', [{type:'info', label:`Tu n'as qu'une « ${esc(c.name)} » (${RAR[c.rarity].l}). Elle disparaîtra de ta collection.`}], 'Revendre', true)) return cardModal(c);
     }
+    selling = true; $$('[data-s]', m).forEach(x => x.disabled = true);
     try{
       const r = await rpc('casino_sell', {p_token: S.token, p_card: c.id, p_dupes: b.dataset.s === 'dupes'});
       setCoins(r.coins); sfx.coin(); toast(`Revendu : +${fmt(r.gain)} jetons`); closeModal(); await loadInv(); render();
-    }catch(e){ toast(e.message, 'err'); }
+    }catch(e){ toast(e.message, 'err'); selling = false; $$('[data-s]', m).forEach(x => x.disabled = false); }
   });
 }
 
@@ -6249,6 +6300,14 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.10', date: '2026-12-29', title: 'Plus rapide, plus lisible, plus sûr', items: [
+    ['bolt', 'Démarrage plus rapide', 'Le site garde une copie des cartes et s\'affiche tout de suite, puis se met à jour en arrière-plan. Tout se charge en un seul aller-retour au lieu de deux.'],
+    ['dice', 'Salle de jeux plus directe', 'Les jeux sont rangés dans une rangée d\'onglets compacte : la table arrive tout de suite à l\'écran, aussi sur téléphone.'],
+    ['refresh', 'Crash : partie reprise', 'Si tu recharges la page pendant un Crash, la partie reprend où elle en était, et tu vois toujours le résultat de ta partie précédente. Le compteur suit l\'horloge du serveur.'],
+    ['shield', 'Bugs de jetons corrigés', 'Un double clic sur « Revendre » ne vend plus deux cartes. Les gains géants des Mines et du Crash sont plafonnés à 100 millions au lieu de bloquer la partie.'],
+    ['trophy', 'Gros gains fêtés', 'À partir de ×10, le gain s\'affiche en grand avec une pluie de particules.'],
+    ['eye', 'Plus lisible', 'Le pique de la machine à sous se voit enfin, les 7 jetons de mise tiennent sur une ligne, les petits textes sont plus grands et ton solde se met à jour quand tu reviens sur l\'onglet.']
+  ]},
   {v: '5.9', date: '2026-12-19', title: 'Retours des tickets : sushis et Conquête', items: [
     ['target', 'Sushis sans plafond', 'Le compteur ne bloque plus à 62 plats : les plus rapides peuvent enfin dépasser leur record.'],
     ['home', 'Colons plus rentables', 'Ils prennent maintenant toutes les cases libres à 2 cases autour (jusqu\'à 19 cases au lieu de 7), coûtent moins cher (150 or et 25 acier) et partent de plus loin.'],
@@ -7992,11 +8051,16 @@ function aSettings(av){
 
 /* ---------- démarrage ---------- */
 (async function boot(){
+  // tout part en même temps (un seul aller-retour) ; avec une copie du catalogue, on n'attend pas les images
+  const cached = await catCached(), cat0 = cached && JSON.stringify(cached);
+  if(cached) S.cat = cached;
+  const catP = loadCatalog();
   try{
-    await Promise.all([loadCatalog(), loadConf()]);
-    if(S.token){ try{ await Promise.all([loadMe(), loadInv()]); noteDevice(); }catch(e){ S.token = null; ls('casino_token', null); } }
+    const meP = S.token ? Promise.all([loadMe(), loadInv()]).then(noteDevice, () => { S.token = null; ls('casino_token', null); }) : null;
+    await Promise.all([cached ? null : catP, loadConf(), meP]);
   }catch(e){ toast('Impossible de joindre le serveur.', 'err'); }
   render();
+  if(cached) catP.then(() => { if(JSON.stringify(S.cat) !== cat0 && ['caisses', 'collection', 'marche'].includes(route()) && !S.busy && !$('#modal')) render(); }).catch(() => {});
   if(S.me) setTimeout(welcome, 900);
   // rappel des prêts : en retard, ou une proposition qui attend une réponse
   if(S.me) rpc('casino_my_loans', {p_token: S.token}).then(d => {
@@ -8008,6 +8072,13 @@ function aSettings(av){
   const ping = () => { if(S.token && !document.hidden) rpc('casino_ping', {p_token: S.token}).catch(() => {}); };
   ping(); setInterval(ping, 60000);
   document.addEventListener('visibilitychange', ping);
+  // retour sur l'onglet après une absence : on relit le solde (partie sur un autre appareil, cadeau de l'admin)
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ hiddenAt = Date.now(); return; }
+    if(!S.token || S.busy || Date.now() - hiddenAt < 5000) return;
+    rpc('casino_me', {p_token: S.token}).then(m => { if(m && m.coins != null && m.coins !== shownCoins) setCoins(m.coins); }).catch(() => {});
+  });
   setInterval(async () => {
     if(!S.token || document.hidden || S.busy || route() === 'admin') return;
     try{ const h0 = JSON.stringify(S.conf && S.conf.tabs); await Promise.all([loadMe(), loadConf()]); if(JSON.stringify(S.conf.tabs) !== h0) render(); else drawCqAnn(); if(S.me.coins !== shownCoins) setCoins(S.me.coins); const g = $('#gift'); if(g) g.classList.toggle('ready', !!S.me.daily_ready); }catch(e){}
