@@ -155,6 +155,7 @@ Jetons d'ombre :
 ## Component patterns
 
 - **Bouton principal :** pilule champagne `#d6b67a`, texte `#1a1408` Geist 15px / 500, 44px de haut, 20px de côté. Un seul par écran (« Lancer », « Distribuer », « Ouvrir le booster »).
+- **Bouton clair :** pilule `#e5e5e6`, texte `#0a0a0b`, ombre `--nh-sh-pill` (repris de Linear). Pour les actions importantes mais pas uniques : ouvrir un booster, tourner la roue, fermer une fenêtre.
 - **Bouton secondaire :** pilule `rgba(255,255,255,.05)`, texte blanc cassé, ombre `--nh-sh-ghost`.
 - **Navigation :** collante, 64px, fond `rgba(10,10,11,.8)` avec flou 20px, filet du bas ; liens Geist 13-14px gris doux en pilules, le lien actif sur `rgba(255,255,255,.06)` ; solde à droite dans une pilule avec un jeton doré.
 - **Panneau :** `#131315`, 16-24px d'arrondi, filet 8 %, `radial-gradient(300px at 0 0, rgba(255,255,255,.03), transparent)`.
