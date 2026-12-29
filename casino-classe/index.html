@@ -587,9 +587,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .ri span{display:block;padding:8px 9px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 2px 0 var(--rc)}
 .ri.r-rare{--rc:var(--rare)}.ri.r-epique{--rc:var(--epique)}.ri.r-legendaire{--rc:var(--legendaire)}.ri.r-mythique{--rc:var(--mythique)}.ri.r-prismatique{--rc:var(--prismatique)}.ri.r-secrete{--rc:var(--secrete)}
 .ri.r-secrete{background:#050506}
-.ri.win{animation:winpulse .6s ease-in-out 3}
+.ri.win{animation:winpulse .6s ease-in-out 3;position:relative;z-index:1}
+.roller{cursor:pointer;touch-action:pan-y}
 @keyframes winpulse{50%{box-shadow:0 0 0 3px var(--rc),0 0 30px var(--rc)}}
-.marker{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--gold2);z-index:2;box-shadow:0 0 14px var(--gold)}
+.marker{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;transform-origin:50% 0;background:var(--gold2);z-index:2;box-shadow:0 0 14px var(--gold)}
 .marker::before,.marker::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:7px solid transparent}
 .marker::before{top:0;border-top-color:var(--gold2)}.marker::after{bottom:0;border-bottom-color:var(--gold2)}
 
@@ -603,8 +604,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 @keyframes rot{to{transform:rotate(360deg)}}
 #particles{position:absolute;inset:0;pointer-events:none;z-index:3}
 .flipper{--w:min(310px,74vw);width:var(--w);aspect-ratio:5/7;position:relative;perspective:1400px;z-index:2}
-.flipper .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.5,1);transform:rotateY(180deg)}
-.flipper.open .inner{transform:rotateY(0)}
+.flipper .inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(180deg);will-change:transform}
+.flipper{touch-action:pan-y;cursor:grab}.flipper.dragging{cursor:grabbing}
 .flipper .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flipper .face.back{transform:rotateY(180deg)}
 .flipper .face .card{--w:100%}
@@ -708,6 +709,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .reel{--cell:150px;height:var(--cell);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#cfcabd,#f6f3ec 30%,#f6f3ec 70%,#cfcabd);box-shadow:inset 0 14px 16px -10px rgba(0,0,0,.55),inset 0 -14px 16px -10px rgba(0,0,0,.55)}
 @media (max-width:600px){.reel{--cell:100px}}
 .reel .rs{will-change:transform}
+.reel .rs.blur{filter:blur(1.4px)}
+.machine.slam{cursor:default}
 .reel .sy{height:var(--cell);display:grid;place-items:center;font-size:calc(var(--cell)*.52);line-height:1;font-family:var(--serif)}
 .sy.s0{color:#1f6b45}.sy.s1{color:#c2333a}.sy.s2{color:#c4702a}.sy.s3{color:#24262b}.pay .sy.s3{color:#c9ccd4}.sy.s4{color:#b8871a}.sy.s5{color:#b51d2a;font-style:italic}
 .machine.win{animation:mwin .45s 5 alternate}
@@ -2005,7 +2008,7 @@ function tiltAt(c, x, y){
 }
 document.addEventListener('pointermove', e => {
   if(e.pointerType === 'touch') return;
-  const c = e.target.closest && e.target.closest('.card.tilt'); if(!c) return;
+  const c = e.target.closest && e.target.closest('.card.tilt'); if(!c || c.closest('.flipper.dragging')) return;
   const r = c.getBoundingClientRect(); tiltAt(c, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
 });
 document.addEventListener('pointerout', e => {
@@ -2938,6 +2941,30 @@ function showContents(cs){
   $('[data-x]').onclick = closeModal;
 }
 
+/* ---------- ressorts (amortissement + réponse, comme les ressorts d'Apple) ----------
+   st = {x, v} : on repart toujours de la valeur et de la vitesse actuelles, donc tout est interruptible. */
+function springTo(st, to, o = {}){
+  const damping = o.damping ?? 1, resp = o.response ?? .4;
+  const k = Math.pow(2 * Math.PI / resp, 2), c = 4 * Math.PI * damping / resp;
+  if(st.raf) cancelAnimationFrame(st.raf);
+  if(st.done) st.done();
+  if(o.v !== undefined) st.v = o.v;
+  st.to = to;
+  return new Promise(res => {
+    st.done = res; let t0 = performance.now();
+    const f = now => {
+      let dt = Math.min(.064, (now - t0) / 1000); t0 = now;
+      while(dt > 0){ const h = Math.min(dt, 1 / 240); st.v += (-k * (st.x - to) - c * st.v) * h; st.x += st.v * h; dt -= h; }
+      const rest = Math.abs(st.x - to) < (o.eps ?? .05) && Math.abs(st.v) < (o.eps ?? .05) * 10;
+      if(rest){ st.x = to; st.v = 0; }
+      o.onUpdate && o.onUpdate(st.x, st.v);
+      if(rest){ st.raf = 0; st.done = null; res(); } else st.raf = requestAnimationFrame(f);
+    };
+    st.raf = requestAnimationFrame(f);
+  });
+}
+function springStop(st){ if(st && st.raf){ cancelAnimationFrame(st.raf); st.raf = 0; } if(st && st.done){ const d = st.done; st.done = null; d(); } }
+
 async function openCase(cs){
   if(S.busy) return;
   if(S.me.coins < cs.price) return toast('Pas assez de jetons. Fais une mission ou récupère ton bonus du jour.', 'err');
@@ -2976,25 +3003,44 @@ function roll(m, cs, ch, win, isNew){
   let done = false, raf;
   const finish = () => {
     if(done) return; done = true; cancelAnimationFrame(raf);
-    strip.children[W].classList.add('win');
+    const wi = strip.children[W]; wi.classList.add('win');
+    if(!RM){ const sc = {x: .94, v: 0}; springTo(sc, 1.08, {damping: .55, response: .35, onUpdate: x => { wi.style.transform = `scale(${x})`; }}); }
     setTimeout(() => reveal(cs, win, isNew), RM ? 0 : 700);
   };
   requestAnimationFrame(() => {
     const el = strip.children[0], step = el.offsetWidth + 10, center = roller.clientWidth / 2;
     const target = 10 + W * step + el.offsetWidth / 2 - center + (Math.random() - .5) * el.offsetWidth * .75;
     if(RM){ strip.style.transform = `translateX(${-target}px)`; return finish(); }
-    strip.style.transition = 'transform 6.4s cubic-bezier(.05,.6,.08,1)';
-    strip.style.transform = `translateX(${-target}px)`;
-    let last = -1;
-    const loop = () => {
-      const x = -new DOMMatrix(getComputedStyle(strip).transform).m41;
+    // décélération physique (comme un défilement lancé) : x(t) = T·(1 − e^(−t/τ)), arrêt à moins d'un demi-pixel en ~4,6 s
+    const tau = 4.6 / Math.log(target / .5), t0 = performance.now(), marker = $('.marker', m), mk = {x: 0, v: 0};
+    const st = {x: 0, v: 0}; let last = -1, grabbed = false, lastTick = 0;
+    const draw = x => {
+      strip.style.transform = `translate3d(${-x}px,0,0)`;
       const idx = Math.floor((x + center - 10) / step);
-      if(idx !== last){ last = idx; sfx.tick(); }
-      raf = requestAnimationFrame(loop);
+      if(idx !== last){
+        if(last >= 0){
+          const now = performance.now(); if(now - lastTick > 45){ sfx.tick(); lastTick = now; }
+          // l'aiguille fléchit au passage de chaque carte, puis revient sur un ressort souple
+          springTo(mk, 0, {v: mk.v - Math.min(160, 18 + st.v / 40), damping: .45, response: .22, onUpdate: a => { marker.style.transform = `rotate(${a}deg)`; }});
+        }
+        last = idx;
+      }
     };
-    loop();
-    strip.addEventListener('transitionend', finish, {once: true});
-    $('#skip', m).onclick = () => { strip.style.transition = 'none'; strip.style.transform = `translateX(${-target}px)`; finish(); };
+    const loop = now => {
+      if(grabbed || done) return;
+      const t = (now - t0) / 1000, e = Math.exp(-t / tau);
+      st.x = target * (1 - e); st.v = target / tau * e; draw(st.x);
+      if(target - st.x < .5){ draw(target); finish(); } else raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    // un appui sur la bande (ou « Passer ») : elle atterrit tout de suite, en gardant son élan
+    const land = () => {
+      if(grabbed || done) return; grabbed = true; cancelAnimationFrame(raf);
+      roller.classList.add('landing');
+      springTo(st, target, {damping: 1, response: .45, eps: .3, onUpdate: draw}).then(finish);
+    };
+    roller.addEventListener('pointerdown', land);
+    $('#skip', m).onpointerdown = land;
   });
 }
 
@@ -3049,14 +3095,21 @@ async function reveal(cs, c, isNew){
   const stopGyro = gyroTilt($('.face.front .card', st));
   const sSrc = soundSrc(c); let aud = null;
   onClose = () => { stopGyro(); if(aud) aud.pause(); };
+  // la carte se retourne sur un ressort ; on peut la toucher pour l'ouvrir plus tôt, ou la faire pivoter au doigt
+  const inner = $('.inner', flip), rot = {x: 180, v: 0};
+  const drawRot = a => { inner.style.transform = `rotateY(${a}deg) scale(${1 + .07 * Math.abs(Math.sin(a * Math.PI / 180))})`; };
+  drawRot(180);
+  let tapped; const tap = new Promise(r => tapped = r);
+  flip.addEventListener('pointerdown', () => tapped(), {once: true});
   if(!RM){
-    await sleep(650);
-    if(t >= 4){ flip.classList.add('charge'); sfx.charge(); if(t >= 7) st.classList.add('dark'); await sleep(1250); }
-    else await sleep(250);
+    await Promise.race([sleep(650), tap]);
+    if(t >= 4){ flip.classList.add('charge'); sfx.charge(); if(t >= 7) st.classList.add('dark'); await Promise.race([sleep(1250), tap]); }
+    else await Promise.race([sleep(250), tap]);
   }
   flip.classList.remove('charge'); flip.classList.add('open');
+  if(RM) drawRot(0); else springTo(rot, 0, {v: -260, damping: .76, response: .5, eps: .2, onUpdate: drawRot});
+  flipDrag(flip, rot, drawRot);
   if(sSrc) fetchSound(sSrc).then(u => { if($('#modal') === st) aud = playSound(u); });
-  setTimeout(() => { const bk = $('.face.back', st); if(bk) bk.remove(); }, 950);
   if(t >= 4){ const f = document.createElement('div'); f.className = 'flash'; st.appendChild(f); setTimeout(() => f.remove(), 800); st.classList.remove('dark'); }
   if(t >= 5) st.classList.add('quake');
   if(t >= 3) st.classList.add('on');
@@ -3072,6 +3125,33 @@ async function reveal(cs, c, isNew){
     catch(err){ toast(err.message, 'err'); b.disabled = false; }
   };
 }
+
+// faire pivoter la carte révélée au doigt (1:1), puis la relâcher : elle va vers la face où l'élan l'envoie
+function flipDrag(flip, rot, drawRot){
+  if(RM) return;
+  let x0 = 0, a0 = 0, hist = [];
+  flip.addEventListener('pointerdown', e => {
+    if(e.button > 0) return;
+    springStop(rot); flip.setPointerCapture(e.pointerId); flip.classList.add('dragging');
+    x0 = e.clientX; a0 = rot.x; hist = [[e.clientX, performance.now()]];
+  });
+  flip.addEventListener('pointermove', e => {
+    if(!flip.classList.contains('dragging')) return;
+    const w = flip.offsetWidth; let a = a0 + (e.clientX - x0) / w * 180;
+    // au-delà des deux faces, la carte résiste de plus en plus (élastique)
+    if(a < 0) a = -rubber(-a, 180); else if(a > 180) a = 180 + rubber(a - 180, 180);
+    rot.x = a; drawRot(a); hist.push([e.clientX, performance.now()]); if(hist.length > 6) hist.shift();
+  });
+  const up = () => {
+    if(!flip.classList.contains('dragging')) return; flip.classList.remove('dragging');
+    const [p, q] = [hist[0], hist[hist.length - 1]], dt = Math.max(1, q[1] - p[1]);
+    const v = (q[0] - p[0]) / dt * 1000 / flip.offsetWidth * 180;            // en degrés par seconde
+    const proj = rot.x + (v / 1000) * .99 / (1 - .99);                         // projection de l'élan
+    springTo(rot, proj > 90 ? 180 : 0, {v, damping: .8, response: .4, onUpdate: drawRot});
+  };
+  flip.addEventListener('pointerup', up); flip.addEventListener('pointercancel', up);
+}
+const rubber = (o, d, c = .55) => o * d * c / (d + c * o);
 
 /* ---------- jeux ---------- */
 const GAMES = [
@@ -5677,18 +5757,42 @@ function gSlots(el){
     try{ res = await rpc('casino_slots', {p_token: S.token, p_bet: bet}); }
     catch(e){ btn.disabled = false; return toast(e.message, 'err'); }
     setCoins(S.me.coins - bet);
-    const cell = reels[0].offsetHeight;
+    const cell = reels[0].offsetHeight, v0 = cell * 21, resp = .55, brake = v0 / (2 * Math.PI / resp);
+    let slam = false; const machine = $('#machine', el);
+    const onSlam = () => { slam = true; machine.classList.add('slam'); };
+    machine.addEventListener('pointerdown', onSlam);
     await Promise.all(reels.map((r, i) => new Promise(done => {
       const rs = $('.rs', r), cur = rs.lastElementChild ? +rs.lastElementChild.className.match(/s(\d)/)[1] : 0;
-      const n = 22 + i * 7, list = [cur, ...Array.from({length: n}, () => Math.floor(Math.random() * 6)), res.reels[i]];
+      // assez de symboles pour tourner ~1 s, 1,4 s, 1,8 s à vitesse constante, puis freiner
+      const n = Math.ceil(((1 + i * .4) * v0 + brake) / cell) + 1, list = [cur, ...Array.from({length: n}, () => Math.floor(Math.random() * 6)), res.reels[i]];
       rs.style.transition = 'none'; rs.style.transform = 'translateY(0)'; rs.innerHTML = list.map(symHTML).join('');
-      void rs.offsetHeight;
-      const dur = RM ? 0 : 1200 + i * 450;
-      rs.style.transition = `transform ${dur}ms cubic-bezier(.15,.75,.25,1.04)`;
-      rs.style.transform = `translateY(${-(list.length - 1) * cell}px)`;
-      let k = 0; const tk = setInterval(() => { if(++k * 70 > dur * .7) clearInterval(tk); else sfx.tick(); }, 70);
-      setTimeout(() => { clearInterval(tk); tone(520 + i * 160, .12, 'triangle', .06); rs.innerHTML = symHTML(res.reels[i]); rs.style.transition = 'none'; rs.style.transform = 'translateY(0)'; done(); }, dur + 30);
+      const target = (list.length - 1) * cell;
+      const end = () => { rs.innerHTML = symHTML(res.reels[i]); rs.style.transform = 'translateY(0)'; rs.classList.remove('blur'); done(); };
+      if(RM){ tone(520 + i * 160, .12, 'triangle', .06); return end(); }
+      const st = {x: 0, v: v0}; let last = 0, lastTick = 0, t0 = performance.now(), braking = false;
+      const draw = x => {
+        rs.style.transform = `translate3d(0,${-x}px,0)`;
+        rs.classList.toggle('blur', st.v > v0 * .45);   // flou de vitesse tant que le rouleau file
+        const c = Math.floor(x / cell); if(c !== last){ last = c; const now = performance.now(); if(now - lastTick > 60){ sfx.tick(); lastTick = now; } }
+      };
+      const doBrake = () => {
+        braking = true;
+        // freinage sur un ressort légèrement sous-amorti : le rouleau dépasse un peu et revient, comme une vraie machine
+        springTo(st, target, {damping: .68, response: resp, eps: .3, onUpdate: draw}).then(() => { tone(520 + i * 160, .12, 'triangle', .06); end(); });
+      };
+      const loop = now => {
+        if(braking) return;
+        const dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+        if(slam && st.x < target - brake - cell){
+          // arrêt demandé : on garde la position dans la case, on saute aux derniers symboles (invisible à cette vitesse)
+          st.x = target - brake - cell * (1 + i * .5) + (st.x % cell); last = Math.floor(st.x / cell);
+        }
+        st.x += st.v * dt; draw(st.x);
+        if(st.x >= target - brake) doBrake(); else requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
     })));
+    machine.removeEventListener('pointerdown', onSlam); machine.classList.remove('slam');
     setCoins(res.coins);
     if(res.win > 0){
       const triple = res.reels[0] === res.reels[1] && res.reels[1] === res.reels[2];
@@ -6307,6 +6411,11 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
+  {v: '5.12', date: '2026-12-29', title: 'Des animations qui réagissent', items: [
+    ['box', 'Booster : la bande ralentit vraiment', 'La bande de cartes freine comme un objet lancé, et l\'aiguille plie au passage de chaque carte. Touche la bande pour la faire atterrir tout de suite.'],
+    ['cards', 'Carte : retourne-la toi-même', 'Touche la carte pendant qu\'elle se charge pour la retourner plus tôt. Une fois révélée, fais-la pivoter au doigt ou à la souris pour voir son dos.'],
+    ['dice', 'Machine à sous : bouton stop', 'Les rouleaux freinent avec un petit rebond, comme une vraie machine. Touche les rouleaux pendant qu\'ils tournent pour les arrêter net.'],
+  ]},
   {v: '5.11', date: '2026-12-29', title: 'Nouveau style : Nuit Holo', items: [
     ['cards', 'Cartes façon cartes à collectionner', 'Chaque carte a un cadre plein de la couleur de sa rareté, les stats en gros chiffres, et un reflet arc-en-ciel qui suit ta souris ou ton téléphone : plus la carte est rare, plus il brille.'],
     ['spark', 'Finition plus nette', 'Boutons arrondis, bordures plus fines, barre du haut plus légère et champs plus lisibles. Le doré reste réservé à l\'action principale.'],
