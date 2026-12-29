@@ -1,0 +1,50 @@
+{
+ "blocked": false,
+ "url": "https://www.pokemon.com/fr",
+ "title": "Le site Web officiel Pokémon | www.pokemon.fr",
+ "viewport": "1440x900",
+ "pageHeight": 3300,
+ "body": {"tag":"body","font":"Flexo-Regular, arial, sans-serif","size":"16px","weight":"400","lh":"16px","color":"#ffffff","bg":"#424242","bgImage":"url(.../body_bg.png)"},
+ "htmlBg": "transparent",
+ "h2": [
+  {"text":"Quoi de neuf cette semaine","font":"Flexo-Regular","size":"30px","weight":"400","lh":"37.5px","color":"#919191"},
+  {"text":"Voir toutes les actualités","font":"Flexo-Medium","size":"22px","weight":"400","lh":"27.5px","color":"#ffffff"}
+ ],
+ "h3": [{"text":"titre de tuile","font":"Flexo-Medium","size":"22px","weight":"400","lh":"27.5px","color":"#ffffff"}],
+ "p": [
+  {"font":"Roboto","size":"16px","weight":"500","lh":"20px","color":"#212121"},
+  {"font":"Roboto","size":"16px","weight":"500","lh":"20px","color":"#cccccc"},
+  {"font":"Roboto","size":"16px","weight":"500","lh":"20px","color":"#4b1a8e"}
+ ],
+ "buttons": [{"tag":"a","text":"Plus de Pokémon","font":"Flexo-Demi","size":"16.8px","color":"#ffffff","bg":"#313131","radius":"5px","padding":"12.6px 21px 11.34px","w":176,"h":45}],
+ "nav": {"position":"fixed","blur":"none"},
+ "cards": [
+  {"label":"tuile jaune","bg":"#daa31c","radius":"0px 0px 5px 5px"},
+  {"label":"tuile beige","bg":"#c7aa79","radius":"0px 0px 5px 5px"},
+  {"label":"tuile violette","bg":"#b38aea","radius":"0px 0px 5px 5px"},
+  {"label":"tuile cyan","bg":"#30a7d7","radius":"5px"},
+  {"label":"tuile bleue","bg":"#1b53ba","radius":"0px 0px 5px 5px"},
+  {"label":"tuile verte","bg":"#4dad5b","radius":"0px 0px 5px 5px"}
+ ],
+ "textColors": ["#ffffff (1545)","#212121 (372)","#0e2011 (153)","#616161 (115)","#4b1c06 (99)","#4b1a8e (87)","#cccccc (85)","#525252 (63)","#919191 (45)","#0a2631 (41)"],
+ "bgColors": ["#616161 (2019)","#ffffff (1296)","#313131 (690)","#525252 (138)","#4dad5b (114)","#daa31c (92)","#ee6b2f (91)","#b38aea (87)","#e6bc2f (74)","#232323 (73)"],
+ "borderColors": ["#232323 (1)"],
+ "fonts": ["Flexo-Medium (991)","Roboto (800)","Flexo-Regular (733)","Flexo-Bold (66)","Flexo-Demi (15)"],
+ "fontSizes": ["16px/500 (800)","22px/400 (780)","16px/400 (707)","24px/400 (192)","95px/400 (63)","30px/400 (26)","20px/400 (19)","16.8px/400 (15)","140px/400 (3)"],
+ "radii": ["4px (37)","0px 0px 5px 5px (14)","5px 5px 0px 0px (13)","5px (2)","5px 0px 0px 5px (1)","2px (1)"],
+ "shadows": ["rgb(128,128,128) 0px 0px 5px 0px (1)"],
+ "gradients": ["linear-gradient(#fd7d24 50%, #fd7d24 50%) (6)","linear-gradient(#729f3f 50%, #729f3f 50%) (5)","linear-gradient(#eed535 50%, #eed535 50%) (5)","linear-gradient(#9eb7b8 50%, #9eb7b8 50%) (4)"],
+ "sections": ["section pad 25px/16px","section pad 32px/32px","section pad 16px/64px"],
+ "loadedFonts": ["Flexo-Regular","Flexo-Medium","Flexo-Demi","Flexo-Bold","IBM Plex Sans 400/500","Plus Jakarta Sans 700","Roboto 400"],
+ "transitions": ["background 0.35s cubic-bezier(0.215, 0.61, 0.355, 1)","max-height 0.35s cubic-bezier(0.215, 0.61, 0.355, 1)","background-color 0.1s linear"],
+ "cardPage": {
+  "note": "Mesuré sur un article du site montrant des cartes en grand (/fr/actualites/...mega-evolution-poings-fluides...). Les cartes sont des images PNG plates : aucun effet holo en CSS.",
+  "viewport": "1440x900",
+  "cardImage": {"w":358,"h":500,"ratioApprox":"5:7","cssRadius":"0px (l'arrondi est dans l'image)","filter":"none","transform":"none","mixBlendMode":"normal"},
+  "cardButtonWrapper": {"radius":"8px","shadow":"color(srgb 0 0 0 / 0) 0px 2px 8px 0px","transition":"box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out"},
+  "gallery": {"tileBg":"#f5f5f5","tileRadius":"12px","tilePadding":"16px","gridGap":"24px","columns":2},
+  "articleBanner": {"h1Font":"Plus Jakarta Sans","h1Size":"36px","h1Weight":"700","h1Color":"#ffffff","bg":"couleur pleine de la rubrique (rose-framboise sur cet article)"},
+  "articleBody": {"font":"IBM Plex Sans","size":"18px","weight":"400","color":"#202120"},
+  "ctaButton": {"bg":"#3454de","color":"#ffffff","radius":"4px","font":"IBM Plex Sans","size":"16px"}
+ }
+}
