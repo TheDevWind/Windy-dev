@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu du style Nuit Holo</title>
+<meta name="claude:search" content="Aperçu d'un style sombre pour un site de casino de classe : barre de navigation, gros titre, cartes à collectionner avec cadre coloré par rareté et reflet holographique au survol. On y voit aussi un formulaire, l'échelle des polices et la palette de couleurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nh-bg:#0a0a0b;--nh-s0:#0f0f11;--nh-s1:#131315;--nh-s2:#18181b;--nh-overlay:rgba(255,255,255,.05);
+  --nh-fg:#eeece6;--nh-body:#c9c6be;--nh-muted:#a5a29a;--nh-subtle:#85837c;
+  --nh-border:rgba(255,255,255,.08);--nh-border-strong:rgba(255,255,255,.14);
+  --nh-gold:#d6b67a;--nh-gold-2:#ecd3a0;--nh-gold-fg:#1a1408;
+  --nh-felt:#0c3527;--nh-green:#3dd68c;--nh-red:#e5484d;--nh-roge:#c2453b;
+  --nh-r1:#a3a9b3;--nh-r2:#4f8ff7;--nh-r3:#a46cf5;--nh-r4:#f2b33d;--nh-r5:#f0506e;--nh-r7:#e5c07b;
+  --nh-r6:linear-gradient(135deg,#ff6b6b,#ffd166,#5ee6a0,#5cc8ff,#a78bfa);
+  --nh-holo:#ff9ad5,#ffd86b,#9bff9b,#6bd6ff,#b49bff;
+  --nh-sh-ghost:inset 0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(0,0,0,.6),0 4px 4px rgba(0,0,0,.1);
+  --nh-sh-pill:0 1px 1px rgba(0,0,0,.07),0 3px 2px rgba(0,0,0,.04),inset 0 1px 0 rgba(255,255,255,.35);
+  --nh-ease:cubic-bezier(.25,.46,.45,.94);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nh-bg);color:var(--nh-muted);font:400 15px/24px var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--nh-fg)}
+h1{font-size:clamp(44px,6vw,64px);line-height:1;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,40px);line-height:1.1;letter-spacing:-.005em;margin-bottom:8px}
+h1 em,h2 em{color:var(--nh-gold);font-style:italic}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--nh-subtle);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow::before{content:"";width:14px;height:1px;background:var(--nh-gold)}
+.lead{font-size:17px;line-height:28px;max-width:52ch}
+.num{font-variant-numeric:tabular-nums}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;height:64px;background:rgba(10,10,11,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--nh-border)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--nh-fg);font:400 26px var(--serif);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--nh-gold-2),var(--nh-gold) 55%,#9f7f45);display:grid;place-items:center;color:var(--nh-gold-fg);font:italic 18px var(--serif)}
+.links{display:flex;gap:2px}
+.links a{font-size:13.5px;color:var(--nh-muted);text-decoration:none;padding:6px 12px;border-radius:999px;transition:color .15s var(--nh-ease),background .15s var(--nh-ease)}
+.links a:hover{color:var(--nh-fg)}.links a.on{color:var(--nh-fg);background:rgba(255,255,255,.06)}
+.wallet{margin-left:auto;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:999px;background:var(--nh-overlay);box-shadow:var(--nh-sh-ghost);color:var(--nh-fg);font-weight:600}
+.chip{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--nh-gold-2),var(--nh-gold) 55%,#9f7f45)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:0;font:500 15px var(--sans);cursor:pointer;text-decoration:none;transition:background .15s var(--nh-ease),transform .1s ease-out,box-shadow .15s var(--nh-ease)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--nh-gold);color:var(--nh-gold-fg);box-shadow:var(--nh-sh-pill)}
+.btn.gold:hover{background:#dfc38c}
+.btn.ghost{background:var(--nh-overlay);color:var(--nh-fg);box-shadow:var(--nh-sh-ghost)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,.inp:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(214,182,122,.35)}
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.hero .row{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.stage{position:relative;width:340px;height:380px}
+.stage .card{position:absolute;--w:210px}
+.stage .card:nth-child(1){left:0;top:40px;transform:rotate(-8deg)}
+.stage .card:nth-child(2){right:0;top:0;transform:rotate(6deg)}
+/* panel */
+.sec{padding:40px 0}
+.panel{background:var(--nh-s1) radial-gradient(300px at 0 0,rgba(255,255,255,.03),transparent);border:1px solid var(--nh-border);border-radius:24px;padding:28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;justify-items:center}
+.cards .card{--w:min(100%,250px)}
+/* collectible card */
+.card{width:var(--w);aspect-ratio:5/7;container-type:inline-size;border-radius:4.5%/3.2%;background:var(--rc);position:relative;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .2s ease-in-out,box-shadow .2s ease-in-out;transform-style:preserve-3d;
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;--holo:0}
+.card.r6{background:var(--nh-r6)}
+.card:hover{box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.card .in{position:absolute;inset:0;margin:3.5cqw;border-radius:2.5cqw;background:var(--nh-s1);display:flex;flex-direction:column;padding:4cqw;gap:2.6cqw;overflow:hidden}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:4.6cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--nh-subtle)}
+.card .top b{font-weight:500;color:var(--nh-body)}
+.card .rr{font-size:4.2cqw;font-weight:600;color:var(--nh-bg);background:var(--rc);padding:.6cqw 3cqw;border-radius:99px;letter-spacing:.04em}
+.card.r6 .rr{background:var(--nh-r6)}
+.card h3{font-size:10cqw;line-height:1;letter-spacing:-.01em}
+.card.hi h3{color:var(--nh-gold-2)}
+.card .art{flex:1;border-radius:3cqw;position:relative;overflow:hidden;background:var(--art)}
+.card .art::after{content:"";position:absolute;inset:18% 22%;border-radius:50% 50% 46% 46%;background:rgba(0,0,0,.28)}
+.card q{font:italic 5.4cqw/1.25 var(--serif);color:var(--nh-body);background:rgba(255,255,255,.04);border-radius:1.6cqw;padding:2cqw 3cqw;quotes:"« " " »"}
+.card .st{display:grid;gap:1.4cqw}
+.card .st div{display:grid;grid-template-columns:1fr auto;align-items:baseline;font-size:4.4cqw;color:var(--nh-muted)}
+.card .st b{font:600 7.4cqw/1 var(--sans);color:var(--nh-fg);font-variant-numeric:tabular-nums}
+.card .st i{grid-column:1/-1;height:.8cqw;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.card .st i::before{content:"";display:block;height:100%;width:var(--v);background:var(--rc)}
+.card.r6 .st i::before{background:var(--nh-r6)}
+.card .foot{display:flex;justify-content:space-between;font-size:4cqw;color:var(--nh-subtle)}
+.card .holo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:calc(var(--holo) * var(--hmax, 0));mix-blend-mode:color-dodge;
+  background:linear-gradient(115deg,transparent 20%,var(--nh-holo),transparent 80%);background-size:250% 250%;background-position:var(--mx) var(--my);transition:opacity .2s ease-in-out}
+.card .grain{position:absolute;inset:0;pointer-events:none;opacity:calc(var(--holo) * .12);mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent 1px);background-size:5px 5px}
+.card:hover{--holo:1}
+.r1{--rc:var(--nh-r1);--hmax:0}.r2{--rc:var(--nh-r2);--hmax:.25}.r3{--rc:var(--nh-r3);--hmax:.35}.r4{--rc:var(--nh-r4);--hmax:.45}
+.r5{--rc:var(--nh-r5);--hmax:.45}.r6{--rc:#a78bfa;--hmax:.6}.r7{--rc:var(--nh-r7);--hmax:.6}
+/* form */
+.form{display:flex;gap:10px;margin-top:20px;max-width:560px}
+.inp{flex:1;height:44px;padding:0 16px;border-radius:12px;background:var(--nh-s2);border:1px solid var(--nh-border);color:var(--nh-fg);font:400 15px var(--sans);transition:border-color .15s var(--nh-ease),box-shadow .15s var(--nh-ease)}
+.inp::placeholder{color:var(--nh-subtle)}
+.inp:focus{border-color:var(--nh-border-strong)}
+/* type scale */
+.scale{margin-top:20px;display:grid;gap:4px}
+.scale div{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-top:1px solid var(--nh-border)}
+.scale small{font-size:12.5px;color:var(--nh-subtle)}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.sw{border:1px solid var(--nh-border);border-radius:16px;overflow:hidden;background:var(--nh-s1)}
+.sw i{display:block;height:64px;background:var(--c)}
+.sw p{padding:10px 12px;font-size:13px;line-height:18px}.sw b{display:block;color:var(--nh-fg);font-weight:500}
+footer{padding:40px 0 64px;border-top:1px solid var(--nh-border);margin-top:40px;font-size:13px;color:var(--nh-subtle)}
+@media (max-width:860px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;padding:40px 0 24px;gap:28px}
+  .stage{width:300px;height:330px;margin:0 auto}.stage .card{--w:180px}
+  .cards{grid-template-columns:1fr;gap:20px}.cards .card{--w:min(100%,280px)}
+  .panel{padding:18px;border-radius:20px}
+  .form{flex-direction:column}.form>*{flex:none;width:100%}
+  .scale div{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.card,.card .holo{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><i>ò</i>Jòc</a>
+  <div class="links"><a class="on" href="#">Caisses</a><a href="#">Jeux</a><a href="#">Conquête</a><a href="#">Collection</a><a href="#">Marché</a><a href="#">Missions</a></div>
+  <div class="wallet"><span class="chip"></span><span class="num">40 400</span></div>
+</div></nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Le casino de la classe</div>
+      <h1>Ouvre un booster,<br>trouve la <em>légendaire</em></h1>
+      <p class="lead" style="margin-top:18px">Gagne des jetons chaque jour, ouvre des boosters et complète ta collection de cartes aux mèmes des profs.</p>
+      <div class="row"><a class="btn gold" href="#">Ouvrir un booster · 300 jetons</a><a class="btn ghost" href="#">Voir le contenu</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="card r3"><div class="in"><div class="top"><b>N° 014</b><span class="rr">Épique</span></div><h3>Le Rendu</h3><div class="art" style="--art:linear-gradient(160deg,#2b1d4d,#6b47b8)"></div><q>On rend lundi, sans faute.</q><div class="foot"><span>M. Martin</span><span>●●●</span></div></div><span class="holo"></span><span class="grain"></span></div>
+      <div class="card r4 hi"><div class="in"><div class="top"><b>N° 007</b><span class="rr">Légendaire</span></div><h3>Le Café</h3><div class="art" style="--art:linear-gradient(160deg,#3a2608,#c48a2c)"></div><q>Deux minutes, je reviens.</q><div class="foot"><span>Mme Durand</span><span>●●●●</span></div></div><span class="holo"></span><span class="grain"></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="panel">
+      <div class="eyebrow">Ta collection</div>
+      <h2>Trois cartes, trois <em>raretés</em></h2>
+      <p>Passe la souris sur une carte (ou incline ton téléphone) : le reflet monte selon la rareté.</p>
+      <div class="cards">
+        <div class="card r1"><div class="in"><div class="top"><b>N° 031</b><span class="rr">Commune</span></div><h3>Le Tableau</h3><div class="art" style="--art:linear-gradient(160deg,#1c2026,#4a525e)"></div><div class="st"><div>Patience<b>42</b><i style="--v:42%"></i></div><div>Craie<b>67</b><i style="--v:67%"></i></div></div><div class="foot"><span>M. Petit</span><span>●</span></div></div><span class="holo"></span><span class="grain"></span></div>
+        <div class="card r2"><div class="in"><div class="top"><b>N° 022</b><span class="rr">Rare</span></div><h3>Le Réseau</h3><div class="art" style="--art:linear-gradient(160deg,#0f2447,#2f6fd6)"></div><div class="st"><div>Câblage<b>81</b><i style="--v:81%"></i></div><div>Ping<b>12</b><i style="--v:24%"></i></div></div><div class="foot"><span>M. Bernard</span><span>●●</span></div></div><span class="holo"></span><span class="grain"></span></div>
+        <div class="card r6"><div class="in"><div class="top"><b>N° 001</b><span class="rr">Prismatique</span></div><h3>Le Proviseur</h3><div class="art" style="--art:linear-gradient(160deg,#3a1d3f,#1d4a5c 55%,#5a4a12)"></div><div class="st"><div>Autorité<b>98</b><i style="--v:98%"></i></div><div>Discours<b>90</b><i style="--v:90%"></i></div></div><div class="foot"><span>M. Leroy</span><span>●●●●●●</span></div></div><span class="holo"></span><span class="grain"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Missions</div>
+    <h2>Le code du <em>jour</em></h2>
+    <p>Entre le code donné en cours pour gagner tes jetons.</p>
+    <form class="form" onsubmit="return false"><input class="inp" placeholder="Code de la mission" aria-label="Code de la mission"><button class="btn gold">Valider le code</button></form>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Typographie</div>
+    <h2>L'échelle</h2>
+    <div class="scale">
+      <div><small>Display · Instrument Serif 64</small><span style="font:400 clamp(40px,6vw,64px)/1 var(--serif);color:var(--nh-fg);letter-spacing:-.01em">Faites vos <em style="color:var(--nh-gold)">jeux</em></span></div>
+      <div><small>h2 · Instrument Serif 40</small><span style="font:400 clamp(30px,4vw,40px)/1.1 var(--serif);color:var(--nh-fg)">Ta collection</span></div>
+      <div><small>h3 · Instrument Serif 30</small><span style="font:400 30px/1.15 var(--serif);color:var(--nh-fg)">Blackjack</span></div>
+      <div><small>Lead · Geist 17</small><span style="font-size:17px;line-height:28px">Tout le hasard est tiré sur le serveur.</span></div>
+      <div><small>Body · Geist 15</small><span>Approche-toi le plus possible de 21 sans le dépasser.</span></div>
+      <div><small>Label · Geist 14 / 500</small><span style="font-size:14px;font-weight:500;color:var(--nh-body)">Mise totale</span></div>
+      <div><small>Chiffre · Geist 28 / 600</small><span class="num" style="font-size:28px;font-weight:600;color:var(--nh-fg)">+1 050 jetons</span></div>
+      <div><small>Eyebrow · Geist 12</small><span style="font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--nh-subtle)">Salle de jeux</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Couleurs</div>
+    <h2>La palette</h2>
+    <div class="pal">
+      <div class="sw"><i style="--c:#0a0a0b"></i><p><b>Fond</b>#0A0A0B</p></div>
+      <div class="sw"><i style="--c:#131315"></i><p><b>Panneau</b>#131315</p></div>
+      <div class="sw"><i style="--c:#18181b"></i><p><b>Surface 3</b>#18181B</p></div>
+      <div class="sw"><i style="--c:#eeece6"></i><p><b>Encre</b>#EEECE6</p></div>
+      <div class="sw"><i style="--c:#a5a29a"></i><p><b>Texte doux</b>#A5A29A</p></div>
+      <div class="sw"><i style="--c:#d6b67a"></i><p><b>Champagne</b>#D6B67A</p></div>
+      <div class="sw"><i style="--c:#0c3527"></i><p><b>Tapis</b>#0C3527</p></div>
+      <div class="sw"><i style="--c:#3dd68c"></i><p><b>Gain</b>#3DD68C</p></div>
+      <div class="sw"><i style="--c:#e5484d"></i><p><b>Perte</b>#E5484D</p></div>
+      <div class="sw"><i style="--c:#a3a9b3"></i><p><b>Commune</b>#A3A9B3</p></div>
+      <div class="sw"><i style="--c:#4f8ff7"></i><p><b>Rare</b>#4F8FF7</p></div>
+      <div class="sw"><i style="--c:#a46cf5"></i><p><b>Épique</b>#A46CF5</p></div>
+      <div class="sw"><i style="--c:#f2b33d"></i><p><b>Légendaire</b>#F2B33D</p></div>
+      <div class="sw"><i style="--c:#f0506e"></i><p><b>Mythique</b>#F0506E</p></div>
+      <div class="sw"><i style="--c:linear-gradient(135deg,#ff6b6b,#ffd166,#5ee6a0,#5cc8ff,#a78bfa)"></i><p><b>Prismatique</b>dégradé</p></div>
+      <div class="sw"><i style="--c:#e5c07b"></i><p><b>Secrète</b>#E5C07B</p></div>
+    </div>
+  </section>
+
+  <footer>Style Nuit Holo · Mixed from: colors ← Jòc + linear, typography ← Jòc + linear, layout ← linear, shapes ← linear, cards ← pokemon</footer>
+</main>
+<script>
+// inclinaison et reflet qui suivent la souris (aperçu seulement)
+document.querySelectorAll('.cards .card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.transform = `perspective(700px) rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateY(-4px) scale(1.02)`;
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+</script>
+</body>
+</html>
