@@ -2105,7 +2105,7 @@ function modal(html, opts = {}){
 }
 let onClose = null;
 function closeModal(){ const m = $('#modal'); if(m) m.remove(); if(onClose){ const f = onClose; onClose = null; f(); } if(S.cosQ && S.cosQ.length) setTimeout(showCosQ, 350); }
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#modal') && !$('#modal').dataset.locked) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#modal') && !$('#modal').dataset.locked){ if($('#modal .patch') && PATCHES.length) ls('casino_patch', PATCHES[0].v); closeModal(); } });
 function ask(title, fields, okLabel = 'Valider', danger = false){
   return new Promise(res => {
     const m = modal(`<form class="mbox"><h3>${esc(title)}</h3>
@@ -6300,7 +6300,7 @@ function sellDialog(c){
    Pour une mise à jour : ajouter un objet EN HAUT de PATCHES avec un nouveau numéro de version.
    Chaque joueur voit la fenêtre une fois, à sa prochaine visite (on retient la dernière version vue dans localStorage). */
 const PATCHES = [
-  {v: '5.10', date: '2026-12-29', title: 'Plus rapide, plus lisible, plus sûr', items: [
+  {v: '5.10.1', date: '2026-12-29', title: 'Plus rapide, plus lisible, plus sûr', items: [
     ['bolt', 'Démarrage plus rapide', 'Le site garde une copie des cartes et s\'affiche tout de suite, puis se met à jour en arrière-plan. Tout se charge en un seul aller-retour au lieu de deux.'],
     ['dice', 'Salle de jeux plus directe', 'Les jeux sont rangés dans une rangée d\'onglets compacte : la table arrive tout de suite à l\'écran, aussi sur téléphone.'],
     ['refresh', 'Crash : partie reprise', 'Si tu recharges la page pendant un Crash, la partie reprend où elle en était, et tu vois toujours le résultat de ta partie précédente. Le compteur suit l\'horloge du serveur.'],
@@ -6506,14 +6506,16 @@ function showPatchNotes(force){
   const seen = ls('casino_patch'), idx = PATCHES.findIndex(p => p.v === seen);
   const list = force ? PATCHES.slice(0, 3) : idx === -1 ? PATCHES.slice(0, 1) : PATCHES.slice(0, idx);
   if(!list.length || (!force && $('#modal'))) return;
-  ls('casino_patch', PATCHES[0].v);
+  // notée « vue » seulement quand le joueur la ferme lui-même (pas si la page se redessine)
+  const seenNow = () => ls('casino_patch', PATCHES[0].v);
   const items = p => p.items.map(([i, t, d]) => `<div class="patch-item"><span class="pi">${ic(i)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('');
   const [cur, ...old] = list;
   const m = modal(`<div class="mbox patch"><div class="patch-head"><div class="eyebrow">Mise à jour ${esc(cur.v)} · ${new Date(cur.date).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}</div><h3>${esc(cur.title)}</h3></div>
     <div class="patch-list">${items(cur)}${old.map(p => `<div class="patch-old"><h4>${esc(p.v)} · ${esc(p.title)}</h4>${items(p)}</div>`).join('')}</div>
     <div class="patch-foot">${ls('joc_guide') ? '' : '<button class="btn ghost" data-g>Voir le guide</button>'}<button class="btn brass" data-x>C'est parti</button></div></div>`);
-  $('[data-x]', m).onclick = () => { closeModal(); if(!ls('joc_guide')){ ls('joc_guide', '1'); render(); } };
-  { const g = $('[data-g]', m); if(g) g.onclick = () => { closeModal(); showGuide(); }; }
+  $('[data-x]', m).onclick = () => { seenNow(); closeModal(); if(!ls('joc_guide')){ ls('joc_guide', '1'); render(); } };
+  { const g = $('[data-g]', m); if(g) g.onclick = () => { seenNow(); closeModal(); showGuide(); }; }
+  m.addEventListener('click', e => { if(e.target === m) seenNow(); });
 }
 
 
@@ -6593,8 +6595,10 @@ function showGuide(){
   draw();
 }
 // à l'arrivée : guide pour un nouveau joueur, notes de version pour les autres
-function welcome(){
-  if(!S.me || route() === 'admin' || $('#modal')) return;
+function welcome(tries = 0){
+  if(!S.me || route() === 'admin') return;
+  // une autre fenêtre est ouverte : on réessaie un peu plus tard au lieu d'abandonner
+  if($('#modal')){ if(tries < 15) setTimeout(() => welcome(tries + 1), 2000); return; }
   if(!ls('joc_guide') && !ls('casino_patch')){ if(PATCHES.length) ls('casino_patch', PATCHES[0].v); showGuide(); return; }
   showPatchNotes();
 }
